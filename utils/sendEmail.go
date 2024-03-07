@@ -1,7 +1,7 @@
 package utils
 
 import (
-	"careville_backend/database"
+	"security_provider_backend/database"
 	"context"
 
 	"github.com/aws/aws-sdk-go-v2/aws"

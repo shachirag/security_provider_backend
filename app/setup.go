@@ -1,9 +1,9 @@
 package app
 
 import (
-	"careville_backend/config"
-	"careville_backend/database"
-	"careville_backend/router"
+	"security_provider_backend/config"
+	"security_provider_backend/database"
+	"security_provider_backend/router"
 	"os"
 
 	"github.com/gofiber/fiber/v2"
@@ -46,8 +46,8 @@ func SetupAndRunApp() error {
 		Format: "[${ip}]:${port} ${status} - ${method} ${path} ${latency}\n",
 	}))
 
-	// set up the Provider routes
-	router.ProviderSetupsRoutes(app)
+	// // set up the Provider routes
+	// router.ProviderSetupsRoutes(app)
 
 	// set up the admin routes
 	router.AdminSetupsRoutes(app)

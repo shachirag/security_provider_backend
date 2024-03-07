@@ -3,7 +3,7 @@ package utils
 import (
 	"context"
 	"os"
-	"careville_backend/database"
+	"security_provider_backend/database"
 
 	"mime/multipart"
 

@@ -1,29 +1,30 @@
 package customerAuth
 
 type (
-	CustomerSignupReqDto struct {
+	CustomerReqDto struct {
 		Email       string `json:"email" bson:"email"`
 		DialCode    string `json:"dialCode" bson:"dialCode"`
 		PhoneNumber string `json:"phoneNumber" bson:"phoneNumber"`
 	}
-	CustomerResponseDto struct {
+	SignupResponseDto struct {
 		Status  bool   `json:"status"`
 		Message string `json:"message"`
 	}
 )
 
-type CustomerSignupVerifyOtpReqDto struct {
-	FirstName    string      `json:"firstName" bson:"firstName"`
-	LastName     string      `json:"lastName" bson:"lastName"`
-	Email        string      `json:"email" bson:"email"`
-	PhoneNumber  PhoneNumber `json:"phoneNumber" bson:"phoneNumber"`
-	DeviceToken  string      `json:"deviceToken" bson:"deviceToken"`
-	DeviceType   string      `json:"deviceType" bson:"deviceType"`
-	Address      string      `json:"address" bson:"address"`
-	Latitude     string      `json:"latitude" bson:"latitude"`
-	Longitude    string      `json:"longitude" bson:"longitude"`
-	Password     string      `json:"password" bson:"password"`
-	Sex          string      `json:"sex" bson:"sex"`
-	Age          string      `json:"age" bson:"age"`
-	EnteredOTP   string      `json:"otp" bson:"otp"`
+type SignupVerifyOtpReqDto struct {
+	Name        string `json:"name" bson:"name"`
+	Email       string `json:"email" bson:"email"`
+	DialCode    string `json:"dialCode" bson:"dialCode"`
+	PhoneNumber string `json:"phoneNumber" bson:"phoneNumber"`
+	CountryCode string `json:"countryCode" bson:"countryCode"`
+	Password    string `json:"password" bson:"password"`
+	EnteredOTP  string `json:"otp" bson:"otp"`
+}
+
+type SignupVerifyOtpResDto struct {
+	Status   bool           `json:"status"`
+	Message  string         `json:"message"`
+	Token    string         `json:"token"`
+	Customer CustomerResDto `json:"data"`
 }

@@ -1,7 +1,7 @@
 package middlewares
 
 import (
-	providerMiddleware "careville_backend/dto/provider/middleware"
+	providerMiddleware "security_provider_backend/dto/provider/middleware"
 	"github.com/gofiber/fiber/v2"
 )
 

@@ -1,10 +1,10 @@
 package main
 
-import "careville_backend/app"
+import "security_provider_backend/app"
 
-// @title Care Ville
+// @title Security Provider
 // @version 0.0.1
-// @description Care Ville Backend (in GoLang)
+// @description Security Provider Backend (in GoLang)
 // @contact.name Chirag Sharma
 // @license.name MIT
 // @host mmpn2atpcm.eu-west-1.awsapprunner.com

@@ -4,9 +4,9 @@ type CustomerForgotPasswordReqDto struct {
 	Email string `json:"email" bson:"email"`
 }
 
-type VerifyOtpReqDto struct {
-	Email      string `json:"email" bson:"email"`
-	EnteredOTP string `json:"otp" bson:"otp"`
+type CustomerResponseDto struct {
+	Status  bool   `json:"status"`
+	Message string `json:"message"`
 }
 
 type ResetPasswordAfterOtpReqDto struct {
@@ -15,7 +15,7 @@ type ResetPasswordAfterOtpReqDto struct {
 	ConfirmPassword string `json:"confirmPassword" bson:"confirmPassword"`
 }
 
-type CustomerPasswordResDto struct {
-	Status  bool   `json:"status"`
-	Message string `json:"message"`
+type VerifyOtpReqDto struct {
+	Email      string `json:"email" bson:"email"`
+	EnteredOTP string `json:"otp" bson:"otp"`
 }
