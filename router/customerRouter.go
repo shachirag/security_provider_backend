@@ -31,6 +31,7 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	customer.Post("/social-login", customerAuthentication.SocialLoginCustomer)
 	customer.Post("/signup", customerAuthentication.SignupCustomer)
 	customer.Post("/verify-otp-for-signup", customerAuthentication.VerifyOtpForSignup)
+	customer.Get("/get-misc-data", customerAuthentication.FetchAllMiscData)
 
 	customerProfile := customer.Group("/profile")
 	customerProfile.Use(jwt, middlewares.CustomerData)
