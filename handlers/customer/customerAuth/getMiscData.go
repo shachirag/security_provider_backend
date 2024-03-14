@@ -72,8 +72,8 @@ func FetchAllMiscData(c *fiber.Ctx) error {
 			GuardsInCustomer: customerAuth.GuardsInCustomer{
 				OnsiteProtection: customerAuth.OnsiteProtection{
 					GuardInfo: customerAuth.Info{
-						Name:  miscData.GuardInCustomer.OnsiteProtection.GuardInfo.Info.Name,
-						Image: miscData.GuardInCustomer.OnsiteProtection.GuardInfo.Info.Image,
+						Name:  miscData.GuardInCustomer.OnsiteProtection.GuardInfo.Name,
+						Image: miscData.GuardInCustomer.OnsiteProtection.GuardInfo.Image,
 					},
 					Guards: customerAuth.Guards{
 						ArmedGuards: customerAuth.GuardInfo{
@@ -94,8 +94,8 @@ func FetchAllMiscData(c *fiber.Ctx) error {
 				},
 				SecurityRideShare: customerAuth.SecurityRideShare{
 					Info: customerAuth.Info{
-						Name:  miscData.GuardInCustomer.SecurityRideShare.Info.Info.Name,
-						Image: miscData.GuardInCustomer.SecurityRideShare.Info.Info.Image,
+						Name:  miscData.GuardInCustomer.SecurityRideShare.Info.Name,
+						Image: miscData.GuardInCustomer.SecurityRideShare.Info.Image,
 					},
 					Guards: customerAuth.Guards{
 						ArmedGuards: customerAuth.GuardInfo{

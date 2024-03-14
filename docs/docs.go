@@ -127,6 +127,38 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/get-misc-data": {
+            "get": {
+                "description": "Fetch All Misc data",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer authorization"
+                ],
+                "summary": "Fetch All Misc data",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.GetMiscResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/login": {
             "post": {
                 "description": "Login customer",
@@ -527,6 +559,78 @@ const docTemplate = `{
                 }
             }
         },
+        "customerAuth.Fee": {
+            "type": "object",
+            "properties": {
+                "hour": {
+                    "type": "integer"
+                },
+                "price": {
+                    "type": "number"
+                }
+            }
+        },
+        "customerAuth.GetMiscResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/customerAuth.MiscRes"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "customerAuth.GuardInfo": {
+            "type": "object",
+            "properties": {
+                "fees": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/customerAuth.Fee"
+                    }
+                },
+                "info": {
+                    "$ref": "#/definitions/customerAuth.Info"
+                }
+            }
+        },
+        "customerAuth.Guards": {
+            "type": "object",
+            "properties": {
+                "armedGuards": {
+                    "$ref": "#/definitions/customerAuth.GuardInfo"
+                },
+                "unArmedGuards": {
+                    "$ref": "#/definitions/customerAuth.GuardInfo"
+                }
+            }
+        },
+        "customerAuth.GuardsInCustomer": {
+            "type": "object",
+            "properties": {
+                "onsiteProtection": {
+                    "$ref": "#/definitions/customerAuth.OnsiteProtection"
+                },
+                "securityRideShare": {
+                    "$ref": "#/definitions/customerAuth.SecurityRideShare"
+                }
+            }
+        },
+        "customerAuth.Info": {
+            "type": "object",
+            "properties": {
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
         "customerAuth.LoginCustomerReqDto": {
             "type": "object",
             "properties": {
@@ -555,6 +659,25 @@ const docTemplate = `{
                 }
             }
         },
+        "customerAuth.MiscRes": {
+            "type": "object",
+            "properties": {
+                "guardsInCustomer": {
+                    "$ref": "#/definitions/customerAuth.GuardsInCustomer"
+                }
+            }
+        },
+        "customerAuth.OnsiteProtection": {
+            "type": "object",
+            "properties": {
+                "guards": {
+                    "$ref": "#/definitions/customerAuth.Guards"
+                },
+                "info": {
+                    "$ref": "#/definitions/customerAuth.Info"
+                }
+            }
+        },
         "customerAuth.PhoneNumber": {
             "type": "object",
             "properties": {
@@ -580,6 +703,17 @@ const docTemplate = `{
                 },
                 "newPassword": {
                     "type": "string"
+                }
+            }
+        },
+        "customerAuth.SecurityRideShare": {
+            "type": "object",
+            "properties": {
+                "guards": {
+                    "$ref": "#/definitions/customerAuth.Guards"
+                },
+                "info": {
+                    "$ref": "#/definitions/customerAuth.Info"
                 }
             }
         },

@@ -4,6 +4,7 @@ import (
 	"os"
 	"security_provider_backend/handlers"
 	customerAuthentication "security_provider_backend/handlers/customer/customerAuth"
+	googleApiHandlers "security_provider_backend/handlers/customer/googleApis"
 
 	// "careville_backend/handlers/customer/reviews"
 	"security_provider_backend/middlewares"
@@ -38,4 +39,8 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	customerProfile.Get("/get-customer-data", customerAuthentication.FetchCustomerById)
 	customerProfile.Put("/change-password", customerAuthentication.ChangeCustomerPassword)
 	customerProfile.Put("/update-customer-data", customerAuthentication.UpdateCustomer)
+
+	//google apis
+	app.Get("/placeId", jwt, googleApiHandlers.GooglePlacesAutocomplete)
+	app.Get("/place-details", jwt, googleApiHandlers.GooglePlaceAddressComponents)
 }

@@ -59,6 +59,52 @@ definitions:
       status:
         type: boolean
     type: object
+  customerAuth.Fee:
+    properties:
+      hour:
+        type: integer
+      price:
+        type: number
+    type: object
+  customerAuth.GetMiscResDto:
+    properties:
+      data:
+        $ref: '#/definitions/customerAuth.MiscRes'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  customerAuth.GuardInfo:
+    properties:
+      fees:
+        items:
+          $ref: '#/definitions/customerAuth.Fee'
+        type: array
+      info:
+        $ref: '#/definitions/customerAuth.Info'
+    type: object
+  customerAuth.Guards:
+    properties:
+      armedGuards:
+        $ref: '#/definitions/customerAuth.GuardInfo'
+      unArmedGuards:
+        $ref: '#/definitions/customerAuth.GuardInfo'
+    type: object
+  customerAuth.GuardsInCustomer:
+    properties:
+      onsiteProtection:
+        $ref: '#/definitions/customerAuth.OnsiteProtection'
+      securityRideShare:
+        $ref: '#/definitions/customerAuth.SecurityRideShare'
+    type: object
+  customerAuth.Info:
+    properties:
+      image:
+        type: string
+      name:
+        type: string
+    type: object
   customerAuth.LoginCustomerReqDto:
     properties:
       email:
@@ -77,6 +123,18 @@ definitions:
       token:
         type: string
     type: object
+  customerAuth.MiscRes:
+    properties:
+      guardsInCustomer:
+        $ref: '#/definitions/customerAuth.GuardsInCustomer'
+    type: object
+  customerAuth.OnsiteProtection:
+    properties:
+      guards:
+        $ref: '#/definitions/customerAuth.Guards'
+      info:
+        $ref: '#/definitions/customerAuth.Info'
+    type: object
   customerAuth.PhoneNumber:
     properties:
       countryCode:
@@ -94,6 +152,13 @@ definitions:
         type: string
       newPassword:
         type: string
+    type: object
+  customerAuth.SecurityRideShare:
+    properties:
+      guards:
+        $ref: '#/definitions/customerAuth.Guards'
+      info:
+        $ref: '#/definitions/customerAuth.Info'
     type: object
   customerAuth.SignupVerifyOtpReqDto:
     properties:
@@ -257,6 +322,27 @@ paths:
           schema:
             $ref: '#/definitions/customerAuth.LoginCustomerResDto'
       summary: Fetch customer By ID
+      tags:
+      - customer authorization
+  /customer/get-misc-data:
+    get:
+      consumes:
+      - application/json
+      description: Fetch All Misc data
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/customerAuth.GetMiscResDto'
+      summary: Fetch All Misc data
       tags:
       - customer authorization
   /customer/login:
