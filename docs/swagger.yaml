@@ -244,6 +244,46 @@ definitions:
       otp:
         type: string
     type: object
+  googleApiHandlers.ApiRes:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/googleApiHandlers.Prediction'
+        type: array
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  googleApiHandlers.ApiResponse:
+    properties:
+      data:
+        properties:
+          city:
+            type: string
+          country:
+            type: string
+          countryCode:
+            type: string
+          latitude:
+            type: number
+          longitude:
+            type: number
+          state:
+            type: string
+        type: object
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  googleApiHandlers.Prediction:
+    properties:
+      description:
+        type: string
+      place_id:
+        type: string
+    type: object
 host: mmpn2atpcm.eu-west-1.awsapprunner.com
 info:
   contact:
@@ -543,4 +583,52 @@ paths:
       summary: Verify OTP for signup
       tags:
       - customer authorization
+  /place-details:
+    get:
+      description: Get place address components from Google Places Details API
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Place ID
+        in: query
+        name: place_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/googleApiHandlers.ApiResponse'
+      summary: Fetch Google Place Details
+      tags:
+      - google APIs
+  /placeId:
+    get:
+      description: Get predictions from Google Places Autocomplete API
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Input for Autocomplete
+        in: query
+        name: input
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/googleApiHandlers.ApiRes'
+      summary: Fetch Google Places Autocomplete Results
+      tags:
+      - google APIs
 swagger: "2.0"
