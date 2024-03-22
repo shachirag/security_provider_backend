@@ -161,6 +161,81 @@ const docTemplate = `{
                 }
             }
         },
+        "/admin/profile/update-admin-data": {
+            "put": {
+                "description": "Update admin",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Update admin",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "customer ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "name": "countryCode",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "dialCode",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "firstName",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "image",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "lastName",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "phoneNumber",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "admin profile image",
+                        "name": "newAdminImage",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.UpdateAdminResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/admin/reset-password": {
             "put": {
                 "description": "Reset admin password after OTP verification using the new password and confirm password",
@@ -421,13 +496,6 @@ const docTemplate = `{
                         "description": "Authentication header",
                         "name": "Authorization",
                         "in": "header",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "customer ID",
-                        "name": "id",
-                        "in": "path",
                         "required": true
                     },
                     {
@@ -842,6 +910,17 @@ const docTemplate = `{
                 },
                 "newPassword": {
                     "type": "string"
+                }
+            }
+        },
+        "adminAuth.UpdateAdminResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },

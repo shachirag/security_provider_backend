@@ -33,7 +33,7 @@ func UpdateAdmin(c *fiber.Ctx) error {
 	var (
 		adminColl = database.GetCollection("admin")
 		admin     entity.AdminEntity
-		data         adminAuth.UpdateAdminReqDto
+		data      adminAuth.UpdateAdminReqDto
 	)
 
 	err := c.BodyParser(&data)
@@ -97,12 +97,8 @@ func UpdateAdmin(c *fiber.Ctx) error {
 
 	update := bson.M{
 		"$set": bson.M{
-			"name": data.Name,
-			"phoneNumber": bson.M{
-				"dialCode":    data.DialCode,
-				"number":      data.PhoneNumber,
-				"countryCode": data.CountryCode,
-			},
+			"firstName": data.FirstName,
+			"lasttName": data.LastName,
 			"image":     imageURL,
 			"updatedAt": time.Now().UTC(),
 		},
