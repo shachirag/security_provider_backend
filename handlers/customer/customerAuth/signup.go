@@ -78,7 +78,7 @@ func SignupCustomer(c *fiber.Ctx) error {
 
 	smallEmail := strings.ToLower(data.Email)
 
-	otp := utils.Generate6DigitOtp()
+	otp := utils.Generate4DigitOtp()
 
 	otpData := entity.OtpEntity{
 		Id:        primitive.NewObjectID(),

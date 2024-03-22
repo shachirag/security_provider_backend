@@ -21,7 +21,7 @@ import (
 //
 // @Produce json
 // @Success 200 {object} customerAuth.LoginCustomerResDto
-// @Router /customer/get-customer-data [get]
+// @Router /customer/profile/get-customer-data [get]
 func FetchCustomerById(c *fiber.Ctx) error {
 
 	var customer entity.CustomerEntity

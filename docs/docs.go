@@ -20,9 +20,9 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
-        "/customer/change-password": {
-            "put": {
-                "description": "change customer Password",
+        "/admin/forgot-password": {
+            "post": {
+                "description": "Forgot Password",
                 "consumes": [
                     "application/json"
                 ],
@@ -30,9 +30,77 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "customer authorization"
+                    "admin authorization"
                 ],
-                "summary": "Change customer Password",
+                "summary": "Forgot Password",
+                "parameters": [
+                    {
+                        "description": "forgot password for Customer",
+                        "name": "admin",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.AdminForgotPasswordReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.AdminResponseDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/login": {
+            "post": {
+                "description": "Login admin",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Login admin",
+                "parameters": [
+                    {
+                        "description": "login admin",
+                        "name": "customer",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.LoginAdminReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.LoginAdminResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/profile/change-password": {
+            "put": {
+                "description": "change admin Password",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Change admin Password",
                 "parameters": [
                     {
                         "type": "string",
@@ -42,12 +110,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "Change password of customer",
-                        "name": "customer",
+                        "description": "Change password of admin",
+                        "name": "admin",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/customerAuth.ChangeCustomerPasswordReqDto"
+                            "$ref": "#/definitions/adminAuth.ChangeAdminPasswordResDto"
                         }
                     }
                 ],
@@ -55,7 +123,107 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/customerAuth.ChangeCustomerPasswordResDto"
+                            "$ref": "#/definitions/adminAuth.ChangeAdminPasswordResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/profile/get-admin-data": {
+            "get": {
+                "description": "Fetch admin By ID",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Fetch admin By ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.LoginAdminResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/reset-password": {
+            "put": {
+                "description": "Reset admin password after OTP verification using the new password and confirm password",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Reset admin Password after OTP Verification",
+                "parameters": [
+                    {
+                        "description": "Reset admin password after OTP verification",
+                        "name": "admin",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.ResetPasswordAfterOtpReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.AdminResponseDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/verify-otp": {
+            "post": {
+                "description": "Verify the entered 6 digit OTP",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Verify customer OTP",
+                "parameters": [
+                    {
+                        "description": "Verify 6 digit OTP",
+                        "name": "admin",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.VerifyOtpReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.AdminResponseDto"
                         }
                     }
                 }
@@ -90,38 +258,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customerAuth.CustomerResponseDto"
-                        }
-                    }
-                }
-            }
-        },
-        "/customer/get-customer-data": {
-            "get": {
-                "description": "Fetch customer By ID",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "customer authorization"
-                ],
-                "summary": "Fetch customer By ID",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Authentication header",
-                        "name": "Authorization",
-                        "in": "header",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/customerAuth.LoginCustomerResDto"
                         }
                     }
                 }
@@ -188,6 +324,149 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customerAuth.LoginCustomerResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/profile/change-password": {
+            "put": {
+                "description": "change customer Password",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer authorization"
+                ],
+                "summary": "Change customer Password",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "Change password of customer",
+                        "name": "customer",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.ChangeCustomerPasswordReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.ChangeCustomerPasswordResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/profile/get-customer-data": {
+            "get": {
+                "description": "Fetch customer By ID",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer authorization"
+                ],
+                "summary": "Fetch customer By ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.LoginCustomerResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/profile/update-customer-data": {
+            "put": {
+                "description": "Update customer",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer authorization"
+                ],
+                "summary": "Update customer",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "customer ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "name": "countryCode",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "dialCode",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "image",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "name",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "phoneNumber",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "customer profile image",
+                        "name": "newCustomerImage",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.UpdateCustomerResDto"
                         }
                     }
                 }
@@ -321,76 +600,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customerAuth.SocialCustomerResponseDto"
-                        }
-                    }
-                }
-            }
-        },
-        "/customer/update-customer-data": {
-            "put": {
-                "description": "Update customer",
-                "consumes": [
-                    "multipart/form-data"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "customer authorization"
-                ],
-                "summary": "Update customer",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Authentication header",
-                        "name": "Authorization",
-                        "in": "header",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "customer ID",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "name": "countryCode",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "dialCode",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "image",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "name",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "phoneNumber",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "file",
-                        "description": "customer profile image",
-                        "name": "newCustomerImage",
-                        "in": "formData"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/customerAuth.UpdateCustomerResDto"
                         }
                     }
                 }
@@ -538,6 +747,115 @@ const docTemplate = `{
         }
     },
     "definitions": {
+        "adminAuth.AdminForgotPasswordReqDto": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "adminAuth.AdminResDto": {
+            "type": "object",
+            "properties": {
+                "createdAt": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "adminAuth.AdminResponseDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "adminAuth.ChangeAdminPasswordResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "adminAuth.LoginAdminReqDto": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            }
+        },
+        "adminAuth.LoginAdminResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/adminAuth.AdminResDto"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                },
+                "token": {
+                    "type": "string"
+                }
+            }
+        },
+        "adminAuth.ResetPasswordAfterOtpReqDto": {
+            "type": "object",
+            "properties": {
+                "confirmPassword": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "newPassword": {
+                    "type": "string"
+                }
+            }
+        },
+        "adminAuth.VerifyOtpReqDto": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "otp": {
+                    "type": "string"
+                }
+            }
+        },
         "customerAuth.ChangeCustomerPasswordReqDto": {
             "type": "object",
             "properties": {

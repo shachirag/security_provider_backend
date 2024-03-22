@@ -22,12 +22,11 @@ import (
 //
 //	@Param Authorization header	string true	"Authentication header"
 //
-// @Param id path string true "customer ID"
 // @Param customer formData customerAuth.UpdateCustomerReqDto true "Update data of customer"
 // @Param newCustomerImage formData file false "customer profile image"
 // @Produce json
 // @Success 200 {object} customerAuth.UpdateCustomerResDto
-// @Router /customer/update-customer-data [put]
+// @Router /customer/profile/update-customer-data [put]
 func UpdateCustomer(c *fiber.Ctx) error {
 
 	var (

@@ -23,7 +23,7 @@ import (
 // @Param customer body customerAuth.ChangeCustomerPasswordReqDto true "Change password of customer"
 // @Produce json
 // @Success 200 {object} customerAuth.ChangeCustomerPasswordResDto
-// @Router /customer/change-password [put]
+// @Router /customer/profile/change-password [put]
 func ChangeCustomerPassword(c *fiber.Ctx) error {
 
 	var (
@@ -54,7 +54,7 @@ func ChangeCustomerPassword(c *fiber.Ctx) error {
 
 		return c.Status(fiber.StatusInternalServerError).JSON(customerAuth.ChangeCustomerPasswordResDto{
 			Status:  false,
-			Message: "Error by finding customer " + err.Error(),
+			Message: "Error by finding customer ",
 		})
 	}
 

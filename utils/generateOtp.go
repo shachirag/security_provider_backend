@@ -6,11 +6,11 @@ import (
 	"time"
 )
 
-func Generate6DigitOtp() string {
+func Generate4DigitOtp() string {
 	// Create a new random number generator with a specific seed
 	source := rand.NewSource(time.Now().UnixNano())
 	r := rand.New(source)
 
-	randInt := r.Intn(900000) + 100000
+	randInt := r.Intn(9000) + 1000
 	return strconv.Itoa(randInt)
 }

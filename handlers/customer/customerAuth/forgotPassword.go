@@ -59,7 +59,7 @@ func ForgotPassword(c *fiber.Ctx) error {
 		})
 	}
 
-	otp := utils.Generate6DigitOtp()
+	otp := utils.Generate4DigitOtp()
 	fmt.Println(otp)
 	otpData := entity.OtpEntity{
 		Id:        primitive.NewObjectID(),

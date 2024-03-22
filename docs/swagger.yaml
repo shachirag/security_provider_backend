@@ -1,4 +1,74 @@
 definitions:
+  adminAuth.AdminForgotPasswordReqDto:
+    properties:
+      email:
+        type: string
+    type: object
+  adminAuth.AdminResDto:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      firstName:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      lastName:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  adminAuth.AdminResponseDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  adminAuth.ChangeAdminPasswordResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  adminAuth.LoginAdminReqDto:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  adminAuth.LoginAdminResDto:
+    properties:
+      data:
+        $ref: '#/definitions/adminAuth.AdminResDto'
+      message:
+        type: string
+      status:
+        type: boolean
+      token:
+        type: string
+    type: object
+  adminAuth.ResetPasswordAfterOtpReqDto:
+    properties:
+      confirmPassword:
+        type: string
+      email:
+        type: string
+      newPassword:
+        type: string
+    type: object
+  adminAuth.VerifyOtpReqDto:
+    properties:
+      email:
+        type: string
+      otp:
+        type: string
+    type: object
   customerAuth.ChangeCustomerPasswordReqDto:
     properties:
       confirmPassword:
@@ -294,33 +364,143 @@ info:
   title: Security Provider
   version: 0.0.1
 paths:
-  /customer/change-password:
-    put:
+  /admin/forgot-password:
+    post:
       consumes:
       - application/json
-      description: change customer Password
+      description: Forgot Password
       parameters:
-      - description: Authentication header
-        in: header
-        name: Authorization
-        required: true
-        type: string
-      - description: Change password of customer
+      - description: forgot password for Customer
         in: body
-        name: customer
+        name: admin
         required: true
         schema:
-          $ref: '#/definitions/customerAuth.ChangeCustomerPasswordReqDto'
+          $ref: '#/definitions/adminAuth.AdminForgotPasswordReqDto'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/customerAuth.ChangeCustomerPasswordResDto'
-      summary: Change customer Password
+            $ref: '#/definitions/adminAuth.AdminResponseDto'
+      summary: Forgot Password
       tags:
-      - customer authorization
+      - admin authorization
+  /admin/login:
+    post:
+      consumes:
+      - application/json
+      description: Login admin
+      parameters:
+      - description: login admin
+        in: body
+        name: customer
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.LoginAdminReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.LoginAdminResDto'
+      summary: Login admin
+      tags:
+      - admin authorization
+  /admin/profile/change-password:
+    put:
+      consumes:
+      - application/json
+      description: change admin Password
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Change password of admin
+        in: body
+        name: admin
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.ChangeAdminPasswordResDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.ChangeAdminPasswordResDto'
+      summary: Change admin Password
+      tags:
+      - admin authorization
+  /admin/profile/get-admin-data:
+    get:
+      consumes:
+      - application/json
+      description: Fetch admin By ID
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.LoginAdminResDto'
+      summary: Fetch admin By ID
+      tags:
+      - admin authorization
+  /admin/reset-password:
+    put:
+      consumes:
+      - application/json
+      description: Reset admin password after OTP verification using the new password
+        and confirm password
+      parameters:
+      - description: Reset admin password after OTP verification
+        in: body
+        name: admin
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.ResetPasswordAfterOtpReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.AdminResponseDto'
+      summary: Reset admin Password after OTP Verification
+      tags:
+      - admin authorization
+  /admin/verify-otp:
+    post:
+      consumes:
+      - application/json
+      description: Verify the entered 6 digit OTP
+      parameters:
+      - description: Verify 6 digit OTP
+        in: body
+        name: admin
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.VerifyOtpReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.AdminResponseDto'
+      summary: Verify customer OTP
+      tags:
+      - admin authorization
   /customer/forgot-password:
     post:
       consumes:
@@ -341,27 +521,6 @@ paths:
           schema:
             $ref: '#/definitions/customerAuth.CustomerResponseDto'
       summary: Forgot Password
-      tags:
-      - customer authorization
-  /customer/get-customer-data:
-    get:
-      consumes:
-      - application/json
-      description: Fetch customer By ID
-      parameters:
-      - description: Authentication header
-        in: header
-        name: Authorization
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/customerAuth.LoginCustomerResDto'
-      summary: Fetch customer By ID
       tags:
       - customer authorization
   /customer/get-misc-data:
@@ -405,6 +564,99 @@ paths:
           schema:
             $ref: '#/definitions/customerAuth.LoginCustomerResDto'
       summary: Login customer
+      tags:
+      - customer authorization
+  /customer/profile/change-password:
+    put:
+      consumes:
+      - application/json
+      description: change customer Password
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Change password of customer
+        in: body
+        name: customer
+        required: true
+        schema:
+          $ref: '#/definitions/customerAuth.ChangeCustomerPasswordReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/customerAuth.ChangeCustomerPasswordResDto'
+      summary: Change customer Password
+      tags:
+      - customer authorization
+  /customer/profile/get-customer-data:
+    get:
+      consumes:
+      - application/json
+      description: Fetch customer By ID
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/customerAuth.LoginCustomerResDto'
+      summary: Fetch customer By ID
+      tags:
+      - customer authorization
+  /customer/profile/update-customer-data:
+    put:
+      consumes:
+      - multipart/form-data
+      description: Update customer
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: customer ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - in: formData
+        name: countryCode
+        type: string
+      - in: formData
+        name: dialCode
+        type: string
+      - in: formData
+        name: image
+        type: string
+      - in: formData
+        name: name
+        type: string
+      - in: formData
+        name: phoneNumber
+        type: string
+      - description: customer profile image
+        in: formData
+        name: newCustomerImage
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/customerAuth.UpdateCustomerResDto'
+      summary: Update customer
       tags:
       - customer authorization
   /customer/reset-password:
@@ -492,51 +744,6 @@ paths:
           schema:
             $ref: '#/definitions/customerAuth.SocialCustomerResponseDto'
       summary: Verify OTP for social signup
-      tags:
-      - customer authorization
-  /customer/update-customer-data:
-    put:
-      consumes:
-      - multipart/form-data
-      description: Update customer
-      parameters:
-      - description: Authentication header
-        in: header
-        name: Authorization
-        required: true
-        type: string
-      - description: customer ID
-        in: path
-        name: id
-        required: true
-        type: string
-      - in: formData
-        name: countryCode
-        type: string
-      - in: formData
-        name: dialCode
-        type: string
-      - in: formData
-        name: image
-        type: string
-      - in: formData
-        name: name
-        type: string
-      - in: formData
-        name: phoneNumber
-        type: string
-      - description: customer profile image
-        in: formData
-        name: newCustomerImage
-        type: file
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/customerAuth.UpdateCustomerResDto'
-      summary: Update customer
       tags:
       - customer authorization
   /customer/verify-otp:
