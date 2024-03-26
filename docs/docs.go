@@ -855,7 +855,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "admin authorization"
+                    "admin vehicle"
                 ],
                 "summary": "Update admin",
                 "parameters": [

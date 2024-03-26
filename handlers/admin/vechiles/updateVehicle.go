@@ -16,7 +16,7 @@ import (
 
 // @Summary Update admin
 // @Description Update admin
-// @Tags admin authorization
+// @Tags admin vehicle
 // @Accept multipart/form-data
 //
 //	@Param Authorization header	string true	"Authentication header"

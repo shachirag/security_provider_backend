@@ -1248,7 +1248,7 @@ paths:
             $ref: '#/definitions/vehicle.UpdateVehicleResDto'
       summary: Update admin
       tags:
-      - admin authorization
+      - admin vehicle
   /admin/verify-otp:
     post:
       consumes:
