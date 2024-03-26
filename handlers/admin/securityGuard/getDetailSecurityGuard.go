@@ -1,0 +1,81 @@
+package securityGuardHandler
+
+import (
+	"security_provider_backend/database"
+	"security_provider_backend/dto/admin/securityGuard"
+	"security_provider_backend/entity"
+
+	"github.com/gofiber/fiber/v2"
+	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/bson/primitive"
+)
+
+// @Summary Get Additional Item by ID
+// @Tags admin securityGuard
+// @Description Get Additional Item by ID
+//
+//	@Param Authorization header	string true	"Authentication header"
+//
+// @Param id path string true "securityGuard ID"
+// @Produce json
+// @Success 200 {object} securityGuard.GetSecurityGuardRes
+// @Router /admin/securityGuard/get-security-guard/{id} [get]
+func GetSecurityGuardByID(c *fiber.Ctx) error {
+	var (
+		securityGuardColl = database.GetCollection("securityGuard")
+	)
+
+	idParam := c.Params("id")
+	securityGuardID, err := primitive.ObjectIDFromHex(idParam)
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.GetSecurityGuardRes{
+			Status:  false,
+			Message: "Invalid securityGuard ID",
+		})
+	}
+
+	filter := bson.M{"_id": securityGuardID}
+
+	var itemData entity.SecurityGuardEntity
+	err = securityGuardColl.FindOne(ctx, filter).Decode(&itemData)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.GetSecurityGuardRes{
+			Status:  false,
+			Message: "Failed to fetch securityGuard data: " + err.Error(),
+		})
+	}
+
+	itemRes := securityGuard.GetSecurityGuardRes{
+		Status:  true,
+		Message: "Data fetched successfully",
+		Data: securityGuard.SecurityGuardResponse{
+			Id:        itemData.Id,
+			FirstName: itemData.FirstName,
+			LastName:  itemData.LastName,
+			Email:     itemData.Email,
+			Image:     itemData.Image,
+			PhoneNumber: securityGuard.PhoneNumber{
+				DialCode:    itemData.PhoneNumber.DialCode,
+				CountryCode: itemData.PhoneNumber.CountryCode,
+				Number:      itemData.PhoneNumber.Number,
+			},
+			TotalEarnings: 0,
+			Address: securityGuard.Address{
+				Coordinates: itemData.Address.Coordinates,
+				Type:        itemData.Address.Type,
+				Add:         itemData.Address.Add,
+			},
+			Reviews: securityGuard.Reviews{
+				TotalReviews: itemData.Reviews.TotalReviews,
+				AvgRating:    itemData.Reviews.AvgRating,
+			},
+			Qualifications: itemData.Qualifications,
+			IdProofs:       itemData.IdProofs,
+			IsDeleted:      itemData.IsDeleted,
+			CreatedAt:      itemData.CreatedAt,
+			UpdatedAt:      itemData.UpdatedAt,
+		},
+	}
+
+	return c.Status(fiber.StatusOK).JSON(itemRes)
+}

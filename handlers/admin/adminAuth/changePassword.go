@@ -20,7 +20,7 @@ import (
 //
 //	@Param Authorization header	string true	"Authentication header"
 //
-// @Param admin body adminAuth.ChangeAdminPasswordResDto true "Change password of admin"
+// @Param admin body adminAuth.ChangeAdminPasswordReqDto true "Change password of admin"
 // @Produce json
 // @Success 200 {object} adminAuth.ChangeAdminPasswordResDto
 // @Router /admin/profile/change-password [put]

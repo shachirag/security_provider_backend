@@ -98,7 +98,7 @@ func UpdateAdmin(c *fiber.Ctx) error {
 	update := bson.M{
 		"$set": bson.M{
 			"firstName": data.FirstName,
-			"lasttName": data.LastName,
+			"lastName":  data.LastName,
 			"image":     imageURL,
 			"updatedAt": time.Now().UTC(),
 		},
@@ -122,5 +122,12 @@ func UpdateAdmin(c *fiber.Ctx) error {
 	return c.Status(fiber.StatusOK).JSON(adminAuth.UpdateAdminResDto{
 		Status:  true,
 		Message: "Admin data updated successfully",
+		Data: adminAuth.UpdatedData{
+			FirstName: data.FirstName,
+			LastName:  data.LastName,
+			Image:     imageURL,
+			Email:     admin.Email,
+			UpdatedAt: time.Now().UTC(),
+		},
 	})
 }

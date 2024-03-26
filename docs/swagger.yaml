@@ -28,6 +28,15 @@ definitions:
       status:
         type: boolean
     type: object
+  adminAuth.ChangeAdminPasswordReqDto:
+    properties:
+      confirmPassword:
+        type: string
+      currentPassword:
+        type: string
+      newPassword:
+        type: string
+    type: object
   adminAuth.ChangeAdminPasswordResDto:
     properties:
       message:
@@ -53,6 +62,11 @@ definitions:
       token:
         type: string
     type: object
+  adminAuth.ResendOtpReqDto:
+    properties:
+      email:
+        type: string
+    type: object
   adminAuth.ResetPasswordAfterOtpReqDto:
     properties:
       confirmPassword:
@@ -63,6 +77,28 @@ definitions:
         type: string
     type: object
   adminAuth.UpdateAdminResDto:
+    properties:
+      data:
+        $ref: '#/definitions/adminAuth.UpdatedData'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  adminAuth.UpdatedData:
+    properties:
+      email:
+        type: string
+      firstName:
+        type: string
+      image:
+        type: string
+      lastName:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  adminAuth.UserPasswordResDto:
     properties:
       message:
         type: string
@@ -361,7 +397,251 @@ definitions:
       place_id:
         type: string
     type: object
-host: mmpn2atpcm.eu-west-1.awsapprunner.com
+  securityGuard.AddSecurityGuardResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  securityGuard.Address:
+    properties:
+      add:
+        type: string
+      coordinates:
+        items:
+          type: number
+        type: array
+      type:
+        type: string
+    type: object
+  securityGuard.DeleteSecurityGuardResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  securityGuard.GetSecurityGuardPaginationRes:
+    properties:
+      data:
+        $ref: '#/definitions/securityGuard.SecurityGuardPaginationResponse'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  securityGuard.GetSecurityGuardRes:
+    properties:
+      data:
+        $ref: '#/definitions/securityGuard.SecurityGuardResponse'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  securityGuard.PhoneNumber:
+    properties:
+      countryCode:
+        type: string
+      dialCode:
+        type: string
+      number:
+        type: string
+    type: object
+  securityGuard.Reviews:
+    properties:
+      avgRating:
+        type: number
+      totalReviews:
+        type: integer
+    type: object
+  securityGuard.SecurityGuardPaginationResponse:
+    properties:
+      currentPage:
+        type: integer
+      perPage:
+        type: integer
+      securityGuardRes:
+        items:
+          $ref: '#/definitions/securityGuard.SecurityGuardRes'
+        type: array
+      total:
+        type: integer
+      totalPages:
+        type: integer
+    type: object
+  securityGuard.SecurityGuardRes:
+    properties:
+      bookingsCompleted:
+        type: integer
+      email:
+        type: string
+      firstName:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      lastName:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/securityGuard.PhoneNumber'
+    type: object
+  securityGuard.SecurityGuardResponse:
+    properties:
+      address:
+        $ref: '#/definitions/securityGuard.Address'
+      createdAt:
+        type: string
+      email:
+        type: string
+      firstName:
+        type: string
+      id:
+        type: string
+      idProofs:
+        items:
+          type: string
+        type: array
+      image:
+        type: string
+      isDeleted:
+        type: boolean
+      lastName:
+        type: string
+      password:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/securityGuard.PhoneNumber'
+      qualifications:
+        items:
+          type: string
+        type: array
+      reviews:
+        $ref: '#/definitions/securityGuard.Reviews'
+      totalEarnings:
+        type: number
+      updatedAt:
+        type: string
+    type: object
+  securityGuard.UpdateSecurityGuardResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  vehicle.AddVehicleResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  vehicle.Car:
+    properties:
+      brand:
+        type: string
+      carNumber:
+        type: string
+      image:
+        type: string
+    type: object
+  vehicle.DeleteVehicleResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  vehicle.GetVehcilePaginationRes:
+    properties:
+      data:
+        $ref: '#/definitions/vehicle.VehcilePaginationResponse'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  vehicle.GetVehicleRes:
+    properties:
+      data:
+        $ref: '#/definitions/vehicle.VehicleResponse'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  vehicle.Insurance:
+    properties:
+      insuranceDoc:
+        type: string
+      insuranceNumber:
+        type: string
+    type: object
+  vehicle.Rc:
+    properties:
+      rcDoc:
+        type: string
+      rcNumber:
+        type: string
+    type: object
+  vehicle.UpdateVehicleResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  vehicle.VehcilePaginationResponse:
+    properties:
+      currentPage:
+        type: integer
+      perPage:
+        type: integer
+      total:
+        type: integer
+      totalPages:
+        type: integer
+      vehcileRes:
+        items:
+          $ref: '#/definitions/vehicle.VehcileRes'
+        type: array
+    type: object
+  vehicle.VehcileRes:
+    properties:
+      bookingsCompleted:
+        type: integer
+      carNumber:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      insuranceNumber:
+        type: string
+      rcNumber:
+        type: string
+    type: object
+  vehicle.VehicleResponse:
+    properties:
+      car:
+        $ref: '#/definitions/vehicle.Car'
+      createdAt:
+        type: string
+      id:
+        type: string
+      insurance:
+        $ref: '#/definitions/vehicle.Insurance'
+      isDeleted:
+        type: boolean
+      rc:
+        $ref: '#/definitions/vehicle.Rc'
+      updatedAt:
+        type: string
+    type: object
+host: zn2j5663-5062.inc1.devtunnels.ms
 info:
   contact:
     name: Chirag Sharma
@@ -431,7 +711,7 @@ paths:
         name: admin
         required: true
         schema:
-          $ref: '#/definitions/adminAuth.ChangeAdminPasswordResDto'
+          $ref: '#/definitions/adminAuth.ChangeAdminPasswordReqDto'
       produces:
       - application/json
       responses:
@@ -480,12 +760,6 @@ paths:
         required: true
         type: string
       - in: formData
-        name: countryCode
-        type: string
-      - in: formData
-        name: dialCode
-        type: string
-      - in: formData
         name: firstName
         type: string
       - in: formData
@@ -493,9 +767,6 @@ paths:
         type: string
       - in: formData
         name: lastName
-        type: string
-      - in: formData
-        name: phoneNumber
         type: string
       - description: admin profile image
         in: formData
@@ -509,6 +780,28 @@ paths:
           schema:
             $ref: '#/definitions/adminAuth.UpdateAdminResDto'
       summary: Update admin
+      tags:
+      - admin authorization
+  /admin/resend-otp:
+    post:
+      consumes:
+      - application/json
+      description: Resend 6 digit OTP to email
+      parameters:
+      - description: Resend 6 digit OTP to email
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.ResendOtpReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.UserPasswordResDto'
+      summary: Resend OTP
       tags:
       - admin authorization
   /admin/reset-password:
@@ -532,6 +825,428 @@ paths:
           schema:
             $ref: '#/definitions/adminAuth.AdminResponseDto'
       summary: Reset admin Password after OTP Verification
+      tags:
+      - admin authorization
+  /admin/securityGuard/add-security-guard:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Add SecurityGuard
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - in: formData
+        name: address
+        type: string
+      - in: formData
+        name: countryCode
+        type: string
+      - in: formData
+        name: dialCode
+        type: string
+      - in: formData
+        name: email
+        type: string
+      - in: formData
+        name: firstName
+        type: string
+      - in: formData
+        name: lastName
+        type: string
+      - in: formData
+        name: latitude
+        type: string
+      - in: formData
+        name: longitude
+        type: string
+      - in: formData
+        name: number
+        type: string
+      - description: fitnessCenterImage
+        in: formData
+        name: securityGuardImage
+        type: file
+      - collectionFormat: csv
+        description: qualifications
+        in: formData
+        items:
+          type: file
+        name: qualifications
+        type: array
+      - collectionFormat: csv
+        description: idProofs
+        in: formData
+        items:
+          type: file
+        name: idProofs
+        type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/securityGuard.AddSecurityGuardResDto'
+      summary: Add SecurityGuard
+      tags:
+      - admin securityGuard
+  /admin/securityGuard/delete-security-guard/{id}:
+    delete:
+      consumes:
+      - multipart/form-data
+      description: Delete security guard
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: security guard ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/securityGuard.DeleteSecurityGuardResDto'
+      summary: Delete security guard
+      tags:
+      - admin securityGuard
+  /admin/securityGuard/get-security-guard/{id}:
+    get:
+      description: Get Additional Item by ID
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: securityGuard ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/securityGuard.GetSecurityGuardRes'
+      summary: Get Additional Item by ID
+      tags:
+      - admin securityGuard
+  /admin/securityGuard/get-security-guards:
+    get:
+      consumes:
+      - application/json
+      description: Fetch securityGuard
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Page no. to fetch the products for 1
+        in: query
+        name: page
+        type: integer
+      - description: Limit of products to fetch is 15
+        in: query
+        name: perPage
+        type: integer
+      - description: Filter securityGuard
+        in: query
+        name: search
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/securityGuard.GetSecurityGuardPaginationRes'
+      summary: Fetch securityGuard
+      tags:
+      - admin securityGuard
+  /admin/securityGuard/update-security-guard/{id}:
+    put:
+      consumes:
+      - multipart/form-data
+      description: update SecurityGuard
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - in: formData
+        name: address
+        type: string
+      - in: formData
+        name: countryCode
+        type: string
+      - in: formData
+        name: dialCode
+        type: string
+      - in: formData
+        name: email
+        type: string
+      - in: formData
+        name: firstName
+        type: string
+      - in: formData
+        name: lastName
+        type: string
+      - in: formData
+        name: latitude
+        type: string
+      - in: formData
+        name: longitude
+        type: string
+      - in: formData
+        name: number
+        type: string
+      - collectionFormat: csv
+        in: formData
+        items:
+          type: string
+        name: oldIdProofs
+        type: array
+      - collectionFormat: csv
+        in: formData
+        items:
+          type: string
+        name: oldQualifications
+        type: array
+      - in: formData
+        name: oldSecurityGuardImage
+        type: string
+      - description: security guard ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: securityGuardImage
+        in: formData
+        name: securityGuardImage
+        type: file
+      - collectionFormat: csv
+        description: idProofs
+        in: formData
+        items:
+          type: file
+        name: idProofs
+        type: array
+      - collectionFormat: csv
+        description: qualifications
+        in: formData
+        items:
+          type: file
+        name: qualifications
+        type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/securityGuard.UpdateSecurityGuardResDto'
+      summary: update SecurityGuard
+      tags:
+      - admin securityGuard
+  /admin/vechile/delete-vehicle/{id}:
+    delete:
+      consumes:
+      - multipart/form-data
+      description: Delete vechile
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: vechile ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/vehicle.DeleteVehicleResDto'
+      summary: Delete vechile
+      tags:
+      - admin vehicle
+  /admin/vehicle/add-vehicle:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Add vehicle
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - in: formData
+        name: brand
+        type: string
+      - in: formData
+        name: carNumber
+        type: string
+      - in: formData
+        name: insuranceNumber
+        type: string
+      - in: formData
+        name: rcNumber
+        type: string
+      - description: vehicleImage
+        in: formData
+        name: vehicleImage
+        type: file
+      - description: insurance
+        in: formData
+        name: insurance
+        type: file
+      - description: rc
+        in: formData
+        name: rc
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/vehicle.AddVehicleResDto'
+      summary: Add vehicle
+      tags:
+      - admin vehicle
+  /admin/vehicle/get-vehicle/{id}:
+    post:
+      description: Get vehicle
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: vehicle ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/vehicle.GetVehicleRes'
+      summary: Get vehicle
+      tags:
+      - admin vehicle
+  /admin/vehicle/get-vehicles:
+    get:
+      consumes:
+      - application/json
+      description: Fetch vehicle
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Page no. to fetch the products for 1
+        in: query
+        name: page
+        type: integer
+      - description: Limit of products to fetch is 15
+        in: query
+        name: perPage
+        type: integer
+      - description: Filter vehicle
+        in: query
+        name: search
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/vehicle.GetVehcilePaginationRes'
+      summary: Fetch vehicle
+      tags:
+      - admin vehicle
+  /admin/vehicle/update-vehicle/{id}:
+    put:
+      consumes:
+      - multipart/form-data
+      description: Update admin
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: customer ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - in: formData
+        name: brand
+        type: string
+      - in: formData
+        name: carNumber
+        type: string
+      - in: formData
+        name: insuranceNumber
+        type: string
+      - in: formData
+        name: oldCarImage
+        type: string
+      - in: formData
+        name: oldInsuranceDoc
+        type: string
+      - in: formData
+        name: oldRcDoc
+        type: string
+      - in: formData
+        name: rcNumber
+        type: string
+      - description: newVehicleImage
+        in: formData
+        name: newVehicleImage
+        type: file
+      - description: newRc
+        in: formData
+        name: newRc
+        type: file
+      - description: newInsurance
+        in: formData
+        name: newInsurance
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/vehicle.UpdateVehicleResDto'
+      summary: Update admin
       tags:
       - admin authorization
   /admin/verify-otp:

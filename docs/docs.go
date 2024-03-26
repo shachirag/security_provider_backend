@@ -115,7 +115,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/adminAuth.ChangeAdminPasswordResDto"
+                            "$ref": "#/definitions/adminAuth.ChangeAdminPasswordReqDto"
                         }
                     }
                 ],
@@ -191,16 +191,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "name": "countryCode",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "dialCode",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
                         "name": "firstName",
                         "in": "formData"
                     },
@@ -215,11 +205,6 @@ const docTemplate = `{
                         "in": "formData"
                     },
                     {
-                        "type": "string",
-                        "name": "phoneNumber",
-                        "in": "formData"
-                    },
-                    {
                         "type": "file",
                         "description": "admin profile image",
                         "name": "newAdminImage",
@@ -231,6 +216,40 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/adminAuth.UpdateAdminResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/resend-otp": {
+            "post": {
+                "description": "Resend 6 digit OTP to email",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Resend OTP",
+                "parameters": [
+                    {
+                        "description": "Resend 6 digit OTP to email",
+                        "name": "user",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.ResendOtpReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.UserPasswordResDto"
                         }
                     }
                 }
@@ -265,6 +284,654 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/adminAuth.AdminResponseDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/securityGuard/add-security-guard": {
+            "post": {
+                "description": "Add SecurityGuard",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin securityGuard"
+                ],
+                "summary": "Add SecurityGuard",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "name": "address",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "countryCode",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "dialCode",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "email",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "firstName",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "lastName",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "latitude",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "longitude",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "number",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "fitnessCenterImage",
+                        "name": "securityGuardImage",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "array",
+                        "items": {
+                            "type": "file"
+                        },
+                        "collectionFormat": "csv",
+                        "description": "qualifications",
+                        "name": "qualifications",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "array",
+                        "items": {
+                            "type": "file"
+                        },
+                        "collectionFormat": "csv",
+                        "description": "idProofs",
+                        "name": "idProofs",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/securityGuard.AddSecurityGuardResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/securityGuard/delete-security-guard/{id}": {
+            "delete": {
+                "description": "Delete security guard",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin securityGuard"
+                ],
+                "summary": "Delete security guard",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "security guard ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/securityGuard.DeleteSecurityGuardResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/securityGuard/get-security-guard/{id}": {
+            "get": {
+                "description": "Get Additional Item by ID",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin securityGuard"
+                ],
+                "summary": "Get Additional Item by ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "securityGuard ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/securityGuard.GetSecurityGuardRes"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/securityGuard/get-security-guards": {
+            "get": {
+                "description": "Fetch securityGuard",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin securityGuard"
+                ],
+                "summary": "Fetch securityGuard",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Page no. to fetch the products for 1",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit of products to fetch is 15",
+                        "name": "perPage",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter securityGuard",
+                        "name": "search",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/securityGuard.GetSecurityGuardPaginationRes"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/securityGuard/update-security-guard/{id}": {
+            "put": {
+                "description": "update SecurityGuard",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin securityGuard"
+                ],
+                "summary": "update SecurityGuard",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "name": "address",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "countryCode",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "dialCode",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "email",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "firstName",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "lastName",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "latitude",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "longitude",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "number",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "collectionFormat": "csv",
+                        "name": "oldIdProofs",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "collectionFormat": "csv",
+                        "name": "oldQualifications",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "oldSecurityGuardImage",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "description": "security guard ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "file",
+                        "description": "securityGuardImage",
+                        "name": "securityGuardImage",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "array",
+                        "items": {
+                            "type": "file"
+                        },
+                        "collectionFormat": "csv",
+                        "description": "idProofs",
+                        "name": "idProofs",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "array",
+                        "items": {
+                            "type": "file"
+                        },
+                        "collectionFormat": "csv",
+                        "description": "qualifications",
+                        "name": "qualifications",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/securityGuard.UpdateSecurityGuardResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/vechile/delete-vehicle/{id}": {
+            "delete": {
+                "description": "Delete vechile",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin vehicle"
+                ],
+                "summary": "Delete vechile",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "vechile ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/vehicle.DeleteVehicleResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/vehicle/add-vehicle": {
+            "post": {
+                "description": "Add vehicle",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin vehicle"
+                ],
+                "summary": "Add vehicle",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "name": "brand",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "carNumber",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "insuranceNumber",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "rcNumber",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "vehicleImage",
+                        "name": "vehicleImage",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "insurance",
+                        "name": "insurance",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "rc",
+                        "name": "rc",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/vehicle.AddVehicleResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/vehicle/get-vehicle/{id}": {
+            "post": {
+                "description": "Get vehicle",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin vehicle"
+                ],
+                "summary": "Get vehicle",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "vehicle ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/vehicle.GetVehicleRes"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/vehicle/get-vehicles": {
+            "get": {
+                "description": "Fetch vehicle",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin vehicle"
+                ],
+                "summary": "Fetch vehicle",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Page no. to fetch the products for 1",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit of products to fetch is 15",
+                        "name": "perPage",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter vehicle",
+                        "name": "search",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/vehicle.GetVehcilePaginationRes"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/vehicle/update-vehicle/{id}": {
+            "put": {
+                "description": "Update admin",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Update admin",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "customer ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "name": "brand",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "carNumber",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "insuranceNumber",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "oldCarImage",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "oldInsuranceDoc",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "oldRcDoc",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "rcNumber",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "newVehicleImage",
+                        "name": "newVehicleImage",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "newRc",
+                        "name": "newRc",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "newInsurance",
+                        "name": "newInsurance",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/vehicle.UpdateVehicleResDto"
                         }
                     }
                 }
@@ -860,6 +1527,20 @@ const docTemplate = `{
                 }
             }
         },
+        "adminAuth.ChangeAdminPasswordReqDto": {
+            "type": "object",
+            "properties": {
+                "confirmPassword": {
+                    "type": "string"
+                },
+                "currentPassword": {
+                    "type": "string"
+                },
+                "newPassword": {
+                    "type": "string"
+                }
+            }
+        },
         "adminAuth.ChangeAdminPasswordResDto": {
             "type": "object",
             "properties": {
@@ -899,6 +1580,14 @@ const docTemplate = `{
                 }
             }
         },
+        "adminAuth.ResendOtpReqDto": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
         "adminAuth.ResetPasswordAfterOtpReqDto": {
             "type": "object",
             "properties": {
@@ -914,6 +1603,40 @@ const docTemplate = `{
             }
         },
         "adminAuth.UpdateAdminResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/adminAuth.UpdatedData"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "adminAuth.UpdatedData": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "adminAuth.UserPasswordResDto": {
             "type": "object",
             "properties": {
                 "message": {
@@ -1377,6 +2100,383 @@ const docTemplate = `{
                     "type": "string"
                 }
             }
+        },
+        "securityGuard.AddSecurityGuardResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "securityGuard.Address": {
+            "type": "object",
+            "properties": {
+                "add": {
+                    "type": "string"
+                },
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "securityGuard.DeleteSecurityGuardResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "securityGuard.GetSecurityGuardPaginationRes": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/securityGuard.SecurityGuardPaginationResponse"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "securityGuard.GetSecurityGuardRes": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/securityGuard.SecurityGuardResponse"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "securityGuard.PhoneNumber": {
+            "type": "object",
+            "properties": {
+                "countryCode": {
+                    "type": "string"
+                },
+                "dialCode": {
+                    "type": "string"
+                },
+                "number": {
+                    "type": "string"
+                }
+            }
+        },
+        "securityGuard.Reviews": {
+            "type": "object",
+            "properties": {
+                "avgRating": {
+                    "type": "number"
+                },
+                "totalReviews": {
+                    "type": "integer"
+                }
+            }
+        },
+        "securityGuard.SecurityGuardPaginationResponse": {
+            "type": "object",
+            "properties": {
+                "currentPage": {
+                    "type": "integer"
+                },
+                "perPage": {
+                    "type": "integer"
+                },
+                "securityGuardRes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/securityGuard.SecurityGuardRes"
+                    }
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "totalPages": {
+                    "type": "integer"
+                }
+            }
+        },
+        "securityGuard.SecurityGuardRes": {
+            "type": "object",
+            "properties": {
+                "bookingsCompleted": {
+                    "type": "integer"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/securityGuard.PhoneNumber"
+                }
+            }
+        },
+        "securityGuard.SecurityGuardResponse": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "$ref": "#/definitions/securityGuard.Address"
+                },
+                "createdAt": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "idProofs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "image": {
+                    "type": "string"
+                },
+                "isDeleted": {
+                    "type": "boolean"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/securityGuard.PhoneNumber"
+                },
+                "qualifications": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "reviews": {
+                    "$ref": "#/definitions/securityGuard.Reviews"
+                },
+                "totalEarnings": {
+                    "type": "number"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "securityGuard.UpdateSecurityGuardResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "vehicle.AddVehicleResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "vehicle.Car": {
+            "type": "object",
+            "properties": {
+                "brand": {
+                    "type": "string"
+                },
+                "carNumber": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                }
+            }
+        },
+        "vehicle.DeleteVehicleResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "vehicle.GetVehcilePaginationRes": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/vehicle.VehcilePaginationResponse"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "vehicle.GetVehicleRes": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/vehicle.VehicleResponse"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "vehicle.Insurance": {
+            "type": "object",
+            "properties": {
+                "insuranceDoc": {
+                    "type": "string"
+                },
+                "insuranceNumber": {
+                    "type": "string"
+                }
+            }
+        },
+        "vehicle.Rc": {
+            "type": "object",
+            "properties": {
+                "rcDoc": {
+                    "type": "string"
+                },
+                "rcNumber": {
+                    "type": "string"
+                }
+            }
+        },
+        "vehicle.UpdateVehicleResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "vehicle.VehcilePaginationResponse": {
+            "type": "object",
+            "properties": {
+                "currentPage": {
+                    "type": "integer"
+                },
+                "perPage": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "totalPages": {
+                    "type": "integer"
+                },
+                "vehcileRes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/vehicle.VehcileRes"
+                    }
+                }
+            }
+        },
+        "vehicle.VehcileRes": {
+            "type": "object",
+            "properties": {
+                "bookingsCompleted": {
+                    "type": "integer"
+                },
+                "carNumber": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "insuranceNumber": {
+                    "type": "string"
+                },
+                "rcNumber": {
+                    "type": "string"
+                }
+            }
+        },
+        "vehicle.VehicleResponse": {
+            "type": "object",
+            "properties": {
+                "car": {
+                    "$ref": "#/definitions/vehicle.Car"
+                },
+                "createdAt": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "insurance": {
+                    "$ref": "#/definitions/vehicle.Insurance"
+                },
+                "isDeleted": {
+                    "type": "boolean"
+                },
+                "rc": {
+                    "$ref": "#/definitions/vehicle.Rc"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
         }
     }
 }`
@@ -1384,7 +2484,7 @@ const docTemplate = `{
 // SwaggerInfo holds exported Swagger Info so clients can modify it
 var SwaggerInfo = &swag.Spec{
 	Version:          "0.0.1",
-	Host:             "mmpn2atpcm.eu-west-1.awsapprunner.com",
+	Host:             "zn2j5663-5062.inc1.devtunnels.ms",
 	BasePath:         "",
 	Schemes:          []string{},
 	Title:            "Security Provider",

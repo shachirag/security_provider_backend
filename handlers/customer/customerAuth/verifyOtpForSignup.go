@@ -26,6 +26,7 @@ import (
 // @Success 200 {object} customerAuth.SignupVerifyOtpResDto
 // @Router /customer/verify-otp-for-signup [post]
 func VerifyOtpForSignup(c *fiber.Ctx) error {
+	
 	var (
 		otpColl      = database.GetCollection("otp")
 		customerColl = database.GetCollection("customer")
