@@ -40,6 +40,16 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	customerProfile.Put("/change-password", customerAuthentication.ChangeCustomerPassword)
 	customerProfile.Put("/update-customer-data", customerAuthentication.UpdateCustomer)
 
+	stripe := customer.Group("/stripe")
+	stripe.Use(jwt, middlewares.CustomerData)
+	stripe.Post("/checkCard", stripedetailsHandler.CheckCard)
+	stripe.Post("/setDefaultCard", stripedetailsHandler.AddCardAsDefault)
+	stripe.Post("/listCard", stripedetailsHandler.ListUserCards)
+	stripe.Post("/deleteCard", stripedetailsHandler.DeleteCustomerCard)
+	stripe.Post("/addCard", stripedetailsHandler.AddCard)
+	stripe.Post("/payInvoice", stripedetailsHandler.PayInvoiceResumeSubs)
+	stripe.Post("/addLatestCardAsDefault", stripedetailsHandler.GetLatestPaymentMethod)
+
 	//google apis
 	app.Get("/placeId", jwt, googleApiHandlers.GooglePlacesAutocomplete)
 	app.Get("/place-details", jwt, googleApiHandlers.GooglePlaceAddressComponents)
