@@ -12,7 +12,7 @@ import (
 var (
 	// senderEmail = os.Getenv("SENDER_EMAIL")
 	charSet = aws.String("UTF-8")
-	sender  = aws.String("careville@yopmail.com")
+	sender  = aws.String("fkp@yopmail.com")
 	subject = aws.String("otp for user signup")
 )
 
@@ -22,7 +22,7 @@ func SendEmail(to string, link string) (*ses.SendEmailOutput, error) {
 	input := &ses.SendEmailInput{
 		Destination: &types.Destination{
 			ToAddresses: []string{
-				"careville@yopmail.com",
+				"fkp@yopmail.com",
 			},
 		},
 		Message: &types.Message{
