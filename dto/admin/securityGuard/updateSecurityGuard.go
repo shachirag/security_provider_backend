@@ -10,7 +10,7 @@ type UpdateSecurityGuardReqDto struct {
 	Longitude             string   `json:"longitude" bson:"longitude"`
 	Latitude              string   `json:"latitude" bson:"latitude"`
 	Address               string   `json:"address" bson:"address"`
-	OldQualifications     []string `json:"oldQualifications" bson:"oldQualifications"`
+	QualificationName    []string `json:"qualificationName" bson:"qualificationName"`
 	OldIdProofs           []string `json:"oldIdProofs" bson:"oldIdProofs"`
 	OldSecurityGuardImage string   `json:"oldSecurityGuardImage" bson:"oldSecurityGuardImage"`
 }

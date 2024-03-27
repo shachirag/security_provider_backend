@@ -36,6 +36,7 @@ var ctx = context.Background()
 // @Success 200 {object} securityGuard.AddSecurityGuardResDto
 // @Router /admin/securityGuard/add-security-guard [post]
 func AddSecurityGuard(c *fiber.Ctx) error {
+	
 	var (
 		securityGuardColl     = database.GetCollection("securityGuard")
 		data                  securityGuard.AddSecurityGuardReqDto
@@ -106,6 +107,33 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 		securityGuardImageUrl = securityGuardImage
 	}
 
+	var qualifications []entity.Qualifications
+	for i, formFile := range formFiles {
+		file, err := formFile.Open()
+		if err != nil {
+			return c.Status(fiber.StatusBadRequest).JSON(securityGuard.AddSecurityGuardResDto{
+				Status:  false,
+				Message: "Failed to upload qualification to S3: " + err.Error(),
+			})
+		}
+
+		id := primitive.NewObjectID()
+		fileName := fmt.Sprintf("qualifications/%v-documents-%s", id.Hex(), formFile.Filename)
+
+		imageURL, err := utils.UploadToS3(fileName, file)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.AddSecurityGuardResDto{
+				Status:  false,
+				Message: "Failed to upload qualification to S3: " + err.Error(),
+			})
+		}
+
+		qualifications = append(qualifications, entity.Qualifications{
+			Name:     data.QualificationName[i],
+			Document: imageURL,
+		})
+	}
+
 	longitude, err := strconv.ParseFloat(data.Longitude, 64)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.AddSecurityGuardResDto{
@@ -161,7 +189,7 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 		},
 		Password:       string(hashPass),
 		Image:          securityGuardImageUrl,
-		Qualifications: make([]string, 0),
+		Qualifications: qualifications,
 		IdProofs:       make([]string, 0),
 		Reviews: entity.Reviews{
 			TotalReviews: 0,
@@ -172,28 +200,28 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 		CreatedAt: time.Now().UTC(),
 	}
 
-	for _, formFile := range formFiles {
-		file, err := formFile.Open()
-		if err != nil {
-			return c.Status(fiber.StatusBadRequest).JSON(securityGuard.AddSecurityGuardResDto{
-				Status:  false,
-				Message: "Failed to upload qualification to S3: " + err.Error(),
-			})
-		}
+	// for _, formFile := range formFiles {
+	// 	file, err := formFile.Open()
+	// 	if err != nil {
+	// 		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.AddSecurityGuardResDto{
+	// 			Status:  false,
+	// 			Message: "Failed to upload qualification to S3: " + err.Error(),
+	// 		})
+	// 	}
 
-		id := primitive.NewObjectID()
-		fileName := fmt.Sprintf("qualifications/%v-documents-%s", id.Hex(), formFile.Filename)
+	// 	id := primitive.NewObjectID()
+	// 	fileName := fmt.Sprintf("qualifications/%v-documents-%s", id.Hex(), formFile.Filename)
 
-		imageURL, err := utils.UploadToS3(fileName, file)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.AddSecurityGuardResDto{
-				Status:  false,
-				Message: "Failed to upload qualification to S3: " + err.Error(),
-			})
-		}
+	// 	imageURL, err := utils.UploadToS3(fileName, file)
+	// 	if err != nil {
+	// 		return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.AddSecurityGuardResDto{
+	// 			Status:  false,
+	// 			Message: "Failed to upload qualification to S3: " + err.Error(),
+	// 		})
+	// 	}
 
-		securityGuardData.Qualifications = append(securityGuardData.Qualifications, imageURL)
-	}
+	// 	securityGuardData.Qualifications = append(securityGuardData.Qualifications, imageURL)
+	// }
 
 	for _, formFile := range idProofsFormFiles {
 		file, err := formFile.Open()

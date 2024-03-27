@@ -7,6 +7,7 @@ import (
 
 	"security_provider_backend/database"
 	securityGuard "security_provider_backend/dto/admin/securityGuard"
+	"security_provider_backend/entity"
 	"security_provider_backend/utils"
 
 	"github.com/gofiber/fiber/v2"
@@ -69,7 +70,7 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 		})
 	}
 
-	formFile, err := c.FormFile("image")
+	formFile, err := c.FormFile("securityGuardImage")
 	var imageURL string
 	if err != nil {
 		imageURL = data.OldSecurityGuardImage
@@ -95,30 +96,31 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 		}
 	}
 
-	qualificationsFormFiles := form.File["qualifications"]
-
-	newQualificationsURLs := make([]string, 0)
-	for _, formFile := range qualificationsFormFiles {
+	var qualifications []entity.Qualifications
+	for i, formFile := range formFiles {
 		file, err := formFile.Open()
 		if err != nil {
-			return c.Status(fiber.StatusBadRequest).JSON(securityGuard.UpdateSecurityGuardResDto{
+			return c.Status(fiber.StatusBadRequest).JSON(securityGuard.AddSecurityGuardResDto{
 				Status:  false,
-				Message: "Failed to upload qualifications to S3: " + err.Error(),
+				Message: "Failed to upload qualification to S3: " + err.Error(),
 			})
 		}
 
 		id := primitive.NewObjectID()
-		fileName := fmt.Sprintf("qualifications/%v-documents-%s.jpg", id.Hex(), formFile.Filename)
+		fileName := fmt.Sprintf("qualifications/%v-documents-%s", id.Hex(), formFile.Filename)
 
 		imageURL, err := utils.UploadToS3(fileName, file)
 		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.UpdateSecurityGuardResDto{
+			return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.AddSecurityGuardResDto{
 				Status:  false,
-				Message: "Failed to upload image to S3: " + err.Error(),
+				Message: "Failed to upload qualification to S3: " + err.Error(),
 			})
 		}
 
-		newQualificationsURLs = append(newQualificationsURLs, imageURL)
+		qualifications = append(qualifications, entity.Qualifications{
+			Name:     data.QualificationName[i],
+			Document: imageURL,
+		})
 	}
 
 	idProofsFormFiles := form.File["idProofs"]
@@ -176,11 +178,11 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 			"countryCode": data.CountryCode,
 			"number":      data.Number,
 		},
-		"image":     imageURL,
-		"updatedAt": time.Now().UTC(),
+		"qualifications": qualifications,
+		"image":         imageURL,
+		"updatedAt":     time.Now().UTC(),
 	}
 
-	updateFields["qualifications"] = append(data.OldQualifications, newQualificationsURLs...)
 	updateFields["idProofs"] = append(data.OldIdProofs, newIdProofsURLs...)
 	update := bson.M{"$set": updateFields}
 
@@ -190,13 +192,13 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.UpdateSecurityGuardResDto{
 			Status:  false,
-			Message: "Failed to insert security guard data into MongoDB: " + err.Error(),
+			Message: "Failed to update security guard data into MongoDB: " + err.Error(),
 		})
 	}
 
 	fitnessRes := securityGuard.UpdateSecurityGuardResDto{
 		Status:  true,
-		Message: "Security Guard added successfully",
+		Message: "Security Guard updated successfully",
 	}
 	return c.Status(fiber.StatusOK).JSON(fitnessRes)
 }

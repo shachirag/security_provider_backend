@@ -356,6 +356,15 @@ const docTemplate = `{
                         "in": "formData"
                     },
                     {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "collectionFormat": "csv",
+                        "name": "qualificationName",
+                        "in": "formData"
+                    },
+                    {
                         "type": "file",
                         "description": "fitnessCenterImage",
                         "name": "securityGuardImage",
@@ -593,17 +602,17 @@ const docTemplate = `{
                         "in": "formData"
                     },
                     {
+                        "type": "string",
+                        "name": "oldSecurityGuardImage",
+                        "in": "formData"
+                    },
+                    {
                         "type": "array",
                         "items": {
                             "type": "string"
                         },
                         "collectionFormat": "csv",
-                        "name": "oldQualifications",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "oldSecurityGuardImage",
+                        "name": "qualificationName",
                         "in": "formData"
                     },
                     {
@@ -2182,6 +2191,17 @@ const docTemplate = `{
                 }
             }
         },
+        "securityGuard.Qualifications": {
+            "type": "object",
+            "properties": {
+                "document": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
         "securityGuard.Reviews": {
             "type": "object",
             "properties": {
@@ -2284,7 +2304,7 @@ const docTemplate = `{
                 "qualifications": {
                     "type": "array",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/definitions/securityGuard.Qualifications"
                     }
                 },
                 "reviews": {

@@ -19,7 +19,7 @@ type SecurityGuardResponse struct {
 	PhoneNumber    PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
 	Email          string             `json:"email" bson:"email"`
 	Password       string             `json:"password" bson:"password"`
-	Qualifications []string           `json:"qualifications" bson:"qualifications"`
+	Qualifications []Qualifications           `json:"qualifications" bson:"qualifications"`
 	Address        Address            `json:"address" bson:"address"`
 	Image          string             `json:"image" bson:"image"`
 	IsDeleted      bool               `json:"isDeleted" bson:"isDeleted"`
@@ -34,6 +34,11 @@ type Address struct {
 	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
 	Type        string    `json:"type" bson:"type"`
 	Add         string    `json:"add" bson:"add"`
+}
+
+type Qualifications struct {
+	Name     string `json:"name" bson:"name"`
+	Document string `json:"document" bson:"document"`
 }
 
 type Reviews struct {

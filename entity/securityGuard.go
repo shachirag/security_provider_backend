@@ -13,7 +13,7 @@ type SecurityGuardEntity struct {
 	PhoneNumber    PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
 	Email          string             `json:"email" bson:"email"`
 	Password       string             `json:"password" bson:"password"`
-	Qualifications []string           `json:"qualifications" bson:"qualifications"`
+	Qualifications []Qualifications   `json:"qualifications" bson:"qualifications"`
 	Address        Address            `json:"address" bson:"address"`
 	Image          string             `json:"image" bson:"image"`
 	IsDeleted      bool               `json:"isDeleted" bson:"isDeleted"`
@@ -21,6 +21,11 @@ type SecurityGuardEntity struct {
 	IdProofs       []string           `json:"idProofs" bson:"idProofs"`
 	CreatedAt      time.Time          `json:"createdAt" bson:"createdAt"`
 	UpdatedAt      time.Time          `json:"updatedAt" bson:"updatedAt"`
+}
+
+type Qualifications struct {
+	Name     string `json:"name" bson:"name"`
+	Document string `json:"document" bson:"document"`
 }
 
 type Address struct {

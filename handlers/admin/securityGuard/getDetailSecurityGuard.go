@@ -45,6 +45,14 @@ func GetSecurityGuardByID(c *fiber.Ctx) error {
 		})
 	}
 
+	var qualifications []securityGuard.Qualifications
+	for _, qual := range itemData.Qualifications {
+		qualifications = append(qualifications, securityGuard.Qualifications{
+			Name:     qual.Name,
+			Document: qual.Document,
+		})
+	}
+
 	itemRes := securityGuard.GetSecurityGuardRes{
 		Status:  true,
 		Message: "Data fetched successfully",
@@ -69,7 +77,7 @@ func GetSecurityGuardByID(c *fiber.Ctx) error {
 				TotalReviews: itemData.Reviews.TotalReviews,
 				AvgRating:    itemData.Reviews.AvgRating,
 			},
-			Qualifications: itemData.Qualifications,
+			Qualifications: qualifications,
 			IdProofs:       itemData.IdProofs,
 			IsDeleted:      itemData.IsDeleted,
 			CreatedAt:      itemData.CreatedAt,

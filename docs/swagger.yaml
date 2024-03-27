@@ -449,6 +449,13 @@ definitions:
       number:
         type: string
     type: object
+  securityGuard.Qualifications:
+    properties:
+      document:
+        type: string
+      name:
+        type: string
+    type: object
   securityGuard.Reviews:
     properties:
       avgRating:
@@ -516,7 +523,7 @@ definitions:
         $ref: '#/definitions/securityGuard.PhoneNumber'
       qualifications:
         items:
-          type: string
+          $ref: '#/definitions/securityGuard.Qualifications'
         type: array
       reviews:
         $ref: '#/definitions/securityGuard.Reviews'
@@ -865,6 +872,12 @@ paths:
       - in: formData
         name: number
         type: string
+      - collectionFormat: csv
+        in: formData
+        items:
+          type: string
+        name: qualificationName
+        type: array
       - description: fitnessCenterImage
         in: formData
         name: securityGuardImage
@@ -1020,15 +1033,15 @@ paths:
           type: string
         name: oldIdProofs
         type: array
+      - in: formData
+        name: oldSecurityGuardImage
+        type: string
       - collectionFormat: csv
         in: formData
         items:
           type: string
-        name: oldQualifications
+        name: qualificationName
         type: array
-      - in: formData
-        name: oldSecurityGuardImage
-        type: string
       - description: security guard ID
         in: path
         name: id
