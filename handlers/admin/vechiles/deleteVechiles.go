@@ -22,7 +22,7 @@ var ctx = context.Background()
 // @Param id path string true "vechile ID"
 // @Produce json
 // @Success 200 {object} vehicle.DeleteVehicleResDto
-// @Router /admin/vechile/delete-vehicle/{id} [delete]
+// @Router /admin/vehicle/delete-vehicle/{id} [delete]
 func DeleteVehicle(c *fiber.Ctx) error {
 
 	var (
