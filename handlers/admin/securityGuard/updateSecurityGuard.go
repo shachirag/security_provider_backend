@@ -7,7 +7,6 @@ import (
 
 	"security_provider_backend/database"
 	securityGuard "security_provider_backend/dto/admin/securityGuard"
-	"security_provider_backend/entity"
 	"security_provider_backend/utils"
 
 	"github.com/gofiber/fiber/v2"
@@ -54,21 +53,21 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 		})
 	}
 
-	form, err := c.MultipartForm()
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.UpdateSecurityGuardResDto{
-			Status:  false,
-			Message: "Failed to get multipart form: " + err.Error(),
-		})
-	}
+	// form, err := c.MultipartForm()
+	// if err != nil {
+	// 	return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.UpdateSecurityGuardResDto{
+	// 		Status:  false,
+	// 		Message: "Failed to get multipart form: " + err.Error(),
+	// 	})
+	// }
 
-	formFiles := form.File["qualifications"]
-	if len(formFiles) == 0 {
-		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.UpdateSecurityGuardResDto{
-			Status:  false,
-			Message: "No qualifications uploaded",
-		})
-	}
+	// formFiles := form.File["qualifications"]
+	// if len(formFiles) == 0 {
+	// 	return c.Status(fiber.StatusBadRequest).JSON(securityGuard.UpdateSecurityGuardResDto{
+	// 		Status:  false,
+	// 		Message: "No qualifications uploaded",
+	// 	})
+	// }
 
 	formFile, err := c.FormFile("securityGuardImage")
 	var imageURL string
@@ -96,58 +95,58 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 		}
 	}
 
-	var qualifications []entity.Qualifications
-	for i, formFile := range formFiles {
-		file, err := formFile.Open()
-		if err != nil {
-			return c.Status(fiber.StatusBadRequest).JSON(securityGuard.AddSecurityGuardResDto{
-				Status:  false,
-				Message: "Failed to upload qualification to S3: " + err.Error(),
-			})
-		}
+	// var qualifications []entity.Qualifications
+	// for i, formFile := range formFiles {
+	// 	file, err := formFile.Open()
+	// 	if err != nil {
+	// 		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.AddSecurityGuardResDto{
+	// 			Status:  false,
+	// 			Message: "Failed to upload qualification to S3: " + err.Error(),
+	// 		})
+	// 	}
 
-		id := primitive.NewObjectID()
-		fileName := fmt.Sprintf("qualifications/%v-documents-%s", id.Hex(), formFile.Filename)
+	// 	id := primitive.NewObjectID()
+	// 	fileName := fmt.Sprintf("qualifications/%v-documents-%s", id.Hex(), formFile.Filename)
 
-		imageURL, err := utils.UploadToS3(fileName, file)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.AddSecurityGuardResDto{
-				Status:  false,
-				Message: "Failed to upload qualification to S3: " + err.Error(),
-			})
-		}
+	// 	imageURL, err := utils.UploadToS3(fileName, file)
+	// 	if err != nil {
+	// 		return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.AddSecurityGuardResDto{
+	// 			Status:  false,
+	// 			Message: "Failed to upload qualification to S3: " + err.Error(),
+	// 		})
+	// 	}
 
-		qualifications = append(qualifications, entity.Qualifications{
-			Name:     data.QualificationName[i],
-			Document: imageURL,
-		})
-	}
+	// 	qualifications = append(qualifications, entity.Qualifications{
+	// 		Name:     data.QualificationName[i],
+	// 		Document: imageURL,
+	// 	})
+	// }
 
-	idProofsFormFiles := form.File["idProofs"]
+	// idProofsFormFiles := form.File["idProofs"]
 
-	newIdProofsURLs := make([]string, 0)
-	for _, formFile := range idProofsFormFiles {
-		file, err := formFile.Open()
-		if err != nil {
-			return c.Status(fiber.StatusBadRequest).JSON(securityGuard.UpdateSecurityGuardResDto{
-				Status:  false,
-				Message: "Failed to upload qualifications to S3: " + err.Error(),
-			})
-		}
+	// newIdProofsURLs := make([]string, 0)
+	// for _, formFile := range idProofsFormFiles {
+	// 	file, err := formFile.Open()
+	// 	if err != nil {
+	// 		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.UpdateSecurityGuardResDto{
+	// 			Status:  false,
+	// 			Message: "Failed to upload qualifications to S3: " + err.Error(),
+	// 		})
+	// 	}
 
-		id := primitive.NewObjectID()
-		fileName := fmt.Sprintf("newIdProofs/%v-documents-%s.jpg", id.Hex(), formFile.Filename)
+	// 	id := primitive.NewObjectID()
+	// 	fileName := fmt.Sprintf("newIdProofs/%v-documents-%s.jpg", id.Hex(), formFile.Filename)
 
-		imageURL, err := utils.UploadToS3(fileName, file)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.UpdateSecurityGuardResDto{
-				Status:  false,
-				Message: "Failed to upload newIdProofs to S3: " + err.Error(),
-			})
-		}
+	// 	imageURL, err := utils.UploadToS3(fileName, file)
+	// 	if err != nil {
+	// 		return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.UpdateSecurityGuardResDto{
+	// 			Status:  false,
+	// 			Message: "Failed to upload newIdProofs to S3: " + err.Error(),
+	// 		})
+	// 	}
 
-		newIdProofsURLs = append(newIdProofsURLs, imageURL)
-	}
+	// 	newIdProofsURLs = append(newIdProofsURLs, imageURL)
+	// }
 
 	longitude, err := strconv.ParseFloat(data.Longitude, 64)
 	if err != nil {
@@ -178,12 +177,12 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 			"countryCode": data.CountryCode,
 			"number":      data.Number,
 		},
-		"qualifications": qualifications,
-		"image":         imageURL,
-		"updatedAt":     time.Now().UTC(),
+		// "qualifications": qualifications,
+		"image":     imageURL,
+		"updatedAt": time.Now().UTC(),
 	}
 
-	updateFields["idProofs"] = append(data.OldIdProofs, newIdProofsURLs...)
+	// updateFields["idProofs"] = append(data.OldIdProofs, newIdProofsURLs...)
 	update := bson.M{"$set": updateFields}
 
 	filter := bson.M{"_id": objUserID}
