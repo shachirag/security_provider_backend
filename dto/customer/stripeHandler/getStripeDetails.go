@@ -15,6 +15,7 @@ type CardDetailsReq struct {
 	CustomerId string             `json:"customerId"`
 	UserId     primitive.ObjectID `json:"userId"`
 }
+
 type SetupIntentDetails struct {
 	CardStatus   string `json:"cardStatus"`
 	ClientSecret string `json:"clientSecret"`
@@ -62,9 +63,8 @@ type SetCardDefaultRes struct {
 }
 
 type AddLatestCardAsDefaultReq struct {
-	CustomerId string `json:"customerId"`
+	CustomerId string             `json:"customerId"`
 	UserId     primitive.ObjectID `json:"userId"`
-
 }
 type AddLatestCardAsDefaultRes struct {
 	Status  bool   `json:"status"`

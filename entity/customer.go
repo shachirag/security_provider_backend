@@ -8,6 +8,7 @@ import (
 
 type CustomerEntity struct {
 	Id          primitive.ObjectID `json:"id" bson:"_id"`
+	CustomerId  string             `json:"customerId" bson:"customerId"`
 	Name        string             `json:"name" bson:"name"`
 	Email       string             `json:"email" bson:"email"`
 	Image       string             `json:"image" bson:"image"`
@@ -16,8 +17,15 @@ type CustomerEntity struct {
 	IsDeleted   bool               `json:"isDeleted" bson:"isDeleted"`
 	AppleId     string             `json:"appleId" bson:"appleId"`
 	GoogleId    string             `json:"googleId" bson:"googleId"`
+	DefaultCard *DefaultCard       `json:"defaultCard" bson:"defaultCard"`
 	CreatedAt   time.Time          `json:"createdAt" bson:"createdAt"`
 	UpdatedAt   time.Time          `json:"updatedAt" bson:"updatedAt"`
+}
+
+type DefaultCard struct {
+	Id          string `json:"id"`
+	ExpiryMonth int32  `json:"expiryMonth"`
+	ExpiryYear  int32  `json:"expiryYear"`
 }
 
 type PhoneNumber struct {

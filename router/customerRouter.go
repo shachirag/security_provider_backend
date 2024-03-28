@@ -4,6 +4,7 @@ import (
 	"os"
 	"security_provider_backend/handlers"
 	customerAuthentication "security_provider_backend/handlers/customer/customerAuth"
+	stripedetailsHandler "security_provider_backend/handlers/customer/stripeHandler"
 	googleApiHandlers "security_provider_backend/handlers/customer/googleApis"
 
 	// "careville_backend/handlers/customer/reviews"
@@ -41,14 +42,14 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	customerProfile.Put("/update-customer-data", customerAuthentication.UpdateCustomer)
 
 	stripe := customer.Group("/stripe")
-	stripe.Use(jwt, middlewares.CustomerData)
+	// stripe.Use(jwt, middlewares.CustomerData)
 	stripe.Post("/checkCard", stripedetailsHandler.CheckCard)
 	stripe.Post("/setDefaultCard", stripedetailsHandler.AddCardAsDefault)
 	stripe.Post("/listCard", stripedetailsHandler.ListUserCards)
 	stripe.Post("/deleteCard", stripedetailsHandler.DeleteCustomerCard)
 	stripe.Post("/addCard", stripedetailsHandler.AddCard)
-	stripe.Post("/payInvoice", stripedetailsHandler.PayInvoiceResumeSubs)
-	stripe.Post("/addLatestCardAsDefault", stripedetailsHandler.GetLatestPaymentMethod)
+	// stripe.Post("/payInvoice", stripedetailsHandler.PayInvoiceResumeSubs)
+	stripe.Post("/addLatestCardAsDefault", stripedetailsHandler.AddLatestCardAsDefault)
 
 	//google apis
 	app.Get("/placeId", jwt, googleApiHandlers.GooglePlacesAutocomplete)
