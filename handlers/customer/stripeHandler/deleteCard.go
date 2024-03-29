@@ -26,6 +26,7 @@ import (
 // @Produce json
 // @Success 200 {object} stripeDetailsDto.DeleteCard
 // @Router /customer/stripe/deleteCard [post]
+
 func DeleteCustomerCard(c *fiber.Ctx) error {
 	var request stripeDetailsDto.DeleteCardReq
 	err := c.BodyParser(&request)

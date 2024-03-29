@@ -1075,32 +1075,6 @@ paths:
       summary: update SecurityGuard
       tags:
       - admin securityGuard
-  /admin/vechile/delete-vehicle/{id}:
-    delete:
-      consumes:
-      - multipart/form-data
-      description: Delete vechile
-      parameters:
-      - description: Authentication header
-        in: header
-        name: Authorization
-        required: true
-        type: string
-      - description: vechile ID
-        in: path
-        name: id
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/vehicle.DeleteVehicleResDto'
-      summary: Delete vechile
-      tags:
-      - admin vehicle
   /admin/vehicle/add-vehicle:
     post:
       consumes:
@@ -1144,6 +1118,32 @@ paths:
           schema:
             $ref: '#/definitions/vehicle.AddVehicleResDto'
       summary: Add vehicle
+      tags:
+      - admin vehicle
+  /admin/vehicle/delete-vehicle/{id}:
+    delete:
+      consumes:
+      - multipart/form-data
+      description: Delete vechile
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: vechile ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/vehicle.DeleteVehicleResDto'
+      summary: Delete vechile
       tags:
       - admin vehicle
   /admin/vehicle/get-vehicle/{id}:

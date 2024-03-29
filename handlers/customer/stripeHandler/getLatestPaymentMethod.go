@@ -22,6 +22,7 @@ import (
 // @Produce json
 // @Success 200 {object} stripeDetailsDto.AddLatestCardAsDefaultRes
 // @Router /customer/stripe/addLatestCardAsDefault [post]
+
 func AddLatestCardAsDefault(c *fiber.Ctx) error {
 	var request stripeDetailsDto.AddLatestCardAsDefaultReq
 	if err := c.BodyParser(&request); err != nil {

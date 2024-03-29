@@ -659,45 +659,6 @@ const docTemplate = `{
                 }
             }
         },
-        "/admin/vechile/delete-vehicle/{id}": {
-            "delete": {
-                "description": "Delete vechile",
-                "consumes": [
-                    "multipart/form-data"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "admin vehicle"
-                ],
-                "summary": "Delete vechile",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Authentication header",
-                        "name": "Authorization",
-                        "in": "header",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "vechile ID",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/vehicle.DeleteVehicleResDto"
-                        }
-                    }
-                }
-            }
-        },
         "/admin/vehicle/add-vehicle": {
             "post": {
                 "description": "Add vehicle",
@@ -763,6 +724,45 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/vehicle.AddVehicleResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/vehicle/delete-vehicle/{id}": {
+            "delete": {
+                "description": "Delete vechile",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin vehicle"
+                ],
+                "summary": "Delete vechile",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "vechile ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/vehicle.DeleteVehicleResDto"
                         }
                     }
                 }

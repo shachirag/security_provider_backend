@@ -17,6 +17,7 @@ import (
 // @Produce json
 // @Success 200 {object} stripeDetailsDto.SetCardDefaultRes
 // @Router /customer/stripe/setDefaultCard [post]
+
 func AddCardAsDefault(c *fiber.Ctx) error {
 	var request stripeDetailsDto.SetCardDefaultReq
 	err := c.BodyParser(&request)

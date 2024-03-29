@@ -27,6 +27,7 @@ import (
 // @Produce json
 // @Success 200 {object} stripeDetailsDto.CardDetailsRes
 // @Router /customer/stripe/checkCard [post]
+
 func CheckCard(c *fiber.Ctx) error {
 	var (
 		request     stripeDetailsDto.CardDetailsReq
