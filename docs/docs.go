@@ -312,6 +312,7 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
+                        "description": "Longitude         string   ` + "`" + `json:\"longitude\" form:\"longitude\" bson:\"longitude\"` + "`" + `\nLatitude          string   ` + "`" + `json:\"latitude\" form:\"latitude\" bson:\"latitude\"` + "`" + `",
                         "name": "address",
                         "in": "formData"
                     },
@@ -338,16 +339,6 @@ const docTemplate = `{
                     {
                         "type": "string",
                         "name": "lastName",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "latitude",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "longitude",
                         "in": "formData"
                     },
                     {
@@ -549,6 +540,7 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
+                        "description": "Longitude             string   ` + "`" + `json:\"longitude\" bson:\"longitude\"` + "`" + `\nLatitude              string   ` + "`" + `json:\"latitude\" bson:\"latitude\"` + "`" + `",
                         "name": "address",
                         "in": "formData"
                     },
@@ -575,16 +567,6 @@ const docTemplate = `{
                     {
                         "type": "string",
                         "name": "lastName",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "latitude",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "longitude",
                         "in": "formData"
                     },
                     {
@@ -2121,23 +2103,6 @@ const docTemplate = `{
                 }
             }
         },
-        "securityGuard.Address": {
-            "type": "object",
-            "properties": {
-                "add": {
-                    "type": "string"
-                },
-                "coordinates": {
-                    "type": "array",
-                    "items": {
-                        "type": "number"
-                    }
-                },
-                "type": {
-                    "type": "string"
-                }
-            }
-        },
         "securityGuard.DeleteSecurityGuardResDto": {
             "type": "object",
             "properties": {
@@ -2266,7 +2231,7 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "address": {
-                    "$ref": "#/definitions/securityGuard.Address"
+                    "type": "string"
                 },
                 "createdAt": {
                     "type": "string"

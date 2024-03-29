@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"math/rand"
-	"strconv"
 	"time"
 
 	"security_provider_backend/database"
@@ -134,21 +133,21 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 		})
 	}
 
-	longitude, err := strconv.ParseFloat(data.Longitude, 64)
-	if err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.AddSecurityGuardResDto{
-			Status:  false,
-			Message: "Invalid longitude format",
-		})
-	}
+	// longitude, err := strconv.ParseFloat(data.Longitude, 64)
+	// if err != nil {
+	// 	return c.Status(fiber.StatusBadRequest).JSON(securityGuard.AddSecurityGuardResDto{
+	// 		Status:  false,
+	// 		Message: "Invalid longitude format",
+	// 	})
+	// }
 
-	latitude, err := strconv.ParseFloat(data.Latitude, 64)
-	if err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.AddSecurityGuardResDto{
-			Status:  false,
-			Message: "Invalid latitude format",
-		})
-	}
+	// latitude, err := strconv.ParseFloat(data.Latitude, 64)
+	// if err != nil {
+	// 	return c.Status(fiber.StatusBadRequest).JSON(securityGuard.AddSecurityGuardResDto{
+	// 		Status:  false,
+	// 		Message: "Invalid latitude format",
+	// 	})
+	// }
 
 	password := make([]byte, 8)
 
@@ -177,11 +176,7 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 		FirstName: data.FirstName,
 		LastName:  data.LastName,
 		Email:     data.Email,
-		Address: entity.Address{
-			Coordinates: []float64{longitude, latitude},
-			Type:        "Point",
-			Add:         data.Address,
-		},
+		Address:   data.Address,
 		PhoneNumber: entity.PhoneNumber{
 			DialCode:    data.DialCode,
 			Number:      data.Number,

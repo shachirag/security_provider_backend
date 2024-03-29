@@ -404,17 +404,6 @@ definitions:
       status:
         type: boolean
     type: object
-  securityGuard.Address:
-    properties:
-      add:
-        type: string
-      coordinates:
-        items:
-          type: number
-        type: array
-      type:
-        type: string
-    type: object
   securityGuard.DeleteSecurityGuardResDto:
     properties:
       message:
@@ -498,7 +487,7 @@ definitions:
   securityGuard.SecurityGuardResponse:
     properties:
       address:
-        $ref: '#/definitions/securityGuard.Address'
+        type: string
       createdAt:
         type: string
       email:
@@ -845,7 +834,10 @@ paths:
         name: Authorization
         required: true
         type: string
-      - in: formData
+      - description: |-
+          Longitude         string   `json:"longitude" form:"longitude" bson:"longitude"`
+          Latitude          string   `json:"latitude" form:"latitude" bson:"latitude"`
+        in: formData
         name: address
         type: string
       - in: formData
@@ -862,12 +854,6 @@ paths:
         type: string
       - in: formData
         name: lastName
-        type: string
-      - in: formData
-        name: latitude
-        type: string
-      - in: formData
-        name: longitude
         type: string
       - in: formData
         name: number
@@ -1000,7 +986,10 @@ paths:
         name: Authorization
         required: true
         type: string
-      - in: formData
+      - description: |-
+          Longitude             string   `json:"longitude" bson:"longitude"`
+          Latitude              string   `json:"latitude" bson:"latitude"`
+        in: formData
         name: address
         type: string
       - in: formData
@@ -1017,12 +1006,6 @@ paths:
         type: string
       - in: formData
         name: lastName
-        type: string
-      - in: formData
-        name: latitude
-        type: string
-      - in: formData
-        name: longitude
         type: string
       - in: formData
         name: number

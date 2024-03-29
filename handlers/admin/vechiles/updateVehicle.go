@@ -29,7 +29,7 @@ import (
 // @Produce json
 // @Success 200 {object} vehicle.UpdateVehicleResDto
 // @Router /admin/vehicle/update-vehicle/{id} [put]
-func UpdateAdmin(c *fiber.Ctx) error {
+func UpdateVehicle(c *fiber.Ctx) error {
 
 	var (
 		vehicleColl = database.GetCollection("vehicle")

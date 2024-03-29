@@ -68,11 +68,7 @@ func GetSecurityGuardByID(c *fiber.Ctx) error {
 				Number:      itemData.PhoneNumber.Number,
 			},
 			TotalEarnings: 0,
-			Address: securityGuard.Address{
-				Coordinates: itemData.Address.Coordinates,
-				Type:        itemData.Address.Type,
-				Add:         itemData.Address.Add,
-			},
+			Address:       itemData.Address,
 			Reviews: securityGuard.Reviews{
 				TotalReviews: itemData.Reviews.TotalReviews,
 				AvgRating:    itemData.Reviews.AvgRating,

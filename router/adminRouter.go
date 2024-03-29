@@ -47,7 +47,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 	vehicle := admin.Group("/vehicle")
 	vehicle.Use(jwt, middlewares.AdminData)
 	vehicle.Post("/add-vehicle", vechileHandler.AddVehicle)
-	vehicle.Put("/update-vehicle/:id", vechileHandler.AddVehicle)
+	vehicle.Put("/update-vehicle/:id", vechileHandler.UpdateVehicle)
 	vehicle.Get("/get-vehicles", vechileHandler.FetchVehicleWithPagination)
 	vehicle.Get("/get-vehicle/:id", vechileHandler.GetVehicleByID)
 	vehicle.Delete("/delete-vehicle/:id", vechileHandler.DeleteVehicle)

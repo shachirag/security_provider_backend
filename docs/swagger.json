@@ -305,6 +305,7 @@
                     },
                     {
                         "type": "string",
+                        "description": "Longitude         string   `json:\"longitude\" form:\"longitude\" bson:\"longitude\"`\nLatitude          string   `json:\"latitude\" form:\"latitude\" bson:\"latitude\"`",
                         "name": "address",
                         "in": "formData"
                     },
@@ -331,16 +332,6 @@
                     {
                         "type": "string",
                         "name": "lastName",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "latitude",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "longitude",
                         "in": "formData"
                     },
                     {
@@ -542,6 +533,7 @@
                     },
                     {
                         "type": "string",
+                        "description": "Longitude             string   `json:\"longitude\" bson:\"longitude\"`\nLatitude              string   `json:\"latitude\" bson:\"latitude\"`",
                         "name": "address",
                         "in": "formData"
                     },
@@ -568,16 +560,6 @@
                     {
                         "type": "string",
                         "name": "lastName",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "latitude",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "longitude",
                         "in": "formData"
                     },
                     {
@@ -2114,23 +2096,6 @@
                 }
             }
         },
-        "securityGuard.Address": {
-            "type": "object",
-            "properties": {
-                "add": {
-                    "type": "string"
-                },
-                "coordinates": {
-                    "type": "array",
-                    "items": {
-                        "type": "number"
-                    }
-                },
-                "type": {
-                    "type": "string"
-                }
-            }
-        },
         "securityGuard.DeleteSecurityGuardResDto": {
             "type": "object",
             "properties": {
@@ -2259,7 +2224,7 @@
             "type": "object",
             "properties": {
                 "address": {
-                    "$ref": "#/definitions/securityGuard.Address"
+                    "type": "string"
                 },
                 "createdAt": {
                     "type": "string"

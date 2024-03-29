@@ -7,8 +7,8 @@ type AddSecurityGuardReqDto struct {
 	DialCode          string   `json:"dialCode" form:"dialCode" bson:"dialCode"`
 	CountryCode       string   `json:"countryCode" form:"countryCode" bson:"countryCode"`
 	Number            string   `json:"number" form:"number" bson:"number"`
-	Longitude         string   `json:"longitude" form:"longitude" bson:"longitude"`
-	Latitude          string   `json:"latitude" form:"latitude" bson:"latitude"`
+	// Longitude         string   `json:"longitude" form:"longitude" bson:"longitude"`
+	// Latitude          string   `json:"latitude" form:"latitude" bson:"latitude"`
 	Address           string   `json:"address" form:"address" bson:"address"`
 	QualificationName []string `json:"qualificationName" form:"qualificationName" bson:"qualificationName"`
 }
