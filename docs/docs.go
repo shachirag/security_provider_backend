@@ -1843,6 +1843,9 @@ const docTemplate = `{
                 "createdAt": {
                     "type": "string"
                 },
+                "customerId": {
+                    "type": "string"
+                },
                 "email": {
                     "type": "string"
                 },
@@ -2228,9 +2231,6 @@ const docTemplate = `{
         "onsiteProtection.AddBookingReqDto": {
             "type": "object",
             "properties": {
-                "customerId": {
-                    "type": "string"
-                },
                 "dateTime": {
                     "type": "string"
                 },
@@ -2274,6 +2274,9 @@ const docTemplate = `{
                     "type": "number"
                 },
                 "type": {
+                    "type": "string"
+                },
+                "userId": {
                     "type": "string"
                 },
                 "willGuardLeaveProperty": {
@@ -2530,9 +2533,6 @@ const docTemplate = `{
         "securityRideShare.AddBookingReqDto": {
             "type": "object",
             "properties": {
-                "customerId": {
-                    "type": "string"
-                },
                 "dateTime": {
                     "type": "string"
                 },
@@ -2573,6 +2573,9 @@ const docTemplate = `{
                     "type": "number"
                 },
                 "type": {
+                    "type": "string"
+                },
+                "userId": {
                     "type": "string"
                 }
             }

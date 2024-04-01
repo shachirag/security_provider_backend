@@ -12,14 +12,15 @@ type LoginCustomerReqDto struct {
 }
 
 type LoginCustomerResDto struct {
-	Status   bool           `json:"status"`
-	Message  string         `json:"message"`
+	Status   bool            `json:"status"`
+	Message  string          `json:"message"`
 	Customer *CustomerResDto `json:"data"`
-	Token    string         `json:"token"`
+	Token    string          `json:"token"`
 }
 
 type CustomerResDto struct {
 	Id          primitive.ObjectID `json:"id" bson:"_id"`
+	CustomerId  string             `json:"customerId" bson:"customerId"`
 	Name        string             `json:"name" bson:"name"`
 	Email       string             `json:"email" bson:"email"`
 	Image       string             `json:"image" bson:"image"`

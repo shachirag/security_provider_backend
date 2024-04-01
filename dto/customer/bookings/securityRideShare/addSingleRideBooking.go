@@ -8,7 +8,7 @@ type AddBookingReqDto struct {
 	Purpose           string       `json:"purpose"`
 	TotalAmount       float64      `json:"totalAmount"`
 	GuardId           string       `json:"guardId"`
-	CustomerId        string       `json:"customerId"`
+	CustomerId        string       `json:"userId"`
 	HowMuchTime       *HowMuchTime `json:"howMuchTime"`
 	PickupAddress     string       `json:"pickupAddress"`
 	OriginLat         string       `json:"originLat"`
