@@ -44,7 +44,7 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	customerProfile.Put("/update-customer-data", customerAuthentication.UpdateCustomer)
 
 	stripe := customer.Group("/stripe")
-	// stripe.Use(jwt, middlewares.CustomerData)
+	stripe.Use(jwt, middlewares.CustomerData)
 	stripe.Post("/checkCard", stripedetailsHandler.CheckCard)
 	stripe.Post("/setDefaultCard", stripedetailsHandler.AddCardAsDefault)
 	stripe.Post("/listCard", stripedetailsHandler.ListUserCards)
@@ -55,7 +55,7 @@ func CustomerSetupsRoutes(app *fiber.App) {
 
 	// bookings
 	bookings := customer.Group("/bookings")
-	// bookings.Use(jwt, middlewares.CustomerData)
+	bookings.Use(jwt, middlewares.CustomerData)
 	bookings.Post("/add-securityRide-booking", securityRideHandler.AddSecurityRideBooking)
 	bookings.Post("/add-onsiteProtection-booking", onsiteProtectionHandler.AddOnsiteProtectionBooking)
 	bookings.Put("/change-payment-status", onsiteProtectionHandler.ChangePaymentStatus)
