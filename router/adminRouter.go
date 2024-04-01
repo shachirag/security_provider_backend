@@ -30,6 +30,8 @@ func AdminSetupsRoutes(app *fiber.App) {
 	admin.Put("/reset-password", adminAuthentication.ResetPasswordAfterOtp)
 	admin.Post("/resend-otp", adminAuthentication.ResendOTP)
 
+	admin.Put("/change-status", jwt, adminAuthentication.ChangeBookingStatus)
+
 	adminProfile := admin.Group("/profile")
 	adminProfile.Use(jwt, middlewares.AdminData)
 	adminProfile.Get("/get-admin-data", adminAuthentication.FetchAdminById)

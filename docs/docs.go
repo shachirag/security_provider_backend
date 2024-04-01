@@ -962,6 +962,133 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/bookings/add-onsiteProtection-booking": {
+            "post": {
+                "description": "add booking",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "add booking",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "add booking",
+                        "name": "customer",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/onsiteProtection.AddBookingReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/onsiteProtection.AddBookingResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/bookings/add-securityRide-booking": {
+            "post": {
+                "description": "add booking",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "add booking",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "add booking",
+                        "name": "customer",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/securityRideShare.AddBookingReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/securityRideShare.AddBookingResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/bookings/change-booking-status": {
+            "put": {
+                "description": "change booking status",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "change booking status",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "booking Id",
+                        "name": "bookingId",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "change status",
+                        "name": "status",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/onsiteProtection.StatusResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/forgot-password": {
             "post": {
                 "description": "Forgot Password",
@@ -1593,6 +1720,17 @@ const docTemplate = `{
                 }
             }
         },
+        "adminAuth.StatusResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "adminAuth.UpdateAdminResDto": {
             "type": "object",
             "properties": {
@@ -1781,17 +1919,6 @@ const docTemplate = `{
                 }
             }
         },
-        "customerAuth.Guards": {
-            "type": "object",
-            "properties": {
-                "armedGuards": {
-                    "$ref": "#/definitions/customerAuth.GuardInfo"
-                },
-                "unArmedGuards": {
-                    "$ref": "#/definitions/customerAuth.GuardInfo"
-                }
-            }
-        },
         "customerAuth.GuardsInCustomer": {
             "type": "object",
             "properties": {
@@ -1854,7 +1981,10 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "guards": {
-                    "$ref": "#/definitions/customerAuth.Guards"
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/customerAuth.GuardInfo"
+                    }
                 },
                 "info": {
                     "$ref": "#/definitions/customerAuth.Info"
@@ -1893,7 +2023,10 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "guards": {
-                    "$ref": "#/definitions/customerAuth.Guards"
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/customerAuth.GuardInfo"
+                    }
                 },
                 "info": {
                     "$ref": "#/definitions/customerAuth.Info"
@@ -2089,6 +2222,106 @@ const docTemplate = `{
                 },
                 "place_id": {
                     "type": "string"
+                }
+            }
+        },
+        "onsiteProtection.AddBookingReqDto": {
+            "type": "object",
+            "properties": {
+                "customerId": {
+                    "type": "string"
+                },
+                "dateTime": {
+                    "type": "string"
+                },
+                "guardId": {
+                    "type": "string"
+                },
+                "guardType": {
+                    "type": "string"
+                },
+                "howMuchTime": {
+                    "$ref": "#/definitions/onsiteProtection.HowMuchTime"
+                },
+                "latitude": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "longitude": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "pickupAddress": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "polylines": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/onsiteProtection.Polylines"
+                    }
+                },
+                "purpose": {
+                    "type": "string"
+                },
+                "totalAmount": {
+                    "type": "number"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "willGuardLeaveProperty": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "onsiteProtection.AddBookingResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "onsiteProtection.HowMuchTime": {
+            "type": "object",
+            "properties": {
+                "hour": {
+                    "type": "integer"
+                },
+                "price": {
+                    "type": "number"
+                }
+            }
+        },
+        "onsiteProtection.Polylines": {
+            "type": "object",
+            "properties": {
+                "lat": {
+                    "type": "number"
+                },
+                "lng": {
+                    "type": "number"
+                }
+            }
+        },
+        "onsiteProtection.StatusResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },
@@ -2291,6 +2524,78 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "securityRideShare.AddBookingReqDto": {
+            "type": "object",
+            "properties": {
+                "customerId": {
+                    "type": "string"
+                },
+                "dateTime": {
+                    "type": "string"
+                },
+                "destinationLat": {
+                    "type": "string"
+                },
+                "destinationLng": {
+                    "type": "string"
+                },
+                "destintionAddress": {
+                    "type": "string"
+                },
+                "guardId": {
+                    "type": "string"
+                },
+                "guardType": {
+                    "type": "string"
+                },
+                "howMuchTime": {
+                    "$ref": "#/definitions/securityRideShare.HowMuchTime"
+                },
+                "originLat": {
+                    "type": "string"
+                },
+                "originLng": {
+                    "type": "string"
+                },
+                "pickupAddress": {
+                    "type": "string"
+                },
+                "purpose": {
+                    "type": "string"
+                },
+                "subType": {
+                    "type": "string"
+                },
+                "totalAmount": {
+                    "type": "number"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "securityRideShare.AddBookingResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "securityRideShare.HowMuchTime": {
+            "type": "object",
+            "properties": {
+                "hour": {
+                    "type": "integer"
+                },
+                "price": {
+                    "type": "number"
                 }
             }
         },

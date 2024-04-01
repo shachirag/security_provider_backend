@@ -5,6 +5,7 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/customerAuth"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils"
 	"strings"
 	"time"
 
@@ -26,12 +27,13 @@ import (
 // @Success 200 {object} customerAuth.SignupVerifyOtpResDto
 // @Router /customer/verify-otp-for-signup [post]
 func VerifyOtpForSignup(c *fiber.Ctx) error {
-	
+
 	var (
 		otpColl      = database.GetCollection("otp")
 		customerColl = database.GetCollection("customer")
 		data         customerAuth.SignupVerifyOtpReqDto
 		otpData      entity.OtpEntity
+		customer     entity.CustomerEntity
 	)
 
 	err := c.BodyParser(&data)
@@ -104,7 +106,7 @@ func VerifyOtpForSignup(c *fiber.Ctx) error {
 
 	id := primitive.NewObjectID()
 
-	customer := entity.CustomerEntity{
+	customer = entity.CustomerEntity{
 		Id:    id,
 		Name:  data.Name,
 		Email: smallEmail,
@@ -119,11 +121,27 @@ func VerifyOtpForSignup(c *fiber.Ctx) error {
 		IsDeleted: false,
 	}
 
+	customer.CustomerId, err = utils.CreateStripeUser(&customer)
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(customerAuth.SignupVerifyOtpResDto{
+			Status:  false,
+			Message: "Error creating stripe user: " + err.Error(),
+		})
+	}
+
 	_, err = customerColl.InsertOne(ctx, customer)
 	if err != nil {
 		return c.Status(500).JSON(customerAuth.SignupVerifyOtpResDto{
 			Status:  false,
 			Message: "Failed to insert user data: " + err.Error(),
+		})
+	}
+
+	customer.CustomerId, err = utils.CreateStripeUser(&customer)
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(customerAuth.SignupVerifyOtpResDto{
+			Status:  false,
+			Message: "Error creating stripe user: " + err.Error(),
 		})
 	}
 

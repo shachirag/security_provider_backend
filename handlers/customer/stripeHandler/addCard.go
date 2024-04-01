@@ -23,6 +23,7 @@ func AddCard(c *fiber.Ctx) error {
 		request     stripeDetailsDto.CardDetailsReq
 		setupIntent stripeDetailsDto.SetupIntentDetails
 	)
+	
 	err := c.BodyParser(&request)
 	if err != nil {
 		return c.Status(400).JSON(stripeDetailsDto.CardDetailsRes{

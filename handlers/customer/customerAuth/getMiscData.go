@@ -33,35 +33,25 @@ func FetchAllMiscData(c *fiber.Ctx) error {
 		})
 	}
 
-	var OnsiteArmedfees []customerAuth.Fee
-	for _, fee := range miscData.GuardInCustomer.OnsiteProtection.Guards.ArmedGuards.Fees {
-		OnsiteArmedfees = append(OnsiteArmedfees, customerAuth.Fee{
-			Hour:  fee.Hour,
-			Price: fee.Price,
+	var onsiteSiteGuards []customerAuth.GuardInfo
+	for _, guard := range miscData.GuardInCustomer.OnsiteProtection.Guards {
+		onsiteSiteGuards = append(onsiteSiteGuards, customerAuth.GuardInfo{
+			Info: customerAuth.Info{
+				Name:  guard.Info.Name,
+				Image: guard.Info.Image,
+			},
+			Fees: ConvertToCustomerAuthFee(guard.Fees),
 		})
 	}
 
-	var OnsiteUnArmedfees []customerAuth.Fee
-	for _, fee := range miscData.GuardInCustomer.OnsiteProtection.Guards.UnArmedGuards.Fees {
-		OnsiteUnArmedfees = append(OnsiteUnArmedfees, customerAuth.Fee{
-			Hour:  fee.Hour,
-			Price: fee.Price,
-		})
-	}
-
-	var rideShareArmedfees []customerAuth.Fee
-	for _, fee := range miscData.GuardInCustomer.SecurityRideShare.Guards.ArmedGuards.Fees {
-		rideShareArmedfees = append(rideShareArmedfees, customerAuth.Fee{
-			Hour:  fee.Hour,
-			Price: fee.Price,
-		})
-	}
-
-	var rideShareUnArmedfees []customerAuth.Fee
-	for _, fee := range miscData.GuardInCustomer.SecurityRideShare.Guards.UnArmedGuards.Fees {
-		rideShareUnArmedfees = append(rideShareUnArmedfees, customerAuth.Fee{
-			Hour:  fee.Hour,
-			Price: fee.Price,
+	var securityRideShareGuards []customerAuth.GuardInfo
+	for _, guard := range miscData.GuardInCustomer.SecurityRideShare.Guards {
+		securityRideShareGuards = append(securityRideShareGuards, customerAuth.GuardInfo{
+			Info: customerAuth.Info{
+				Name:  guard.Info.Name,
+				Image: guard.Info.Image,
+			},
+			Fees: ConvertToCustomerAuthFee(guard.Fees),
 		})
 	}
 
@@ -75,48 +65,29 @@ func FetchAllMiscData(c *fiber.Ctx) error {
 						Name:  miscData.GuardInCustomer.OnsiteProtection.GuardInfo.Name,
 						Image: miscData.GuardInCustomer.OnsiteProtection.GuardInfo.Image,
 					},
-					Guards: customerAuth.Guards{
-						ArmedGuards: customerAuth.GuardInfo{
-							Info: customerAuth.Info{
-								Name:  miscData.GuardInCustomer.OnsiteProtection.Guards.ArmedGuards.Info.Name,
-								Image: miscData.GuardInCustomer.OnsiteProtection.Guards.ArmedGuards.Info.Image,
-							},
-							Fees: OnsiteArmedfees,
-						},
-						UnArmedGuards: customerAuth.GuardInfo{
-							Info: customerAuth.Info{
-								Name:  miscData.GuardInCustomer.OnsiteProtection.Guards.UnArmedGuards.Info.Name,
-								Image: miscData.GuardInCustomer.OnsiteProtection.Guards.UnArmedGuards.Info.Image,
-							},
-							Fees: OnsiteUnArmedfees,
-						},
-					},
+					Guards: onsiteSiteGuards,
 				},
 				SecurityRideShare: customerAuth.SecurityRideShare{
 					Info: customerAuth.Info{
 						Name:  miscData.GuardInCustomer.SecurityRideShare.Info.Name,
 						Image: miscData.GuardInCustomer.SecurityRideShare.Info.Image,
 					},
-					Guards: customerAuth.Guards{
-						ArmedGuards: customerAuth.GuardInfo{
-							Info: customerAuth.Info{
-								Name:  miscData.GuardInCustomer.SecurityRideShare.Guards.ArmedGuards.Info.Name,
-								Image: miscData.GuardInCustomer.SecurityRideShare.Guards.ArmedGuards.Info.Image,
-							},
-							Fees: rideShareArmedfees,
-						},
-						UnArmedGuards: customerAuth.GuardInfo{
-							Info: customerAuth.Info{
-								Name:  miscData.GuardInCustomer.SecurityRideShare.Guards.UnArmedGuards.Info.Name,
-								Image: miscData.GuardInCustomer.SecurityRideShare.Guards.UnArmedGuards.Info.Image,
-							},
-							Fees: rideShareUnArmedfees,
-						},
-					},
+					Guards: securityRideShareGuards,
 				},
 			},
 		},
 	}
 
 	return c.Status(fiber.StatusOK).JSON(response)
+}
+
+func ConvertToCustomerAuthFee(entityFees []entity.Fee) []customerAuth.Fee {
+	customerAuthFees := make([]customerAuth.Fee, len(entityFees))
+	for i, fee := range entityFees {
+		customerAuthFees[i] = customerAuth.Fee{
+			Hour:  fee.Hour,
+			Price: fee.Price,
+		}
+	}
+	return customerAuthFees
 }

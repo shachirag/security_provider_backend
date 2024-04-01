@@ -17,12 +17,7 @@ type GuardsInCustomer struct {
 
 type OnsiteProtection struct {
 	GuardInfo Info   `json:"info" bson:"info"`
-	Guards    Guards `json:"guards" bson:"guards"`
-}
-
-type Guards struct {
-	ArmedGuards   GuardInfo `json:"armedGuards" bson:"armedGuards"`
-	UnArmedGuards GuardInfo `json:"unArmedGuards" bson:"unArmedGuards"`
+	Guards    []GuardInfo `json:"guards" bson:"guards"`
 }
 
 type GuardInfo struct {
@@ -42,5 +37,5 @@ type Fee struct {
 
 type SecurityRideShare struct {
 	Info   Info   `json:"info" bson:"info"`
-	Guards Guards `json:"guards" bson:"guards"`
+	Guards []GuardInfo `json:"guards" bson:"guards"`
 }

@@ -3,9 +3,11 @@ package router
 import (
 	"os"
 	"security_provider_backend/handlers"
+	onsiteProtectionHandler "security_provider_backend/handlers/customer/bookings/onsiteProtection"
+	securityRideHandler "security_provider_backend/handlers/customer/bookings/securityRideShare"
 	customerAuthentication "security_provider_backend/handlers/customer/customerAuth"
-	stripedetailsHandler "security_provider_backend/handlers/customer/stripeHandler"
 	googleApiHandlers "security_provider_backend/handlers/customer/googleApis"
+	stripedetailsHandler "security_provider_backend/handlers/customer/stripeHandler"
 
 	// "careville_backend/handlers/customer/reviews"
 	"security_provider_backend/middlewares"
@@ -50,6 +52,13 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	stripe.Post("/addCard", stripedetailsHandler.AddCard)
 	// stripe.Post("/payInvoice", stripedetailsHandler.PayInvoiceResumeSubs)
 	stripe.Post("/addLatestCardAsDefault", stripedetailsHandler.AddLatestCardAsDefault)
+
+	// bookings
+	bookings := customer.Group("/bookings")
+	// bookings.Use(jwt, middlewares.CustomerData)
+	bookings.Post("/add-securityRide-booking", securityRideHandler.AddSecurityRideBooking)
+	bookings.Post("/add-onsiteProtection-booking", onsiteProtectionHandler.AddOnsiteProtectionBooking)
+	bookings.Put("/change-payment-status", onsiteProtectionHandler.ChangePaymentStatus)
 
 	//google apis
 	app.Get("/placeId", jwt, googleApiHandlers.GooglePlacesAutocomplete)

@@ -76,6 +76,13 @@ definitions:
       newPassword:
         type: string
     type: object
+  adminAuth.StatusResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   adminAuth.UpdateAdminResDto:
     properties:
       data:
@@ -197,13 +204,6 @@ definitions:
       info:
         $ref: '#/definitions/customerAuth.Info'
     type: object
-  customerAuth.Guards:
-    properties:
-      armedGuards:
-        $ref: '#/definitions/customerAuth.GuardInfo'
-      unArmedGuards:
-        $ref: '#/definitions/customerAuth.GuardInfo'
-    type: object
   customerAuth.GuardsInCustomer:
     properties:
       onsiteProtection:
@@ -244,7 +244,9 @@ definitions:
   customerAuth.OnsiteProtection:
     properties:
       guards:
-        $ref: '#/definitions/customerAuth.Guards'
+        items:
+          $ref: '#/definitions/customerAuth.GuardInfo'
+        type: array
       info:
         $ref: '#/definitions/customerAuth.Info'
     type: object
@@ -269,7 +271,9 @@ definitions:
   customerAuth.SecurityRideShare:
     properties:
       guards:
-        $ref: '#/definitions/customerAuth.Guards'
+        items:
+          $ref: '#/definitions/customerAuth.GuardInfo'
+        type: array
       info:
         $ref: '#/definitions/customerAuth.Info'
     type: object
@@ -396,6 +400,71 @@ definitions:
         type: string
       place_id:
         type: string
+    type: object
+  onsiteProtection.AddBookingReqDto:
+    properties:
+      customerId:
+        type: string
+      dateTime:
+        type: string
+      guardId:
+        type: string
+      guardType:
+        type: string
+      howMuchTime:
+        $ref: '#/definitions/onsiteProtection.HowMuchTime'
+      latitude:
+        items:
+          type: string
+        type: array
+      longitude:
+        items:
+          type: string
+        type: array
+      pickupAddress:
+        items:
+          type: string
+        type: array
+      polylines:
+        items:
+          $ref: '#/definitions/onsiteProtection.Polylines'
+        type: array
+      purpose:
+        type: string
+      totalAmount:
+        type: number
+      type:
+        type: string
+      willGuardLeaveProperty:
+        type: boolean
+    type: object
+  onsiteProtection.AddBookingResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  onsiteProtection.HowMuchTime:
+    properties:
+      hour:
+        type: integer
+      price:
+        type: number
+    type: object
+  onsiteProtection.Polylines:
+    properties:
+      lat:
+        type: number
+      lng:
+        type: number
+    type: object
+  onsiteProtection.StatusResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
     type: object
   securityGuard.AddSecurityGuardResDto:
     properties:
@@ -527,6 +596,53 @@ definitions:
         type: string
       status:
         type: boolean
+    type: object
+  securityRideShare.AddBookingReqDto:
+    properties:
+      customerId:
+        type: string
+      dateTime:
+        type: string
+      destinationLat:
+        type: string
+      destinationLng:
+        type: string
+      destintionAddress:
+        type: string
+      guardId:
+        type: string
+      guardType:
+        type: string
+      howMuchTime:
+        $ref: '#/definitions/securityRideShare.HowMuchTime'
+      originLat:
+        type: string
+      originLng:
+        type: string
+      pickupAddress:
+        type: string
+      purpose:
+        type: string
+      subType:
+        type: string
+      totalAmount:
+        type: number
+      type:
+        type: string
+    type: object
+  securityRideShare.AddBookingResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  securityRideShare.HowMuchTime:
+    properties:
+      hour:
+        type: integer
+      price:
+        type: number
     type: object
   vehicle.AddVehicleResDto:
     properties:
@@ -1267,6 +1383,90 @@ paths:
       summary: Verify customer OTP
       tags:
       - admin authorization
+  /customer/bookings/add-onsiteProtection-booking:
+    post:
+      consumes:
+      - application/json
+      description: add booking
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: add booking
+        in: body
+        name: customer
+        required: true
+        schema:
+          $ref: '#/definitions/onsiteProtection.AddBookingReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/onsiteProtection.AddBookingResDto'
+      summary: add booking
+      tags:
+      - customer booking
+  /customer/bookings/add-securityRide-booking:
+    post:
+      consumes:
+      - application/json
+      description: add booking
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: add booking
+        in: body
+        name: customer
+        required: true
+        schema:
+          $ref: '#/definitions/securityRideShare.AddBookingReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/securityRideShare.AddBookingResDto'
+      summary: add booking
+      tags:
+      - customer booking
+  /customer/bookings/change-booking-status:
+    put:
+      consumes:
+      - application/json
+      description: change booking status
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: booking Id
+        in: query
+        name: bookingId
+        required: true
+        type: string
+      - description: change status
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/onsiteProtection.StatusResDto'
+      summary: change booking status
+      tags:
+      - customer booking
   /customer/forgot-password:
     post:
       consumes:
