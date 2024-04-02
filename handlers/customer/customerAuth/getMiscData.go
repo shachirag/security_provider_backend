@@ -40,7 +40,8 @@ func FetchAllMiscData(c *fiber.Ctx) error {
 				Name:  guard.Info.Name,
 				Image: guard.Info.Image,
 			},
-			Fees: ConvertToCustomerAuthFee(guard.Fees),
+			PricePerKm: guard.PricePerKm,
+			Fees:       ConvertToCustomerAuthFee(guard.Fees),
 		})
 	}
 
@@ -51,7 +52,8 @@ func FetchAllMiscData(c *fiber.Ctx) error {
 				Name:  guard.Info.Name,
 				Image: guard.Info.Image,
 			},
-			Fees: ConvertToCustomerAuthFee(guard.Fees),
+			PricePerKm: guard.PricePerKm,
+			Fees:       ConvertToCustomerAuthFee(guard.Fees),
 		})
 	}
 

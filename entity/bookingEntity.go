@@ -18,28 +18,59 @@ type BookingEntity struct {
 	GuardType               string                   `json:"guardType" bson:"guardType"`
 	DateTime                time.Time                `json:"dateTime" bson:"dateTime"`
 	GuardVechileInformation *GuardVechileInformation `json:"guardVechileInformation,omitempty" bson:"guardVechileInformation,omitempty"`
-	HowMuchTime             *HowMuchTime             `json:"howMuchTime,omitempty" bson:"howMuchTime,omitempty"`
-	Destinations            *[]Destinations          `json:"destinations,omitempty" bson:"destinations,omitempty"`
 	SubType                 *string                  `json:"subType,omitempty" bson:"subType,omitempty"`
-	WillGuardLeaveProperty  *bool                    `json:"willGuardLeaveProperty,omitempty" bson:"willGuardLeaveProperty,omitempty"`
-	PolyLines               *[]PolyLines             `json:"polyLines,omitempty" bson:"polyLines,omitempty"`
-	Location                *Location                `json:"location,omitempty" bson:"location,omitempty"`
+	Location                *Locations               `json:"location,omitempty" bson:"location,omitempty"`
+	OnSiteLocation          *OnSiteLocation          `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
 	CreatedAt               time.Time                `json:"createdAt" bson:"createdAt"`
 	UpdatedAt               time.Time                `json:"updatedAt" bson:"updatedAt"`
 }
 
-type Location struct {
-	PickUpPoint      LocationPoint `json:"pickUpPoint" bson:"pickUpPoint"`
-	DestinationPoint LocationPoint `json:"destinationPoint" bson:"destinationPoint"`
+type OnSiteLocation struct {
+	Site                   Site                   `json:"site" bson:"site"`
+	WillGuardLeaveProperty WillGuardLeaveProperty `json:"willGuardLeaveProperty" bson:"willGuardLeaveProperty"`
+	DistanceInKm           int64                  `json:"distanceInKm" bson:"distanceInKm"`
+	DurationInMint         int64                  `json:"durationInMint" bson:"durationInMint"`
+	PolyLine               []PolyLine             `json:"polyLine" bson:"polyLine"`
+}
+
+type WillGuardLeaveProperty struct {
+	Status         bool              `json:"status" bson:"status"`
+	OtherLocations *[]OtherLocations `json:"otherLocations,omitempty" bson:"otherLocations,omitempty"`
+}
+
+type OtherLocations struct {
+	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
+	Type        string    `json:"type" vson:"type"`
+	Address     string    `json:"address" vson:"siteAddress"`
+}
+
+type Site struct {
+	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
+	Type        string    `json:"type" vson:"type"`
+	SiteAddress string    `json:"siteAddress" vson:"siteAddress"`
+}
+
+type Locations struct {
+	PickUp         PickUp     `json:"pickUp"`
+	Drop           Drop       `json:"drop"`
+	DistanceInKm   int64      `json:"distanceInKm"`
+	DurationInMint int64      `json:"durationInMint"`
+	PolyLine       []PolyLine `json:"polyLine"`
+}
+
+type PickUp struct {
+	Coordinates   []float64 `json:"coordinates" bson:"coordinates"`
+	Type          string    `json:"type" vson:"type"`
+	PickupAddress string    `json:"pickupAddress" vson:"pickupAddress"`
+}
+
+type Drop struct {
+	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
+	Type        string    `json:"type" vson:"type"`
+	DropAddress string    `json:"dropAddress"`
 }
 
 type LocationPoint struct {
-	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
-	Type        string    `json:"type" bson:"type"`
-	Add         string    `json:"add" bson:"add"`
-}
-
-type Destinations struct {
 	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
 	Type        string    `json:"type" bson:"type"`
 	Add         string    `json:"add" bson:"add"`
@@ -51,7 +82,18 @@ type GuardVechileInformation struct {
 }
 
 type Price struct {
-	TotalAmount float64 `json:"totalAmount" bson:"totalAmount"`
+	DurationPrice *DurationPrice `json:"durationPrice,omitempty" bson:"durationPrice,omitempty"`
+	DistancePrice *DistancePrice `json:"distancePrice,omitempty" bson:"distancePrice,omitempty"`
+	TotalAmount   int64          `json:"totalAmount" bson:"totalAmount"`
+}
+
+type DurationPrice struct {
+	DurationInHour int64   `json:"durationInHour" bson:"durationInHour"`
+	Price          float64 `json:"price" bson:"price"`
+}
+type DistancePrice struct {
+	DistanceInKm int64   `json:"distanceInKm" bson:"distanceInKm"`
+	Price        float64 `json:"price" bson:"price"`
 }
 
 type HowMuchTime struct {
@@ -59,7 +101,7 @@ type HowMuchTime struct {
 	Price float64 `json:"price" bson:"price"`
 }
 
-type PolyLines struct {
+type PolyLine struct {
 	Lat float64 `json:"lat" bson:"lat"`
 	Lng float64 `json:"lng" bson:"lng"`
 }

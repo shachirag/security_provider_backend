@@ -1919,6 +1919,9 @@ const docTemplate = `{
                 },
                 "info": {
                     "$ref": "#/definitions/customerAuth.Info"
+                },
+                "pricePerKm": {
+                    "type": "number"
                 }
             }
         },
@@ -2237,48 +2240,17 @@ const docTemplate = `{
                 "guardType": {
                     "type": "string"
                 },
-                "howMuchTime": {
-                    "$ref": "#/definitions/onsiteProtection.HowMuchTime"
+                "location": {
+                    "$ref": "#/definitions/onsiteProtection.Location"
                 },
-                "latitude": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    }
-                },
-                "longitude": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    }
-                },
-                "pickupAddress": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    }
-                },
-                "polylines": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/onsiteProtection.Polylines"
-                    }
+                "price": {
+                    "$ref": "#/definitions/onsiteProtection.Price"
                 },
                 "purpose": {
                     "type": "string"
                 },
-                "totalAmount": {
-                    "type": "number"
-                },
-                "type": {
-                    "type": "string"
-                },
                 "userId": {
-                    "description": "GuardId                string      ` + "`" + `json:\"guardId\"` + "`" + `",
                     "type": "string"
-                },
-                "willGuardLeaveProperty": {
-                    "type": "boolean"
                 }
             }
         },
@@ -2293,10 +2265,10 @@ const docTemplate = `{
                 }
             }
         },
-        "onsiteProtection.HowMuchTime": {
+        "onsiteProtection.DistancePrice": {
             "type": "object",
             "properties": {
-                "hour": {
+                "distanceInKm": {
                     "type": "integer"
                 },
                 "price": {
@@ -2304,7 +2276,55 @@ const docTemplate = `{
                 }
             }
         },
-        "onsiteProtection.Polylines": {
+        "onsiteProtection.DurationPrice": {
+            "type": "object",
+            "properties": {
+                "durationInHour": {
+                    "type": "integer"
+                },
+                "price": {
+                    "type": "number"
+                }
+            }
+        },
+        "onsiteProtection.Location": {
+            "type": "object",
+            "properties": {
+                "distanceInKm": {
+                    "type": "integer"
+                },
+                "durationInMint": {
+                    "type": "integer"
+                },
+                "polyLine": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/onsiteProtection.PolyLine"
+                    }
+                },
+                "site": {
+                    "$ref": "#/definitions/onsiteProtection.Site"
+                },
+                "willGuardLeaveProperty": {
+                    "$ref": "#/definitions/onsiteProtection.WillGuardLeaveProperty"
+                }
+            }
+        },
+        "onsiteProtection.OtherLocations": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string"
+                },
+                "lat": {
+                    "type": "number"
+                },
+                "lng": {
+                    "type": "number"
+                }
+            }
+        },
+        "onsiteProtection.PolyLine": {
             "type": "object",
             "properties": {
                 "lat": {
@@ -2315,11 +2335,53 @@ const docTemplate = `{
                 }
             }
         },
+        "onsiteProtection.Price": {
+            "type": "object",
+            "properties": {
+                "distancePrice": {
+                    "$ref": "#/definitions/onsiteProtection.DistancePrice"
+                },
+                "durationPrice": {
+                    "$ref": "#/definitions/onsiteProtection.DurationPrice"
+                },
+                "totalAmount": {
+                    "type": "integer"
+                }
+            }
+        },
+        "onsiteProtection.Site": {
+            "type": "object",
+            "properties": {
+                "siteAddress": {
+                    "type": "string"
+                },
+                "siteLat": {
+                    "type": "number"
+                },
+                "siteLng": {
+                    "type": "number"
+                }
+            }
+        },
         "onsiteProtection.StatusResDto": {
             "type": "object",
             "properties": {
                 "message": {
                     "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "onsiteProtection.WillGuardLeaveProperty": {
+            "type": "object",
+            "properties": {
+                "otherLocations": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/onsiteProtection.OtherLocations"
+                    }
                 },
                 "status": {
                     "type": "boolean"
@@ -2534,29 +2596,14 @@ const docTemplate = `{
                 "dateTime": {
                     "type": "string"
                 },
-                "destinationLat": {
-                    "type": "string"
-                },
-                "destinationLng": {
-                    "type": "string"
-                },
-                "destintionAddress": {
-                    "type": "string"
-                },
                 "guardType": {
                     "type": "string"
                 },
-                "howMuchTime": {
-                    "$ref": "#/definitions/securityRideShare.HowMuchTime"
+                "locations": {
+                    "$ref": "#/definitions/securityRideShare.Locations"
                 },
-                "originLat": {
-                    "type": "string"
-                },
-                "originLng": {
-                    "type": "string"
-                },
-                "pickupAddress": {
-                    "type": "string"
+                "price": {
+                    "$ref": "#/definitions/securityRideShare.Price"
                 },
                 "purpose": {
                     "type": "string"
@@ -2564,14 +2611,7 @@ const docTemplate = `{
                 "subType": {
                     "type": "string"
                 },
-                "totalAmount": {
-                    "type": "number"
-                },
-                "type": {
-                    "type": "string"
-                },
                 "userId": {
-                    "description": "GuardId           string       ` + "`" + `json:\"guardId\"` + "`" + `",
                     "type": "string"
                 }
             }
@@ -2587,14 +2627,101 @@ const docTemplate = `{
                 }
             }
         },
-        "securityRideShare.HowMuchTime": {
+        "securityRideShare.DistancePrice": {
             "type": "object",
             "properties": {
-                "hour": {
+                "distanceInKm": {
                     "type": "integer"
                 },
                 "price": {
                     "type": "number"
+                }
+            }
+        },
+        "securityRideShare.Drop": {
+            "type": "object",
+            "properties": {
+                "dropAddress": {
+                    "type": "string"
+                },
+                "dropLat": {
+                    "type": "string"
+                },
+                "dropLng": {
+                    "type": "string"
+                }
+            }
+        },
+        "securityRideShare.DurationPrice": {
+            "type": "object",
+            "properties": {
+                "durationInHour": {
+                    "type": "integer"
+                },
+                "price": {
+                    "type": "number"
+                }
+            }
+        },
+        "securityRideShare.Locations": {
+            "type": "object",
+            "properties": {
+                "distanceInKm": {
+                    "type": "integer"
+                },
+                "drop": {
+                    "$ref": "#/definitions/securityRideShare.Drop"
+                },
+                "durationInMint": {
+                    "type": "integer"
+                },
+                "pickUp": {
+                    "$ref": "#/definitions/securityRideShare.PickUp"
+                },
+                "polyLine": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/securityRideShare.PolyLine"
+                    }
+                }
+            }
+        },
+        "securityRideShare.PickUp": {
+            "type": "object",
+            "properties": {
+                "pickupAddress": {
+                    "type": "string"
+                },
+                "pickupLat": {
+                    "type": "string"
+                },
+                "pickupLng": {
+                    "type": "string"
+                }
+            }
+        },
+        "securityRideShare.PolyLine": {
+            "type": "object",
+            "properties": {
+                "lat": {
+                    "type": "number"
+                },
+                "lng": {
+                    "type": "number"
+                }
+            }
+        },
+        "securityRideShare.Price": {
+            "type": "object",
+            "properties": {
+                "distancePrice": {
+                    "$ref": "#/definitions/securityRideShare.DistancePrice"
+                },
+                "durationPrice": {
+                    "$ref": "#/definitions/securityRideShare.DurationPrice"
+                },
+                "totalAmount": {
+                    "type": "integer"
                 }
             }
         },

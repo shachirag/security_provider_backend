@@ -2,11 +2,7 @@ package securityRideHandler
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
-	"io/ioutil"
-	"net/http"
-	"os"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/bookings/securityRideShare"
 	"security_provider_backend/entity"
@@ -46,7 +42,7 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	customerID, err := primitive.ObjectIDFromHex(data.CustomerId)
+	customerID, err := primitive.ObjectIDFromHex(data.UserID)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(securityRideShare.AddBookingResDto{
 			Status:  false,
@@ -80,14 +76,7 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	var hour int64
-	var price float64
-	if data.HowMuchTime != nil {
-		hour = data.HowMuchTime.Hour
-		price = data.HowMuchTime.Price
-	}
-
-	originLatitude, err := strconv.ParseFloat(data.OriginLat, 64)
+	originLatitude, err := strconv.ParseFloat(data.Locations.PickUp.PickupLat, 64)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(securityRideShare.AddBookingResDto{
 			Status:  false,
@@ -95,15 +84,7 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	originLongitude, err := strconv.ParseFloat(data.OriginLng, 64)
-	if err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(securityRideShare.AddBookingResDto{
-			Status:  false,
-			Message: "Invalid originLatitude format",
-		})
-	}
-
-	destinationLatitude, err := strconv.ParseFloat(data.DestinationLat, 64)
+	originLongitude, err := strconv.ParseFloat(data.Locations.PickUp.PickupLng, 64)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(securityRideShare.AddBookingResDto{
 			Status:  false,
@@ -111,70 +92,107 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	destinationLongitude, err := strconv.ParseFloat(data.DestinationLng, 64)
+	destinationLatitude, err := strconv.ParseFloat(data.Locations.Drop.DropLat, 64)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(securityRideShare.AddBookingResDto{
 			Status:  false,
-			Message: "Invalid originLatitude format",
+			Message: "Invalid destinationLatitude format",
 		})
+	}
+
+	destinationLongitude, err := strconv.ParseFloat(data.Locations.Drop.DropLng, 64)
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(securityRideShare.AddBookingResDto{
+			Status:  false,
+			Message: "Invalid destinationLongitude format",
+		})
+	}
+
+	var polylines []entity.PolyLine
+	for _, polyline := range data.Locations.PolyLine {
+		polylines = append(polylines, entity.PolyLine{
+			Lat: polyline.Lat,
+			Lng: polyline.Lng,
+		})
+	}
+
+	var distanceInKm int64
+	var distancePrice float64
+	if data.Price.DistancePrice != nil && data.Price.DistancePrice.DistanceInKm > 0 && data.Price.DistancePrice.Price > 0 {
+		distanceInKm = data.Price.DistancePrice.DistanceInKm
+		distancePrice = data.Price.DistancePrice.Price
+	}
+
+	var durationInKm int64
+	var durationPrice float64
+	if data.Price.DurationPrice != nil && data.Price.DurationPrice.DurationInHour > 0 && data.Price.DurationPrice.Price > 0 {
+		durationInKm = data.Price.DurationPrice.DurationInHour
+		durationPrice = data.Price.DurationPrice.Price
 	}
 
 	id := primitive.NewObjectID()
 	bookingEntity = entity.BookingEntity{
-		Id:        id,
-		GuardType: data.GuardType,
-		Type:      data.Type,
-		SubType:   &data.SubType,
-		BookingId: bookingId,
-		HowMuchTime: &entity.HowMuchTime{
-			Hour:  hour,
-			Price: price,
-		},
+		Id:            id,
+		GuardType:     data.GuardType,
+		Type:          "Security Ride Share",
+		SubType:       &data.SubType,
+		BookingId:     bookingId,
 		PaymentStatus: "initiated",
 		CustomerId:    customerID,
-		Location: &entity.Location{
-			PickUpPoint: entity.LocationPoint{
-				Coordinates: []float64{originLongitude, originLatitude},
-				Add:         data.PickupAddress,
-				Type:        "Point",
+		Location: &entity.Locations{
+			PickUp: entity.PickUp{
+				Coordinates:   []float64{originLongitude, originLatitude},
+				Type:          "Point",
+				PickupAddress: data.Locations.PickUp.PickupAddress,
 			},
-			DestinationPoint: entity.LocationPoint{
+			Drop: entity.Drop{
 				Coordinates: []float64{destinationLongitude, destinationLatitude},
-				Add:         data.DestintionAddress,
 				Type:        "Point",
+				DropAddress: data.Locations.Drop.DropAddress,
 			},
+			DistanceInKm:   data.Locations.DistanceInKm,
+			DurationInMint: data.Locations.DurationInMint,
+			PolyLine:       polylines,
 		},
 		Price: entity.Price{
-			TotalAmount: data.TotalAmount,
+			DurationPrice: &entity.DurationPrice{
+				DurationInHour: durationInKm,
+				Price:          durationPrice,
+			},
+			DistancePrice: &entity.DistancePrice{
+				DistanceInKm: distanceInKm,
+				Price:        distancePrice,
+			},
+			TotalAmount: data.Price.TotalAmount,
 		},
-		Reason:   data.Purpose,
-		DateTime: dateTime,
+		Reason:    data.Purpose,
+		DateTime:  dateTime,
 		Status:    "pending",
 		CreatedAt: time.Now().UTC(),
 		UpdatedAt: time.Now().UTC(),
 	}
 
-	originLat := originLatitude
-	originLong := originLongitude
-	destLat := destinationLatitude
-	destLong := destinationLongitude
+	// originLat := originLatitude
+	// originLong := originLongitude
+	// destLat := destinationLatitude
+	// destLong := destinationLongitude
 
-	polyline, err := calculatePolyline(originLat, originLong, destLat, destLong)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(securityRideShare.AddBookingResDto{
-			Status:  false,
-			Message: "error calculating polylines",
-		})
-	}
+	// polyline, err := calculatePolyline(originLat, originLong, destLat, destLong)
+	// if err != nil {
+	// 	return c.Status(fiber.StatusInternalServerError).JSON(securityRideShare.AddBookingResDto{
+	// 		Status:  false,
+	// 		Message: "error calculating polylines",
+	// 	})
+	// }
 
-	if polyline == nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(securityRideShare.AddBookingResDto{
-			Status:  false,
-			Message: "error polylines nil",
-		})
-	}
+	// if polyline == nil {
+	// 	return c.Status(fiber.StatusInternalServerError).JSON(securityRideShare.AddBookingResDto{
+	// 		Status:  false,
+	// 		Message: "error polylines nil",
+	// 	})
+	// }
 
-	bookingEntity.PolyLines = &polyline
+	// bookingEntity.PolyLines = &polyline
 
 	_, err = bookingColl.InsertOne(ctx, bookingEntity)
 	if err != nil {
@@ -190,81 +208,81 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 	})
 }
 
-func calculatePolyline(originLat, originLong, destLat, destLong float64) ([]entity.PolyLines, error) {
-	apiKey := os.Getenv("GOOGLE_API_KEY")
-	apiURL := fmt.Sprintf("https://maps.googleapis.com/maps/api/directions/json?origin=%f,%f&destination=%f,%f&key=%s", originLat, originLong, destLat, destLong, apiKey)
+// func calculatePolyline(originLat, originLong, destLat, destLong float64) ([]entity.PolyLines, error) {
+// 	apiKey := os.Getenv("GOOGLE_API_KEY")
+// 	apiURL := fmt.Sprintf("https://maps.googleapis.com/maps/api/directions/json?origin=%f,%f&destination=%f,%f&key=%s", originLat, originLong, destLat, destLong, apiKey)
 
-	response, err := http.Get(apiURL)
-	if err != nil {
-		return []entity.PolyLines{}, fmt.Errorf("Error making HTTP request: %v", err)
-	}
-	defer response.Body.Close()
+// 	response, err := http.Get(apiURL)
+// 	if err != nil {
+// 		return []entity.PolyLines{}, fmt.Errorf("Error making HTTP request: %v", err)
+// 	}
+// 	defer response.Body.Close()
 
-	body, err := ioutil.ReadAll(response.Body)
-	if err != nil {
-		return []entity.PolyLines{}, fmt.Errorf("Error reading response body: %v", err)
-	}
+// 	body, err := ioutil.ReadAll(response.Body)
+// 	if err != nil {
+// 		return []entity.PolyLines{}, fmt.Errorf("Error reading response body: %v", err)
+// 	}
 
-	var directionsResponse securityRideShare.DirectionsResponse
-	if err := json.Unmarshal(body, &directionsResponse); err != nil {
-		return []entity.PolyLines{}, fmt.Errorf("Error unmarshaling response JSON: %v", err)
-	}
+// 	var directionsResponse securityRideShare.DirectionsResponse
+// 	if err := json.Unmarshal(body, &directionsResponse); err != nil {
+// 		return []entity.PolyLines{}, fmt.Errorf("Error unmarshaling response JSON: %v", err)
+// 	}
 
-	if len(directionsResponse.Routes) == 0 || len(directionsResponse.Routes[0].Legs) == 0 {
-		return []entity.PolyLines{}, fmt.Errorf("No legs available in the API response")
-	}
+// 	if len(directionsResponse.Routes) == 0 || len(directionsResponse.Routes[0].Legs) == 0 {
+// 		return []entity.PolyLines{}, fmt.Errorf("No legs available in the API response")
+// 	}
 
-	var polyline []entity.PolyLines
+// 	var polyline []entity.PolyLines
 
-	for _, step := range directionsResponse.Routes[0].Legs[0].Steps {
-		for _, polylinePoint := range decodePolyline(step.Polyline.Points) {
-			polyline = append(polyline, polylinePoint)
-		}
-	}
+// 	for _, step := range directionsResponse.Routes[0].Legs[0].Steps {
+// 		for _, polylinePoint := range decodePolyline(step.Polyline.Points) {
+// 			polyline = append(polyline, polylinePoint)
+// 		}
+// 	}
 
-	return polyline, nil
-}
+// 	return polyline, nil
+// }
 
-func decodePolyline(encoded string) []entity.PolyLines {
-	var polyline []entity.PolyLines
-	index := 0
-	lat := 0
-	lng := 0
+// func decodePolyline(encoded string) []entity.PolyLines {
+// 	var polyline []entity.PolyLines
+// 	index := 0
+// 	lat := 0
+// 	lng := 0
 
-	for index < len(encoded) {
-		shift := 0
-		result := 0
-		for {
-			b := int(encoded[index]) - 63
-			index++
-			result |= (b & 0x1f) << shift
-			shift += 5
-			if b < 0x20 {
-				break
-			}
-		}
-		deltaLat := (result >> 1) ^ -(result & 1)
-		lat += deltaLat
+// 	for index < len(encoded) {
+// 		shift := 0
+// 		result := 0
+// 		for {
+// 			b := int(encoded[index]) - 63
+// 			index++
+// 			result |= (b & 0x1f) << shift
+// 			shift += 5
+// 			if b < 0x20 {
+// 				break
+// 			}
+// 		}
+// 		deltaLat := (result >> 1) ^ -(result & 1)
+// 		lat += deltaLat
 
-		shift = 0
-		result = 0
-		for {
-			b := int(encoded[index]) - 63
-			index++
-			result |= (b & 0x1f) << shift
-			shift += 5
-			if b < 0x20 {
-				break
-			}
-		}
-		deltaLng := (result >> 1) ^ -(result & 1)
-		lng += deltaLng
+// 		shift = 0
+// 		result = 0
+// 		for {
+// 			b := int(encoded[index]) - 63
+// 			index++
+// 			result |= (b & 0x1f) << shift
+// 			shift += 5
+// 			if b < 0x20 {
+// 				break
+// 			}
+// 		}
+// 		deltaLng := (result >> 1) ^ -(result & 1)
+// 		lng += deltaLng
 
-		polyline = append(polyline, entity.PolyLines{
-			Lat: float64(lat) / 1e5,
-			Lng: float64(lng) / 1e5,
-		})
-	}
+// 		polyline = append(polyline, entity.PolyLines{
+// 			Lat: float64(lat) / 1e5,
+// 			Lng: float64(lng) / 1e5,
+// 		})
+// 	}
 
-	return polyline
-}
+// 	return polyline
+// }

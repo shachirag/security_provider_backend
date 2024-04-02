@@ -1,26 +1,47 @@
 package securityRideShare
 
 type AddBookingReqDto struct {
-	GuardType         string       `json:"guardType"`
-	DateTime          string       `json:"dateTime"`
-	Type              string       `json:"type"`
-	SubType           string       `json:"subType"`
-	Purpose           string       `json:"purpose"`
-	TotalAmount       float64      `json:"totalAmount"`
-	// GuardId           string       `json:"guardId"`
-	CustomerId        string       `json:"userId"`
-	HowMuchTime       *HowMuchTime `json:"howMuchTime"`
-	PickupAddress     string       `json:"pickupAddress"`
-	OriginLat         string       `json:"originLat"`
-	OriginLng         string       `json:"originLng"`
-	DestintionAddress string       `json:"destintionAddress"`
-	DestinationLat    string       `json:"destinationLat"`
-	DestinationLng    string       `json:"destinationLng"`
+	UserID    string    `json:"userId"`
+	GuardType string    `json:"guardType"`
+	Purpose   string    `json:"purpose"`
+	DateTime  string    `json:"dateTime"`
+	SubType   string    `json:"subType"`
+	Price     Price     `json:"price"`
+	Locations Locations `json:"locations"`
 }
-
-type HowMuchTime struct {
-	Hour  int64   `json:"hour" bson:"hour"`
-	Price float64 `json:"price" bson:"price"`
+type DurationPrice struct {
+	DurationInHour int64   `json:"durationInHour"`
+	Price          float64 `json:"price"`
+}
+type DistancePrice struct {
+	DistanceInKm int64   `json:"distanceInKm"`
+	Price        float64 `json:"price"`
+}
+type Price struct {
+	DurationPrice *DurationPrice `json:"durationPrice"`
+	DistancePrice *DistancePrice `json:"distancePrice"`
+	TotalAmount   int64          `json:"totalAmount"`
+}
+type PickUp struct {
+	PickupLat     string `json:"pickupLat"`
+	PickupLng     string `json:"pickupLng"`
+	PickupAddress string `json:"pickupAddress"`
+}
+type Drop struct {
+	DropLat     string `json:"dropLat"`
+	DropLng     string `json:"dropLng"`
+	DropAddress string `json:"dropAddress"`
+}
+type PolyLine struct {
+	Lat float64 `json:"lat"`
+	Lng float64 `json:"lng"`
+}
+type Locations struct {
+	PickUp         PickUp     `json:"pickUp"`
+	Drop           Drop       `json:"drop"`
+	DistanceInKm   int64      `json:"distanceInKm"`
+	DurationInMint int64      `json:"durationInMint"`
+	PolyLine       []PolyLine `json:"polyLine"`
 }
 
 type AddBookingResDto struct {

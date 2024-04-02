@@ -16,8 +16,9 @@ type OnsiteProtection struct {
 }
 
 type GuardInfo struct {
-	Info Info  `json:"info" bson:"info"`
-	Fees []Fee `json:"fees" bson:"fees"`
+	Info       Info    `json:"info" bson:"info"`
+	Fees       []Fee   `json:"fees" bson:"fees"`
+	PricePerKm float64 `json:"pricePerKm" bson:"pricePerKm"`
 }
 
 type Info struct {

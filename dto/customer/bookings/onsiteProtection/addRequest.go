@@ -1,24 +1,50 @@
 package onsiteProtection
 
 type AddBookingReqDto struct {
-	GuardType              string      `json:"guardType"`
-	DateTime               string      `json:"dateTime"`
-	Type                   string      `json:"type"`
-	Purpose                string      `json:"purpose"`
-	TotalAmount            float64     `json:"totalAmount"`
-	// GuardId                string      `json:"guardId"`
-	CustomerId             string      `json:"userId"`
-	HowMuchTime            HowMuchTime `json:"howMuchTime"`
-	PickupAddress          []string    `json:"pickupAddress"`
-	Longitude              []string    `json:"longitude"`
-	Latitude               []string    `json:"latitude"`
-	WillGuardLeaveProperty bool        `json:"willGuardLeaveProperty"`
-	Polylines              []Polylines `json:"polylines"`
+	UserID    string   `json:"userId"`
+	GuardType string   `json:"guardType"`
+	Purpose   string   `json:"purpose"`
+	DateTime  string   `json:"dateTime"`
+	Location  Location `json:"location"`
+	Price     Price    `json:"price"`
 }
-
-type Polylines struct {
+type Site struct {
+	SiteLat     float64 `json:"siteLat"`
+	SiteLng     float64 `json:"siteLng"`
+	SiteAddress string  `json:"siteAddress"`
+}
+type OtherLocations struct {
+	Lat     float64 `json:"lat"`
+	Lng     float64 `json:"lng"`
+	Address string  `json:"address"`
+}
+type WillGuardLeaveProperty struct {
+	Status         bool              `json:"status"`
+	OtherLocations *[]OtherLocations `json:"otherLocations"`
+}
+type PolyLine struct {
 	Lat float64 `json:"lat"`
 	Lng float64 `json:"lng"`
+}
+type Location struct {
+	Site                   Site                   `json:"site"`
+	WillGuardLeaveProperty WillGuardLeaveProperty `json:"willGuardLeaveProperty"`
+	DistanceInKm           int64                  `json:"distanceInKm"`
+	DurationInMint         int64                  `json:"durationInMint"`
+	PolyLine               []PolyLine             `json:"polyLine"`
+}
+type DurationPrice struct {
+	DurationInHour int64   `json:"durationInHour"`
+	Price          float64 `json:"price"`
+}
+type DistancePrice struct {
+	DistanceInKm int64   `json:"distanceInKm"`
+	Price        float64 `json:"price"`
+}
+type Price struct {
+	DurationPrice DurationPrice `json:"durationPrice"`
+	DistancePrice DistancePrice `json:"distancePrice"`
+	TotalAmount   int64          `json:"totalAmount"`
 }
 
 type StatusResDto struct {

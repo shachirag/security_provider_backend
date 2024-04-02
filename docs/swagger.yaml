@@ -205,6 +205,8 @@ definitions:
         type: array
       info:
         $ref: '#/definitions/customerAuth.Info'
+      pricePerKm:
+        type: number
     type: object
   customerAuth.GuardsInCustomer:
     properties:
@@ -409,35 +411,14 @@ definitions:
         type: string
       guardType:
         type: string
-      howMuchTime:
-        $ref: '#/definitions/onsiteProtection.HowMuchTime'
-      latitude:
-        items:
-          type: string
-        type: array
-      longitude:
-        items:
-          type: string
-        type: array
-      pickupAddress:
-        items:
-          type: string
-        type: array
-      polylines:
-        items:
-          $ref: '#/definitions/onsiteProtection.Polylines'
-        type: array
+      location:
+        $ref: '#/definitions/onsiteProtection.Location'
+      price:
+        $ref: '#/definitions/onsiteProtection.Price'
       purpose:
         type: string
-      totalAmount:
-        type: number
-      type:
-        type: string
       userId:
-        description: GuardId                string      `json:"guardId"`
         type: string
-      willGuardLeaveProperty:
-        type: boolean
     type: object
   onsiteProtection.AddBookingResDto:
     properties:
@@ -446,24 +427,82 @@ definitions:
       status:
         type: boolean
     type: object
-  onsiteProtection.HowMuchTime:
+  onsiteProtection.DistancePrice:
     properties:
-      hour:
+      distanceInKm:
         type: integer
       price:
         type: number
     type: object
-  onsiteProtection.Polylines:
+  onsiteProtection.DurationPrice:
+    properties:
+      durationInHour:
+        type: integer
+      price:
+        type: number
+    type: object
+  onsiteProtection.Location:
+    properties:
+      distanceInKm:
+        type: integer
+      durationInMint:
+        type: integer
+      polyLine:
+        items:
+          $ref: '#/definitions/onsiteProtection.PolyLine'
+        type: array
+      site:
+        $ref: '#/definitions/onsiteProtection.Site'
+      willGuardLeaveProperty:
+        $ref: '#/definitions/onsiteProtection.WillGuardLeaveProperty'
+    type: object
+  onsiteProtection.OtherLocations:
+    properties:
+      address:
+        type: string
+      lat:
+        type: number
+      lng:
+        type: number
+    type: object
+  onsiteProtection.PolyLine:
     properties:
       lat:
         type: number
       lng:
         type: number
     type: object
+  onsiteProtection.Price:
+    properties:
+      distancePrice:
+        $ref: '#/definitions/onsiteProtection.DistancePrice'
+      durationPrice:
+        $ref: '#/definitions/onsiteProtection.DurationPrice'
+      totalAmount:
+        type: integer
+    type: object
+  onsiteProtection.Site:
+    properties:
+      siteAddress:
+        type: string
+      siteLat:
+        type: number
+      siteLng:
+        type: number
+    type: object
   onsiteProtection.StatusResDto:
     properties:
       message:
         type: string
+      status:
+        type: boolean
+    type: object
+  onsiteProtection.WillGuardLeaveProperty:
+    properties:
+      otherLocations:
+        items:
+          $ref: '#/definitions/onsiteProtection.OtherLocations'
+        type: array
       status:
         type: boolean
     type: object
@@ -602,32 +641,17 @@ definitions:
     properties:
       dateTime:
         type: string
-      destinationLat:
-        type: string
-      destinationLng:
-        type: string
-      destintionAddress:
-        type: string
       guardType:
         type: string
-      howMuchTime:
-        $ref: '#/definitions/securityRideShare.HowMuchTime'
-      originLat:
-        type: string
-      originLng:
-        type: string
-      pickupAddress:
-        type: string
+      locations:
+        $ref: '#/definitions/securityRideShare.Locations'
+      price:
+        $ref: '#/definitions/securityRideShare.Price'
       purpose:
         type: string
       subType:
         type: string
-      totalAmount:
-        type: number
-      type:
-        type: string
       userId:
-        description: GuardId           string       `json:"guardId"`
         type: string
     type: object
   securityRideShare.AddBookingResDto:
@@ -637,12 +661,68 @@ definitions:
       status:
         type: boolean
     type: object
-  securityRideShare.HowMuchTime:
+  securityRideShare.DistancePrice:
     properties:
-      hour:
+      distanceInKm:
         type: integer
       price:
         type: number
+    type: object
+  securityRideShare.Drop:
+    properties:
+      dropAddress:
+        type: string
+      dropLat:
+        type: string
+      dropLng:
+        type: string
+    type: object
+  securityRideShare.DurationPrice:
+    properties:
+      durationInHour:
+        type: integer
+      price:
+        type: number
+    type: object
+  securityRideShare.Locations:
+    properties:
+      distanceInKm:
+        type: integer
+      drop:
+        $ref: '#/definitions/securityRideShare.Drop'
+      durationInMint:
+        type: integer
+      pickUp:
+        $ref: '#/definitions/securityRideShare.PickUp'
+      polyLine:
+        items:
+          $ref: '#/definitions/securityRideShare.PolyLine'
+        type: array
+    type: object
+  securityRideShare.PickUp:
+    properties:
+      pickupAddress:
+        type: string
+      pickupLat:
+        type: string
+      pickupLng:
+        type: string
+    type: object
+  securityRideShare.PolyLine:
+    properties:
+      lat:
+        type: number
+      lng:
+        type: number
+    type: object
+  securityRideShare.Price:
+    properties:
+      distancePrice:
+        $ref: '#/definitions/securityRideShare.DistancePrice'
+      durationPrice:
+        $ref: '#/definitions/securityRideShare.DurationPrice'
+      totalAmount:
+        type: integer
     type: object
   vehicle.AddVehicleResDto:
     properties:

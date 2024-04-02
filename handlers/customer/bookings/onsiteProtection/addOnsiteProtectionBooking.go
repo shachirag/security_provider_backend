@@ -6,7 +6,6 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/bookings/onsiteProtection"
 	"security_provider_backend/entity"
-	"strconv"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -42,19 +41,11 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	// securityGuardID, err := primitive.ObjectIDFromHex(data.GuardId)
-	// if err != nil {
-	// 	return c.Status(fiber.StatusBadRequest).JSON(onsiteProtection.AddBookingResDto{
-	// 		Status:  false,
-	// 		Message: "Invalid securityGuard ID",
-	// 	})
-	// }
-
-	customerID, err := primitive.ObjectIDFromHex(data.CustomerId)
+	customerID, err := primitive.ObjectIDFromHex(data.UserID)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(onsiteProtection.AddBookingResDto{
 			Status:  false,
-			Message: "Invalid securityGuard ID",
+			Message: "Invalid customer ID",
 		})
 	}
 
@@ -84,65 +75,73 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	var polylines []entity.PolyLines
-	for _, polyline := range data.Polylines {
-		polylines = append(polylines, entity.PolyLines{
+	var polylines []entity.PolyLine
+	for _, polyline := range data.Location.PolyLine {
+		polylines = append(polylines, entity.PolyLine{
 			Lat: polyline.Lat,
 			Lng: polyline.Lng,
 		})
 	}
 
-	// if polylines != nil {
-	// 	return c.Status(fiber.StatusBadRequest).JSON(onsiteProtection.AddBookingResDto{
-	// 		Status:  false,
-	// 		Message: "polylines comes nil",
-	// 	})
-	// }
-
-	var pickupAddresses []entity.Destinations
-	for i := range data.PickupAddress {
-		latitude, err := strconv.ParseFloat(data.Latitude[i], 64)
-		if err != nil {
-			return c.Status(fiber.StatusBadRequest).JSON(onsiteProtection.AddBookingResDto{
-				Status:  false,
-				Message: "Invalid latitude format",
+	var otherLocationAddress []entity.OtherLocations
+	if data.Location.WillGuardLeaveProperty.OtherLocations != nil {
+		for _, location := range *data.Location.WillGuardLeaveProperty.OtherLocations {
+			otherLocationAddress = append(otherLocationAddress, entity.OtherLocations{
+				Coordinates: []float64{location.Lng, location.Lat},
+				Address:     location.Address,
+				Type:        "Point",
 			})
 		}
+	}
 
-		longitude, err := strconv.ParseFloat(data.Longitude[i], 64)
-		if err != nil {
-			return c.Status(fiber.StatusBadRequest).JSON(onsiteProtection.AddBookingResDto{
-				Status:  false,
-				Message: "Invalid longitude format",
-			})
-		}
+	var distanceInKm int64
+	var distancePrice float64
+	if data.Price.DistancePrice.DistanceInKm > 0 && data.Price.DistancePrice.Price > 0 {
+		distanceInKm = data.Price.DistancePrice.DistanceInKm
+		distancePrice = data.Price.DistancePrice.Price
+	}
 
-		pickupAddresses = append(pickupAddresses, entity.Destinations{
-			Coordinates: []float64{longitude, latitude},
-			Add:         data.PickupAddress[i],
-			Type:        "Point",
-		})
+	var durationInHour int64
+	var durationPrice float64
+	if data.Price.DurationPrice.DurationInHour > 0 && data.Price.DurationPrice.Price > 0 {
+		durationInHour = data.Price.DurationPrice.DurationInHour
+		durationPrice = data.Price.DurationPrice.Price
 	}
 
 	id := primitive.NewObjectID()
 	bookingEntity = entity.BookingEntity{
-		Id:        id,
-		GuardType: data.GuardType,
-		Type:      data.Type,
-		BookingId: bookingId,
-		HowMuchTime: &entity.HowMuchTime{
-			Hour:  data.HowMuchTime.Hour,
-			Price: data.HowMuchTime.Price,
-		},
+		Id:         id,
+		GuardType:  data.GuardType,
+		Type:       "Onsite Protection",
+		BookingId:  bookingId,
 		Reason:     data.Purpose,
 		CustomerId: customerID,
 		Price: entity.Price{
-			TotalAmount: data.TotalAmount,
+			DurationPrice: &entity.DurationPrice{
+				DurationInHour: durationInHour,
+				Price:          durationPrice,
+			},
+			DistancePrice: &entity.DistancePrice{
+				DistanceInKm: distanceInKm,
+				Price:        distancePrice,
+			},
+			TotalAmount: data.Price.TotalAmount,
 		},
-		DateTime:               dateTime,
-		WillGuardLeaveProperty: &data.WillGuardLeaveProperty,
-		Destinations:           &pickupAddresses,
-		PolyLines:              &polylines,
+		DateTime: dateTime,
+		OnSiteLocation: &entity.OnSiteLocation{
+			DistanceInKm:   data.Location.DistanceInKm,
+			DurationInMint: data.Location.DurationInMint,
+			PolyLine:       polylines,
+			WillGuardLeaveProperty: entity.WillGuardLeaveProperty{
+				Status:         data.Location.WillGuardLeaveProperty.Status,
+				OtherLocations: &otherLocationAddress,
+			},
+			Site: entity.Site{
+				Coordinates: []float64{data.Location.Site.SiteLng, data.Location.Site.SiteLat},
+				Type:        "Point",
+				SiteAddress: data.Location.Site.SiteAddress,
+			},
+		},
 		PaymentStatus: "initiated",
 		Status:        "pending",
 		CreatedAt:     time.Now().UTC(),
