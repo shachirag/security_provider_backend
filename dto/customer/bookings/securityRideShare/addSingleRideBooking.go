@@ -20,7 +20,7 @@ type DistancePrice struct {
 type Price struct {
 	DurationPrice *DurationPrice `json:"durationPrice"`
 	DistancePrice *DistancePrice `json:"distancePrice"`
-	TotalAmount   int64          `json:"totalAmount"`
+	TotalAmount   float64        `json:"totalAmount"`
 }
 type PickUp struct {
 	PickupLat     string `json:"pickupLat"`

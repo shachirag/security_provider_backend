@@ -3,6 +3,7 @@ package router
 import (
 	"os"
 	"security_provider_backend/handlers"
+	commonApis "security_provider_backend/handlers/customer/bookings/commonApis"
 	onsiteProtectionHandler "security_provider_backend/handlers/customer/bookings/onsiteProtection"
 	securityRideHandler "security_provider_backend/handlers/customer/bookings/securityRideShare"
 	customerAuthentication "security_provider_backend/handlers/customer/customerAuth"
@@ -59,6 +60,8 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	bookings.Post("/add-securityRide-booking", securityRideHandler.AddSecurityRideBooking)
 	bookings.Post("/add-onsiteProtection-booking", onsiteProtectionHandler.AddOnsiteProtectionBooking)
 	bookings.Put("/change-payment-status", onsiteProtectionHandler.ChangePaymentStatus)
+	bookings.Get("/get-pending-bookings", commonApis.FetchPendingBookingsWithPagination)
+	bookings.Get("/get-approved-bookings", commonApis.FetchApprovedBookingsWithPagination)
 
 	//google apis
 	app.Get("/placeId", jwt, googleApiHandlers.GooglePlacesAutocomplete)

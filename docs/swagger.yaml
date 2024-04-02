@@ -427,6 +427,36 @@ definitions:
       status:
         type: boolean
     type: object
+  onsiteProtection.ApprovedPaginationResponse:
+    properties:
+      bookings:
+        items:
+          $ref: '#/definitions/onsiteProtection.GetApprovedBookingsRes'
+        type: array
+      currentPage:
+        type: integer
+      perPage:
+        type: integer
+      total:
+        type: integer
+      totalPages:
+        type: integer
+    type: object
+  onsiteProtection.BookingsPaginationResponse:
+    properties:
+      bookings:
+        items:
+          $ref: '#/definitions/onsiteProtection.GetBookingsRes'
+        type: array
+      currentPage:
+        type: integer
+      perPage:
+        type: integer
+      total:
+        type: integer
+      totalPages:
+        type: integer
+    type: object
   onsiteProtection.DistancePrice:
     properties:
       distanceInKm:
@@ -440,6 +470,62 @@ definitions:
         type: integer
       price:
         type: number
+    type: object
+  onsiteProtection.GetApprovedBookingsPaginationRes:
+    properties:
+      data:
+        $ref: '#/definitions/onsiteProtection.ApprovedPaginationResponse'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  onsiteProtection.GetApprovedBookingsRes:
+    properties:
+      bookingDateTime:
+        type: string
+      guardType:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      name:
+        type: string
+      status:
+        type: string
+      totalAmount:
+        type: number
+      type:
+        type: string
+    type: object
+  onsiteProtection.GetBookingsPaginationRes:
+    properties:
+      data:
+        $ref: '#/definitions/onsiteProtection.BookingsPaginationResponse'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  onsiteProtection.GetBookingsRes:
+    properties:
+      bookingDateTime:
+        type: string
+      guardType:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      pickupLocation:
+        type: string
+      status:
+        type: string
+      totalAmount:
+        type: number
+      type:
+        type: string
     type: object
   onsiteProtection.Location:
     properties:
@@ -479,7 +565,7 @@ definitions:
       durationPrice:
         $ref: '#/definitions/onsiteProtection.DurationPrice'
       totalAmount:
-        type: integer
+        type: number
     type: object
   onsiteProtection.Site:
     properties:
@@ -722,7 +808,7 @@ definitions:
       durationPrice:
         $ref: '#/definitions/securityRideShare.DurationPrice'
       totalAmount:
-        type: integer
+        type: number
     type: object
   vehicle.AddVehicleResDto:
     properties:
@@ -1545,6 +1631,64 @@ paths:
           schema:
             $ref: '#/definitions/onsiteProtection.StatusResDto'
       summary: change booking status
+      tags:
+      - customer booking
+  /customer/bookings/get-approved-bookings:
+    get:
+      consumes:
+      - application/json
+      description: Fetch appointments
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Page no. to fetch the products for 1
+        in: query
+        name: page
+        type: integer
+      - description: Limit of products to fetch is 15
+        in: query
+        name: perPage
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/onsiteProtection.GetApprovedBookingsPaginationRes'
+      summary: Fetch appointments
+      tags:
+      - customer booking
+  /customer/bookings/get-pending-bookings:
+    get:
+      consumes:
+      - application/json
+      description: Fetch appointments
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Page no. to fetch the products for 1
+        in: query
+        name: page
+        type: integer
+      - description: Limit of products to fetch is 15
+        in: query
+        name: perPage
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/onsiteProtection.GetBookingsPaginationRes'
+      summary: Fetch appointments
       tags:
       - customer booking
   /customer/forgot-password:

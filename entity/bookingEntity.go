@@ -84,7 +84,7 @@ type GuardVechileInformation struct {
 type Price struct {
 	DurationPrice *DurationPrice `json:"durationPrice,omitempty" bson:"durationPrice,omitempty"`
 	DistancePrice *DistancePrice `json:"distancePrice,omitempty" bson:"distancePrice,omitempty"`
-	TotalAmount   int64          `json:"totalAmount" bson:"totalAmount"`
+	TotalAmount   float64        `json:"totalAmount" bson:"totalAmount"`
 }
 
 type DurationPrice struct {
