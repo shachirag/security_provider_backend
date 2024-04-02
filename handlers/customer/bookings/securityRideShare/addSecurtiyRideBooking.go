@@ -46,14 +46,6 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	securityGuardID, err := primitive.ObjectIDFromHex(data.GuardId)
-	if err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(securityRideShare.AddBookingResDto{
-			Status:  false,
-			Message: "Invalid securityGuard ID",
-		})
-	}
-
 	customerID, err := primitive.ObjectIDFromHex(data.CustomerId)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(securityRideShare.AddBookingResDto{
@@ -157,9 +149,6 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		},
 		Reason:   data.Purpose,
 		DateTime: dateTime,
-		GuardVechileInformation: entity.GuardVechileInformation{
-			GuardId: securityGuardID,
-		},
 		Status:    "pending",
 		CreatedAt: time.Now().UTC(),
 		UpdatedAt: time.Now().UTC(),

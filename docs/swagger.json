@@ -2227,9 +2227,6 @@
                 "dateTime": {
                     "type": "string"
                 },
-                "guardId": {
-                    "type": "string"
-                },
                 "guardType": {
                     "type": "string"
                 },
@@ -2270,6 +2267,7 @@
                     "type": "string"
                 },
                 "userId": {
+                    "description": "GuardId                string      `json:\"guardId\"`",
                     "type": "string"
                 },
                 "willGuardLeaveProperty": {
@@ -2538,9 +2536,6 @@
                 "destintionAddress": {
                     "type": "string"
                 },
-                "guardId": {
-                    "type": "string"
-                },
                 "guardType": {
                     "type": "string"
                 },
@@ -2569,6 +2564,7 @@
                     "type": "string"
                 },
                 "userId": {
+                    "description": "GuardId           string       `json:\"guardId\"`",
                     "type": "string"
                 }
             }

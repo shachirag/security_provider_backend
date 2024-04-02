@@ -42,13 +42,13 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	securityGuardID, err := primitive.ObjectIDFromHex(data.GuardId)
-	if err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(onsiteProtection.AddBookingResDto{
-			Status:  false,
-			Message: "Invalid securityGuard ID",
-		})
-	}
+	// securityGuardID, err := primitive.ObjectIDFromHex(data.GuardId)
+	// if err != nil {
+	// 	return c.Status(fiber.StatusBadRequest).JSON(onsiteProtection.AddBookingResDto{
+	// 		Status:  false,
+	// 		Message: "Invalid securityGuard ID",
+	// 	})
+	// }
 
 	customerID, err := primitive.ObjectIDFromHex(data.CustomerId)
 	if err != nil {
@@ -143,9 +143,6 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		WillGuardLeaveProperty: &data.WillGuardLeaveProperty,
 		Destinations:           &pickupAddresses,
 		PolyLines:              &polylines,
-		GuardVechileInformation: entity.GuardVechileInformation{
-			GuardId: securityGuardID,
-		},
 		PaymentStatus: "initiated",
 		Status:        "pending",
 		CreatedAt:     time.Now().UTC(),

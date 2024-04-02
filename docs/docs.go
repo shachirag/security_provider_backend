@@ -2234,9 +2234,6 @@ const docTemplate = `{
                 "dateTime": {
                     "type": "string"
                 },
-                "guardId": {
-                    "type": "string"
-                },
                 "guardType": {
                     "type": "string"
                 },
@@ -2277,6 +2274,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "userId": {
+                    "description": "GuardId                string      ` + "`" + `json:\"guardId\"` + "`" + `",
                     "type": "string"
                 },
                 "willGuardLeaveProperty": {
@@ -2545,9 +2543,6 @@ const docTemplate = `{
                 "destintionAddress": {
                     "type": "string"
                 },
-                "guardId": {
-                    "type": "string"
-                },
                 "guardType": {
                     "type": "string"
                 },
@@ -2576,6 +2571,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "userId": {
+                    "description": "GuardId           string       ` + "`" + `json:\"guardId\"` + "`" + `",
                     "type": "string"
                 }
             }

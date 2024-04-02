@@ -407,8 +407,6 @@ definitions:
     properties:
       dateTime:
         type: string
-      guardId:
-        type: string
       guardType:
         type: string
       howMuchTime:
@@ -436,6 +434,7 @@ definitions:
       type:
         type: string
       userId:
+        description: GuardId                string      `json:"guardId"`
         type: string
       willGuardLeaveProperty:
         type: boolean
@@ -609,8 +608,6 @@ definitions:
         type: string
       destintionAddress:
         type: string
-      guardId:
-        type: string
       guardType:
         type: string
       howMuchTime:
@@ -630,6 +627,7 @@ definitions:
       type:
         type: string
       userId:
+        description: GuardId           string       `json:"guardId"`
         type: string
     type: object
   securityRideShare.AddBookingResDto:
