@@ -119,6 +119,125 @@ definitions:
       otp:
         type: string
     type: object
+  bookings.BookingsPaginationResponse:
+    properties:
+      bookings:
+        items:
+          $ref: '#/definitions/bookings.GetBookingsRes'
+        type: array
+      currentPage:
+        type: integer
+      perPage:
+        type: integer
+      total:
+        type: integer
+      totalPages:
+        type: integer
+    type: object
+  bookings.GetBookingsPaginationRes:
+    properties:
+      data:
+        $ref: '#/definitions/bookings.BookingsPaginationResponse'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  bookings.GetBookingsRes:
+    properties:
+      bookingDateTime:
+        type: string
+      bookingId:
+        type: string
+      customerName:
+        type: string
+      guardType:
+        type: string
+      id:
+        type: string
+      subType:
+        type: string
+      totalAmount:
+        type: number
+      type:
+        type: string
+    type: object
+  bookings.GetUpcommingBookingsPaginationRes:
+    properties:
+      data:
+        $ref: '#/definitions/bookings.UpcommingBookingsPaginationResponse'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  bookings.GetUpcommingBookingsRes:
+    properties:
+      bookingDateTime:
+        type: string
+      bookingId:
+        type: string
+      customerName:
+        type: string
+      guardInformation:
+        $ref: '#/definitions/bookings.GuardInformation'
+      guardType:
+        type: string
+      id:
+        type: string
+      subType:
+        type: string
+      type:
+        type: string
+      vehicleInformation:
+        $ref: '#/definitions/bookings.VehicleInformation'
+    type: object
+  bookings.GuardInformation:
+    properties:
+      firstName:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      lastName:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/bookings.PhoneNumber'
+    type: object
+  bookings.PhoneNumber:
+    properties:
+      countryCode:
+        type: string
+      dialCode:
+        type: string
+      number:
+        type: string
+    type: object
+  bookings.UpcommingBookingsPaginationResponse:
+    properties:
+      bookings:
+        items:
+          $ref: '#/definitions/bookings.GetUpcommingBookingsRes'
+        type: array
+      currentPage:
+        type: integer
+      perPage:
+        type: integer
+      total:
+        type: integer
+      totalPages:
+        type: integer
+    type: object
+  bookings.VehicleInformation:
+    properties:
+      carNumber:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+    type: object
   customerAuth.ChangeCustomerPasswordReqDto:
     properties:
       confirmPassword:
@@ -442,6 +561,15 @@ definitions:
       totalPages:
         type: integer
     type: object
+  onsiteProtection.BookingDetailResDto:
+    properties:
+      data:
+        $ref: '#/definitions/onsiteProtection.GetBookingDetailResDto'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   onsiteProtection.BookingsPaginationResponse:
     properties:
       bookings:
@@ -460,7 +588,7 @@ definitions:
   onsiteProtection.DistancePrice:
     properties:
       distanceInKm:
-        type: integer
+        type: number
       price:
         type: number
     type: object
@@ -484,16 +612,35 @@ definitions:
     properties:
       bookingDateTime:
         type: string
+      durationInHour:
+        type: integer
       guardType:
         type: string
       id:
         type: string
-      image:
-        type: string
-      name:
-        type: string
+      securityGuard:
+        $ref: '#/definitions/onsiteProtection.SecurityGuard'
       status:
         type: string
+      totalAmount:
+        type: number
+      type:
+        type: string
+    type: object
+  onsiteProtection.GetBookingDetailResDto:
+    properties:
+      customerCareSupportNumer:
+        $ref: '#/definitions/onsiteProtection.PhoneNumber'
+      guardType:
+        type: string
+      id:
+        type: string
+      location:
+        $ref: '#/definitions/onsiteProtection.SecurityRideShareLocation'
+      onSiteLocation:
+        $ref: '#/definitions/onsiteProtection.OnSiteLocation'
+      securityGuard:
+        $ref: '#/definitions/onsiteProtection.SecurityGuardDetails'
       totalAmount:
         type: number
       type:
@@ -512,13 +659,13 @@ definitions:
     properties:
       bookingDateTime:
         type: string
+      durationInHour:
+        type: integer
       guardType:
         type: string
       id:
         type: string
-      image:
-        type: string
-      pickupLocation:
+      siteLocationName:
         type: string
       status:
         type: string
@@ -542,6 +689,13 @@ definitions:
       willGuardLeaveProperty:
         $ref: '#/definitions/onsiteProtection.WillGuardLeaveProperty'
     type: object
+  onsiteProtection.OnSiteLocation:
+    properties:
+      site:
+        type: string
+      willGuardLeaveProperty:
+        $ref: '#/definitions/onsiteProtection.WillGuardLeavePropertyRes'
+    type: object
   onsiteProtection.OtherLocations:
     properties:
       address:
@@ -550,6 +704,20 @@ definitions:
         type: number
       lng:
         type: number
+    type: object
+  onsiteProtection.OtherLocationsRes:
+    properties:
+      address:
+        type: string
+    type: object
+  onsiteProtection.PhoneNumber:
+    properties:
+      countryCode:
+        type: string
+      dialCode:
+        type: string
+      number:
+        type: string
     type: object
   onsiteProtection.PolyLine:
     properties:
@@ -566,6 +734,37 @@ definitions:
         $ref: '#/definitions/onsiteProtection.DurationPrice'
       totalAmount:
         type: number
+    type: object
+  onsiteProtection.SecurityGuard:
+    properties:
+      firstName:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      lastName:
+        type: string
+    type: object
+  onsiteProtection.SecurityGuardDetails:
+    properties:
+      firstName:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      lastName:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/onsiteProtection.PhoneNumber'
+    type: object
+  onsiteProtection.SecurityRideShareLocation:
+    properties:
+      drop:
+        type: string
+      pickUp:
+        type: string
     type: object
   onsiteProtection.Site:
     properties:
@@ -588,6 +787,15 @@ definitions:
       otherLocations:
         items:
           $ref: '#/definitions/onsiteProtection.OtherLocations'
+        type: array
+      status:
+        type: boolean
+    type: object
+  onsiteProtection.WillGuardLeavePropertyRes:
+    properties:
+      otherLocations:
+        items:
+          $ref: '#/definitions/onsiteProtection.OtherLocationsRes'
         type: array
       status:
         type: boolean
@@ -750,7 +958,7 @@ definitions:
   securityRideShare.DistancePrice:
     properties:
       distanceInKm:
-        type: integer
+        type: number
       price:
         type: number
     type: object
@@ -773,7 +981,7 @@ definitions:
   securityRideShare.Locations:
     properties:
       distanceInKm:
-        type: integer
+        type: number
       drop:
         $ref: '#/definitions/securityRideShare.Drop'
       durationInMint:
@@ -929,6 +1137,64 @@ info:
   title: Security Provider
   version: 0.0.1
 paths:
+  /admin/bookings/get-pending-bookings:
+    get:
+      consumes:
+      - application/json
+      description: Fetch appointments
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Page no. to fetch the products for 1
+        in: query
+        name: page
+        type: integer
+      - description: Limit of products to fetch is 15
+        in: query
+        name: perPage
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/bookings.GetBookingsPaginationRes'
+      summary: Fetch appointments
+      tags:
+      - admin booking
+  /admin/bookings/get-upcoming-bookings:
+    get:
+      consumes:
+      - application/json
+      description: Fetch appointments
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Page no. to fetch the products for 1
+        in: query
+        name: page
+        type: integer
+      - description: Limit of products to fetch is 15
+        in: query
+        name: perPage
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/bookings.GetUpcommingBookingsPaginationRes'
+      summary: Fetch appointments
+      tags:
+      - admin booking
   /admin/forgot-password:
     post:
       consumes:
@@ -1631,6 +1897,32 @@ paths:
           schema:
             $ref: '#/definitions/onsiteProtection.StatusResDto'
       summary: change booking status
+      tags:
+      - customer booking
+  /customer/bookings/get-approved-booking-detail/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Fetch appointments detatl
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: club ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/onsiteProtection.BookingDetailResDto'
+      summary: Fetch appointments detatl
       tags:
       - customer booking
   /customer/bookings/get-approved-bookings:

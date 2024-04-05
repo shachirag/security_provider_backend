@@ -38,7 +38,7 @@ type DurationPrice struct {
 	Price          float64 `json:"price"`
 }
 type DistancePrice struct {
-	DistanceInKm int64   `json:"distanceInKm"`
+	DistanceInKm float64   `json:"distanceInKm"`
 	Price        float64 `json:"price"`
 }
 type Price struct {

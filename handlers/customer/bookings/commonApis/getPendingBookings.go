@@ -82,15 +82,34 @@ func FetchPendingBookingsWithPagination(c *fiber.Ctx) error {
 			})
 		}
 
+		var address string
+		switch booking.Type {
+		case "Onsite Protection":
+			if booking.OnSiteLocation != nil {
+				address = booking.OnSiteLocation.Site.SiteAddress
+			}
+		case "Security Ride Share":
+			if booking.Location != nil {
+				address = booking.Location.PickUp.PickupAddress
+			}
+		default:
+			address = "Unknown"
+		}
+
+		var durationTime int64
+		if booking.Price.DurationPrice != nil {
+			durationTime = booking.Price.DurationPrice.DurationInHour
+		}
+
 		appointmentRes := onsiteProtection.GetBookingsRes{
-			Id:              booking.Id,
-			Type:            booking.Type,
-			GuardType:       booking.GuardType,
-			BookingDateTime: booking.DateTime,
-			TotalAmount:     booking.Price.TotalAmount,
-			Status:          booking.Status,
-			// Image:           booking.Image,
-			// PickupLocation:  booking.PickupLocation,
+			Id:               booking.Id,
+			Type:             booking.Type,
+			GuardType:        booking.GuardType,
+			BookingDateTime:  booking.DateTime,
+			TotalAmount:      booking.Price.TotalAmount,
+			Status:           booking.Status,
+			SiteLocationName: address,
+			DurationInHour:   durationTime,
 		}
 
 		response.BookingsRes = append(response.BookingsRes, appointmentRes)

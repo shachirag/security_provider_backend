@@ -1,0 +1,32 @@
+package bookings
+
+import (
+	"time"
+
+	"go.mongodb.org/mongo-driver/bson/primitive"
+)
+
+type GetBookingsPaginationRes struct {
+	Status  bool                       `json:"status"`
+	Message string                     `json:"message"`
+	Data    BookingsPaginationResponse `json:"data"`
+}
+
+type BookingsPaginationResponse struct {
+	Total       int              `json:"total"`
+	PerPage     int              `json:"perPage"`
+	CurrentPage int              `json:"currentPage"`
+	TotalPages  int              `json:"totalPages"`
+	BookingsRes []GetBookingsRes `json:"bookings"`
+}
+
+type GetBookingsRes struct {
+	Id              primitive.ObjectID `json:"id" bson:"id"`
+	BookingId       string             `json:"bookingId" bson:"bookingId"`
+	Type            string             `json:"type" bson:"type"`
+	GuardType       string             `json:"guardType" bson:"guardType"`
+	BookingDateTime time.Time          `json:"bookingDateTime" bson:"bookingDateTime"`
+	TotalAmount     float64            `json:"totalAmount" bson:"totalAmount"`
+	CustomerName    string             `json:"customerName" bson:"customerName"`
+	SubType         string             `json:"subType" bson:"subType"`
+}

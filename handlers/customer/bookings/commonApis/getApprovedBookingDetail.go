@@ -1,0 +1,139 @@
+package commonApis
+
+import (
+	"security_provider_backend/database"
+	onsiteProtection "security_provider_backend/dto/customer/bookings/onsiteProtection"
+
+	"security_provider_backend/entity"
+
+	"github.com/gofiber/fiber/v2"
+	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.mongodb.org/mongo-driver/mongo"
+)
+
+// @Summary Fetch appointments detatl
+// @Description Fetch appointments detatl
+// @Tags customer booking
+// @Accept application/json
+//
+//	@Param Authorization header	string true	"Authentication header"
+//
+// @Param id path string true "club ID"
+// @Produce json
+// @Success 200 {object} onsiteProtection.BookingDetailResDto
+// @Router /customer/bookings/get-approved-booking-detail/{id} [get]
+func FetchBookingById(c *fiber.Ctx) error {
+
+	var booking entity.BookingEntity
+
+	idParam := c.Params("id")
+
+	bookingObjIdID, err := primitive.ObjectIDFromHex(idParam)
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(onsiteProtection.BookingDetailResDto{
+			Status:  false,
+			Message: "Invalid booking ID",
+		})
+	}
+
+	err = database.GetCollection("booking").FindOne(ctx, bson.M{"_id": bookingObjIdID}).Decode(&booking)
+	if err != nil {
+		if err == mongo.ErrNoDocuments {
+			return c.Status(fiber.StatusNotFound).JSON(onsiteProtection.BookingDetailResDto{
+				Status:  false,
+				Message: "booking not found",
+			})
+		}
+		return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.BookingDetailResDto{
+			Status:  false,
+			Message: "Failed to fetch booking from MongoDB: " + err.Error(),
+		})
+	}
+
+	guarId := primitive.ObjectID{}
+	if booking.GuardVechileInformation != nil {
+		guarId = booking.GuardVechileInformation.GuardId
+	}
+
+	var guard entity.SecurityGuardEntity
+	err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": guarId}).Decode(&guard)
+	if err != nil {
+		return c.Status(500).JSON(onsiteProtection.BookingDetailResDto{
+			Status:  false,
+			Message: "Internal server error, while getting the guard: " + err.Error(),
+		})
+	}
+
+	var securityRidePickupAddress string
+	var securityRideDropAddress string
+	var onsiteSiteAddress string
+	var onsiteSiteWillGuardLeavePropertyStatus bool
+	var onsiteSiteWillGuardOtherLocation []onsiteProtection.OtherLocationsRes
+	// if booking.OnSiteLocation != nil && booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations != nil {
+	// 	onsiteSiteWillGuardOtherLocation = ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(*booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations)
+	// }
+
+	switch booking.Type {
+	case "Onsite Protection":
+		if booking.OnSiteLocation != nil {
+			onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
+			onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
+			onsiteSiteWillGuardOtherLocation = ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(*booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations)
+		}
+	case "Security Ride Share":
+		if booking.Location != nil {
+			securityRidePickupAddress = booking.Location.PickUp.PickupAddress
+			securityRideDropAddress = booking.Location.Drop.DropAddress
+		}
+	default:
+		// address = "Unknown"
+	}
+
+	bookingRes := onsiteProtection.GetBookingDetailResDto{
+		Id:          booking.Id,
+		Type:        booking.Type,
+		GuardType:   booking.GuardType,
+		TotalAmount: booking.Price.TotalAmount,
+		SecurityGuard: onsiteProtection.SecurityGuardDetails{
+			Id:        guard.Id,
+			FirstName: guard.FirstName,
+			LastName:  guard.LastName,
+			PhoneNumber: onsiteProtection.PhoneNumber{
+				DialCode:    guard.PhoneNumber.DialCode,
+				CountryCode: guard.PhoneNumber.CountryCode,
+				Number:      guard.PhoneNumber.Number,
+			},
+		},
+		SecurityRideShareLocation: &onsiteProtection.SecurityRideShareLocation{
+			PickUp: securityRidePickupAddress,
+			Drop:   securityRideDropAddress,
+		},
+		OnSiteLocation: &onsiteProtection.OnSiteLocation{
+			Site: onsiteSiteAddress,
+			WillGuardLeaveProperty: onsiteProtection.WillGuardLeavePropertyRes{
+				Status: onsiteSiteWillGuardLeavePropertyStatus,
+				OtherLocations: &onsiteSiteWillGuardOtherLocation,
+			},
+		},
+	}
+
+	return c.Status(fiber.StatusOK).JSON(onsiteProtection.BookingDetailResDto{
+		Status:   true,
+		Message:  "Booking Detail Fetched Successfully",
+		Customer: bookingRes,
+	})
+}
+
+func ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(entityLoc []entity.OtherLocations) []onsiteProtection.OtherLocationsRes {
+	if entityLoc == nil {
+		return nil
+	}
+	onsiteLocs := make([]onsiteProtection.OtherLocationsRes, len(entityLoc))
+	for i, loc := range entityLoc {
+		onsiteLocs[i] = onsiteProtection.OtherLocationsRes{
+			Address: loc.Address,
+		}
+	}
+	return onsiteLocs
+}

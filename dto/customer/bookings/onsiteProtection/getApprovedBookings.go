@@ -25,8 +25,15 @@ type GetApprovedBookingsRes struct {
 	Type            string             `json:"type" bson:"type"`
 	GuardType       string             `json:"guardType" bson:"guardType"`
 	BookingDateTime time.Time          `json:"bookingDateTime" bson:"bookingDateTime"`
+	DurationInHour  *int64             `json:"durationInHour,omitempty" bson:"durationInHour,omitempty"`
 	TotalAmount     float64            `json:"totalAmount" bson:"totalAmount"`
 	Status          string             `json:"status" bson:"status"`
-	Image           string             `json:"image" bson:"image"`
-	Name            string             `json:"name" bson:"name"`
+	SecurityGuard   SecurityGuard      `json:"securityGuard" bson:"securityGuard"`
+}
+
+type SecurityGuard struct {
+	Id        primitive.ObjectID `json:"id" bson:"id"`
+	Image     string             `json:"image" bson:"image"`
+	FirstName string             `json:"firstName" bson:"firstName"`
+	LastName  string             `json:"lastName" bson:"lastName"`
 }

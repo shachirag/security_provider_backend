@@ -10,6 +10,7 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
@@ -36,7 +37,7 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 	customerData := customerMiddleware.GetCustomerMiddlewareData(c)
 
 	filter := bson.M{
-		"status":        "approved",
+		"status":        "pending",
 		"paymentStatus": "initiated",
 		"customerId":    customerData.CustomerId,
 	}
@@ -69,6 +70,7 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 		BookingsRes: []onsiteProtection.GetApprovedBookingsRes{},
 	}
 
+	guardIds := []primitive.ObjectID{}
 	for cursor.Next(ctx) {
 		var booking entity.BookingEntity
 		err := cursor.Decode(&booking)
@@ -79,6 +81,15 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 			})
 		}
 
+		if booking.GuardVechileInformation != nil {
+			guardIds = append(guardIds, booking.GuardVechileInformation.GuardId)
+		}
+
+		var durationTime int64
+		if booking.Price.DurationPrice != nil {
+			durationTime = booking.Price.DurationPrice.DurationInHour
+		}
+
 		appointmentRes := onsiteProtection.GetApprovedBookingsRes{
 			Id:              booking.Id,
 			Type:            booking.Type,
@@ -86,12 +97,46 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 			BookingDateTime: booking.DateTime,
 			TotalAmount:     booking.Price.TotalAmount,
 			Status:          booking.Status,
-			// Name:            booking.Name,
-			// Image:           booking.Image,
+			DurationInHour:  &durationTime,
 		}
 
 		response.BookingsRes = append(response.BookingsRes, appointmentRes)
 
+	}
+
+	guardDetails := map[primitive.ObjectID]entity.SecurityGuardEntity{}
+	if len(guardIds) > 0 {
+		guardFilter := bson.M{"_id": bson.M{"$in": guardIds}}
+		guardCur, err := database.GetCollection("securityGuard").Find(ctx, guardFilter)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.GetApprovedBookingsPaginationRes{
+				Status:  false,
+				Message: "Failed to fetch guard details: " + err.Error(),
+			})
+		}
+		defer guardCur.Close(ctx)
+
+		for guardCur.Next(ctx) {
+			var guard entity.SecurityGuardEntity
+			err := guardCur.Decode(&guard)
+			if err != nil {
+				return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.GetApprovedBookingsPaginationRes{
+					Status:  false,
+					Message: "Failed to decode guard data: " + err.Error(),
+				})
+			}
+			guardDetails[guard.Id] = guard
+		}
+	}
+
+	for i, _ := range response.BookingsRes {
+		guard, exists := guardDetails[guardIds[i]]
+		if exists {
+			response.BookingsRes[i].SecurityGuard.Id = guard.Id
+			response.BookingsRes[i].SecurityGuard.FirstName = guard.FirstName
+			response.BookingsRes[i].SecurityGuard.LastName = guard.LastName
+			response.BookingsRes[i].SecurityGuard.Image = guard.Image
+		}
 	}
 
 	totalCount, err := bookingColl.CountDocuments(ctx, filter)

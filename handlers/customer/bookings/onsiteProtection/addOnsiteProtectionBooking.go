@@ -94,7 +94,7 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		}
 	}
 
-	var distanceInKm int64
+	var distanceInKm float64
 	var distancePrice float64
 	if data.Price.DistancePrice.DistanceInKm > 0 && data.Price.DistancePrice.Price > 0 {
 		distanceInKm = data.Price.DistancePrice.DistanceInKm

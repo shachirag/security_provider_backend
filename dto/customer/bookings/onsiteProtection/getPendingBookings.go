@@ -21,12 +21,12 @@ type BookingsPaginationResponse struct {
 }
 
 type GetBookingsRes struct {
-	Id              primitive.ObjectID `json:"id" bson:"id"`
-	Type            string             `json:"type" bson:"type"`
-	GuardType       string             `json:"guardType" bson:"guardType"`
-	BookingDateTime time.Time          `json:"bookingDateTime" bson:"bookingDateTime"`
-	TotalAmount     float64            `json:"totalAmount" bson:"totalAmount"`
-	Status          string             `json:"status" bson:"status"`
-	Image           string             `json:"image" bson:"image"`
-	PickupLocation  string             `json:"pickupLocation" bson:"pickupLocation"`
+	Id               primitive.ObjectID `json:"id" bson:"id"`
+	Type             string             `json:"type" bson:"type"`
+	GuardType        string             `json:"guardType" bson:"guardType"`
+	BookingDateTime  time.Time          `json:"bookingDateTime" bson:"bookingDateTime"`
+	TotalAmount      float64            `json:"totalAmount" bson:"totalAmount"`
+	Status           string             `json:"status" bson:"status"`
+	DurationInHour   int64              `json:"durationInHour" bson:"durationInHour"`
+	SiteLocationName string             `json:"siteLocationName" bson:"siteLocationName"`
 }

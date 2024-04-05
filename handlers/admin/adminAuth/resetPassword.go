@@ -23,8 +23,8 @@ import (
 func ResetPasswordAfterOtp(c *fiber.Ctx) error {
 	var (
 		adminColl = database.GetCollection("admin")
-		data         adminAuth.ResetPasswordAfterOtpReqDto
-		admin     entity.CustomerEntity
+		data      adminAuth.ResetPasswordAfterOtpReqDto
+		admin     entity.AdminEntity
 	)
 
 	// Parsing the request body

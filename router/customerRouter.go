@@ -62,6 +62,7 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	bookings.Put("/change-payment-status", onsiteProtectionHandler.ChangePaymentStatus)
 	bookings.Get("/get-pending-bookings", commonApis.FetchPendingBookingsWithPagination)
 	bookings.Get("/get-approved-bookings", commonApis.FetchApprovedBookingsWithPagination)
+	bookings.Get("/get-approved-booking-detail/:id", commonApis.FetchBookingById)
 
 	//google apis
 	app.Get("/placeId", jwt, googleApiHandlers.GooglePlacesAutocomplete)

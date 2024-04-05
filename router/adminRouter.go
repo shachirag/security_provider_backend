@@ -4,6 +4,7 @@ import (
 	"os"
 	"security_provider_backend/handlers"
 	adminAuthentication "security_provider_backend/handlers/admin/adminAuth"
+	bookingsHandler "security_provider_backend/handlers/admin/bookings"
 	securityGuardHandler "security_provider_backend/handlers/admin/securityGuard"
 	vechileHandler "security_provider_backend/handlers/admin/vechiles"
 	"security_provider_backend/middlewares"
@@ -53,4 +54,9 @@ func AdminSetupsRoutes(app *fiber.App) {
 	vehicle.Get("/get-vehicles", vechileHandler.FetchVehicleWithPagination)
 	vehicle.Get("/get-vehicle/:id", vechileHandler.GetVehicleByID)
 	vehicle.Delete("/delete-vehicle/:id", vechileHandler.DeleteVehicle)
+
+	bookings := admin.Group("/bookings")
+	// bookings.Use(jwt, middlewares.AdminData)
+	bookings.Get("/get-pending-bookings", bookingsHandler.FetchPendingBookingsWithPagination)
+	bookings.Get("/get-upcoming-bookings", bookingsHandler.FetchUpcomingBookingsWithPagination)
 }
