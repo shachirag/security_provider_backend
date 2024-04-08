@@ -5,6 +5,7 @@ import (
 	"security_provider_backend/handlers"
 	adminAuthentication "security_provider_backend/handlers/admin/adminAuth"
 	bookingsHandler "security_provider_backend/handlers/admin/bookings"
+	dashboardHandler "security_provider_backend/handlers/admin/dashboard"
 	securityGuardHandler "security_provider_backend/handlers/admin/securityGuard"
 	vechileHandler "security_provider_backend/handlers/admin/vechiles"
 	"security_provider_backend/middlewares"
@@ -39,6 +40,10 @@ func AdminSetupsRoutes(app *fiber.App) {
 	adminProfile.Put("/change-password", adminAuthentication.ChangeAdminPassword)
 	adminProfile.Put("/update-admin-data", adminAuthentication.UpdateAdmin)
 
+	dashboard := admin.Group("/dashboard")
+	dashboard.Use(jwt, middlewares.AdminData)
+	dashboard.Get("/get-counts", dashboardHandler.CountAll)
+
 	securityGuard := admin.Group("/securityGuard")
 	securityGuard.Use(jwt, middlewares.AdminData)
 	securityGuard.Post("/add-security-guard", securityGuardHandler.AddSecurityGuard)
@@ -56,7 +61,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 	vehicle.Delete("/delete-vehicle/:id", vechileHandler.DeleteVehicle)
 
 	bookings := admin.Group("/bookings")
-	// bookings.Use(jwt, middlewares.AdminData)
+	bookings.Use(jwt, middlewares.AdminData)
 	bookings.Get("/get-pending-bookings", bookingsHandler.FetchPendingBookingsWithPagination)
 	bookings.Get("/get-upcoming-bookings", bookingsHandler.FetchUpcomingBookingsWithPagination)
 }

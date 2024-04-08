@@ -484,6 +484,30 @@ definitions:
       otp:
         type: string
     type: object
+  dashboard.DashboardCount:
+    properties:
+      UpcomingBookings:
+        type: integer
+      bookingRequests:
+        type: integer
+      bookingsCompleted:
+        type: integer
+      guardsCount:
+        type: integer
+      ongoingBookings:
+        type: integer
+      vehiclesCount:
+        type: integer
+    type: object
+  dashboard.GetAllCounts:
+    properties:
+      data:
+        $ref: '#/definitions/dashboard.DashboardCount'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   googleApiHandlers.ApiRes:
     properties:
       data:
@@ -1195,6 +1219,27 @@ paths:
       summary: Fetch appointments
       tags:
       - admin booking
+  /admin/dashboard/get-counts:
+    get:
+      consumes:
+      - application/json
+      description: Count the number of documents in various collections
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dashboard.GetAllCounts'
+      summary: Count All
+      tags:
+      - dashboard in admin pannel
   /admin/forgot-password:
     post:
       consumes:

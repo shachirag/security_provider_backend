@@ -21,6 +21,7 @@ type BookingEntity struct {
 	SubType                 *string                  `json:"subType,omitempty" bson:"subType,omitempty"`
 	Location                *Locations               `json:"location,omitempty" bson:"location,omitempty"`
 	OnSiteLocation          *OnSiteLocation          `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	CancelReason            *string                  `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
 	CreatedAt               time.Time                `json:"createdAt" bson:"createdAt"`
 	UpdatedAt               time.Time                `json:"updatedAt" bson:"updatedAt"`
 }
@@ -28,7 +29,7 @@ type BookingEntity struct {
 type OnSiteLocation struct {
 	Site                   Site                   `json:"site" bson:"site"`
 	WillGuardLeaveProperty WillGuardLeaveProperty `json:"willGuardLeaveProperty" bson:"willGuardLeaveProperty"`
-	DistanceInKm           int64                  `json:"distanceInKm" bson:"distanceInKm"`
+	DistanceInKm           float64                `json:"distanceInKm" bson:"distanceInKm"`
 	DurationInMint         int64                  `json:"durationInMint" bson:"durationInMint"`
 	PolyLine               []PolyLine             `json:"polyLine" bson:"polyLine"`
 }

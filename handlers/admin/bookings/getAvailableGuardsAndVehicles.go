@@ -1,0 +1,67 @@
+package bookingsHandler
+
+// import (
+// 	"security_provider_backend/database"
+// 	"security_provider_backend/dto/admin/bookings"      
+// 	"github.com/gofiber/fiber/v2"
+// 	"go.mongodb.org/mongo-driver/bson"
+// 	"go.mongodb.org/mongo-driver/mongo/options"
+// )
+
+// // @Summary Get Sales Agents
+// // @Tags admin booking
+// // @Description Get Sales Agents
+// // @Produce json
+// // @Success 200 {object} bookings.GetAvailableGuardsVehiclesResDto
+// // @Router /admin/bookings/get-available-guardsVehicles [get]
+// func GetAvailableGuardsVehicles(c *fiber.Ctx) error {
+// 	var (
+// 		securityGuardColl = database.GetCollection("securityGuard")
+// 		// vehicleColl       = database.GetCollection("vehicle")
+// 	)
+// 	filter := bson.M{"isDeleted": false}
+// 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
+
+// 	cursor, err := securityGuardColl.Find(ctx, filter, sortOptions)
+// 	if err != nil {
+// 		return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetAvailableGuardsVehiclesResDto{
+// 			Status:  false,
+// 			Message: "Failed to fetch securityGuard data: " + err.Error(),
+// 		})
+// 	}
+// 	defer cursor.Close(ctx)
+
+// 	var securityGuardData []bookings.AvailableGuards
+// 	for cursor.Next(ctx) {
+// 		var securityGuard entity.SecurityGuardEntity
+// 		if err := cursor.Decode(&securityGuard); err != nil {
+// 			return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetAvailableGuardsVehiclesResDto{
+// 				Status:  false,
+// 				Message: "Failed to decode securityGuard data: " + err.Error(),
+// 			})
+// 		}
+// 		securityGuardData = append(securityGuardData, bookings.AvailableGuards{
+// 			Id:        securityGuard.Id,
+// 			FirstName: securityGuard.FirstName,
+// 			LastName:  securityGuard.LastName,
+// 			Image:     securityGuard.Image,
+// 			AvgRating: securityGuard.AvgRating,
+// 		})
+// 	}
+
+// 	if len(securityGuardData) == 0 {
+// 		return c.Status(fiber.StatusOK).JSON(bookings.GetAvailableGuardsVehiclesResDto{
+// 			Status:  false,
+// 			Message: "No Security Guard data found.",
+// 		})
+// 	}
+
+// 	return c.Status(fiber.StatusOK).JSON(bookings.GetAvailableGuardsVehiclesResDto{
+// 		Status:  true,
+// 		Message: "Successfully fetched available Security Guards data.",
+// 		Data: bookings.AvailableGuardsVehiclesRes{
+// 			AvailableGuards: securityGuardData,
+// 			AvailableVehicles: []bookings.AvailableVehicles{}, 
+// 		},
+// 	})
+// }

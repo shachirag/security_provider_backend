@@ -23,6 +23,11 @@ import (
 // @Router /customer/bookings/change-booking-status [put]
 func ChangeBookingStatus(c *fiber.Ctx) error {
 
+	var (
+		bookingColl = database.GetCollection("booking")
+		data        adminAuth.BookingStatusReqDto
+	)
+
 	bookingId := c.Query("bookingId")
 	bookingObjID, err := primitive.ObjectIDFromHex(bookingId)
 	if err != nil {
@@ -34,11 +39,35 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 
 	status := c.Query("status")
 
-	bookingColl := database.GetCollection("booking")
+	err = c.BodyParser(&data)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
+			Status:  false,
+			Message: "Failed to parse request body: " + err.Error(),
+		})
+	}
 
 	filter := bson.M{"_id": bookingObjID}
 
-	update := bson.M{"$set": bson.M{"status": status}}
+	var update bson.M
+	if status == "rejected" {
+		update = bson.M{
+			"$set": bson.M{
+				"status":       status,
+				"cancelReason": data.CancelReason,
+			},
+		}
+	} else {
+		update = bson.M{
+			"$set": bson.M{
+				"status": status,
+				"guardVechileInformation": bson.M{
+					"guardId":   data.GuardId,
+					"vehicleId": data.VehicleId,
+				},
+			},
+		}
+	}
 
 	result, err := bookingColl.UpdateOne(ctx, filter, update)
 	if err != nil {

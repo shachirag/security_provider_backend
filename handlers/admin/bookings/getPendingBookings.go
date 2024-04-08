@@ -130,7 +130,7 @@ func FetchPendingBookingsWithPagination(c *fiber.Ctx) error {
 		}
 	}
 
-	for i, _ := range response.BookingsRes {
+	for i,_ := range response.BookingsRes {
 		customer, exists := customerDetails[customerIds[i]]
 		if exists {
 			response.BookingsRes[i].CustomerName = customer.Name

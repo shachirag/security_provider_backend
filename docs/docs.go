@@ -108,6 +108,38 @@ const docTemplate = `{
                 }
             }
         },
+        "/admin/dashboard/get-counts": {
+            "get": {
+                "description": "Count the number of documents in various collections",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "dashboard in admin pannel"
+                ],
+                "summary": "Count All",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dashboard.GetAllCounts"
+                        }
+                    }
+                }
+            }
+        },
         "/admin/forgot-password": {
             "post": {
                 "description": "Forgot Password",
@@ -2564,6 +2596,43 @@ const docTemplate = `{
                 },
                 "otp": {
                     "type": "string"
+                }
+            }
+        },
+        "dashboard.DashboardCount": {
+            "type": "object",
+            "properties": {
+                "UpcomingBookings": {
+                    "type": "integer"
+                },
+                "bookingRequests": {
+                    "type": "integer"
+                },
+                "bookingsCompleted": {
+                    "type": "integer"
+                },
+                "guardsCount": {
+                    "type": "integer"
+                },
+                "ongoingBookings": {
+                    "type": "integer"
+                },
+                "vehiclesCount": {
+                    "type": "integer"
+                }
+            }
+        },
+        "dashboard.GetAllCounts": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/dashboard.DashboardCount"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },

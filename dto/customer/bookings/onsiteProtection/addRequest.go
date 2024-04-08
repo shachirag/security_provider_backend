@@ -29,7 +29,7 @@ type PolyLine struct {
 type Location struct {
 	Site                   Site                   `json:"site"`
 	WillGuardLeaveProperty WillGuardLeaveProperty `json:"willGuardLeaveProperty"`
-	DistanceInKm           int64                  `json:"distanceInKm"`
+	DistanceInKm           float64                  `json:"distanceInKm"`
 	DurationInMint         int64                  `json:"durationInMint"`
 	PolyLine               []PolyLine             `json:"polyLine"`
 }
