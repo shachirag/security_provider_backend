@@ -2933,10 +2933,10 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "distanceInKm": {
-                    "type": "integer"
+                    "type": "number"
                 },
                 "durationInMint": {
-                    "type": "integer"
+                    "type": "number"
                 },
                 "polyLine": {
                     "type": "array",
@@ -3410,7 +3410,7 @@ const docTemplate = `{
                     "$ref": "#/definitions/securityRideShare.Drop"
                 },
                 "durationInMint": {
-                    "type": "integer"
+                    "type": "number"
                 },
                 "pickUp": {
                     "$ref": "#/definitions/securityRideShare.PickUp"

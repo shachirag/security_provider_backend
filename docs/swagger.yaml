@@ -701,9 +701,9 @@ definitions:
   onsiteProtection.Location:
     properties:
       distanceInKm:
-        type: integer
+        type: number
       durationInMint:
-        type: integer
+        type: number
       polyLine:
         items:
           $ref: '#/definitions/onsiteProtection.PolyLine'
@@ -1009,7 +1009,7 @@ definitions:
       drop:
         $ref: '#/definitions/securityRideShare.Drop'
       durationInMint:
-        type: integer
+        type: number
       pickUp:
         $ref: '#/definitions/securityRideShare.PickUp'
       polyLine:

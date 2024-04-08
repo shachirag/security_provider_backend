@@ -30,7 +30,7 @@ type OnSiteLocation struct {
 	Site                   Site                   `json:"site" bson:"site"`
 	WillGuardLeaveProperty WillGuardLeaveProperty `json:"willGuardLeaveProperty" bson:"willGuardLeaveProperty"`
 	DistanceInKm           float64                `json:"distanceInKm" bson:"distanceInKm"`
-	DurationInMint         int64                  `json:"durationInMint" bson:"durationInMint"`
+	DurationInMint         float64                  `json:"durationInMint" bson:"durationInMint"`
 	PolyLine               []PolyLine             `json:"polyLine" bson:"polyLine"`
 }
 

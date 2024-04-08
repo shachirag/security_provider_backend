@@ -14,7 +14,7 @@ type DurationPrice struct {
 	Price          float64 `json:"price"`
 }
 type DistancePrice struct {
-	DistanceInKm float64   `json:"distanceInKm"`
+	DistanceInKm float64 `json:"distanceInKm"`
 	Price        float64 `json:"price"`
 }
 type Price struct {
@@ -39,7 +39,7 @@ type PolyLine struct {
 type Locations struct {
 	PickUp         PickUp     `json:"pickUp"`
 	Drop           Drop       `json:"drop"`
-	DistanceInKm   float64      `json:"distanceInKm"`
+	DistanceInKm   float64    `json:"distanceInKm"`
 	DurationInMint int64      `json:"durationInMint"`
 	PolyLine       []PolyLine `json:"polyLine"`
 }
