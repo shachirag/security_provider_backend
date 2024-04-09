@@ -69,38 +69,17 @@ func GetSecurityRideShareBookings(c *fiber.Ctx) error {
 		})
 	}
 
-	customerDetails := map[primitive.ObjectID]entity.CustomerEntity{}
-	if len(customerIds) > 0 {
-		customerFilter := bson.M{"_id": bson.M{"$in": customerIds}}
-		customerCur, err := database.GetCollection("customer").Find(ctx, customerFilter)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.SecurityRideShareBookingResData{
-				Status:  false,
-				Message: "Failed to fetch customer details: " + err.Error(),
-			})
-		}
-		defer customerCur.Close(ctx)
-
-		for customerCur.Next(ctx) {
-			var customer entity.CustomerEntity
-			err := customerCur.Decode(&customer)
-			if err != nil {
-				return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.SecurityRideShareBookingResData{
-					Status:  false,
-					Message: "Failed to decode customer data: " + err.Error(),
-				})
-			}
-			customerDetails[customer.Id] = customer
-		}
+	customerData, err := getCustomersByID(ctx, customerIds)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.OnsiteBookingResData{
+			Status:  false,
+			Message: "Failed to fetch customer details: " + err.Error(),
+		})
 	}
 
 	for i, booking := range bookingData {
-		if customer, ok := customerDetails[booking.Customer.Id]; ok {
-			bookingData[i].Customer = guardBookings.CustomerData{
-				Id:    customer.Id,
-				Name:  customer.Name,
-				Image: customer.Image,
-			}
+		if customer, ok := customerData[booking.Customer.Id]; ok {
+			bookingData[i].Customer = customer
 		}
 	}
 

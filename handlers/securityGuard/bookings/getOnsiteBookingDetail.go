@@ -2,7 +2,6 @@ package guardBookingHandler
 
 import (
 	"security_provider_backend/database"
-	"security_provider_backend/dto/customer/bookings/onsiteProtection"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 
 	"security_provider_backend/entity"
@@ -150,19 +149,6 @@ func FetchOnsiteBookingById(c *fiber.Ctx) error {
 		Message: "Booking Detail Fetched Successfully",
 		Data:    bookingRes,
 	})
-}
-
-func ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(entityLoc []entity.OtherLocations) []onsiteProtection.OtherLocationsRes {
-	if entityLoc == nil {
-		return nil
-	}
-	onsiteLocs := make([]onsiteProtection.OtherLocationsRes, len(entityLoc))
-	for i, loc := range entityLoc {
-		onsiteLocs[i] = onsiteProtection.OtherLocationsRes{
-			Address: loc.Address,
-		}
-	}
-	return onsiteLocs
 }
 
 func ConvertEntityOtherLocationsToOnsiteProtectionBookingsOtherLocations(entityLoc []entity.OtherLocations) []guardBookings.OtherLocationsRes {
