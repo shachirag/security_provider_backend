@@ -1766,6 +1766,294 @@
                 }
             }
         },
+        "/guard/bookings/get-onsite-booking/{id}": {
+            "get": {
+                "description": "Fetch appointments detatl",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Fetch appointments detatl",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "club ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.OnsiteBookingDetailResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/guard/bookings/get-securityRideShare-booking/{id}": {
+            "get": {
+                "description": "Fetch appointments detatl",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Fetch appointments detatl",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "club ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.SecurityRideShareBookingDetailResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/guard/forgot-password": {
+            "post": {
+                "description": "Forgot Password",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard authorization"
+                ],
+                "summary": "Forgot Password",
+                "parameters": [
+                    {
+                        "description": "forgot password for Customer",
+                        "name": "guard",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/guardAuthorization.GuardForgotPasswordReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardAuthorization.GuardResponseDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/guard/get-onsite-bookings": {
+            "get": {
+                "description": "Get bookings",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Get bookings",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.OnsiteBookingResData"
+                        }
+                    }
+                }
+            }
+        },
+        "/guard/get-securityRideShare-bookings": {
+            "get": {
+                "description": "Get bookings",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Get bookings",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.SecurityRideShareBookingResData"
+                        }
+                    }
+                }
+            }
+        },
+        "/guard/login": {
+            "post": {
+                "description": "send 6 digit otp for Login guard",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard authorization"
+                ],
+                "summary": "send 6 digit otp for Login guard",
+                "parameters": [
+                    {
+                        "description": "send 6 digit otp for Login guard",
+                        "name": "guard",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/guardAuthorization.LoginGuardReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardAuthorization.LoginGuardResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/guard/reset-password": {
+            "put": {
+                "description": "Reset guard password after OTP verification using the new password and confirm password",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard authorization"
+                ],
+                "summary": "Reset guard Password after OTP Verification",
+                "parameters": [
+                    {
+                        "description": "Reset guard password after OTP verification",
+                        "name": "guard",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/guardAuthorization.ResetPasswordAfterOtpReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardAuthorization.GuardResponseDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/guard/verify-otp-for-login": {
+            "post": {
+                "description": "Verify the entered 6 digit OTP",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard authorization"
+                ],
+                "summary": "Verify OTP for login",
+                "parameters": [
+                    {
+                        "description": "Verify 6 digit OTP and then login",
+                        "name": "guard",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/guardAuthorization.LoginVerifyOtpReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardAuthorization.LoginVerifyOtpResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/guardAuthorization/verify-otp": {
+            "post": {
+                "description": "Verify the entered 6 digit OTP",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guardAuthorization authorization"
+                ],
+                "summary": "Verify guardAuthorization OTP",
+                "parameters": [
+                    {
+                        "description": "Verify 6 digit OTP",
+                        "name": "guardAuthorization",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/guardAuthorization.VerifyOtpReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardAuthorization.GuardResponseDto"
+                        }
+                    }
+                }
+            }
+        },
         "/place-details": {
             "get": {
                 "description": "Get place address components from Google Places Details API",
@@ -2691,6 +2979,416 @@
                 }
             }
         },
+        "guardAuthorization.GetGuardRes": {
+            "type": "object",
+            "properties": {
+                "createdAt": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/guardAuthorization.PhoneNumber"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardAuthorization.GuardForgotPasswordReqDto": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardAuthorization.GuardResponseDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "guardAuthorization.LoginGuardReqDto": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardAuthorization.LoginGuardResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "guardAuthorization.LoginVerifyOtpReqDto": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "otp": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardAuthorization.LoginVerifyOtpResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/guardAuthorization.GetGuardRes"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                },
+                "token": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardAuthorization.PhoneNumber": {
+            "type": "object",
+            "properties": {
+                "countryCode": {
+                    "type": "string"
+                },
+                "dialCode": {
+                    "type": "string"
+                },
+                "number": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardAuthorization.ResetPasswordAfterOtpReqDto": {
+            "type": "object",
+            "properties": {
+                "confirmPassword": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "newPassword": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardAuthorization.VerifyOtpReqDto": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "otp": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.CustomerData": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.GetOnsiteBookingDetailResDto": {
+            "type": "object",
+            "properties": {
+                "customer": {
+                    "$ref": "#/definitions/guardBookings.CustomerData"
+                },
+                "durationInHour": {
+                    "type": "integer"
+                },
+                "guardDetails": {
+                    "$ref": "#/definitions/guardBookings.GuardDetails"
+                },
+                "guardType": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "onSiteLocation": {
+                    "$ref": "#/definitions/guardBookings.OnSiteLocation"
+                },
+                "totalAmount": {
+                    "type": "number"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "vehicleDetails": {
+                    "$ref": "#/definitions/guardBookings.VehicleDetails"
+                }
+            }
+        },
+        "guardBookings.GetOnsiteBookingRes": {
+            "type": "object",
+            "properties": {
+                "bookingDateTime": {
+                    "type": "string"
+                },
+                "customer": {
+                    "$ref": "#/definitions/guardBookings.CustomerData"
+                },
+                "guardType": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "totalAmount": {
+                    "type": "number"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.GetSecurityRideShareBookingDetailResDto": {
+            "type": "object",
+            "properties": {
+                "customer": {
+                    "$ref": "#/definitions/guardBookings.CustomerData"
+                },
+                "durationInHour": {
+                    "type": "integer"
+                },
+                "guardDetails": {
+                    "$ref": "#/definitions/guardBookings.GuardDetails"
+                },
+                "guardType": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "location": {
+                    "$ref": "#/definitions/guardBookings.SecurityRideShareLocation"
+                },
+                "totalAmount": {
+                    "type": "number"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "vehicleDetails": {
+                    "$ref": "#/definitions/guardBookings.VehicleDetails"
+                }
+            }
+        },
+        "guardBookings.GetSecurityRideShareBookingRes": {
+            "type": "object",
+            "properties": {
+                "bookingDateTime": {
+                    "type": "string"
+                },
+                "customer": {
+                    "$ref": "#/definitions/guardBookings.CustomerData"
+                },
+                "guardType": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "subType": {
+                    "type": "string"
+                },
+                "totalAmount": {
+                    "type": "number"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.GuardDetails": {
+            "type": "object",
+            "properties": {
+                "firstName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.OnSiteLocation": {
+            "type": "object",
+            "properties": {
+                "site": {
+                    "type": "string"
+                },
+                "willGuardLeaveProperty": {
+                    "$ref": "#/definitions/guardBookings.WillGuardLeavePropertyRes"
+                }
+            }
+        },
+        "guardBookings.OnsiteBookingDetailResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/guardBookings.GetOnsiteBookingDetailResDto"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "guardBookings.OnsiteBookingResData": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/guardBookings.GetOnsiteBookingRes"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "guardBookings.OtherLocationsRes": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.SecurityRideShareBookingDetailResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/guardBookings.GetSecurityRideShareBookingDetailResDto"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "guardBookings.SecurityRideShareBookingResData": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/guardBookings.GetSecurityRideShareBookingRes"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "guardBookings.SecurityRideShareLocation": {
+            "type": "object",
+            "properties": {
+                "drop": {
+                    "type": "string"
+                },
+                "pickUp": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.VehicleDetails": {
+            "type": "object",
+            "properties": {
+                "carNumber": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.WillGuardLeavePropertyRes": {
+            "type": "object",
+            "properties": {
+                "otherLocations": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/guardBookings.OtherLocationsRes"
+                    }
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "onsiteProtection.AddBookingReqDto": {
             "type": "object",
             "properties": {
@@ -3403,7 +4101,7 @@
                     "$ref": "#/definitions/securityRideShare.Drop"
                 },
                 "durationInMint": {
-                    "type": "number"
+                    "type": "integer"
                 },
                 "pickUp": {
                     "$ref": "#/definitions/securityRideShare.PickUp"

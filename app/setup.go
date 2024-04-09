@@ -46,8 +46,8 @@ func SetupAndRunApp() error {
 		Format: "[${ip}]:${port} ${status} - ${method} ${path} ${latency}\n",
 	}))
 
-	// // set up the Provider routes
-	// router.ProviderSetupsRoutes(app)
+	// set up the Provider routes
+	router.GuardSetupsRoutes(app)
 
 	// set up the admin routes
 	router.AdminSetupsRoutes(app)

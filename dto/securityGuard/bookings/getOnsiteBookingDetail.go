@@ -1,0 +1,51 @@
+package guardBookings
+
+import (
+	"go.mongodb.org/mongo-driver/bson/primitive"
+)
+
+type OnsiteBookingDetailResDto struct {
+	Status  bool                         `json:"status"`
+	Message string                       `json:"message"`
+	Data    GetOnsiteBookingDetailResDto `json:"data"`
+}
+
+type GetOnsiteBookingDetailResDto struct {
+	Id             primitive.ObjectID `json:"id" bson:"_id"`
+	Type           string             `json:"type" bson:"type"`
+	GuardType      string             `json:"guardType" bson:"guardType"`
+	TotalAmount    float64            `json:"totalAmount" bson:"totalAmount"`
+	Customer       CustomerData       `json:"customer" bson:"customer"`
+	DurationInHour int64              `json:"durationInHour" bson:"durationInHour"`
+	VehicleDetails VehicleDetails     `json:"vehicleDetails" bson:"vehicleDetails"`
+	GuardDetails   GuardDetails       `json:"guardDetails" bson:"guardDetails"`
+	OnSiteLocation *OnSiteLocation    `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+}
+
+type VehicleDetails struct {
+	Id        primitive.ObjectID `json:"id" bson:"id"`
+	Name      string             `json:"name" bson:"name"`
+	CarNumber string             `json:"carNumber" bson:"carNumber"`
+	Image     string             `json:"image" bson:"image"`
+}
+
+type GuardDetails struct {
+	Id        primitive.ObjectID `json:"id" bson:"id"`
+	FirstName string             `json:"firstName" bson:"firstName"`
+	LastName  string             `json:"lastName" bson:"lastName"`
+	Image     string             `json:"image" bson:"image"`
+}
+
+type OnSiteLocation struct {
+	Site                   string                    `json:"site" bson:"site"`
+	WillGuardLeaveProperty WillGuardLeavePropertyRes `json:"willGuardLeaveProperty" bson:"willGuardLeaveProperty"`
+}
+
+type WillGuardLeavePropertyRes struct {
+	Status         bool                 `json:"status"`
+	OtherLocations *[]OtherLocationsRes `json:"otherLocations,omitempty"`
+}
+
+type OtherLocationsRes struct {
+	Address string `json:"address"`
+}

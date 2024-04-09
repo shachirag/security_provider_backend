@@ -1,0 +1,143 @@
+package guardBookingHandler
+
+import (
+	"security_provider_backend/database"
+	guardBookings "security_provider_backend/dto/securityGuard/bookings"
+
+	"security_provider_backend/entity"
+
+	"github.com/gofiber/fiber/v2"
+	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.mongodb.org/mongo-driver/mongo"
+)
+
+// @Summary Fetch appointments detatl
+// @Description Fetch appointments detatl
+// @Tags guard bookings
+// @Accept application/json
+//
+//	@Param Authorization header	string true	"Authentication header"
+//
+// @Param id path string true "club ID"
+// @Produce json
+// @Success 200 {object} guardBookings.SecurityRideShareBookingDetailResDto
+// @Router /guard/bookings/get-securityRideShare-booking/{id} [get]
+func FetchSecurityRideShareById(c *fiber.Ctx) error {
+
+	var booking entity.BookingEntity
+
+	idParam := c.Params("id")
+
+	bookingObjIdID, err := primitive.ObjectIDFromHex(idParam)
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(guardBookings.SecurityRideShareBookingDetailResDto{
+			Status:  false,
+			Message: "Invalid booking ID",
+		})
+	}
+
+	err = database.GetCollection("booking").FindOne(ctx, bson.M{"_id": bookingObjIdID}).Decode(&booking)
+	if err != nil {
+		if err == mongo.ErrNoDocuments {
+			return c.Status(fiber.StatusNotFound).JSON(guardBookings.SecurityRideShareBookingDetailResDto{
+				Status:  false,
+				Message: "booking not found",
+			})
+		}
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.SecurityRideShareBookingDetailResDto{
+			Status:  false,
+			Message: "Failed to fetch booking from MongoDB: " + err.Error(),
+		})
+	}
+
+	guarId := primitive.ObjectID{}
+	if booking.GuardVechileInformation != nil {
+		guarId = booking.GuardVechileInformation.GuardId
+	}
+
+	var guard entity.SecurityGuardEntity
+	err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": guarId}).Decode(&guard)
+	if err != nil {
+		return c.Status(500).JSON(guardBookings.SecurityRideShareBookingDetailResDto{
+			Status:  false,
+			Message: "Internal server error, while getting the guard: " + err.Error(),
+		})
+	}
+
+	vehicleId := primitive.ObjectID{}
+	if booking.GuardVechileInformation != nil {
+		vehicleId = booking.GuardVechileInformation.VehicleId
+	}
+
+	var vehicle entity.VehicleEntity
+	vehicleFilter := bson.M{
+		"_id": vehicleId,
+	}
+	err = database.GetCollection("vehicle").FindOne(ctx, vehicleFilter).Decode(&vehicle)
+	if err != nil {
+		return c.Status(500).JSON(guardBookings.SecurityRideShareBookingDetailResDto{
+			Status:  false,
+			Message: "Internal server error, while getting the vehicle: " + err.Error(),
+		})
+	}
+
+	var customer entity.CustomerEntity
+	customerFilter := bson.M{
+		"_id": booking.CustomerId,
+	}
+	err = database.GetCollection("customer").FindOne(ctx, customerFilter).Decode(&customer)
+	if err != nil {
+		return c.Status(500).JSON(guardBookings.SecurityRideShareBookingDetailResDto{
+			Status:  false,
+			Message: "Internal server error, while getting the customer: " + err.Error(),
+		})
+	}
+
+	var securityRidePickupAddress string
+	var securityRideDropAddress string
+	if booking.Location != nil {
+		securityRidePickupAddress = booking.Location.PickUp.PickupAddress
+		securityRideDropAddress = booking.Location.Drop.DropAddress
+	}
+
+	var durationInHour int64
+	if booking.Price.DurationPrice != nil {
+		durationInHour = booking.Price.DurationPrice.DurationInHour
+	}
+
+	bookingRes := guardBookings.GetSecurityRideShareBookingDetailResDto{
+		Id:             booking.Id,
+		Type:           booking.Type,
+		GuardType:      booking.GuardType,
+		TotalAmount:    booking.Price.TotalAmount,
+		DurationInHour: durationInHour,
+		Customer: guardBookings.CustomerData{
+			Id:    customer.Id,
+			Name:  customer.Name,
+			Image: customer.Image,
+		},
+		VehicleDetails: guardBookings.VehicleDetails{
+			Id:        vehicle.Id,
+			Name:      vehicle.Car.Brand,
+			CarNumber: vehicle.Car.CarNumber,
+			Image:     vehicle.Car.Image,
+		},
+		GuardDetails: guardBookings.GuardDetails{
+			Id:        guard.Id,
+			FirstName: guard.FirstName,
+			LastName:  guard.LastName,
+			Image:     guard.Image,
+		},
+		SecurityRideShareLocation: guardBookings.SecurityRideShareLocation{
+			PickUp: securityRidePickupAddress,
+			Drop:   securityRideDropAddress,
+		},
+	}
+
+	return c.Status(fiber.StatusOK).JSON(guardBookings.SecurityRideShareBookingDetailResDto{
+		Status:  true,
+		Message: "Booking Detail Fetched Successfully",
+		Data:    bookingRes,
+	})
+}

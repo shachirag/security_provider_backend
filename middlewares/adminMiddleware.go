@@ -17,3 +17,8 @@ func AdminData(c *fiber.Ctx) error {
 
 	return c.Next()
 }
+
+type ResponseDto struct {
+	Status  bool   `json:"status"`
+	Message string `json:"message"`
+}

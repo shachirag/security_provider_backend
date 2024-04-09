@@ -1,0 +1,37 @@
+package router
+
+import (
+	"os"
+	"security_provider_backend/handlers"
+	guardBookingHandler "security_provider_backend/handlers/securityGuard/bookings"
+	guardAuthentication "security_provider_backend/handlers/securityGuard/guardAuthentication"
+	"security_provider_backend/middlewares"
+
+	"github.com/gofiber/fiber/v2"
+)
+
+func GuardSetupsRoutes(app *fiber.App) {
+
+	app.Static("/", ".puplic")
+
+	/* ---------- HEALTH ---------- */
+	app.Get("/health", handlers.HealthCheck)
+
+	/* ---------- Protected Routes ----- */
+	secret := os.Getenv("JWT_SECRET_KEY")
+	jwt := middlewares.NewAuthMiddleware(secret)
+
+	guard := app.Group("/guard")
+	guard.Post("/login", guardAuthentication.LoginGuard)
+	guard.Post("/verify-otp-for-login", guardAuthentication.VerifyOtpForLogin)
+	guard.Post("/forgot-password", guardAuthentication.ForgotPassword)
+	guard.Post("/verify-otp", guardAuthentication.VerifyOtp)
+	guard.Put("/reset-password", guardAuthentication.ResetPasswordAfterOtp)
+
+	bookings := guard.Group("/bookings")
+	bookings.Use(jwt, middlewares.GuardData)
+	bookings.Get("/get-onsite-bookings", guardBookingHandler.GetOnsiteBookings)
+	bookings.Get("/get-securityRideShare-bookings", guardBookingHandler.GetSecurityRideShareBookings)
+	bookings.Get("/get-onsite-booking/:id", guardBookingHandler.FetchOnsiteBookingById)
+	bookings.Get("/get-securityRideShare-booking/:id", guardBookingHandler.FetchSecurityRideShareById)
+}

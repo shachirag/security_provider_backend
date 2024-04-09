@@ -70,16 +70,16 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var onsiteSiteAddress string
 	var onsiteSiteWillGuardLeavePropertyStatus bool
 	var onsiteSiteWillGuardOtherLocation []onsiteProtection.OtherLocationsRes
-	// if booking.OnSiteLocation != nil && booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations != nil {
-	// 	onsiteSiteWillGuardOtherLocation = ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(*booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations)
-	// }
-
+	if booking.OnSiteLocation != nil && booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations != nil {
+		onsiteSiteWillGuardOtherLocation = ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(*booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations)
+	}
+	var onsiteLocationLocations []onsiteProtection.OtherLocationsRes
 	switch booking.Type {
 	case "Onsite Protection":
 		if booking.OnSiteLocation != nil {
 			onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
 			onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
-			onsiteSiteWillGuardOtherLocation = ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(*booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations)
+			onsiteLocationLocations = onsiteSiteWillGuardOtherLocation
 		}
 	case "Security Ride Share":
 		if booking.Location != nil {
@@ -87,7 +87,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 			securityRideDropAddress = booking.Location.Drop.DropAddress
 		}
 	default:
-		// address = "Unknown"
+		// continue
 	}
 
 	bookingRes := onsiteProtection.GetBookingDetailResDto{
@@ -112,8 +112,8 @@ func FetchBookingById(c *fiber.Ctx) error {
 		OnSiteLocation: &onsiteProtection.OnSiteLocation{
 			Site: onsiteSiteAddress,
 			WillGuardLeaveProperty: onsiteProtection.WillGuardLeavePropertyRes{
-				Status: onsiteSiteWillGuardLeavePropertyStatus,
-				OtherLocations: &onsiteSiteWillGuardOtherLocation,
+				Status:         onsiteSiteWillGuardLeavePropertyStatus,
+				OtherLocations: &onsiteLocationLocations,
 			},
 		},
 	}
