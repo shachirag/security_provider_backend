@@ -2,7 +2,6 @@ package guardBookingHandler
 
 import (
 	"context"
-	"fmt"
 	"security_provider_backend/database"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 	"security_provider_backend/entity"
@@ -65,18 +64,37 @@ func GetOnsiteBookings(c *fiber.Ctx) error {
 		})
 	}
 
-	fmt.Println(customerIDs)
-	customerData, err := getCustomersByID(ctx, customerIDs)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.OnsiteBookingResData{
-			Status:  false,
-			Message: "Failed to fetch customer details: " + err.Error(),
-		})
+	customerDetails := map[primitive.ObjectID]entity.CustomerEntity{}
+	if len(customerIDs) > 0 {
+		customerFilter := bson.M{"_id": bson.M{"$in": customerIDs}}
+		customerCur, err := database.GetCollection("customer").Find(ctx, customerFilter)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.OnsiteBookingResData{
+				Status:  false,
+				Message: "Failed to fetch customer details: " + err.Error(),
+			})
+		}
+		defer customerCur.Close(ctx)
+
+		for customerCur.Next(ctx) {
+			var customer entity.CustomerEntity
+			err := customerCur.Decode(&customer)
+			if err != nil {
+				return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.OnsiteBookingResData{
+					Status:  false,
+					Message: "Failed to decode customer data: " + err.Error(),
+				})
+			}
+			customerDetails[customer.Id] = customer
+		}
 	}
 
-	for i, booking := range bookingData {
-		if customer, ok := customerData[booking.Customer.Id]; ok {
-			bookingData[i].Customer = customer
+	for i, _ := range bookingData {
+		guard, exists := customerDetails[customerIDs[i]]
+		if exists {
+			bookingData[i].Customer.Id = guard.Id
+			bookingData[i].Customer.Name = guard.Name
+			bookingData[i].Customer.Image = guard.Image
 		}
 	}
 
@@ -94,25 +112,34 @@ func GetOnsiteBookings(c *fiber.Ctx) error {
 	})
 }
 
-func getCustomersByID(ctx context.Context, customerIDs []primitive.ObjectID) (map[primitive.ObjectID]guardBookings.CustomerData, error) {
-	customerColl := database.GetCollection("customer")
-	cursor, err := customerColl.Find(ctx, bson.M{"_id": bson.M{"$in": customerIDs}})
-	if err != nil {
-		return nil, err
-	}
-	defer cursor.Close(ctx)
+// func getCustomersByID(ctx context.Context, customerIDs []primitive.ObjectID) (map[primitive.ObjectID]guardBookings.CustomerData, error) {
+// 	customerColl := database.GetCollection("customer")
+// 	filter := bson.M{"_id": bson.M{"$in": customerIDs}}
+// 	cursor, err := customerColl.Find(ctx, filter)
+// 	if err != nil {
+// 		return nil, err
+// 	}
+// 	defer cursor.Close(ctx)
 
-	customerData := make(map[primitive.ObjectID]guardBookings.CustomerData)
-	for cursor.Next(ctx) {
-		var customer entity.CustomerEntity
-		if err := cursor.Decode(&customer); err != nil {
-			return nil, err
-		}
-		customerData[customer.Id] = guardBookings.CustomerData{
-			Id:    customer.Id,
-			Name:  customer.Name,
-			Image: customer.Image,
-		}
-	}
-	return customerData, nil
-}
+// 	var customers []entity.CustomerEntity
+// 	if err := cursor.All(ctx, &customers); err != nil {
+// 		return nil, err
+// 	}
+
+// 	if len(customers) == 0 {
+// 		return nil, fmt.Errorf("no customer data found for the given IDs")
+// 	}
+
+// 	customerData := make(map[primitive.ObjectID]guardBookings.CustomerData)
+// 	abc, _ := json.Marshal(customerData)
+// 	fmt.Println(string(abc))
+// 	for _, customer := range customers {
+// 		customerData[customer.Id] = guardBookings.CustomerData{
+// 			Id:    customer.Id,
+// 			Name:  customer.Name,
+// 			Image: customer.Image,
+// 		}
+// 	}
+
+// 	return customerData, nil
+// }
