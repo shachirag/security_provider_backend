@@ -44,3 +44,9 @@ type PhoneNumber struct {
 	CountryCode string `json:"countryCode" bson:"countryCode"`
 	Number      string `json:"number" bson:"number"`
 }
+
+type GuardResDto struct {
+	Status  bool        `json:"status"`
+	Message string      `json:"message"`
+	Data    GetGuardRes `json:"data"`
+}

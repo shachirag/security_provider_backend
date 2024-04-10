@@ -65,6 +65,6 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	bookings.Get("/get-approved-booking-detail/:id", commonApis.FetchBookingById)
 
 	//google apis
-	app.Get("/placeId", jwt, googleApiHandlers.GooglePlacesAutocomplete)
-	app.Get("/place-details", jwt, googleApiHandlers.GooglePlaceAddressComponents)
+	app.Get("/placeId", googleApiHandlers.GooglePlacesAutocomplete)
+	app.Get("/place-details", googleApiHandlers.GooglePlaceAddressComponents)
 }

@@ -122,14 +122,6 @@ func UpdateCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	err = result.Decode(&customer)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(customerAuth.UpdateCustomerResDto{
-			Status:  false,
-			Message: "Failed to decode updated customer data: " + err.Error(),
-		})
-	}
-
 	return c.Status(fiber.StatusOK).JSON(customerAuth.UpdateCustomerResDto{
 		Status:  true,
 		Message: "Customer data updated successfully",

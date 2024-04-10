@@ -1905,6 +1905,26 @@ const docTemplate = `{
                 }
             }
         },
+        "/guard/get-past-bookings": {
+            "get": {
+                "description": "Get bookings",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Get bookings",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.PastBookingResData"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/get-securityRideShare-bookings": {
             "get": {
                 "description": "Get bookings",
@@ -1954,6 +1974,147 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/guardAuthorization.LoginGuardResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/guard/profile/change-password": {
+            "put": {
+                "description": "change guard Password",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard authorization"
+                ],
+                "summary": "Change guard Password",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "Change password of Guard",
+                        "name": "guard",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/guardAuthorization.ChangeGuardPasswordReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardAuthorization.ChangeGuardPasswordResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/guard/profile/get-guard-data": {
+            "get": {
+                "description": "Fetch guard By ID",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard authorization"
+                ],
+                "summary": "Fetch guard By ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardAuthorization.GuardResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/guard/profile/update-guard-data": {
+            "put": {
+                "description": "Update guard",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard authorization"
+                ],
+                "summary": "Update guard",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "name": "countryCode",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "dialCode",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "firstName",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "lastName",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "oldImage",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "phoneNumber",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "guard profile image",
+                        "name": "newGuardImage",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardAuthorization.UpdateGuardResDto"
                         }
                     }
                 }
@@ -2986,6 +3147,31 @@ const docTemplate = `{
                 }
             }
         },
+        "guardAuthorization.ChangeGuardPasswordReqDto": {
+            "type": "object",
+            "properties": {
+                "confirmPassword": {
+                    "type": "string"
+                },
+                "currentPassword": {
+                    "type": "string"
+                },
+                "newPassword": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardAuthorization.ChangeGuardPasswordResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "guardAuthorization.GetGuardRes": {
             "type": "object",
             "properties": {
@@ -3020,6 +3206,20 @@ const docTemplate = `{
             "properties": {
                 "email": {
                     "type": "string"
+                }
+            }
+        },
+        "guardAuthorization.GuardResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/guardAuthorization.GetGuardRes"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },
@@ -3112,6 +3312,17 @@ const docTemplate = `{
                 }
             }
         },
+        "guardAuthorization.UpdateGuardResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "guardAuthorization.VerifyOtpReqDto": {
             "type": "object",
             "properties": {
@@ -3180,6 +3391,29 @@ const docTemplate = `{
                 },
                 "guardType": {
                     "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "totalAmount": {
+                    "type": "number"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.GetPastBookingRes": {
+            "type": "object",
+            "properties": {
+                "bookingDateTime": {
+                    "type": "string"
+                },
+                "customer": {
+                    "$ref": "#/definitions/guardBookings.CustomerData"
                 },
                 "id": {
                     "type": "string"
@@ -3320,6 +3554,23 @@ const docTemplate = `{
             "properties": {
                 "address": {
                     "type": "string"
+                }
+            }
+        },
+        "guardBookings.PastBookingResData": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/guardBookings.GetPastBookingRes"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },

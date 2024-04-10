@@ -548,6 +548,22 @@ definitions:
       place_id:
         type: string
     type: object
+  guardAuthorization.ChangeGuardPasswordReqDto:
+    properties:
+      confirmPassword:
+        type: string
+      currentPassword:
+        type: string
+      newPassword:
+        type: string
+    type: object
+  guardAuthorization.ChangeGuardPasswordResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   guardAuthorization.GetGuardRes:
     properties:
       createdAt:
@@ -571,6 +587,15 @@ definitions:
     properties:
       email:
         type: string
+    type: object
+  guardAuthorization.GuardResDto:
+    properties:
+      data:
+        $ref: '#/definitions/guardAuthorization.GetGuardRes'
+      message:
+        type: string
+      status:
+        type: boolean
     type: object
   guardAuthorization.GuardResponseDto:
     properties:
@@ -629,6 +654,13 @@ definitions:
       newPassword:
         type: string
     type: object
+  guardAuthorization.UpdateGuardResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   guardAuthorization.VerifyOtpReqDto:
     properties:
       email:
@@ -674,6 +706,21 @@ definitions:
         $ref: '#/definitions/guardBookings.CustomerData'
       guardType:
         type: string
+      id:
+        type: string
+      status:
+        type: string
+      totalAmount:
+        type: number
+      type:
+        type: string
+    type: object
+  guardBookings.GetPastBookingRes:
+    properties:
+      bookingDateTime:
+        type: string
+      customer:
+        $ref: '#/definitions/guardBookings.CustomerData'
       id:
         type: string
       status:
@@ -765,6 +812,17 @@ definitions:
     properties:
       address:
         type: string
+    type: object
+  guardBookings.PastBookingResData:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/guardBookings.GetPastBookingRes'
+        type: array
+      message:
+        type: string
+      status:
+        type: boolean
     type: object
   guardBookings.SecurityRideShareBookingDetailResDto:
     properties:
@@ -2664,6 +2722,19 @@ paths:
       summary: Get bookings
       tags:
       - guard bookings
+  /guard/get-past-bookings:
+    get:
+      description: Get bookings
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardBookings.PastBookingResData'
+      summary: Get bookings
+      tags:
+      - guard bookings
   /guard/get-securityRideShare-bookings:
     get:
       description: Get bookings
@@ -2697,6 +2768,97 @@ paths:
           schema:
             $ref: '#/definitions/guardAuthorization.LoginGuardResDto'
       summary: send 6 digit otp for Login guard
+      tags:
+      - guard authorization
+  /guard/profile/change-password:
+    put:
+      consumes:
+      - application/json
+      description: change guard Password
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Change password of Guard
+        in: body
+        name: guard
+        required: true
+        schema:
+          $ref: '#/definitions/guardAuthorization.ChangeGuardPasswordReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardAuthorization.ChangeGuardPasswordResDto'
+      summary: Change guard Password
+      tags:
+      - guard authorization
+  /guard/profile/get-guard-data:
+    get:
+      consumes:
+      - application/json
+      description: Fetch guard By ID
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardAuthorization.GuardResDto'
+      summary: Fetch guard By ID
+      tags:
+      - guard authorization
+  /guard/profile/update-guard-data:
+    put:
+      consumes:
+      - multipart/form-data
+      description: Update guard
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - in: formData
+        name: countryCode
+        type: string
+      - in: formData
+        name: dialCode
+        type: string
+      - in: formData
+        name: firstName
+        type: string
+      - in: formData
+        name: lastName
+        type: string
+      - in: formData
+        name: oldImage
+        type: string
+      - in: formData
+        name: phoneNumber
+        type: string
+      - description: guard profile image
+        in: formData
+        name: newGuardImage
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardAuthorization.UpdateGuardResDto'
+      summary: Update guard
       tags:
       - guard authorization
   /guard/reset-password:
