@@ -3,6 +3,7 @@ package adminAuthentication
 import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/adminAuth"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -55,6 +56,7 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 			"$set": bson.M{
 				"status":       status,
 				"cancelReason": data.CancelReason,
+				"updatedAt":    time.Now().UTC(),
 			},
 		}
 	} else {
@@ -65,6 +67,7 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 					"guardId":   data.GuardId,
 					"vehicleId": data.VehicleId,
 				},
+				"updatedAt": time.Now().UTC(),
 			},
 		}
 	}

@@ -1,16 +1,13 @@
 package bookingsHandler
 
 import (
-	"math"
 	"security_provider_backend/database"
 	bookings "security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
-	"strconv"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
-	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
@@ -21,68 +18,46 @@ import (
 //
 //	@Param Authorization header	string true	"Authentication header"
 //
-// @Param page query int false "Page no. to fetch the products for 1"
-// @Param perPage query int false "Limit of products to fetch is 15"
 // @Produce json
-// @Success 200 {object} bookings.GetUpcommingBookingsPaginationRes
+// @Success 200 {object} bookings.BookingRes
 // @Router /admin/bookings/get-upcoming-bookings [get]
 func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
-
-	page, _ := strconv.Atoi(c.Query("page", "1"))
-	limit, _ := strconv.Atoi(c.Query("limit", "15"))
-
 	bookingColl := database.GetCollection("booking")
 
 	filter := bson.M{
-		"status":        "approved",
+		"status":        "pending",
 		"paymentStatus": "initiated",
-		"guardVechileInformation": bson.M{
-			"$exists": true,
-		},
+		// "guardVechileInformation": bson.M{
+		// 	"$exists": true,
+		// },
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
 
-	skip := (page - 1) * limit
-	findOptions := options.Find().SetSkip(int64(skip)).SetLimit(int64(limit))
-
-	cursor, err := bookingColl.Find(ctx, filter, findOptions, sortOptions)
+	cursor, err := bookingColl.Find(ctx, filter, sortOptions)
 	if err != nil {
-		if err == mongo.ErrNoDocuments {
-			return c.Status(fiber.StatusNotFound).JSON(bookings.GetUpcommingBookingsPaginationRes{
-				Status:  false,
-				Message: "booking not found",
-			})
-		}
-		return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetUpcommingBookingsPaginationRes{
+		return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
 			Status:  false,
-			Message: "Failed to fetch booking from MongoDB: " + err.Error(),
+			Message: "Failed to fetch booking data: " + err.Error(),
 		})
 	}
 	defer cursor.Close(ctx)
 
-	response := bookings.UpcommingBookingsPaginationResponse{
-		Total:       0,
-		PerPage:     limit,
-		CurrentPage: page,
-		TotalPages:  0,
-		BookingsRes: []bookings.GetUpcommingBookingsRes{},
-	}
+	var bookingData []bookings.GetBookingRes
+	var customerIDs []primitive.ObjectID
+	var guardIds []primitive.ObjectID
+	var vehicleIds []primitive.ObjectID
 
-	customerIds := []primitive.ObjectID{}
-	guardIds := []primitive.ObjectID{}
-	vehicleIds := []primitive.ObjectID{}
 	for cursor.Next(ctx) {
 		var booking entity.BookingEntity
-		err := cursor.Decode(&booking)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetUpcommingBookingsPaginationRes{
+		if err := cursor.Decode(&booking); err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
 				Status:  false,
-				Message: "Failed to decode booking data: " + err.Error(),
+				Message: "Failed to decode bookings data: " + err.Error(),
 			})
 		}
 
-		customerIds = append(customerIds, booking.CustomerId)
+		customerIDs = append(customerIDs, booking.CustomerId)
 
 		if booking.GuardVechileInformation != nil {
 			guardIds = append(guardIds, booking.GuardVechileInformation.GuardId)
@@ -94,28 +69,26 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 			subType = *booking.SubType
 		}
 
-		appointmentRes := bookings.GetUpcommingBookingsRes{
+		bookingData = append(bookingData, bookings.GetBookingRes{
 			Id:                 booking.Id,
 			BookingId:          booking.BookingId,
 			Type:               booking.Type,
 			GuardType:          booking.GuardType,
-			SubType:            subType,
-			BookingDateTime:    booking.DateTime,
-			CustomerName:       booking.BookingId,
-			GuardInformation:   bookings.GuardInformation{},
-			VehicleInformation: bookings.VehicleInformation{},
-		}
-
-		response.BookingsRes = append(response.BookingsRes, appointmentRes)
-
+			SubType:            &subType,
+			BookingDateTime:    &booking.DateTime,
+			TotalAmount:        &booking.Price.TotalAmount,
+			Customer:           bookings.Customer{},
+			VehicleInformation: &bookings.VehicleInformation{},
+			GuardInformation:   &bookings.GuardInformation{},
+		})
 	}
 
 	customerDetails := map[primitive.ObjectID]entity.CustomerEntity{}
-	if len(customerIds) > 0 {
-		customerFilter := bson.M{"_id": bson.M{"$in": customerIds}}
+	if len(customerIDs) > 0 {
+		customerFilter := bson.M{"_id": bson.M{"$in": customerIDs}}
 		customerCur, err := database.GetCollection("customer").Find(ctx, customerFilter)
 		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetUpcommingBookingsPaginationRes{
+			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
 				Status:  false,
 				Message: "Failed to fetch customer details: " + err.Error(),
 			})
@@ -126,7 +99,7 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 			var customer entity.CustomerEntity
 			err := customerCur.Decode(&customer)
 			if err != nil {
-				return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetUpcommingBookingsPaginationRes{
+				return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
 					Status:  false,
 					Message: "Failed to decode customer data: " + err.Error(),
 				})
@@ -135,12 +108,10 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 		}
 	}
 
-	for i, _ := range response.BookingsRes {
-		if i < len(customerIds) {
-			customer, exists := customerDetails[customerIds[i]]
-			if exists {
-				response.BookingsRes[i].CustomerName = customer.Name
-			}
+	for i, _ := range bookingData {
+		customer, exists := customerDetails[customerIDs[i]]
+		if exists {
+			bookingData[i].Customer.Name = customer.Name
 		}
 	}
 
@@ -149,7 +120,7 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 		guardFilter := bson.M{"_id": bson.M{"$in": guardIds}}
 		guardCur, err := database.GetCollection("securityGuard").Find(ctx, guardFilter)
 		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetUpcommingBookingsPaginationRes{
+			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
 				Status:  false,
 				Message: "Failed to fetch guard details: " + err.Error(),
 			})
@@ -160,7 +131,7 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 			var guard entity.SecurityGuardEntity
 			err := guardCur.Decode(&guard)
 			if err != nil {
-				return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetUpcommingBookingsPaginationRes{
+				return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
 					Status:  false,
 					Message: "Failed to decode guard data: " + err.Error(),
 				})
@@ -169,14 +140,17 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 		}
 	}
 
-	for i, _ := range response.BookingsRes {
+	for i, _ := range bookingData {
+
 		if i < len(guardIds) {
 			guard, exists := guardDetails[guardIds[i]]
 			if exists {
-				response.BookingsRes[i].GuardInformation.Id = guard.Id
-				response.BookingsRes[i].GuardInformation.FirstName = guard.FirstName
-				response.BookingsRes[i].GuardInformation.LastName = guard.LastName
-				response.BookingsRes[i].GuardInformation.Image = guard.Image
+				if bookingData[i].GuardInformation != nil {
+					bookingData[i].GuardInformation.Id = guard.Id
+					bookingData[i].GuardInformation.FirstName = guard.FirstName
+					bookingData[i].GuardInformation.LastName = guard.LastName
+					bookingData[i].GuardInformation.Image = guard.Image
+				}
 			}
 		}
 	}
@@ -186,7 +160,7 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 		vehicleFilter := bson.M{"_id": bson.M{"$in": vehicleIds}}
 		vehicleCur, err := database.GetCollection("vehicle").Find(ctx, vehicleFilter)
 		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetUpcommingBookingsPaginationRes{
+			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
 				Status:  false,
 				Message: "Failed to fetch vehicle details: " + err.Error(),
 			})
@@ -197,7 +171,7 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 			var vehicle entity.VehicleEntity
 			err := vehicleCur.Decode(&vehicle)
 			if err != nil {
-				return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetUpcommingBookingsPaginationRes{
+				return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
 					Status:  false,
 					Message: "Failed to decode vehicle data: " + err.Error(),
 				})
@@ -206,32 +180,37 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 		}
 	}
 
-	for i, _ := range response.BookingsRes {
-		if i < len(guardIds) {
+	for i, _ := range bookingData {
+		if i < len(vehicleIds) {
 			vehicle, exists := vehicleDetails[vehicleIds[i]]
 			if exists {
-				response.BookingsRes[i].VehicleInformation.Id = vehicle.Id
-				response.BookingsRes[i].VehicleInformation.CarNumber = vehicle.Car.CarNumber
-				response.BookingsRes[i].VehicleInformation.Image = vehicle.Car.Image
+				if bookingData[i].VehicleInformation != nil {
+
+					bookingData[i].VehicleInformation.Id = vehicle.Id
+					bookingData[i].VehicleInformation.CarNumber = vehicle.Car.CarNumber
+					bookingData[i].VehicleInformation.Image = vehicle.Car.Image
+				}
 			}
 		}
 	}
 
-	totalCount, err := bookingColl.CountDocuments(ctx, filter)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetUpcommingBookingsPaginationRes{
+	for i, _ := range bookingData {
+		customer, exists := customerDetails[customerIDs[i]]
+		if exists {
+			bookingData[i].Customer.Name = customer.Name
+		}
+	}
+
+	if len(bookingData) == 0 {
+		return c.Status(fiber.StatusOK).JSON(bookings.BookingRes{
 			Status:  false,
-			Message: "Failed to count bookings: " + err.Error(),
+			Message: "No bookings data found.",
 		})
 	}
 
-	response.Total = int(totalCount)
-	response.TotalPages = int(math.Ceil(float64(response.Total) / float64(response.PerPage)))
-
-	finalResponse := bookings.GetUpcommingBookingsPaginationRes{
+	return c.Status(fiber.StatusOK).JSON(bookings.BookingRes{
 		Status:  true,
-		Message: "Sucessfully fetched data",
-		Data:    response,
-	}
-	return c.Status(fiber.StatusOK).JSON(finalResponse)
+		Message: "Successfully fetched bookings",
+		Data:    bookingData,
+	})
 }

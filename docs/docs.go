@@ -20,7 +20,7 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
-        "/admin/bookings/get-pending-bookings": {
+        "/admin/bookings/get-completed-bookings": {
             "get": {
                 "description": "Fetch appointments",
                 "consumes": [
@@ -58,7 +58,71 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/bookings.GetBookingsPaginationRes"
+                            "$ref": "#/definitions/bookings.GetCompletedBookingsPaginationRes"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/bookings/get-ongoing-bookings": {
+            "get": {
+                "description": "Fetch appointments",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin booking"
+                ],
+                "summary": "Fetch appointments",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/bookings.BookingRes"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/bookings/get-pending-bookings": {
+            "get": {
+                "description": "Fetch appointments",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin booking"
+                ],
+                "summary": "Fetch appointments",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/bookings.BookingRes"
                         }
                     }
                 }
@@ -84,25 +148,13 @@ const docTemplate = `{
                         "name": "Authorization",
                         "in": "header",
                         "required": true
-                    },
-                    {
-                        "type": "integer",
-                        "description": "Page no. to fetch the products for 1",
-                        "name": "page",
-                        "in": "query"
-                    },
-                    {
-                        "type": "integer",
-                        "description": "Limit of products to fetch is 15",
-                        "name": "perPage",
-                        "in": "query"
                     }
                 ],
                 "responses": {
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/bookings.GetUpcommingBookingsPaginationRes"
+                            "$ref": "#/definitions/bookings.BookingRes"
                         }
                     }
                 }
@@ -2483,13 +2535,30 @@ const docTemplate = `{
                 }
             }
         },
-        "bookings.BookingsPaginationResponse": {
+        "bookings.BookingRes": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.GetBookingRes"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "bookings.CompletedBookingsPaginationResponse": {
             "type": "object",
             "properties": {
                 "bookings": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/bookings.GetBookingsRes"
+                        "$ref": "#/definitions/bookings.GetBookingRes"
                     }
                 },
                 "currentPage": {
@@ -2506,21 +2575,15 @@ const docTemplate = `{
                 }
             }
         },
-        "bookings.GetBookingsPaginationRes": {
+        "bookings.Customer": {
             "type": "object",
             "properties": {
-                "data": {
-                    "$ref": "#/definitions/bookings.BookingsPaginationResponse"
-                },
-                "message": {
+                "name": {
                     "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
                 }
             }
         },
-        "bookings.GetBookingsRes": {
+        "bookings.GetBookingRes": {
             "type": "object",
             "properties": {
                 "bookingDateTime": {
@@ -2529,51 +2592,11 @@ const docTemplate = `{
                 "bookingId": {
                     "type": "string"
                 },
-                "customerName": {
+                "completedOn": {
                     "type": "string"
                 },
-                "guardType": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "string"
-                },
-                "subType": {
-                    "type": "string"
-                },
-                "totalAmount": {
-                    "type": "number"
-                },
-                "type": {
-                    "type": "string"
-                }
-            }
-        },
-        "bookings.GetUpcommingBookingsPaginationRes": {
-            "type": "object",
-            "properties": {
-                "data": {
-                    "$ref": "#/definitions/bookings.UpcommingBookingsPaginationResponse"
-                },
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
-                }
-            }
-        },
-        "bookings.GetUpcommingBookingsRes": {
-            "type": "object",
-            "properties": {
-                "bookingDateTime": {
-                    "type": "string"
-                },
-                "bookingId": {
-                    "type": "string"
-                },
-                "customerName": {
-                    "type": "string"
+                "customer": {
+                    "$ref": "#/definitions/bookings.Customer"
                 },
                 "guardInformation": {
                     "$ref": "#/definitions/bookings.GuardInformation"
@@ -2584,14 +2607,34 @@ const docTemplate = `{
                 "id": {
                     "type": "string"
                 },
+                "routeStatus": {
+                    "type": "string"
+                },
                 "subType": {
                     "type": "string"
+                },
+                "totalAmount": {
+                    "type": "number"
                 },
                 "type": {
                     "type": "string"
                 },
                 "vehicleInformation": {
                     "$ref": "#/definitions/bookings.VehicleInformation"
+                }
+            }
+        },
+        "bookings.GetCompletedBookingsPaginationRes": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/bookings.CompletedBookingsPaginationResponse"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },
@@ -2609,46 +2652,6 @@ const docTemplate = `{
                 },
                 "lastName": {
                     "type": "string"
-                },
-                "phoneNumber": {
-                    "$ref": "#/definitions/bookings.PhoneNumber"
-                }
-            }
-        },
-        "bookings.PhoneNumber": {
-            "type": "object",
-            "properties": {
-                "countryCode": {
-                    "type": "string"
-                },
-                "dialCode": {
-                    "type": "string"
-                },
-                "number": {
-                    "type": "string"
-                }
-            }
-        },
-        "bookings.UpcommingBookingsPaginationResponse": {
-            "type": "object",
-            "properties": {
-                "bookings": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/bookings.GetUpcommingBookingsRes"
-                    }
-                },
-                "currentPage": {
-                    "type": "integer"
-                },
-                "perPage": {
-                    "type": "integer"
-                },
-                "total": {
-                    "type": "integer"
-                },
-                "totalPages": {
-                    "type": "integer"
                 }
             }
         },
@@ -3351,6 +3354,9 @@ const docTemplate = `{
         "guardBookings.GetOnsiteBookingDetailResDto": {
             "type": "object",
             "properties": {
+                "bookingId": {
+                    "type": "string"
+                },
                 "customer": {
                     "$ref": "#/definitions/guardBookings.CustomerData"
                 },
@@ -3432,6 +3438,9 @@ const docTemplate = `{
         "guardBookings.GetSecurityRideShareBookingDetailResDto": {
             "type": "object",
             "properties": {
+                "bookingId": {
+                    "type": "string"
+                },
                 "customer": {
                     "$ref": "#/definitions/guardBookings.CustomerData"
                 },

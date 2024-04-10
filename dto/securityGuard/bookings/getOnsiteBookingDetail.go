@@ -20,6 +20,7 @@ type GetOnsiteBookingDetailResDto struct {
 	VehicleDetails VehicleDetails     `json:"vehicleDetails" bson:"vehicleDetails"`
 	GuardDetails   GuardDetails       `json:"guardDetails" bson:"guardDetails"`
 	OnSiteLocation *OnSiteLocation    `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	BookingId      string             `json:"bookingId" bson:"bookingId"`
 }
 
 type VehicleDetails struct {

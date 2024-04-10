@@ -112,6 +112,7 @@ func FetchSecurityRideShareById(c *fiber.Ctx) error {
 		GuardType:      booking.GuardType,
 		TotalAmount:    booking.Price.TotalAmount,
 		DurationInHour: durationInHour,
+		BookingId:      booking.BookingId,
 		Customer: guardBookings.CustomerData{
 			Id:    customer.Id,
 			Name:  customer.Name,

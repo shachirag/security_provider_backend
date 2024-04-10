@@ -46,7 +46,7 @@ func VerifyOtpForLogin(c *fiber.Ctx) error {
 	if data.EnteredOTP == "" {
 		return c.Status(400).JSON(guardAuthorization.LoginVerifyOtpResDto{
 			Status:  false,
-			Message: "Entered OTP is required",
+			Message: "OTP is required",
 		})
 	}
 

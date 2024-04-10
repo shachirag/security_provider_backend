@@ -111,35 +111,3 @@ func GetOnsiteBookings(c *fiber.Ctx) error {
 		Data:    bookingData,
 	})
 }
-
-// func getCustomersByID(ctx context.Context, customerIDs []primitive.ObjectID) (map[primitive.ObjectID]guardBookings.CustomerData, error) {
-// 	customerColl := database.GetCollection("customer")
-// 	filter := bson.M{"_id": bson.M{"$in": customerIDs}}
-// 	cursor, err := customerColl.Find(ctx, filter)
-// 	if err != nil {
-// 		return nil, err
-// 	}
-// 	defer cursor.Close(ctx)
-
-// 	var customers []entity.CustomerEntity
-// 	if err := cursor.All(ctx, &customers); err != nil {
-// 		return nil, err
-// 	}
-
-// 	if len(customers) == 0 {
-// 		return nil, fmt.Errorf("no customer data found for the given IDs")
-// 	}
-
-// 	customerData := make(map[primitive.ObjectID]guardBookings.CustomerData)
-// 	abc, _ := json.Marshal(customerData)
-// 	fmt.Println(string(abc))
-// 	for _, customer := range customers {
-// 		customerData[customer.Id] = guardBookings.CustomerData{
-// 			Id:    customer.Id,
-// 			Name:  customer.Name,
-// 			Image: customer.Image,
-// 		}
-// 	}
-
-// 	return customerData, nil
-// }
