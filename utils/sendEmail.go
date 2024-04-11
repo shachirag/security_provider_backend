@@ -1,8 +1,9 @@
 package utils
 
 import (
-	"security_provider_backend/database"
 	"context"
+	"os"
+	"security_provider_backend/database"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/ses"
@@ -10,10 +11,10 @@ import (
 )
 
 var (
-	// senderEmail = os.Getenv("SENDER_EMAIL")
-	charSet = aws.String("UTF-8")
-	sender  = aws.String("fkp@yopmail.com")
-	subject = aws.String("otp for user signup")
+	senderEmail = os.Getenv("SENDER_EMAIL")
+	charSet     = aws.String("UTF-8")
+	sender      = aws.String(senderEmail)
+	subject     = aws.String("otp for user signup")
 )
 
 func SendEmail(to string, link string) (*ses.SendEmailOutput, error) {
@@ -22,7 +23,7 @@ func SendEmail(to string, link string) (*ses.SendEmailOutput, error) {
 	input := &ses.SendEmailInput{
 		Destination: &types.Destination{
 			ToAddresses: []string{
-				"fkp@yopmail.com",
+				senderEmail,
 			},
 		},
 		Message: &types.Message{
