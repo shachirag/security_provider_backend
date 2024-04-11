@@ -25,12 +25,14 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 	bookingColl := database.GetCollection("booking")
 
 	filter := bson.M{
-		"status":        "pending",
-		"paymentStatus": "initiated",
-		// "guardVechileInformation": bson.M{
-		// 	"$exists": true,
-		// },
+		"status": "pending",
 	}
+
+	// filter := bson.M{
+	// 	"status": bson.M{
+	// 		"$in": []string{"ongoing pick up", "ongoing destination"},
+	// 	},
+	// }
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
 
@@ -75,7 +77,7 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 			Type:               booking.Type,
 			GuardType:          booking.GuardType,
 			SubType:            &subType,
-			RouteStatus:        &booking.RouteStatus,
+			OngoingStatus:      &booking.OngoingStatus,
 			Customer:           bookings.Customer{},
 			VehicleInformation: &bookings.VehicleInformation{},
 			GuardInformation:   &bookings.GuardInformation{},

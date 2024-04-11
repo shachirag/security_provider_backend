@@ -144,7 +144,7 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		},
 		PaymentStatus: "initiated",
 		Status:        "pending",
-		RouteStatus:   "pending",
+		OngoingStatus: "ongoing",
 		CreatedAt:     time.Now().UTC(),
 		UpdatedAt:     time.Now().UTC(),
 	}

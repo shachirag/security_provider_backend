@@ -5,6 +5,7 @@ import (
 	"security_provider_backend/handlers"
 	guardBookingHandler "security_provider_backend/handlers/securityGuard/bookings"
 	guardAuthentication "security_provider_backend/handlers/securityGuard/guardAuthentication"
+	websocketHandler "security_provider_backend/handlers/websocket"
 	"security_provider_backend/middlewares"
 
 	"github.com/gofiber/fiber/v2"
@@ -16,7 +17,10 @@ func GuardSetupsRoutes(app *fiber.App) {
 
 	/* ---------- HEALTH ---------- */
 	app.Get("/health", handlers.HealthCheck)
-
+	websocket := app.Group("/websocket")
+	websocket.Post("/connect", websocketHandler.WebsocketConnect)
+	websocket.Post("/disconnect", websocketHandler.WebsocketDisconnect)
+	websocket.Post("/sendMessage", websocketHandler.WebsocketSendMessage)
 	/* ---------- Protected Routes ----- */
 	secret := os.Getenv("JWT_SECRET_KEY")
 	jwt := middlewares.NewAuthMiddleware(secret)
@@ -41,4 +45,5 @@ func GuardSetupsRoutes(app *fiber.App) {
 	bookings.Get("/get-onsite-booking/:id", guardBookingHandler.FetchOnsiteBookingById)
 	bookings.Get("/get-securityRideShare-booking/:id", guardBookingHandler.FetchSecurityRideShareById)
 	bookings.Get("/get-past-bookings", guardBookingHandler.GetPastBookings)
+
 }

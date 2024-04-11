@@ -17,7 +17,7 @@ import (
 // @Description Get bookings
 // @Produce json
 // @Success 200 {object} guardBookings.PastBookingResData
-// @Router /guard/get-past-bookings [get]
+// @Router /guard/bookings/get-past-bookings [get]
 func GetPastBookings(c *fiber.Ctx) error {
 
 	var (

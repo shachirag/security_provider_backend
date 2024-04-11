@@ -9,7 +9,7 @@ import (
 )
 
 // @Summary change booking status
-// @Tags customer booking
+// @Tags stripe apis
 // @Description change booking status
 // @Accept json
 //
@@ -19,7 +19,7 @@ import (
 // @Param status query string false "change status"
 // @Produce json
 // @Success 200 {object} onsiteProtection.StatusResDto
-// @Router /customer/bookings/change-booking-status [put]
+// @Router /customer/bookings/change-payment-status [put]
 func ChangePaymentStatus(c *fiber.Ctx) error {
 
 	bookingId := c.Query("bookingId")

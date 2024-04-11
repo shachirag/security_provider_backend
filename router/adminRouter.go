@@ -66,4 +66,5 @@ func AdminSetupsRoutes(app *fiber.App) {
 	bookings.Get("/get-upcoming-bookings", bookingsHandler.FetchUpcomingBookingsWithPagination)
 	bookings.Get("/get-ongoing-bookings", bookingsHandler.FetchOngoingBookingsWithPagination)
 	bookings.Get("/get-completed-bookings", bookingsHandler.FetchCompletedBookingsWithPagination)
+	bookings.Get("/get-booking-detail/:id", bookingsHandler.FetchBookingById)
 }

@@ -1,0 +1,80 @@
+package bookings
+
+import (
+	"time"
+
+	"go.mongodb.org/mongo-driver/bson/primitive"
+)
+
+type BookingDetailResDto struct {
+	Status   bool                   `json:"status"`
+	Message  string                 `json:"message"`
+	Customer GetBookingDetailResDto `json:"data"`
+}
+
+type GetBookingDetailResDto struct {
+	Id                        primitive.ObjectID         `json:"id" bson:"_id"`
+	Type                      string                     `json:"type" bson:"type"`
+	GuardType                 string                     `json:"guardType" bson:"guardType"`
+	SubType                   string                     `json:"subType" bson:"subType"`
+	TotalAmount               float64                    `json:"totalAmount" bson:"totalAmount"`
+	Purpose                   string                     `json:"purpose" bson:"purpose"`
+	BookingDateTime           time.Time                  `json:"bookingDateTime" bson:"bookingDateTime"`
+	Customer                  CustomerInfo               `json:"customer" bson:"customer"`
+	SecurityRideShareLocation *SecurityRideShareLocation `json:"location,omitempty" bson:"location,omitempty"`
+	OnSiteLocation            *OnSiteLocation            `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	SecurityGuard             *SecurityGuardDetails      `json:"securityGuard,omitempty" bson:"securityGuard,omitempty"`
+	VehicleInformation        *VehicleInfo               `json:"vehicleInformation,omitempty" bson:"vehicleInformation,omitempty"`
+}
+
+type SecurityRideShareLocation struct {
+	PickUp    string      `json:"pickUp"`
+	Drop      string      `json:"drop"`
+	Polylines []PolyLines `json:"polyLines" bson:"polyLines"`
+}
+
+type CustomerInfo struct {
+	Id          primitive.ObjectID `json:"id" bson:"id"`
+	Name        string             `json:"name"`
+	Image       string             `json:"image"`
+	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
+}
+
+type VehicleInfo struct {
+	Id        primitive.ObjectID `json:"id" bson:"id"`
+	CarNumber string             `json:"carNumber" bson:"carNumber"`
+}
+
+type OnSiteLocation struct {
+	Site                   string                    `json:"site" bson:"site"`
+	WillGuardLeaveProperty WillGuardLeavePropertyRes `json:"willGuardLeaveProperty" bson:"willGuardLeaveProperty"`
+	Polylines              []PolyLines               `json:"polyLines" bson:"polyLines"`
+}
+
+type PolyLines struct {
+	Lat float64 `json:"lat" bson:"lat"`
+	Lng float64 `json:"lng" bson:"lng"`
+}
+
+type WillGuardLeavePropertyRes struct {
+	Status         bool                 `json:"status"`
+	OtherLocations *[]OtherLocationsRes `json:"otherLocations,omitempty"`
+}
+
+type OtherLocationsRes struct {
+	Address string `json:"address"`
+}
+
+type SecurityGuardDetails struct {
+	Id          primitive.ObjectID `json:"id" bson:"id"`
+	Image       string             `json:"image" bson:"image"`
+	FirstName   string             `json:"firstName" bson:"firstName"`
+	LastName    string             `json:"lastName" bson:"lastName"`
+	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
+}
+
+type PhoneNumber struct {
+	DialCode    string `json:"dialCode" bson:"dialCode"`
+	Number      string `json:"number" bson:"number"`
+	CountryCode string `json:"countryCode" bson:"countryCode"`
+}

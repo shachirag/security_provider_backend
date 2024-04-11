@@ -17,7 +17,7 @@ func SendEmailForPassword(to string, link string) (*ses.SendEmailOutput, error) 
 	input := &ses.SendEmailInput{
 		Destination: &types.Destination{
 			ToAddresses: []string{
-				"careville@yopmail.com",
+				"fkp@yopmail.com",
 			},
 		},
 		Message: &types.Message{

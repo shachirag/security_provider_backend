@@ -22,7 +22,7 @@ type BookingEntity struct {
 	Location                *Locations               `json:"location,omitempty" bson:"location,omitempty"`
 	OnSiteLocation          *OnSiteLocation          `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
 	CancelReason            *string                  `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
-	RouteStatus             string                  `json:"routeStatus,omitempty" bson:"routeStatus,omitempty"`
+	OngoingStatus           string                   `json:"ongoingStatus" bson:"ongoingStatus"`
 	CreatedAt               time.Time                `json:"createdAt" bson:"createdAt"`
 	UpdatedAt               time.Time                `json:"updatedAt" bson:"updatedAt"`
 }

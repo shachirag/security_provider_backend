@@ -30,9 +30,6 @@ func FetchPendingBookingsWithPagination(c *fiber.Ctx) error {
 	filter := bson.M{
 		"status":        "pending",
 		"paymentStatus": "initiated",
-		// "guardVechileInformation": bson.M{
-		// 	"$exists": false,
-		// },
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})

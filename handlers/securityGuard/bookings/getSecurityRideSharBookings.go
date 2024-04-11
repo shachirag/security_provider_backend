@@ -16,7 +16,7 @@ import (
 // @Description Get bookings
 // @Produce json
 // @Success 200 {object} guardBookings.SecurityRideShareBookingResData
-// @Router /guard/get-securityRideShare-bookings [get]
+// @Router /guard/bookings/get-securityRideShare-bookings [get]
 func GetSecurityRideShareBookings(c *fiber.Ctx) error {
 
 	var (

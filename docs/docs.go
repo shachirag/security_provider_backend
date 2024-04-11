@@ -20,6 +20,45 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
+        "/admin/bookings/get-booking-detail/{id}": {
+            "get": {
+                "description": "Fetch appointments detatl",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin bookings"
+                ],
+                "summary": "Fetch appointments detatl",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "booking ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/bookings.BookingDetailResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/admin/bookings/get-completed-bookings": {
             "get": {
                 "description": "Fetch appointments",
@@ -1226,7 +1265,52 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "customer booking"
+                    "admin bookings"
+                ],
+                "summary": "change booking status",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "booking Id",
+                        "name": "bookingId",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "change status",
+                        "name": "status",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.StatusResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/bookings/change-payment-status": {
+            "put": {
+                "description": "change booking status",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "stripe apis"
                 ],
                 "summary": "change booking status",
                 "parameters": [
@@ -1864,6 +1948,46 @@ const docTemplate = `{
                 }
             }
         },
+        "/guard/bookings/get-onsite-bookings": {
+            "get": {
+                "description": "Get bookings",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Get bookings",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.OnsiteBookingResData"
+                        }
+                    }
+                }
+            }
+        },
+        "/guard/bookings/get-past-bookings": {
+            "get": {
+                "description": "Get bookings",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Get bookings",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.PastBookingResData"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/bookings/get-securityRideShare-booking/{id}": {
             "get": {
                 "description": "Fetch appointments detatl",
@@ -1903,6 +2027,26 @@ const docTemplate = `{
                 }
             }
         },
+        "/guard/bookings/get-securityRideShare-bookings": {
+            "get": {
+                "description": "Get bookings",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Get bookings",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.SecurityRideShareBookingResData"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/forgot-password": {
             "post": {
                 "description": "Forgot Password",
@@ -1932,66 +2076,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/guardAuthorization.GuardResponseDto"
-                        }
-                    }
-                }
-            }
-        },
-        "/guard/get-onsite-bookings": {
-            "get": {
-                "description": "Get bookings",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "guard bookings"
-                ],
-                "summary": "Get bookings",
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/guardBookings.OnsiteBookingResData"
-                        }
-                    }
-                }
-            }
-        },
-        "/guard/get-past-bookings": {
-            "get": {
-                "description": "Get bookings",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "guard bookings"
-                ],
-                "summary": "Get bookings",
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/guardBookings.PastBookingResData"
-                        }
-                    }
-                }
-            }
-        },
-        "/guard/get-securityRideShare-bookings": {
-            "get": {
-                "description": "Get bookings",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "guard bookings"
-                ],
-                "summary": "Get bookings",
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/guardBookings.SecurityRideShareBookingResData"
                         }
                     }
                 }
@@ -2206,6 +2290,40 @@ const docTemplate = `{
                 }
             }
         },
+        "/guard/verify-otp": {
+            "post": {
+                "description": "Verify the entered 6 digit OTP",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard authorization"
+                ],
+                "summary": "Verify guardAuthorization OTP",
+                "parameters": [
+                    {
+                        "description": "Verify 6 digit OTP",
+                        "name": "guardAuthorization",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/guardAuthorization.VerifyOtpReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardAuthorization.GuardResponseDto"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/verify-otp-for-login": {
             "post": {
                 "description": "Verify the entered 6 digit OTP",
@@ -2235,40 +2353,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/guardAuthorization.LoginVerifyOtpResDto"
-                        }
-                    }
-                }
-            }
-        },
-        "/guardAuthorization/verify-otp": {
-            "post": {
-                "description": "Verify the entered 6 digit OTP",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "guardAuthorization authorization"
-                ],
-                "summary": "Verify guardAuthorization OTP",
-                "parameters": [
-                    {
-                        "description": "Verify 6 digit OTP",
-                        "name": "guardAuthorization",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/guardAuthorization.VerifyOtpReqDto"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/guardAuthorization.GuardResponseDto"
                         }
                     }
                 }
@@ -2535,6 +2619,20 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.BookingDetailResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/bookings.GetBookingDetailResDto"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "bookings.BookingRes": {
             "type": "object",
             "properties": {
@@ -2583,6 +2681,64 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.CustomerInfo": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/bookings.PhoneNumber"
+                }
+            }
+        },
+        "bookings.GetBookingDetailResDto": {
+            "type": "object",
+            "properties": {
+                "bookingDateTime": {
+                    "type": "string"
+                },
+                "customer": {
+                    "$ref": "#/definitions/bookings.CustomerInfo"
+                },
+                "guardType": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "location": {
+                    "$ref": "#/definitions/bookings.SecurityRideShareLocation"
+                },
+                "onSiteLocation": {
+                    "$ref": "#/definitions/bookings.OnSiteLocation"
+                },
+                "purpose": {
+                    "type": "string"
+                },
+                "securityGuard": {
+                    "$ref": "#/definitions/bookings.SecurityGuardDetails"
+                },
+                "subType": {
+                    "type": "string"
+                },
+                "totalAmount": {
+                    "type": "number"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "vehicleInformation": {
+                    "$ref": "#/definitions/bookings.VehicleInfo"
+                }
+            }
+        },
         "bookings.GetBookingRes": {
             "type": "object",
             "properties": {
@@ -2607,7 +2763,7 @@ const docTemplate = `{
                 "id": {
                     "type": "string"
                 },
-                "routeStatus": {
+                "ongoingStatus": {
                     "type": "string"
                 },
                 "subType": {
@@ -2655,6 +2811,104 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.OnSiteLocation": {
+            "type": "object",
+            "properties": {
+                "polyLines": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.PolyLines"
+                    }
+                },
+                "site": {
+                    "type": "string"
+                },
+                "willGuardLeaveProperty": {
+                    "$ref": "#/definitions/bookings.WillGuardLeavePropertyRes"
+                }
+            }
+        },
+        "bookings.OtherLocationsRes": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string"
+                }
+            }
+        },
+        "bookings.PhoneNumber": {
+            "type": "object",
+            "properties": {
+                "countryCode": {
+                    "type": "string"
+                },
+                "dialCode": {
+                    "type": "string"
+                },
+                "number": {
+                    "type": "string"
+                }
+            }
+        },
+        "bookings.PolyLines": {
+            "type": "object",
+            "properties": {
+                "lat": {
+                    "type": "number"
+                },
+                "lng": {
+                    "type": "number"
+                }
+            }
+        },
+        "bookings.SecurityGuardDetails": {
+            "type": "object",
+            "properties": {
+                "firstName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/bookings.PhoneNumber"
+                }
+            }
+        },
+        "bookings.SecurityRideShareLocation": {
+            "type": "object",
+            "properties": {
+                "drop": {
+                    "type": "string"
+                },
+                "pickUp": {
+                    "type": "string"
+                },
+                "polyLines": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.PolyLines"
+                    }
+                }
+            }
+        },
+        "bookings.VehicleInfo": {
+            "type": "object",
+            "properties": {
+                "carNumber": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                }
+            }
+        },
         "bookings.VehicleInformation": {
             "type": "object",
             "properties": {
@@ -2666,6 +2920,20 @@ const docTemplate = `{
                 },
                 "image": {
                     "type": "string"
+                }
+            }
+        },
+        "bookings.WillGuardLeavePropertyRes": {
+            "type": "object",
+            "properties": {
+                "otherLocations": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.OtherLocationsRes"
+                    }
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },

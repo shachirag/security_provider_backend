@@ -14,12 +14,12 @@ import (
 
 // @Summary Verify guardAuthorization OTP
 // @Description Verify the entered 6 digit OTP
-// @Tags guardAuthorization authorization
+// @Tags guard authorization
 // @Accept application/json
 // @Param guardAuthorization body guardAuthorization.VerifyOtpReqDto true "Verify 6 digit OTP"
 // @Produce json
 // @Success 200 {object} guardAuthorization.GuardResponseDto
-// @Router /guardAuthorization/verify-otp [post]
+// @Router /guard/verify-otp [post]
 func VerifyOtp(c *fiber.Ctx) error {
 	var (
 		otpColl = database.GetCollection("otp")

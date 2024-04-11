@@ -119,6 +119,15 @@ definitions:
       otp:
         type: string
     type: object
+  bookings.BookingDetailResDto:
+    properties:
+      data:
+        $ref: '#/definitions/bookings.GetBookingDetailResDto'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   bookings.BookingRes:
     properties:
       data:
@@ -150,6 +159,44 @@ definitions:
       name:
         type: string
     type: object
+  bookings.CustomerInfo:
+    properties:
+      id:
+        type: string
+      image:
+        type: string
+      name:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/bookings.PhoneNumber'
+    type: object
+  bookings.GetBookingDetailResDto:
+    properties:
+      bookingDateTime:
+        type: string
+      customer:
+        $ref: '#/definitions/bookings.CustomerInfo'
+      guardType:
+        type: string
+      id:
+        type: string
+      location:
+        $ref: '#/definitions/bookings.SecurityRideShareLocation'
+      onSiteLocation:
+        $ref: '#/definitions/bookings.OnSiteLocation'
+      purpose:
+        type: string
+      securityGuard:
+        $ref: '#/definitions/bookings.SecurityGuardDetails'
+      subType:
+        type: string
+      totalAmount:
+        type: number
+      type:
+        type: string
+      vehicleInformation:
+        $ref: '#/definitions/bookings.VehicleInfo'
+    type: object
   bookings.GetBookingRes:
     properties:
       bookingDateTime:
@@ -166,7 +213,7 @@ definitions:
         type: string
       id:
         type: string
-      routeStatus:
+      ongoingStatus:
         type: string
       subType:
         type: string
@@ -197,6 +244,69 @@ definitions:
       lastName:
         type: string
     type: object
+  bookings.OnSiteLocation:
+    properties:
+      polyLines:
+        items:
+          $ref: '#/definitions/bookings.PolyLines'
+        type: array
+      site:
+        type: string
+      willGuardLeaveProperty:
+        $ref: '#/definitions/bookings.WillGuardLeavePropertyRes'
+    type: object
+  bookings.OtherLocationsRes:
+    properties:
+      address:
+        type: string
+    type: object
+  bookings.PhoneNumber:
+    properties:
+      countryCode:
+        type: string
+      dialCode:
+        type: string
+      number:
+        type: string
+    type: object
+  bookings.PolyLines:
+    properties:
+      lat:
+        type: number
+      lng:
+        type: number
+    type: object
+  bookings.SecurityGuardDetails:
+    properties:
+      firstName:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      lastName:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/bookings.PhoneNumber'
+    type: object
+  bookings.SecurityRideShareLocation:
+    properties:
+      drop:
+        type: string
+      pickUp:
+        type: string
+      polyLines:
+        items:
+          $ref: '#/definitions/bookings.PolyLines'
+        type: array
+    type: object
+  bookings.VehicleInfo:
+    properties:
+      carNumber:
+        type: string
+      id:
+        type: string
+    type: object
   bookings.VehicleInformation:
     properties:
       carNumber:
@@ -205,6 +315,15 @@ definitions:
         type: string
       image:
         type: string
+    type: object
+  bookings.WillGuardLeavePropertyRes:
+    properties:
+      otherLocations:
+        items:
+          $ref: '#/definitions/bookings.OtherLocationsRes'
+        type: array
+      status:
+        type: boolean
     type: object
   customerAuth.ChangeCustomerPasswordReqDto:
     properties:
@@ -1456,6 +1575,32 @@ info:
   title: Security Provider
   version: 0.0.1
 paths:
+  /admin/bookings/get-booking-detail/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Fetch appointments detatl
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: booking ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/bookings.BookingDetailResDto'
+      summary: Fetch appointments detatl
+      tags:
+      - admin bookings
   /admin/bookings/get-completed-bookings:
     get:
       consumes:
@@ -2269,10 +2414,40 @@ paths:
         "200":
           description: OK
           schema:
+            $ref: '#/definitions/adminAuth.StatusResDto'
+      summary: change booking status
+      tags:
+      - admin bookings
+  /customer/bookings/change-payment-status:
+    put:
+      consumes:
+      - application/json
+      description: change booking status
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: booking Id
+        in: query
+        name: bookingId
+        required: true
+        type: string
+      - description: change status
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
             $ref: '#/definitions/onsiteProtection.StatusResDto'
       summary: change booking status
       tags:
-      - customer booking
+      - stripe apis
   /customer/bookings/get-approved-booking-detail/{id}:
     get:
       consumes:
@@ -2667,6 +2842,32 @@ paths:
       summary: Fetch appointments detatl
       tags:
       - guard bookings
+  /guard/bookings/get-onsite-bookings:
+    get:
+      description: Get bookings
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardBookings.OnsiteBookingResData'
+      summary: Get bookings
+      tags:
+      - guard bookings
+  /guard/bookings/get-past-bookings:
+    get:
+      description: Get bookings
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardBookings.PastBookingResData'
+      summary: Get bookings
+      tags:
+      - guard bookings
   /guard/bookings/get-securityRideShare-booking/{id}:
     get:
       consumes:
@@ -2693,6 +2894,19 @@ paths:
       summary: Fetch appointments detatl
       tags:
       - guard bookings
+  /guard/bookings/get-securityRideShare-bookings:
+    get:
+      description: Get bookings
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardBookings.SecurityRideShareBookingResData'
+      summary: Get bookings
+      tags:
+      - guard bookings
   /guard/forgot-password:
     post:
       consumes:
@@ -2715,45 +2929,6 @@ paths:
       summary: Forgot Password
       tags:
       - guard authorization
-  /guard/get-onsite-bookings:
-    get:
-      description: Get bookings
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/guardBookings.OnsiteBookingResData'
-      summary: Get bookings
-      tags:
-      - guard bookings
-  /guard/get-past-bookings:
-    get:
-      description: Get bookings
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/guardBookings.PastBookingResData'
-      summary: Get bookings
-      tags:
-      - guard bookings
-  /guard/get-securityRideShare-bookings:
-    get:
-      description: Get bookings
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/guardBookings.SecurityRideShareBookingResData'
-      summary: Get bookings
-      tags:
-      - guard bookings
   /guard/login:
     post:
       consumes:
@@ -2890,6 +3065,28 @@ paths:
       summary: Reset guard Password after OTP Verification
       tags:
       - guard authorization
+  /guard/verify-otp:
+    post:
+      consumes:
+      - application/json
+      description: Verify the entered 6 digit OTP
+      parameters:
+      - description: Verify 6 digit OTP
+        in: body
+        name: guardAuthorization
+        required: true
+        schema:
+          $ref: '#/definitions/guardAuthorization.VerifyOtpReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardAuthorization.GuardResponseDto'
+      summary: Verify guardAuthorization OTP
+      tags:
+      - guard authorization
   /guard/verify-otp-for-login:
     post:
       consumes:
@@ -2912,28 +3109,6 @@ paths:
       summary: Verify OTP for login
       tags:
       - guard authorization
-  /guardAuthorization/verify-otp:
-    post:
-      consumes:
-      - application/json
-      description: Verify the entered 6 digit OTP
-      parameters:
-      - description: Verify 6 digit OTP
-        in: body
-        name: guardAuthorization
-        required: true
-        schema:
-          $ref: '#/definitions/guardAuthorization.VerifyOtpReqDto'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/guardAuthorization.GuardResponseDto'
-      summary: Verify guardAuthorization OTP
-      tags:
-      - guardAuthorization authorization
   /place-details:
     get:
       description: Get place address components from Google Places Details API

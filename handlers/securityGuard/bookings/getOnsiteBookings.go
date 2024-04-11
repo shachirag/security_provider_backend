@@ -19,7 +19,7 @@ var ctx = context.Background()
 // @Description Get bookings
 // @Produce json
 // @Success 200 {object} guardBookings.OnsiteBookingResData
-// @Router /guard/get-onsite-bookings [get]
+// @Router /guard/bookings/get-onsite-bookings [get]
 func GetOnsiteBookings(c *fiber.Ctx) error {
 	bookingColl := database.GetCollection("booking")
 

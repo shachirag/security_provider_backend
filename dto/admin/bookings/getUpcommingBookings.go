@@ -23,7 +23,7 @@ type GetBookingRes struct {
 	TotalAmount        *float64            `json:"totalAmount,omitempty" bson:"totalAmount,omitempty"`
 	Customer           Customer            `json:"customer" bson:"customer"`
 	SubType            *string             `json:"subType,omitempty" bson:"subType,omitempty"`
-	RouteStatus        *string             `json:"routeStatus,omitempty" bson:"routeStatus,omitempty"`
+	OngoingStatus      *string             `json:"ongoingStatus,omitempty" bson:"ongoingStatus,omitempty"`
 	CompletedOn        *time.Time          `json:"completedOn,omitempty" bson:"completedOn,omitempty"`
 }
 

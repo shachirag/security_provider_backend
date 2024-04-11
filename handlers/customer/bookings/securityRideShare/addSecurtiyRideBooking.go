@@ -165,12 +165,12 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 			},
 			TotalAmount: data.Price.TotalAmount,
 		},
-		Reason:      data.Purpose,
-		DateTime:    dateTime,
-		Status:      "pending",
-		RouteStatus: "pending",
-		CreatedAt:   time.Now().UTC(),
-		UpdatedAt:   time.Now().UTC(),
+		Reason:        data.Purpose,
+		DateTime:      dateTime,
+		Status:        "pending",
+		OngoingStatus: "ongoing",
+		CreatedAt:     time.Now().UTC(),
+		UpdatedAt:     time.Now().UTC(),
 	}
 
 	// originLat := originLatitude
