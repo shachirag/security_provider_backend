@@ -20,13 +20,12 @@ type AvailableGuards struct {
 	FirstName string             `json:"firstName" bson:"firstName"`
 	LastName  string             `json:"lastName" bson:"lastName"`
 	Image     string             `json:"image" bson:"image"`
-	AvgRating string             `json:"avgRating" bson:"avgRating"`
+	AvgRating float64            `json:"avgRating" bson:"avgRating"`
 }
 
 type AvailableVehicles struct {
 	Id        primitive.ObjectID `json:"id" bson:"id"`
 	CarName   string             `json:"carName" bson:"carName"`
 	CarNumber string             `json:"carNumber" bson:"carNumber"`
-	LastName  string             `json:"lastName" bson:"lastName"`
 	Image     string             `json:"image" bson:"image"`
 }

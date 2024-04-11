@@ -3,6 +3,7 @@ package securityGuardHandler
 import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/securityGuard"
+	"security_provider_backend/entity"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -38,11 +39,39 @@ func DeleteSecurityGuard(c *fiber.Ctx) error {
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.DeleteSecurityGuardResDto{
 			Status:  false,
-			Message: "Invalid expertise ID",
+			Message: "Invalid securityGuard ID",
 		})
 	}
 
 	filter := bson.M{"_id": objID}
+
+	var bookings []entity.BookingEntity
+	var bookingFilter = bson.M{
+		"guardVechileInformation.guardId": objID,
+		"status":                          "approved",
+	}
+
+	cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.DeleteSecurityGuardResDto{
+			Status:  false,
+			Message: "failed to fetch bookings",
+		})
+	}
+	defer cursor.Close(ctx)
+	if err := cursor.All(ctx, &bookings); err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.DeleteSecurityGuardResDto{
+			Status:  false,
+			Message: "failed to decode bookings",
+		})
+	}
+
+	if len(bookings) > 0 {
+		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.DeleteSecurityGuardResDto{
+			Status:  false,
+			Message: "Cannot delete security guard because there are bookings associated with them",
+		})
+	}
 
 	update := bson.M{
 		"$set": bson.M{

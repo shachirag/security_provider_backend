@@ -32,8 +32,6 @@ func AdminSetupsRoutes(app *fiber.App) {
 	admin.Put("/reset-password", adminAuthentication.ResetPasswordAfterOtp)
 	admin.Post("/resend-otp", adminAuthentication.ResendOTP)
 
-	admin.Put("/change-status", jwt, adminAuthentication.ChangeBookingStatus)
-
 	adminProfile := admin.Group("/profile")
 	adminProfile.Use(jwt, middlewares.AdminData)
 	adminProfile.Get("/get-admin-data", adminAuthentication.FetchAdminById)
@@ -61,10 +59,12 @@ func AdminSetupsRoutes(app *fiber.App) {
 	vehicle.Delete("/delete-vehicle/:id", vechileHandler.DeleteVehicle)
 
 	bookings := admin.Group("/bookings")
-	// bookings.Use(jwt, middlewares.AdminData)
+	bookings.Use(jwt, middlewares.AdminData)
 	bookings.Get("/get-pending-bookings", bookingsHandler.FetchPendingBookingsWithPagination)
 	bookings.Get("/get-upcoming-bookings", bookingsHandler.FetchUpcomingBookingsWithPagination)
 	bookings.Get("/get-ongoing-bookings", bookingsHandler.FetchOngoingBookingsWithPagination)
 	bookings.Get("/get-completed-bookings", bookingsHandler.FetchCompletedBookingsWithPagination)
 	bookings.Get("/get-booking-detail/:id", bookingsHandler.FetchBookingById)
+	bookings.Get("/get-available-guardsVehicles", bookingsHandler.GetAvailableGuardsVehicles)
+	bookings.Put("/change-booking-status", adminAuthentication.ChangeBookingStatus)
 }

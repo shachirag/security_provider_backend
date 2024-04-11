@@ -33,22 +33,20 @@ func CountAll(c *fiber.Ctx) error {
 	bookingRequestFilter := bson.M{
 		"status":        "pending",
 		"paymentStatus": "success",
-		"guardVechileInformation": bson.M{
-			"$exists": false,
-		}}
-	upcomingBookingsFilter := bson.M{
-		"status":        "pending",
-		"paymentStatus": "success",
-		"guardVechileInformation": bson.M{
-			"$exists": true,
-		}}
-	ongoingBookingsFilter := bson.M{
-		// "status":        "completed",
-		"paymentStatus": "success",
 	}
+	upcomingBookingsFilter := bson.M{
+		"status": "approved",
+	}
+	ongoingBookingsFilter := bson.M{
+		"status": "approved",
+	}
+	// ongoingBookingsFilter := bson.M{
+	// 	"status": bson.M{
+	// 		"$in": []string{"ongoing pick up", "ongoing destination"},
+	// 	},
+	// }
 	bookingsCompletedFilter := bson.M{
-		"status":        "completed",
-		"paymentStatus": "success",
+		"status": "completed",
 	}
 	vehicleCount, err1 := vehicleColl.CountDocuments(ctx, vehicleFilter)
 	guardCount, err2 := securityGuardColl.CountDocuments(ctx, guardFilter)

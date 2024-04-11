@@ -14,14 +14,14 @@ type SecurityGuardEntity struct {
 	Email          string             `json:"email" bson:"email"`
 	Password       string             `json:"password" bson:"password"`
 	Qualifications []Qualifications   `json:"qualifications" bson:"qualifications"`
-	// Address        Address            `json:"address" bson:"address"`
-	Address   string    `json:"address" bson:"address"`
-	Image     string    `json:"image" bson:"image"`
-	IsDeleted bool      `json:"isDeleted" bson:"isDeleted"`
-	Reviews   Reviews   `json:"reviews" bson:"reviews"`
-	IdProofs  []string  `json:"idProofs" bson:"idProofs"`
-	CreatedAt time.Time `json:"createdAt" bson:"createdAt"`
-	UpdatedAt time.Time `json:"updatedAt" bson:"updatedAt"`
+	Address        string             `json:"address" bson:"address"`
+	Image          string             `json:"image" bson:"image"`
+	IsDeleted      bool               `json:"isDeleted" bson:"isDeleted"`
+	Reviews        Reviews            `json:"reviews" bson:"reviews"`
+	IdProofs       []string           `json:"idProofs" bson:"idProofs"`
+	IsAvailable    bool               `json:"isAvailable" bson:"isAvailable"`
+	CreatedAt      time.Time          `json:"createdAt" bson:"createdAt"`
+	UpdatedAt      time.Time          `json:"updatedAt" bson:"updatedAt"`
 }
 
 type Qualifications struct {

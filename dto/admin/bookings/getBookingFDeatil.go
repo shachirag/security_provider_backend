@@ -36,6 +36,7 @@ type SecurityRideShareLocation struct {
 type CustomerInfo struct {
 	Id          primitive.ObjectID `json:"id" bson:"id"`
 	Name        string             `json:"name"`
+	Email       string             `json:"email"`
 	Image       string             `json:"image"`
 	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
 }

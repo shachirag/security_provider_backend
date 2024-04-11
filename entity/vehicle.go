@@ -7,13 +7,14 @@ import (
 )
 
 type VehicleEntity struct {
-	Id        primitive.ObjectID `json:"id" bson:"_id"`
-	Car       Car                `json:"car" bson:"car"`
-	Insurance Insurance          `json:"insurance" bson:"insurance"`
-	Rc        Rc                 `json:"rc" bson:"rc"`
-	IsDeleted bool               `json:"isDeleted" bson:"isDeleted"`
-	CreatedAt time.Time          `json:"createdAt" bson:"createdAt"`
-	UpdatedAt time.Time          `json:"updatedAt" bson:"updatedAt"`
+	Id          primitive.ObjectID `json:"id" bson:"_id"`
+	Car         Car                `json:"car" bson:"car"`
+	Insurance   Insurance          `json:"insurance" bson:"insurance"`
+	Rc          Rc                 `json:"rc" bson:"rc"`
+	IsAvailable bool               `json:"isAvailable" bson:"isAvailable"`
+	IsDeleted   bool               `json:"isDeleted" bson:"isDeleted"`
+	CreatedAt   time.Time          `json:"createdAt" bson:"createdAt"`
+	UpdatedAt   time.Time          `json:"updatedAt" bson:"updatedAt"`
 }
 
 type Car struct {

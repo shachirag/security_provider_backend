@@ -52,31 +52,31 @@ func FetchBookingById(c *fiber.Ctx) error {
 	}
 
 	guarId := primitive.ObjectID{}
+	var guard entity.SecurityGuardEntity
+
 	if booking.GuardVechileInformation != nil {
 		guarId = booking.GuardVechileInformation.GuardId
-	}
-
-	var guard entity.SecurityGuardEntity
-	err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": guarId}).Decode(&guard)
-	if err != nil {
-		return c.Status(500).JSON(bookings.BookingDetailResDto{
-			Status:  false,
-			Message: "Internal server error, while getting the guard: " + err.Error(),
-		})
+		err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": guarId}).Decode(&guard)
+		if err != nil {
+			return c.Status(500).JSON(bookings.BookingDetailResDto{
+				Status:  false,
+				Message: "Internal server error, while getting the guard: " + err.Error(),
+			})
+		}
 	}
 
 	vehicleId := primitive.ObjectID{}
+	var vehicle entity.VehicleEntity
+
 	if booking.GuardVechileInformation != nil {
 		vehicleId = booking.GuardVechileInformation.VehicleId
-	}
-
-	var vehicle entity.VehicleEntity
-	err = database.GetCollection("vehicle").FindOne(ctx, bson.M{"_id": vehicleId}).Decode(&vehicle)
-	if err != nil {
-		return c.Status(500).JSON(bookings.BookingDetailResDto{
-			Status:  false,
-			Message: "Internal server error, while getting the vehicle: " + err.Error(),
-		})
+		err = database.GetCollection("vehicle").FindOne(ctx, bson.M{"_id": vehicleId}).Decode(&vehicle)
+		if err != nil {
+			return c.Status(500).JSON(bookings.BookingDetailResDto{
+				Status:  false,
+				Message: "Internal server error, while getting the vehicle: " + err.Error(),
+			})
+		}
 	}
 
 	var customer entity.CustomerEntity
@@ -91,46 +91,60 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var securityRidePickupAddress string
 	var securityRideDropAddress string
 	var onsiteSiteAddress string
-	securityRidePolyLines := make([]bookings.PolyLines, len(booking.Location.PolyLine))
-	onsitePolyLines := make([]bookings.PolyLines, len(booking.OnSiteLocation.PolyLine))
+
+	securityRidePolyLine := []bookings.PolyLines{}
+	onsitePolyLine := []bookings.PolyLines{}
 	var onsiteSiteWillGuardLeavePropertyStatus bool
 	var onsiteSiteWillGuardOtherLocation []bookings.OtherLocationsRes
 	if booking.OnSiteLocation != nil && booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations != nil {
 		onsiteSiteWillGuardOtherLocation = ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(*booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations)
 	}
 	var onsiteLocationLocations []bookings.OtherLocationsRes
+
 	switch booking.Type {
 	case "Onsite Protection":
 		if booking.OnSiteLocation != nil {
+
 			onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
 			onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
 			onsiteLocationLocations = onsiteSiteWillGuardOtherLocation
-			for i, line := range booking.Location.PolyLine {
+			onsitePolyLines := make([]bookings.PolyLines, len(booking.OnSiteLocation.PolyLine))
+			for i, line := range booking.OnSiteLocation.PolyLine {
 				onsitePolyLines[i] = bookings.PolyLines{
 					Lat: line.Lat,
 					Lng: line.Lng,
 				}
 			}
+			onsitePolyLine = onsitePolyLines
 		}
+
 	case "Security Ride Share":
 		if booking.Location != nil {
 			securityRidePickupAddress = booking.Location.PickUp.PickupAddress
 			securityRideDropAddress = booking.Location.Drop.DropAddress
+			securityRidePolyLines := make([]bookings.PolyLines, len(booking.Location.PolyLine))
 			for i, line := range booking.Location.PolyLine {
 				securityRidePolyLines[i] = bookings.PolyLines{
 					Lat: line.Lat,
 					Lng: line.Lng,
 				}
 			}
+			securityRidePolyLine = securityRidePolyLines
 		}
 	default:
 		// continue
+	}
+
+	var subType string
+	if booking.SubType != nil {
+		subType = *booking.SubType
 	}
 
 	bookingRes := bookings.GetBookingDetailResDto{
 		Id:          booking.Id,
 		Type:        booking.Type,
 		GuardType:   booking.GuardType,
+		SubType:     subType,
 		TotalAmount: booking.Price.TotalAmount,
 		SecurityGuard: &bookings.SecurityGuardDetails{
 			Id:        guard.Id,
@@ -146,6 +160,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 			Id:    customer.Id,
 			Name:  customer.Name,
 			Image: customer.Image,
+			Email: customer.Email,
 			PhoneNumber: bookings.PhoneNumber{
 				DialCode:    customer.PhoneNumber.DialCode,
 				CountryCode: customer.PhoneNumber.CountryCode,
@@ -159,15 +174,16 @@ func FetchBookingById(c *fiber.Ctx) error {
 		SecurityRideShareLocation: &bookings.SecurityRideShareLocation{
 			PickUp:    securityRidePickupAddress,
 			Drop:      securityRideDropAddress,
-			Polylines: securityRidePolyLines,
+			Polylines: securityRidePolyLine,
 		},
+		Purpose: booking.Reason,
 		OnSiteLocation: &bookings.OnSiteLocation{
 			Site: onsiteSiteAddress,
 			WillGuardLeaveProperty: bookings.WillGuardLeavePropertyRes{
 				Status:         onsiteSiteWillGuardLeavePropertyStatus,
 				OtherLocations: &onsiteLocationLocations,
 			},
-			Polylines: onsitePolyLines,
+			Polylines: onsitePolyLine,
 		},
 	}
 

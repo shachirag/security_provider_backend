@@ -153,6 +153,7 @@ func AddVehicle(c *fiber.Ctx) error {
 			Image:     vehicleImageUrl,
 			Brand:     data.Brand,
 		},
+		IsAvailable: true,
 		Insurance: entity.Insurance{
 			InsuranceNumber: data.InsuranceNumber,
 			InsuranceDoc:    insuranceImageUrl,

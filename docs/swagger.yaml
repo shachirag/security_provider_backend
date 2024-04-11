@@ -28,6 +28,15 @@ definitions:
       status:
         type: boolean
     type: object
+  adminAuth.BookingStatusReqDto:
+    properties:
+      cancelReason:
+        type: string
+      guardId:
+        type: string
+      vehicleId:
+        type: string
+    type: object
   adminAuth.ChangeAdminPasswordReqDto:
     properties:
       confirmPassword:
@@ -119,6 +128,41 @@ definitions:
       otp:
         type: string
     type: object
+  bookings.AvailableGuards:
+    properties:
+      avgRating:
+        type: number
+      firstName:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      lastName:
+        type: string
+    type: object
+  bookings.AvailableGuardsVehiclesRes:
+    properties:
+      availableGuards:
+        items:
+          $ref: '#/definitions/bookings.AvailableGuards'
+        type: array
+      availableVehicles:
+        items:
+          $ref: '#/definitions/bookings.AvailableVehicles'
+        type: array
+    type: object
+  bookings.AvailableVehicles:
+    properties:
+      carName:
+        type: string
+      carNumber:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+    type: object
   bookings.BookingDetailResDto:
     properties:
       data:
@@ -161,6 +205,8 @@ definitions:
     type: object
   bookings.CustomerInfo:
     properties:
+      email:
+        type: string
       id:
         type: string
       image:
@@ -169,6 +215,15 @@ definitions:
         type: string
       phoneNumber:
         $ref: '#/definitions/bookings.PhoneNumber'
+    type: object
+  bookings.GetAvailableGuardsVehiclesResDto:
+    properties:
+      data:
+        $ref: '#/definitions/bookings.AvailableGuardsVehiclesRes'
+      message:
+        type: string
+      status:
+        type: boolean
     type: object
   bookings.GetBookingDetailResDto:
     properties:
@@ -984,21 +1039,6 @@ definitions:
       status:
         type: boolean
     type: object
-  onsiteProtection.ApprovedPaginationResponse:
-    properties:
-      bookings:
-        items:
-          $ref: '#/definitions/onsiteProtection.GetApprovedBookingsRes'
-        type: array
-      currentPage:
-        type: integer
-      perPage:
-        type: integer
-      total:
-        type: integer
-      totalPages:
-        type: integer
-    type: object
   onsiteProtection.BookingDetailResDto:
     properties:
       data:
@@ -1036,34 +1076,6 @@ definitions:
         type: integer
       price:
         type: number
-    type: object
-  onsiteProtection.GetApprovedBookingsPaginationRes:
-    properties:
-      data:
-        $ref: '#/definitions/onsiteProtection.ApprovedPaginationResponse'
-      message:
-        type: string
-      status:
-        type: boolean
-    type: object
-  onsiteProtection.GetApprovedBookingsRes:
-    properties:
-      bookingDateTime:
-        type: string
-      durationInHour:
-        type: integer
-      guardType:
-        type: string
-      id:
-        type: string
-      securityGuard:
-        $ref: '#/definitions/onsiteProtection.SecurityGuard'
-      status:
-        type: string
-      totalAmount:
-        type: number
-      type:
-        type: string
     type: object
   onsiteProtection.GetBookingDetailResDto:
     properties:
@@ -1172,17 +1184,6 @@ definitions:
         $ref: '#/definitions/onsiteProtection.DurationPrice'
       totalAmount:
         type: number
-    type: object
-  onsiteProtection.SecurityGuard:
-    properties:
-      firstName:
-        type: string
-      id:
-        type: string
-      image:
-        type: string
-      lastName:
-        type: string
     type: object
   onsiteProtection.SecurityGuardDetails:
     properties:
@@ -1575,6 +1576,55 @@ info:
   title: Security Provider
   version: 0.0.1
 paths:
+  /admin/bookings/change-booking-status:
+    put:
+      consumes:
+      - application/json
+      description: change booking status
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: forgot password for Customer
+        in: body
+        name: admin
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.BookingStatusReqDto'
+      - description: booking Id
+        in: query
+        name: bookingId
+        required: true
+        type: string
+      - description: change status
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.StatusResDto'
+      summary: change booking status
+      tags:
+      - admin bookings
+  /admin/bookings/get-available-guardsVehicles:
+    get:
+      description: Get Sales Agents
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/bookings.GetAvailableGuardsVehiclesResDto'
+      summary: Get Sales Agents
+      tags:
+      - admin booking
   /admin/bookings/get-booking-detail/{id}:
     get:
       consumes:
@@ -2388,36 +2438,6 @@ paths:
       summary: add booking
       tags:
       - customer booking
-  /customer/bookings/change-booking-status:
-    put:
-      consumes:
-      - application/json
-      description: change booking status
-      parameters:
-      - description: Authentication header
-        in: header
-        name: Authorization
-        required: true
-        type: string
-      - description: booking Id
-        in: query
-        name: bookingId
-        required: true
-        type: string
-      - description: change status
-        in: query
-        name: status
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/adminAuth.StatusResDto'
-      summary: change booking status
-      tags:
-      - admin bookings
   /customer/bookings/change-payment-status:
     put:
       consumes:
@@ -2472,35 +2492,6 @@ paths:
           schema:
             $ref: '#/definitions/onsiteProtection.BookingDetailResDto'
       summary: Fetch appointments detatl
-      tags:
-      - customer booking
-  /customer/bookings/get-approved-bookings:
-    get:
-      consumes:
-      - application/json
-      description: Fetch appointments
-      parameters:
-      - description: Authentication header
-        in: header
-        name: Authorization
-        required: true
-        type: string
-      - description: Page no. to fetch the products for 1
-        in: query
-        name: page
-        type: integer
-      - description: Limit of products to fetch is 15
-        in: query
-        name: perPage
-        type: integer
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/onsiteProtection.GetApprovedBookingsPaginationRes'
-      summary: Fetch appointments
       tags:
       - customer booking
   /customer/bookings/get-pending-bookings:

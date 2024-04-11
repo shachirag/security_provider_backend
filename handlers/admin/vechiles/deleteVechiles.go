@@ -4,6 +4,7 @@ import (
 	"context"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/vehicle"
+	"security_provider_backend/entity"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -46,6 +47,35 @@ func DeleteVehicle(c *fiber.Ctx) error {
 	}
 
 	filter := bson.M{"_id": objID}
+
+	var bookings []entity.BookingEntity
+	var bookingFilter = bson.M{
+		"guardVechileInformation.vehicleId": objID,
+		"status":                            "approved",
+	}
+
+	cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(vehicle.DeleteVehicleResDto{
+			Status:  false,
+			Message: "failed to fetch bookings",
+		})
+	}
+
+	defer cursor.Close(ctx)
+	if err := cursor.All(ctx, &bookings); err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(vehicle.DeleteVehicleResDto{
+			Status:  false,
+			Message: "failed to decode bookings",
+		})
+	}
+
+	if len(bookings) > 0 {
+		return c.Status(fiber.StatusBadRequest).JSON(vehicle.DeleteVehicleResDto{
+			Status:  false,
+			Message: "Cannot delete vehicle because there are bookings associated with them",
+		})
+	}
 
 	update := bson.M{
 		"$set": bson.M{

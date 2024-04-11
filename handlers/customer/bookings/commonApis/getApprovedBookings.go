@@ -15,20 +15,7 @@ import (
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
-// @Summary Fetch appointments
-// @Description Fetch appointments
-// @Tags customer booking
-// @Accept application/json
-//
-//	@Param Authorization header	string true	"Authentication header"
-//
-// @Param page query int false "Page no. to fetch the products for 1"
-// @Param perPage query int false "Limit of products to fetch is 15"
-// @Produce json
-// @Success 200 {object} onsiteProtection.GetApprovedBookingsPaginationRes
-// @Router /customer/bookings/get-approved-bookings [get]
 func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
-
 	page, _ := strconv.Atoi(c.Query("page", "1"))
 	limit, _ := strconv.Atoi(c.Query("limit", "15"))
 
@@ -104,8 +91,9 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 
 	}
 
-	guardDetails := map[primitive.ObjectID]entity.SecurityGuardEntity{}
+	// Check if guardIds slice is empty or not before proceeding
 	if len(guardIds) > 0 {
+		guardDetails := map[primitive.ObjectID]entity.SecurityGuardEntity{}
 		guardFilter := bson.M{"_id": bson.M{"$in": guardIds}}
 		guardCur, err := database.GetCollection("securityGuard").Find(ctx, guardFilter)
 		if err != nil {
@@ -127,15 +115,19 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 			}
 			guardDetails[guard.Id] = guard
 		}
-	}
 
-	for i, _ := range response.BookingsRes {
-		guard, exists := guardDetails[guardIds[i]]
-		if exists {
-			response.BookingsRes[i].SecurityGuard.Id = guard.Id
-			response.BookingsRes[i].SecurityGuard.FirstName = guard.FirstName
-			response.BookingsRes[i].SecurityGuard.LastName = guard.LastName
-			response.BookingsRes[i].SecurityGuard.Image = guard.Image
+		// Loop through response.BookingsRes using the guardIds slice length
+		for i := 0; i < len(response.BookingsRes); i++ {
+			// Check if the index i is within the guardIds slice range
+			if i < len(guardIds) {
+				guard, exists := guardDetails[guardIds[i]]
+				if exists {
+					response.BookingsRes[i].SecurityGuard.Id = guard.Id
+					response.BookingsRes[i].SecurityGuard.FirstName = guard.FirstName
+					response.BookingsRes[i].SecurityGuard.LastName = guard.LastName
+					response.BookingsRes[i].SecurityGuard.Image = guard.Image
+				}
+			}
 		}
 	}
 
@@ -152,7 +144,7 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 
 	finalResponse := onsiteProtection.GetApprovedBookingsPaginationRes{
 		Status:  true,
-		Message: "Sucessfully fetched data",
+		Message: "Successfully fetched data",
 		Data:    response,
 	}
 	return c.Status(fiber.StatusOK).JSON(finalResponse)

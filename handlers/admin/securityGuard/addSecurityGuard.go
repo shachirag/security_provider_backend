@@ -133,22 +133,6 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 		})
 	}
 
-	// longitude, err := strconv.ParseFloat(data.Longitude, 64)
-	// if err != nil {
-	// 	return c.Status(fiber.StatusBadRequest).JSON(securityGuard.AddSecurityGuardResDto{
-	// 		Status:  false,
-	// 		Message: "Invalid longitude format",
-	// 	})
-	// }
-
-	// latitude, err := strconv.ParseFloat(data.Latitude, 64)
-	// if err != nil {
-	// 	return c.Status(fiber.StatusBadRequest).JSON(securityGuard.AddSecurityGuardResDto{
-	// 		Status:  false,
-	// 		Message: "Invalid latitude format",
-	// 	})
-	// }
-
 	password := make([]byte, 8)
 
 	for i := range password {
@@ -182,6 +166,7 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 			Number:      data.Number,
 			CountryCode: data.CountryCode,
 		},
+		IsAvailable:    true,
 		Password:       string(hashPass),
 		Image:          securityGuardImageUrl,
 		Qualifications: qualifications,

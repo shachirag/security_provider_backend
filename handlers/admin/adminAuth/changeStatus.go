@@ -16,12 +16,12 @@ import (
 // @Accept json
 //
 //	@Param Authorization header	string true	"Authentication header"
-//
+// @Param admin body adminAuth.BookingStatusReqDto true "forgot password for Customer"
 // @Param bookingId query string true "booking Id"
 // @Param status query string false "change status"
 // @Produce json
 // @Success 200 {object} adminAuth.StatusResDto
-// @Router /customer/bookings/change-booking-status [put]
+// @Router /admin/bookings/change-booking-status [put]
 func ChangeBookingStatus(c *fiber.Ctx) error {
 
 	var (
@@ -59,7 +59,7 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 				"updatedAt":    time.Now().UTC(),
 			},
 		}
-	} else {
+	} else if status == "approved" {
 		update = bson.M{
 			"$set": bson.M{
 				"status": status,
@@ -67,6 +67,13 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 					"guardId":   data.GuardId,
 					"vehicleId": data.VehicleId,
 				},
+				"updatedAt": time.Now().UTC(),
+			},
+		}
+	} else {
+		update = bson.M{
+			"$set": bson.M{
+				"status":    status,
 				"updatedAt": time.Now().UTC(),
 			},
 		}
