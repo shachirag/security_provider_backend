@@ -30,7 +30,7 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 
 	// filter := bson.M{
 	// 	"status": bson.M{
-	// 		"$in": []string{"ongoing pick up", "ongoing destination"},
+	// 		"$in": []string{"Ongoing Pickup", "Ongoing Destination"},
 	// 	},
 	// }
 

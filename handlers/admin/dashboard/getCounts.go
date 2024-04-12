@@ -42,7 +42,7 @@ func CountAll(c *fiber.Ctx) error {
 	}
 	// ongoingBookingsFilter := bson.M{
 	// 	"status": bson.M{
-	// 		"$in": []string{"ongoing pick up", "ongoing destination"},
+	// 		"$in": []string{"Ongoing Pickup", "Ongoing Destination"},
 	// 	},
 	// }
 	bookingsCompletedFilter := bson.M{

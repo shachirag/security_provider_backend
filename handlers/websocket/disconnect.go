@@ -7,9 +7,6 @@ import (
 )
 
 func WebsocketDisconnect(c *fiber.Ctx) error {
-	fmt.Println(c)
-	fmt.Println(c.GetReqHeaders())
 	fmt.Println(string(c.Request().Body()))
-	fmt.Println(c.Get("Sec-WebSocket-Key"))
-	return c.SendStatus(fiber.StatusOK)
+	return c.Status(fiber.StatusOK).SendString("success")
 }

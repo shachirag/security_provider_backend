@@ -25,7 +25,7 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 	bookingColl := database.GetCollection("booking")
 
 	filter := bson.M{
-		"status": "pending",
+		"status": "approved",
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
