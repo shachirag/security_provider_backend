@@ -333,6 +333,8 @@ definitions:
     type: object
   bookings.SecurityGuardDetails:
     properties:
+      email:
+        type: string
       firstName:
         type: string
       id:
@@ -1039,6 +1041,21 @@ definitions:
       status:
         type: boolean
     type: object
+  onsiteProtection.ApprovedPaginationResponse:
+    properties:
+      bookings:
+        items:
+          $ref: '#/definitions/onsiteProtection.GetApprovedBookingsRes'
+        type: array
+      currentPage:
+        type: integer
+      perPage:
+        type: integer
+      total:
+        type: integer
+      totalPages:
+        type: integer
+    type: object
   onsiteProtection.BookingDetailResDto:
     properties:
       data:
@@ -1076,6 +1093,34 @@ definitions:
         type: integer
       price:
         type: number
+    type: object
+  onsiteProtection.GetApprovedBookingsPaginationRes:
+    properties:
+      data:
+        $ref: '#/definitions/onsiteProtection.ApprovedPaginationResponse'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  onsiteProtection.GetApprovedBookingsRes:
+    properties:
+      bookingDateTime:
+        type: string
+      durationInHour:
+        type: integer
+      guardType:
+        type: string
+      id:
+        type: string
+      securityGuard:
+        $ref: '#/definitions/onsiteProtection.SecurityGuard'
+      status:
+        type: string
+      totalAmount:
+        type: number
+      type:
+        type: string
     type: object
   onsiteProtection.GetBookingDetailResDto:
     properties:
@@ -1184,6 +1229,17 @@ definitions:
         $ref: '#/definitions/onsiteProtection.DurationPrice'
       totalAmount:
         type: number
+    type: object
+  onsiteProtection.SecurityGuard:
+    properties:
+      firstName:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      lastName:
+        type: string
     type: object
   onsiteProtection.SecurityGuardDetails:
     properties:
@@ -2492,6 +2548,35 @@ paths:
           schema:
             $ref: '#/definitions/onsiteProtection.BookingDetailResDto'
       summary: Fetch appointments detatl
+      tags:
+      - customer booking
+  /customer/bookings/get-approved-bookings:
+    get:
+      consumes:
+      - application/json
+      description: Fetch appointments
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Page no. to fetch the products for 1
+        in: query
+        name: page
+        type: integer
+      - description: Limit of products to fetch is 15
+        in: query
+        name: perPage
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/onsiteProtection.GetApprovedBookingsPaginationRes'
+      summary: Fetch appointments
       tags:
       - customer booking
   /customer/bookings/get-pending-bookings:

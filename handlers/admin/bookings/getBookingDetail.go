@@ -150,6 +150,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 			Id:        guard.Id,
 			FirstName: guard.FirstName,
 			LastName:  guard.LastName,
+			Email:     guard.Email,
 			PhoneNumber: bookings.PhoneNumber{
 				DialCode:    guard.PhoneNumber.DialCode,
 				CountryCode: guard.PhoneNumber.CountryCode,

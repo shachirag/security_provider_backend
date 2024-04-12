@@ -20,3 +20,8 @@ type GetPastBookingRes struct {
 	Status          string             `json:"status" bson:"status"`
 	Customer        CustomerData       `json:"customer" bson:"customer"`
 }
+
+type PickupPointResData struct {
+	Status  bool   `json:"status"`
+	Message string `json:"message"`
+}

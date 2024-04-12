@@ -1413,6 +1413,50 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/bookings/get-approved-bookings": {
+            "get": {
+                "description": "Fetch appointments",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "Fetch appointments",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Page no. to fetch the products for 1",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit of products to fetch is 15",
+                        "name": "perPage",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/onsiteProtection.GetApprovedBookingsPaginationRes"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/bookings/get-pending-bookings": {
             "get": {
                 "description": "Fetch appointments",
@@ -2934,6 +2978,9 @@ const docTemplate = `{
         "bookings.SecurityGuardDetails": {
             "type": "object",
             "properties": {
+                "email": {
+                    "type": "string"
+                },
                 "firstName": {
                     "type": "string"
                 },
@@ -4028,6 +4075,29 @@ const docTemplate = `{
                 }
             }
         },
+        "onsiteProtection.ApprovedPaginationResponse": {
+            "type": "object",
+            "properties": {
+                "bookings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/onsiteProtection.GetApprovedBookingsRes"
+                    }
+                },
+                "currentPage": {
+                    "type": "integer"
+                },
+                "perPage": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "totalPages": {
+                    "type": "integer"
+                }
+            }
+        },
         "onsiteProtection.BookingDetailResDto": {
             "type": "object",
             "properties": {
@@ -4084,6 +4154,49 @@ const docTemplate = `{
                 },
                 "price": {
                     "type": "number"
+                }
+            }
+        },
+        "onsiteProtection.GetApprovedBookingsPaginationRes": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/onsiteProtection.ApprovedPaginationResponse"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "onsiteProtection.GetApprovedBookingsRes": {
+            "type": "object",
+            "properties": {
+                "bookingDateTime": {
+                    "type": "string"
+                },
+                "durationInHour": {
+                    "type": "integer"
+                },
+                "guardType": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "securityGuard": {
+                    "$ref": "#/definitions/onsiteProtection.SecurityGuard"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "totalAmount": {
+                    "type": "number"
+                },
+                "type": {
+                    "type": "string"
                 }
             }
         },
@@ -4251,6 +4364,23 @@ const docTemplate = `{
                 },
                 "totalAmount": {
                     "type": "number"
+                }
+            }
+        },
+        "onsiteProtection.SecurityGuard": {
+            "type": "object",
+            "properties": {
+                "firstName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
                 }
             }
         },

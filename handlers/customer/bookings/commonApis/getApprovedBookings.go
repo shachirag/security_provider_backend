@@ -15,6 +15,18 @@ import (
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
+// @Summary Fetch appointments
+// @Description Fetch appointments
+// @Tags customer booking
+// @Accept application/json
+//
+//	@Param Authorization header	string true	"Authentication header"
+//
+// @Param page query int false "Page no. to fetch the products for 1"
+// @Param perPage query int false "Limit of products to fetch is 15"
+// @Produce json
+// @Success 200 {object} onsiteProtection.GetApprovedBookingsPaginationRes
+// @Router /customer/bookings/get-approved-bookings [get]
 func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 	page, _ := strconv.Atoi(c.Query("page", "1"))
 	limit, _ := strconv.Atoi(c.Query("limit", "15"))

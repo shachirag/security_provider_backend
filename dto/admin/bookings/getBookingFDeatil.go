@@ -69,6 +69,7 @@ type OtherLocationsRes struct {
 type SecurityGuardDetails struct {
 	Id          primitive.ObjectID `json:"id" bson:"id"`
 	Image       string             `json:"image" bson:"image"`
+	Email       string             `json:"email" bson:"email"`
 	FirstName   string             `json:"firstName" bson:"firstName"`
 	LastName    string             `json:"lastName" bson:"lastName"`
 	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`

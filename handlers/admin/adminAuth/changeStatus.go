@@ -16,6 +16,7 @@ import (
 // @Accept json
 //
 //	@Param Authorization header	string true	"Authentication header"
+//
 // @Param admin body adminAuth.BookingStatusReqDto true "forgot password for Customer"
 // @Param bookingId query string true "booking Id"
 // @Param status query string false "change status"
@@ -45,6 +46,20 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
 			Status:  false,
 			Message: "Failed to parse request body: " + err.Error(),
+		})
+	}
+
+	if data.VehicleId == &primitive.NilObjectID {
+		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
+			Status:  false,
+			Message: "vehicleId is mandatary",
+		})
+	}
+
+	if data.GuardId == &primitive.NilObjectID {
+		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
+			Status:  false,
+			Message: "guardId is mandatary",
 		})
 	}
 

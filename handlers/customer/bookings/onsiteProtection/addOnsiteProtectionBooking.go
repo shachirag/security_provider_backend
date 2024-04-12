@@ -3,11 +3,17 @@ package onsiteProtection
 import (
 	"context"
 	"fmt"
+	"net/url"
+	"strings"
+	"time"
+
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/bookings/onsiteProtection"
 	"security_provider_backend/entity"
-	"time"
 
+	"github.com/aws/aws-sdk-go/aws"
+	"github.com/aws/aws-sdk-go/aws/session"
+	"github.com/aws/aws-sdk-go/service/apigatewaymanagementapi"
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -157,8 +163,85 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		})
 	}
 
+	connectionID := extractConnectionID("wss://6fywjietz6.execute-api.us-east-1.amazonaws.com/dev/")
+	if connectionID == "" {
+		return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.AddBookingResDto{
+			Status:  false,
+			Message: "Failed to extract connection ID from the web socket URL",
+		})
+	}
+
+	customerCollection := database.GetCollection("customer")
+	filter := bson.M{"_id": customerID}
+	update := bson.M{"$set": bson.M{"connectionId": connectionID}}
+
+	_, err = customerCollection.UpdateOne(ctx, filter, update)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.AddBookingResDto{
+			Status:  false,
+			Message: "Failed to update customer document: " + err.Error(),
+		})
+	}
+
+	// err = sendConnectionIDToAPIGateway(connectionID)
+	// if err != nil {
+	// 	return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.AddBookingResDto{
+	// 		Status:  false,
+	// 		Message: "Failed to send connection ID to API Gateway: " + err.Error(),
+	// 	})
+	// }
+
 	return c.Status(200).JSON(onsiteProtection.AddBookingResDto{
 		Status:  true,
 		Message: "Booking created successfully",
 	})
+}
+
+func extractConnectionID(wsURL string) string {
+	u, err := url.Parse(wsURL)
+	if err != nil {
+		fmt.Println("Failed to parse WebSocket URL:", err)
+		return ""
+	}
+	parts := strings.Split(u.Path, "/")
+	if len(parts) < 3 {
+		fmt.Println("Invalid WebSocket URL format")
+		return ""
+	}
+	return parts[len(parts)-1]
+}
+
+func saveConnectionIDToBookingDocument(connectionID string, customerID primitive.ObjectID) error {
+	bookingCollection := database.GetCollection("booking")
+	filter := bson.M{"customerId": customerID}
+	update := bson.M{"$set": bson.M{"connectionId": connectionID}}
+
+	_, err := bookingCollection.UpdateOne(ctx, filter, update)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func sendConnectionIDToAPIGateway(connectionID string) error {
+	sess, err := session.NewSession(&aws.Config{
+		Region: aws.String("us-east-1"),
+	})
+	if err != nil {
+		return err
+	}
+
+	svc := apigatewaymanagementapi.New(sess)
+	input := &apigatewaymanagementapi.PostToConnectionInput{
+		ConnectionId: aws.String(connectionID),
+		Data:         []byte("Connection ID received successfully"),
+	}
+
+	_, err = svc.PostToConnection(input)
+	if err != nil {
+		return err
+	}
+
+	return nil
 }
