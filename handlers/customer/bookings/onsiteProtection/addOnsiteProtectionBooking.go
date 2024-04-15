@@ -163,34 +163,6 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	connectionID := extractConnectionID("wss://6fywjietz6.execute-api.us-east-1.amazonaws.com/dev/")
-	if connectionID == "" {
-		return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.AddBookingResDto{
-			Status:  false,
-			Message: "Failed to extract connection ID from the web socket URL",
-		})
-	}
-
-	customerCollection := database.GetCollection("customer")
-	filter := bson.M{"_id": customerID}
-	update := bson.M{"$set": bson.M{"connectionId": connectionID}}
-
-	_, err = customerCollection.UpdateOne(ctx, filter, update)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.AddBookingResDto{
-			Status:  false,
-			Message: "Failed to update customer document: " + err.Error(),
-		})
-	}
-
-	// err = sendConnectionIDToAPIGateway(connectionID)
-	// if err != nil {
-	// 	return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.AddBookingResDto{
-	// 		Status:  false,
-	// 		Message: "Failed to send connection ID to API Gateway: " + err.Error(),
-	// 	})
-	// }
-
 	return c.Status(200).JSON(onsiteProtection.AddBookingResDto{
 		Status:  true,
 		Message: "Booking created successfully",
