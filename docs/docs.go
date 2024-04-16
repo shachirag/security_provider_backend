@@ -1804,7 +1804,7 @@ const docTemplate = `{
         },
         "/customer/social-login": {
             "post": {
-                "description": "Social Login customer",
+                "description": "Social Signup or Social Login customer based on provided data",
                 "consumes": [
                     "application/json"
                 ],
@@ -1814,10 +1814,10 @@ const docTemplate = `{
                 "tags": [
                     "customer authorization"
                 ],
-                "summary": "Social Login customer",
+                "summary": "Social Signup or Social Login customer",
                 "parameters": [
                     {
-                        "description": "login customer",
+                        "description": "Social Signup or Social Login customer",
                         "name": "customer",
                         "in": "body",
                         "required": true,
@@ -1830,41 +1830,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/customerAuth.SocialLoginCustomerResDto"
-                        }
-                    }
-                }
-            }
-        },
-        "/customer/social-signup": {
-            "post": {
-                "description": "Verify the entered 6 digit OTP",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "customer authorization"
-                ],
-                "summary": "Verify OTP for social signup",
-                "parameters": [
-                    {
-                        "description": "Verify 6 digit OTP and insert data into database",
-                        "name": "customer",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/customerAuth.SocialCustomerReqDto"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/customerAuth.SocialCustomerResponseDto"
+                            "$ref": "#/definitions/customerAuth.SocialSignupLoginResDto"
                         }
                     }
                 }
@@ -2071,6 +2037,64 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/guardBookings.SecurityRideShareBookingResData"
+                        }
+                    }
+                }
+            }
+        },
+        "/guard/bookings/pickUp-arrived": {
+            "put": {
+                "description": "PickUp Point",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "PickUp Point",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "booking Id",
+                        "name": "bookingId",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.PickupDetailResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/guard/bookings/pickUp-point": {
+            "put": {
+                "description": "PickUp Point",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "PickUp Point",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "booking Id",
+                        "name": "bookingId",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.PickupDetailResDto"
                         }
                     }
                 }
@@ -2773,6 +2797,9 @@ const docTemplate = `{
         "bookings.Customer": {
             "type": "object",
             "properties": {
+                "id": {
+                    "type": "string"
+                },
                 "name": {
                     "type": "string"
                 }
@@ -3349,7 +3376,7 @@ const docTemplate = `{
                 }
             }
         },
-        "customerAuth.SocialCustomerReqDto": {
+        "customerAuth.SocialLoginCustomerReqDto": {
             "type": "object",
             "properties": {
                 "email": {
@@ -3366,41 +3393,10 @@ const docTemplate = `{
                 }
             }
         },
-        "customerAuth.SocialCustomerResponseDto": {
+        "customerAuth.SocialSignupLoginResDto": {
             "type": "object",
             "properties": {
-                "data": {
-                    "$ref": "#/definitions/customerAuth.CustomerResDto"
-                },
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
-                },
-                "token": {
-                    "type": "string"
-                }
-            }
-        },
-        "customerAuth.SocialLoginCustomerReqDto": {
-            "type": "object",
-            "properties": {
-                "email": {
-                    "type": "string"
-                },
-                "socialId": {
-                    "type": "string"
-                },
-                "type": {
-                    "type": "string"
-                }
-            }
-        },
-        "customerAuth.SocialLoginCustomerResDto": {
-            "type": "object",
-            "properties": {
-                "data": {
+                "customer": {
                     "$ref": "#/definitions/customerAuth.CustomerResDto"
                 },
                 "message": {
@@ -3960,6 +3956,17 @@ const docTemplate = `{
                         "$ref": "#/definitions/guardBookings.GetPastBookingRes"
                     }
                 },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "guardBookings.PickupDetailResDto": {
+            "type": "object",
+            "properties": {
                 "message": {
                     "type": "string"
                 },

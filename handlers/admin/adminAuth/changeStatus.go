@@ -3,6 +3,7 @@ package adminAuthentication
 import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/adminAuth"
+	"security_provider_backend/utils/websocket"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -74,6 +75,7 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 				"updatedAt":    time.Now().UTC(),
 			},
 		}
+
 	} else if status == "approved" {
 		update = bson.M{
 			"$set": bson.M{
@@ -107,6 +109,12 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 			Status:  false,
 			Message: "No documents were modified",
 		})
+	}
+
+	if status == "rejected" {
+		websocket.SendWebsocketBookingData(bookingObjID, true, false, false)
+	} else if status == "approved" {
+		websocket.SendWebsocketBookingData(bookingObjID, true, true, false)
 	}
 
 	response := adminAuth.StatusResDto{

@@ -128,6 +128,7 @@ func FetchCompletedBookingsWithPagination(c *fiber.Ctx) error {
 			customer, exists := customerDetails[customerIds[i]]
 			if exists {
 				response.BookingsRes[i].Customer.Name = customer.Name
+				response.BookingsRes[i].Customer.Id = customer.Id
 			}
 		}
 	}

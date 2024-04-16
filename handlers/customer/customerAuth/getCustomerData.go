@@ -3,7 +3,7 @@ package customerAuthentication
 import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/customerAuth"
-	customerMiddleware "security_provider_backend/dto/customer/middleware"
+	middleware "security_provider_backend/dto/middleware"
 
 	"security_provider_backend/entity"
 
@@ -26,11 +26,11 @@ func FetchCustomerById(c *fiber.Ctx) error {
 
 	var customer entity.CustomerEntity
 
-	customerData := customerMiddleware.GetCustomerMiddlewareData(c)
+	data := middleware.GetMiddlewareData(c)
 
 	customerColl := database.GetCollection("customer")
 
-	err := customerColl.FindOne(ctx, bson.M{"_id": customerData.CustomerId}).Decode(&customer)
+	err := customerColl.FindOne(ctx, bson.M{"_id": data.Id}).Decode(&customer)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
 			return c.Status(fiber.StatusNotFound).JSON(customerAuth.LoginCustomerResDto{

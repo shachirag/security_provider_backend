@@ -200,6 +200,8 @@ definitions:
     type: object
   bookings.Customer:
     properties:
+      id:
+        type: string
       name:
         type: string
     type: object
@@ -572,7 +574,7 @@ definitions:
       token:
         type: string
     type: object
-  customerAuth.SocialCustomerReqDto:
+  customerAuth.SocialLoginCustomerReqDto:
     properties:
       email:
         type: string
@@ -583,29 +585,9 @@ definitions:
       type:
         type: string
     type: object
-  customerAuth.SocialCustomerResponseDto:
+  customerAuth.SocialSignupLoginResDto:
     properties:
-      data:
-        $ref: '#/definitions/customerAuth.CustomerResDto'
-      message:
-        type: string
-      status:
-        type: boolean
-      token:
-        type: string
-    type: object
-  customerAuth.SocialLoginCustomerReqDto:
-    properties:
-      email:
-        type: string
-      socialId:
-        type: string
-      type:
-        type: string
-    type: object
-  customerAuth.SocialLoginCustomerResDto:
-    properties:
-      data:
+      customer:
         $ref: '#/definitions/customerAuth.CustomerResDto'
       message:
         type: string
@@ -967,6 +949,13 @@ definitions:
         items:
           $ref: '#/definitions/guardBookings.GetPastBookingRes'
         type: array
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  guardBookings.PickupDetailResDto:
+    properties:
       message:
         type: string
       status:
@@ -2808,9 +2797,9 @@ paths:
     post:
       consumes:
       - application/json
-      description: Social Login customer
+      description: Social Signup or Social Login customer based on provided data
       parameters:
-      - description: login customer
+      - description: Social Signup or Social Login customer
         in: body
         name: customer
         required: true
@@ -2822,30 +2811,8 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/customerAuth.SocialLoginCustomerResDto'
-      summary: Social Login customer
-      tags:
-      - customer authorization
-  /customer/social-signup:
-    post:
-      consumes:
-      - application/json
-      description: Verify the entered 6 digit OTP
-      parameters:
-      - description: Verify 6 digit OTP and insert data into database
-        in: body
-        name: customer
-        required: true
-        schema:
-          $ref: '#/definitions/customerAuth.SocialCustomerReqDto'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/customerAuth.SocialCustomerResponseDto'
-      summary: Verify OTP for social signup
+            $ref: '#/definitions/customerAuth.SocialSignupLoginResDto'
+      summary: Social Signup or Social Login customer
       tags:
       - customer authorization
   /customer/verify-otp:
@@ -2981,6 +2948,44 @@ paths:
           schema:
             $ref: '#/definitions/guardBookings.SecurityRideShareBookingResData'
       summary: Get bookings
+      tags:
+      - guard bookings
+  /guard/bookings/pickUp-arrived:
+    put:
+      description: PickUp Point
+      parameters:
+      - description: booking Id
+        in: query
+        name: bookingId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardBookings.PickupDetailResDto'
+      summary: PickUp Point
+      tags:
+      - guard bookings
+  /guard/bookings/pickUp-point:
+    put:
+      description: PickUp Point
+      parameters:
+      - description: booking Id
+        in: query
+        name: bookingId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardBookings.PickupDetailResDto'
+      summary: PickUp Point
       tags:
       - guard bookings
   /guard/forgot-password:

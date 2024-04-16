@@ -1,17 +1,17 @@
 package middlewares
 
 import (
-	adminMiddleware "security_provider_backend/dto/admin/middleware"
+	middleware "security_provider_backend/dto/middleware"
 
 	"github.com/gofiber/fiber/v2"
 )
 
-func AdminData(c *fiber.Ctx) error {
-	_, err := adminMiddleware.SetAdminMiddlewareData(c)
+func Data(c *fiber.Ctx) error {
+	_, err := middleware.SetMiddlewareData(c)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(ResponseDto{
 			Status:  false,
-			Message: "Failed to set admin middleware data: " + err.Error(),
+			Message: "Failed to set middleware data: " + err.Error(),
 		})
 	}
 

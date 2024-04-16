@@ -24,15 +24,15 @@ import (
 func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 	bookingColl := database.GetCollection("booking")
 
-	filter := bson.M{
-		"status": "pending",
-	}
-
 	// filter := bson.M{
-	// 	"status": bson.M{
-	// 		"$in": []string{"Ongoing Pickup", "Ongoing Destination"},
-	// 	},
+	// 	"status": "pending",
 	// }
+
+	filter := bson.M{
+		"status": bson.M{
+			"$in": []string{"Ongoing Pickup", "Ongoing Destination"},
+		},
+	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
 
@@ -113,6 +113,7 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		customer, exists := customerDetails[customerIDs[i]]
 		if exists {
 			bookingData[i].Customer.Name = customer.Name
+			bookingData[i].Customer.Id = customer.Id
 		}
 	}
 

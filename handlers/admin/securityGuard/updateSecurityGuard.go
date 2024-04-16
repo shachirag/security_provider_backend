@@ -148,22 +148,6 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 		newIdProofsURLs = append(newIdProofsURLs, imageURL)
 	}
 
-	// longitude, err := strconv.ParseFloat(data.Longitude, 64)
-	// if err != nil {
-	// 	return c.Status(fiber.StatusBadRequest).JSON(securityGuard.UpdateSecurityGuardResDto{
-	// 		Status:  false,
-	// 		Message: "Invalid longitude format",
-	// 	})
-	// }
-
-	// latitude, err := strconv.ParseFloat(data.Latitude, 64)
-	// if err != nil {
-	// 	return c.Status(fiber.StatusBadRequest).JSON(securityGuard.UpdateSecurityGuardResDto{
-	// 		Status:  false,
-	// 		Message: "Invalid latitude format",
-	// 	})
-	// }
-
 	updateFields := bson.M{
 		"firstName": data.FirstName,
 		"lastName":  data.LastName,

@@ -35,16 +35,18 @@ func GuardSetupsRoutes(app *fiber.App) {
 	guard.Put("/reset-password", guardAuthentication.ResetPasswordAfterOtp)
 
 	profile := guard.Group("/profile")
-	profile.Use(jwt, middlewares.GuardData)
+	profile.Use(jwt, middlewares.Data)
 	profile.Put("/change-password", guardAuthentication.ChangeGuardPassword)
 	profile.Get("/get-guard-data", guardAuthentication.FetchGuardById)
 	profile.Get("/update-guard-data", guardAuthentication.UpdateGuard)
 
 	bookings := guard.Group("/bookings")
-	bookings.Use(jwt, middlewares.GuardData)
+	bookings.Use(jwt, middlewares.Data)
 	bookings.Get("/get-onsite-bookings", guardBookingHandler.GetOnsiteBookings)
 	bookings.Get("/get-securityRideShare-bookings", guardBookingHandler.GetSecurityRideShareBookings)
 	bookings.Get("/get-onsite-booking/:id", guardBookingHandler.FetchOnsiteBookingById)
 	bookings.Get("/get-securityRideShare-booking/:id", guardBookingHandler.FetchSecurityRideShareById)
 	bookings.Get("/get-past-bookings", guardBookingHandler.GetPastBookings)
+	bookings.Put("/pickUp-point", guardBookingHandler.GetPickUpPoint)
+	bookings.Put("/pickUp-arrived", guardBookingHandler.GetPickUpArrived)
 }

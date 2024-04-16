@@ -2,6 +2,7 @@ package guardBookingHandler
 
 import (
 	"security_provider_backend/database"
+	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 	"security_provider_backend/entity"
 
@@ -23,10 +24,13 @@ func GetSecurityRideShareBookings(c *fiber.Ctx) error {
 		bookingColl = database.GetCollection("booking")
 	)
 
+	guardData := middleware.GetMiddlewareData(c)
+
 	filter := bson.M{
-		"status":        "pending",
-		"paymentStatus": "initiated",
-		"type":          "Security Ride Share",
+		"status":                          "pending",
+		"paymentStatus":                   "initiated",
+		"type":                            "Security Ride Share",
+		"guardVehicleInformation.guardId": guardData.Id,
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})

@@ -2,8 +2,8 @@ package guardBookingHandler
 
 import (
 	"security_provider_backend/database"
+	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
-	guardMiddleware "security_provider_backend/dto/securityGuard/middleware"
 	"security_provider_backend/entity"
 
 	"github.com/gofiber/fiber/v2"
@@ -24,12 +24,12 @@ func GetPastBookings(c *fiber.Ctx) error {
 		bookingColl = database.GetCollection("booking")
 	)
 
-	guardData := guardMiddleware.GetGuardMiddlewareData(c)
+	guardData := middleware.GetMiddlewareData(c)
 
 	filter := bson.M{
 		"status":                          "pending",
 		"paymentStatus":                   "initiated",
-		"guardVehicleInformation.guardId": guardData.GuardId,
+		"guardVehicleInformation.guardId": guardData.Id,
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})

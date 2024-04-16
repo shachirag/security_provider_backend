@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/customerAuth"
-	customerMiddleware "security_provider_backend/dto/customer/middleware"
+	middleware "security_provider_backend/dto/middleware"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils"
 	"time"
@@ -43,9 +43,9 @@ func UpdateCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	customerData := customerMiddleware.GetCustomerMiddlewareData(c)
+	middlewareData := middleware.GetMiddlewareData(c)
 
-	filter := bson.M{"_id": customerData.CustomerId}
+	filter := bson.M{"_id": middlewareData.Id}
 	result := customerColl.FindOne(ctx, filter)
 	if result.Err() != nil {
 		if result.Err() == mongo.ErrNoDocuments {

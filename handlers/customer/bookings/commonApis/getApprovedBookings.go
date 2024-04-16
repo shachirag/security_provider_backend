@@ -4,7 +4,7 @@ import (
 	"math"
 	"security_provider_backend/database"
 	onsiteProtection "security_provider_backend/dto/customer/bookings/onsiteProtection"
-	customerMiddleware "security_provider_backend/dto/customer/middleware"
+	middleware "security_provider_backend/dto/middleware"
 	"security_provider_backend/entity"
 	"strconv"
 
@@ -33,12 +33,12 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 
 	bookingColl := database.GetCollection("booking")
 
-	customerData := customerMiddleware.GetCustomerMiddlewareData(c)
+	customerData := middleware.GetMiddlewareData(c)
 
 	filter := bson.M{
 		"status":        "pending",
 		"paymentStatus": "initiated",
-		"customerId":    customerData.CustomerId,
+		"customerId":    customerData.Id,
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})

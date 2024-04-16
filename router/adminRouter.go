@@ -33,17 +33,17 @@ func AdminSetupsRoutes(app *fiber.App) {
 	admin.Post("/resend-otp", adminAuthentication.ResendOTP)
 
 	adminProfile := admin.Group("/profile")
-	adminProfile.Use(jwt, middlewares.AdminData)
+	adminProfile.Use(jwt, middlewares.Data)
 	adminProfile.Get("/get-admin-data", adminAuthentication.FetchAdminById)
 	adminProfile.Put("/change-password", adminAuthentication.ChangeAdminPassword)
 	adminProfile.Put("/update-admin-data", adminAuthentication.UpdateAdmin)
 
 	dashboard := admin.Group("/dashboard")
-	dashboard.Use(jwt, middlewares.AdminData)
+	dashboard.Use(jwt, middlewares.Data)
 	dashboard.Get("/get-counts", dashboardHandler.CountAll)
 
 	securityGuard := admin.Group("/securityGuard")
-	securityGuard.Use(jwt, middlewares.AdminData)
+	securityGuard.Use(jwt, middlewares.Data)
 	securityGuard.Post("/add-security-guard", securityGuardHandler.AddSecurityGuard)
 	securityGuard.Put("/update-security-guard/:id", securityGuardHandler.UpdateSecurityGuard)
 	securityGuard.Delete("/delete-security-guard/:id", securityGuardHandler.DeleteSecurityGuard)
@@ -51,7 +51,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 	securityGuard.Get("/get-security-guard/:id", securityGuardHandler.GetSecurityGuardByID)
 
 	vehicle := admin.Group("/vehicle")
-	vehicle.Use(jwt, middlewares.AdminData)
+	vehicle.Use(jwt, middlewares.Data)
 	vehicle.Post("/add-vehicle", vechileHandler.AddVehicle)
 	vehicle.Put("/update-vehicle/:id", vechileHandler.UpdateVehicle)
 	vehicle.Get("/get-vehicles", vechileHandler.FetchVehicleWithPagination)
@@ -59,7 +59,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 	vehicle.Delete("/delete-vehicle/:id", vechileHandler.DeleteVehicle)
 
 	bookings := admin.Group("/bookings")
-	bookings.Use(jwt, middlewares.AdminData)
+	bookings.Use(jwt, middlewares.Data)
 	bookings.Get("/get-pending-bookings", bookingsHandler.FetchPendingBookingsWithPagination)
 	bookings.Get("/get-upcoming-bookings", bookingsHandler.FetchUpcomingBookingsWithPagination)
 	bookings.Get("/get-ongoing-bookings", bookingsHandler.FetchOngoingBookingsWithPagination)

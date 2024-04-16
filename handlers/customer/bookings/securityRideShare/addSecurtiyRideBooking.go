@@ -6,6 +6,8 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/bookings/securityRideShare"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils"
+	"security_provider_backend/utils/websocket"
 	"strconv"
 	"time"
 
@@ -130,6 +132,9 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		durationPrice = data.Price.DurationPrice.Price
 	}
 
+	otp := utils.Generate4DigitOtp()
+	fmt.Println(otp)
+
 	id := primitive.NewObjectID()
 	bookingEntity = entity.BookingEntity{
 		Id:            id,
@@ -137,6 +142,7 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		Type:          "Security Ride Share",
 		SubType:       &data.SubType,
 		BookingId:     bookingId,
+		Otp:           otp,
 		PaymentStatus: "initiated",
 		CustomerId:    customerID,
 		Location: &entity.Locations{
@@ -202,6 +208,8 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 			Message: "Failed to add route: " + err.Error(),
 		})
 	}
+
+	websocket.SendWebsocketBookingData(id, true, false, false)
 
 	return c.Status(200).JSON(securityRideShare.AddBookingResDto{
 		Status:  true,

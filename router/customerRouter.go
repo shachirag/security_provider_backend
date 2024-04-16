@@ -32,20 +32,20 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	customer.Post("/forgot-password", customerAuthentication.ForgotPassword)
 	customer.Post("/verify-otp", customerAuthentication.VerifyOtp)
 	customer.Put("/reset-password", customerAuthentication.ResetPasswordAfterOtp)
-	customer.Post("/social-signup", customerAuthentication.SocialSignupCustomer)
-	customer.Post("/social-login", customerAuthentication.SocialLoginCustomer)
+	// customer.Post("/social-signup", customerAuthentication.SocialSignupCustomer)
+	customer.Post("/social-login", customerAuthentication.SocialSignupLoginCustomer)
 	customer.Post("/signup", customerAuthentication.SignupCustomer)
 	customer.Post("/verify-otp-for-signup", customerAuthentication.VerifyOtpForSignup)
 	customer.Get("/get-misc-data", customerAuthentication.FetchAllMiscData)
 
 	customerProfile := customer.Group("/profile")
-	customerProfile.Use(jwt, middlewares.CustomerData)
+	customerProfile.Use(jwt, middlewares.Data)
 	customerProfile.Get("/get-customer-data", customerAuthentication.FetchCustomerById)
 	customerProfile.Put("/change-password", customerAuthentication.ChangeCustomerPassword)
 	customerProfile.Put("/update-customer-data", customerAuthentication.UpdateCustomer)
 
 	stripe := customer.Group("/stripe")
-	stripe.Use(jwt, middlewares.CustomerData)
+	stripe.Use(jwt, middlewares.Data)
 	stripe.Post("/checkCard", stripedetailsHandler.CheckCard)
 	stripe.Post("/setDefaultCard", stripedetailsHandler.AddCardAsDefault)
 	stripe.Post("/listCard", stripedetailsHandler.ListUserCards)
@@ -56,7 +56,7 @@ func CustomerSetupsRoutes(app *fiber.App) {
 
 	// bookings
 	bookings := customer.Group("/bookings")
-	bookings.Use(jwt, middlewares.CustomerData)
+	bookings.Use(jwt, middlewares.Data)
 	bookings.Post("/add-securityRide-booking", securityRideHandler.AddSecurityRideBooking)
 	bookings.Post("/add-onsiteProtection-booking", onsiteProtectionHandler.AddOnsiteProtectionBooking)
 	bookings.Put("/change-payment-status", onsiteProtectionHandler.ChangePaymentStatus)

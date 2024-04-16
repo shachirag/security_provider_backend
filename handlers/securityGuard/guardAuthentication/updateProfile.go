@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"security_provider_backend/database"
 	guardAuthorization "security_provider_backend/dto/securityGuard/guardAuth"
-	guardMiddleware "security_provider_backend/dto/securityGuard/middleware"
+	middleware "security_provider_backend/dto/middleware"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils"
 	"time"
@@ -43,9 +43,9 @@ func UpdateGuard(c *fiber.Ctx) error {
 		})
 	}
 
-	guardData := guardMiddleware.GetGuardMiddlewareData(c)
+	guardData := middleware.GetMiddlewareData(c)
 
-	filter := bson.M{"_id": guardData.GuardId}
+	filter := bson.M{"_id": guardData.Id}
 	result := guardColl.FindOne(ctx, filter)
 	if result.Err() != nil {
 		if result.Err() == mongo.ErrNoDocuments {

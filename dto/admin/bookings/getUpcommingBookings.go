@@ -28,6 +28,7 @@ type GetBookingRes struct {
 }
 
 type Customer struct {
+	Id        primitive.ObjectID `json:"id" bson:"id"`
 	Name string `json:"name" bson:"name"`
 }
 

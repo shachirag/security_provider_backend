@@ -3,7 +3,7 @@ package customerAuthentication
 import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/customerAuth"
-	customerMiddleware "security_provider_backend/dto/customer/middleware"
+	"security_provider_backend/dto/middleware"
 
 	"security_provider_backend/entity"
 
@@ -39,9 +39,9 @@ func ChangeCustomerPassword(c *fiber.Ctx) error {
 		})
 	}
 
-	customerData := customerMiddleware.GetCustomerMiddlewareData(c)
+	middlewareData := middleware.GetMiddlewareData(c)
 
-	filter := bson.M{"_id": customerData.CustomerId}
+	filter := bson.M{"_id": middlewareData.Id}
 
 	result := customerColl.FindOne(ctx, filter)
 	if result.Err() != nil {

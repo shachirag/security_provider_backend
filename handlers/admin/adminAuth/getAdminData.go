@@ -3,7 +3,7 @@ package adminAuthentication
 import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/adminAuth"
-	adminMiddleware "security_provider_backend/dto/admin/middleware"
+	middleware "security_provider_backend/dto/middleware"
 
 	"security_provider_backend/entity"
 
@@ -26,11 +26,11 @@ func FetchAdminById(c *fiber.Ctx) error {
 
 	var admin entity.AdminEntity
 
-	adminData := adminMiddleware.GetAdminMiddlewareData(c)
+	adminData := middleware.GetMiddlewareData(c)
 
 	adminColl := database.GetCollection("admin")
 
-	err := adminColl.FindOne(ctx, bson.M{"_id": adminData.AdminId}).Decode(&admin)
+	err := adminColl.FindOne(ctx, bson.M{"_id": adminData.Id}).Decode(&admin)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
 			return c.Status(fiber.StatusNotFound).JSON(adminAuth.LoginAdminResDto{

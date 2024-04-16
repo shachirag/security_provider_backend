@@ -3,7 +3,7 @@ package guardAuthentication
 import (
 	"security_provider_backend/database"
 	guardAuthorization "security_provider_backend/dto/securityGuard/guardAuth"
-	guardMiddleware "security_provider_backend/dto/securityGuard/middleware"
+	middleware "security_provider_backend/dto/middleware"
 
 	"security_provider_backend/entity"
 
@@ -26,11 +26,11 @@ func FetchGuardById(c *fiber.Ctx) error {
 
 	var guard entity.SecurityGuardEntity
 
-	guardData := guardMiddleware.GetGuardMiddlewareData(c)
+	guardData := middleware.GetMiddlewareData(c)
 
 	guardColl := database.GetCollection("securityGuard")
 
-	err := guardColl.FindOne(ctx, bson.M{"_id": guardData.GuardId}).Decode(&guard)
+	err := guardColl.FindOne(ctx, bson.M{"_id": guardData.Id}).Decode(&guard)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
 			return c.Status(fiber.StatusNotFound).JSON(guardAuthorization.GuardResDto{

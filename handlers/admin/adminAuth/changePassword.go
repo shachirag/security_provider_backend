@@ -3,7 +3,7 @@ package adminAuthentication
 import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/adminAuth"
-	adminMiddleware "security_provider_backend/dto/admin/middleware"
+	middleware "security_provider_backend/dto/middleware"
 
 	"security_provider_backend/entity"
 
@@ -39,9 +39,9 @@ func ChangeAdminPassword(c *fiber.Ctx) error {
 		})
 	}
 
-	adminData := adminMiddleware.GetAdminMiddlewareData(c)
+	adminData := middleware.GetMiddlewareData(c)
 
-	filter := bson.M{"_id": adminData.AdminId}
+	filter := bson.M{"_id": adminData.Id}
 
 	result := adminColl.FindOne(ctx, filter)
 	if result.Err() != nil {

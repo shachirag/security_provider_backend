@@ -3,17 +3,14 @@ package onsiteProtection
 import (
 	"context"
 	"fmt"
-	"net/url"
-	"strings"
 	"time"
 
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/bookings/onsiteProtection"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils"
+	"security_provider_backend/utils/websocket"
 
-	"github.com/aws/aws-sdk-go/aws"
-	"github.com/aws/aws-sdk-go/aws/session"
-	"github.com/aws/aws-sdk-go/service/apigatewaymanagementapi"
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -114,6 +111,9 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		durationPrice = data.Price.DurationPrice.Price
 	}
 
+	otp := utils.Generate4DigitOtp()
+	fmt.Println(otp)
+
 	id := primitive.NewObjectID()
 	bookingEntity = entity.BookingEntity{
 		Id:         id,
@@ -122,6 +122,7 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		BookingId:  bookingId,
 		Reason:     data.Purpose,
 		CustomerId: customerID,
+		Otp:        otp,
 		Price: entity.Price{
 			DurationPrice: &entity.DurationPrice{
 				DurationInHour: durationInHour,
@@ -163,57 +164,10 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		})
 	}
 
+	websocket.SendWebsocketBookingData(id, true, false, false)
+
 	return c.Status(200).JSON(onsiteProtection.AddBookingResDto{
 		Status:  true,
 		Message: "Booking created successfully",
 	})
-}
-
-func extractConnectionID(wsURL string) string {
-	u, err := url.Parse(wsURL)
-	if err != nil {
-		fmt.Println("Failed to parse WebSocket URL:", err)
-		return ""
-	}
-	parts := strings.Split(u.Path, "/")
-	if len(parts) < 3 {
-		fmt.Println("Invalid WebSocket URL format")
-		return ""
-	}
-	return parts[len(parts)-1]
-}
-
-func saveConnectionIDToBookingDocument(connectionID string, customerID primitive.ObjectID) error {
-	bookingCollection := database.GetCollection("booking")
-	filter := bson.M{"customerId": customerID}
-	update := bson.M{"$set": bson.M{"connectionId": connectionID}}
-
-	_, err := bookingCollection.UpdateOne(ctx, filter, update)
-	if err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func sendConnectionIDToAPIGateway(connectionID string) error {
-	sess, err := session.NewSession(&aws.Config{
-		Region: aws.String("us-east-1"),
-	})
-	if err != nil {
-		return err
-	}
-
-	svc := apigatewaymanagementapi.New(sess)
-	input := &apigatewaymanagementapi.PostToConnectionInput{
-		ConnectionId: aws.String(connectionID),
-		Data:         []byte("Connection ID received successfully"),
-	}
-
-	_, err = svc.PostToConnection(input)
-	if err != nil {
-		return err
-	}
-
-	return nil
 }
