@@ -157,6 +157,7 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 				CountryCode: customer.PhoneNumber.CountryCode,
 				Number:      customer.PhoneNumber.Number,
 			},
+			CustomerId:  customer.CustomerId,
 			CreatedAt:   customer.CreatedAt,
 			UpdatedAt:   customer.UpdatedAt,
 			HasPassword: hasPassword,

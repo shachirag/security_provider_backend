@@ -5,6 +5,7 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/customerAuth"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils"
 	"strings"
 	"time"
 
@@ -80,6 +81,14 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 		})
 	}
 
+	customer.CustomerId, err = utils.CreateStripeUser(&customer)
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(customerAuth.SignupVerifyOtpResDto{
+			Status:  false,
+			Message: "Error creating stripe user: " + err.Error(),
+		})
+	}
+
 	_, err = customerColl.InsertOne(ctx, customer)
 	if err != nil {
 		return c.Status(500).JSON(customerAuth.SocialCustomerResponseDto{
@@ -129,6 +138,7 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 				CountryCode: customer.PhoneNumber.CountryCode,
 				Number:      customer.PhoneNumber.Number,
 			},
+			CustomerId:  customer.CustomerId,
 			CreatedAt:   customer.CreatedAt,
 			UpdatedAt:   customer.UpdatedAt,
 			HasPassword: hasPassword,

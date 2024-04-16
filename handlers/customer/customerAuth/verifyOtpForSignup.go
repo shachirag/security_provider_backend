@@ -137,14 +137,6 @@ func VerifyOtpForSignup(c *fiber.Ctx) error {
 		})
 	}
 
-	customer.CustomerId, err = utils.CreateStripeUser(&customer)
-	if err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(customerAuth.SignupVerifyOtpResDto{
-			Status:  false,
-			Message: "Error creating stripe user: " + err.Error(),
-		})
-	}
-
 	var hasPassword bool
 	if customer.Password == "" {
 		hasPassword = false
