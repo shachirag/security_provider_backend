@@ -27,8 +27,7 @@ func GetSecurityRideShareBookings(c *fiber.Ctx) error {
 	guardData := middleware.GetMiddlewareData(c)
 
 	filter := bson.M{
-		"status":                          "pending",
-		"paymentStatus":                   "initiated",
+		"status":                          "approved",
 		"type":                            "Security Ride Share",
 		"guardVehicleInformation.guardId": guardData.Id,
 	}

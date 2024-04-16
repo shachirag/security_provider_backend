@@ -23,7 +23,11 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, isSendToAdmin bool, 
 	if bookingDto == nil {
 		return
 	}
-	dataBytes, err := json.Marshal(bookingDto)
+	dataMap := map[string]interface{}{
+		"action":  "booking",
+		"payload": bookingDto,
+	}
+	dataBytes, err := json.Marshal(dataMap)
 	if err != nil {
 		return
 	}

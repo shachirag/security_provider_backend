@@ -2978,6 +2978,21 @@ paths:
         name: bookingId
         required: true
         type: string
+      - description: guard Id
+        in: query
+        name: guardId
+        required: true
+        type: string
+      - description: 'Status: Enroute to Customer, On the Location, Enroute to Destination
+          1'
+        enum:
+        - Enroute to Customer
+        - On the Location
+        - Enroute to Destination 1
+        in: query
+        name: status
+        required: true
+        type: string
       produces:
       - application/json
       responses:

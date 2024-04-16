@@ -174,7 +174,7 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		Reason:        data.Purpose,
 		DateTime:      dateTime,
 		Status:        "pending",
-		OngoingStatus: "ongoing",
+		OngoingStatus: "pending",
 		CreatedAt:     time.Now().UTC(),
 		UpdatedAt:     time.Now().UTC(),
 	}

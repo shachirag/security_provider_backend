@@ -27,9 +27,8 @@ func GetOnsiteBookings(c *fiber.Ctx) error {
 	guardData := middleware.GetMiddlewareData(c)
 
 	filter := bson.M{
-		"status":        "pending",
-		"paymentStatus": "initiated",
-		"type":          "Onsite Protection",
+		"status":                          "approved",
+		"type":                            "Onsite Protection",
 		"guardVehicleInformation.guardId": guardData.Id,
 	}
 

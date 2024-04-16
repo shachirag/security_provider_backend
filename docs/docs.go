@@ -2088,6 +2088,25 @@ const docTemplate = `{
                         "name": "bookingId",
                         "in": "query",
                         "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "guard Id",
+                        "name": "guardId",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "enum": [
+                            "Enroute to Customer",
+                            "On the Location",
+                            "Enroute to Destination 1"
+                        ],
+                        "type": "string",
+                        "description": "Status: Enroute to Customer, On the Location, Enroute to Destination 1",
+                        "name": "status",
+                        "in": "query",
+                        "required": true
                     }
                 ],
                 "responses": {

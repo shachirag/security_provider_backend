@@ -24,14 +24,8 @@ import (
 func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 	bookingColl := database.GetCollection("booking")
 
-	// filter := bson.M{
-	// 	"status": "pending",
-	// }
-
 	filter := bson.M{
-		"status": bson.M{
-			"$in": []string{"Ongoing Pickup", "Ongoing Destination"},
-		},
+		"status": "ongoing",
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
