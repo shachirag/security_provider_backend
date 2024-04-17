@@ -44,7 +44,7 @@ func GetPickUpArrived(c *fiber.Ctx) error {
 		})
 	}
 
-	status := c.Query("status")
+	// status := c.Query("status")
 
 	filter := bson.M{"_id": bookingObjID}
 
@@ -58,7 +58,7 @@ func GetPickUpArrived(c *fiber.Ctx) error {
 
 	update := bson.M{
 		"$set": bson.M{
-			"ongoingStatus": status,
+			"ongoingStatus": "On the Location",
 			"updatedAt":     time.Now().UTC(),
 		},
 	}
@@ -85,3 +85,7 @@ func GetPickUpArrived(c *fiber.Ctx) error {
 		Message: "Success",
 	})
 }
+
+
+
+// @Param status query string true "Status: Enroute to Customer, On the Location, Enroute to Destination 1" Enums(Enroute to Customer, On the Location, Enroute to Destination 1)

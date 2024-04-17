@@ -128,9 +128,7 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 			guardDetails[guard.Id] = guard
 		}
 
-		// Loop through response.BookingsRes using the guardIds slice length
 		for i := 0; i < len(response.BookingsRes); i++ {
-			// Check if the index i is within the guardIds slice range
 			if i < len(guardIds) {
 				guard, exists := guardDetails[guardIds[i]]
 				if exists {

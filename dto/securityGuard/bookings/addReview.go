@@ -4,10 +4,10 @@ import "go.mongodb.org/mongo-driver/bson/primitive"
 
 type (
 	ReviewsReqDto struct {
-		CustomerId  primitive.ObjectID `json:"guardId" bson:"guardId"`
+		CustomerId  primitive.ObjectID `json:"customerId" bson:"customerId"`
 		Description string             `json:"description" bson:"description"`
 		Rating      float64            `json:"rating" bson:"rating"`
-		ServiceId   primitive.ObjectID `json:"serviceId" bson:"serviceId"`
+		GuardId     primitive.ObjectID `json:"guardId" bson:"guardId"`
 	}
 	ReviewsResDto struct {
 		Status  bool   `json:"status"`

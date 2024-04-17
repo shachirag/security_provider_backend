@@ -6,6 +6,7 @@ import (
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 	"security_provider_backend/entity"
+	dataAccess "security_provider_backend/utils/dataAccess"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -67,37 +68,20 @@ func GetOnsiteBookings(c *fiber.Ctx) error {
 		})
 	}
 
-	customerDetails := map[primitive.ObjectID]entity.CustomerEntity{}
-	if len(customerIDs) > 0 {
-		customerFilter := bson.M{"_id": bson.M{"$in": customerIDs}}
-		customerCur, err := database.GetCollection("customer").Find(ctx, customerFilter)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.OnsiteBookingResData{
-				Status:  false,
-				Message: "Failed to fetch customer details: " + err.Error(),
-			})
-		}
-		defer customerCur.Close(ctx)
-
-		for customerCur.Next(ctx) {
-			var customer entity.CustomerEntity
-			err := customerCur.Decode(&customer)
-			if err != nil {
-				return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.OnsiteBookingResData{
-					Status:  false,
-					Message: "Failed to decode customer data: " + err.Error(),
-				})
-			}
-			customerDetails[customer.Id] = customer
-		}
+	customerDetails, err := dataAccess.FetchCustomerDetails(customerIDs)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PastBookingResData{
+			Status:  false,
+			Message: "Failed to fetch customer details: " + err.Error(),
+		})
 	}
 
 	for i, _ := range bookingData {
-		guard, exists := customerDetails[customerIDs[i]]
+		customer, exists := customerDetails[customerIDs[i]]
 		if exists {
-			bookingData[i].Customer.Id = guard.Id
-			bookingData[i].Customer.Name = guard.Name
-			bookingData[i].Customer.Image = guard.Image
+			bookingData[i].Customer.Id = customer.Id
+			bookingData[i].Customer.Name = customer.Name
+			bookingData[i].Customer.Image = customer.Image
 		}
 	}
 

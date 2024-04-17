@@ -38,9 +38,10 @@ func GetBookingDto(bookingId primitive.ObjectID) *bookings.GetBookingRes {
 		Type:      booking.Type,
 		GuardType: booking.GuardType,
 		Customer: bookings.Customer{
-			Id: customer.Id,
+			Id:   customer.Id,
 			Name: customer.Name,
 		},
+		Status:          booking.Status,
 		TotalAmount:     &booking.Price.TotalAmount,
 		BookingDateTime: &booking.DateTime,
 		SubType:         booking.SubType,

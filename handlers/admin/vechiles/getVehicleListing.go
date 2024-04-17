@@ -9,6 +9,7 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
@@ -68,6 +69,7 @@ func FetchVehicleWithPagination(c *fiber.Ctx) error {
 		VehcileRes:  []vehicle.VehcileRes{},
 	}
 
+	vehicleIds := []primitive.ObjectID{}
 	for cursor.Next(ctx) {
 		var vehicleData entity.VehicleEntity
 		err := cursor.Decode(&vehicleData)
@@ -77,17 +79,22 @@ func FetchVehicleWithPagination(c *fiber.Ctx) error {
 				Message: "Failed to decode vehicle data: " + err.Error(),
 			})
 		}
-
+		vehicleIds = append(vehicleIds, vehicleData.Id)
 		itemDataRes := vehicle.VehcileRes{
-			Id:                vehicleData.Id,
-			CarNumber:         vehicleData.Car.CarNumber,
-			Image:             vehicleData.Car.Image,
-			InsuranceNumber:   vehicleData.Insurance.InsuranceNumber,
-			RcNumber:          vehicleData.Rc.RcNumber,
-			BookingsCompleted: 0,
+			Id:              vehicleData.Id,
+			CarNumber:       vehicleData.Car.CarNumber,
+			Image:           vehicleData.Car.Image,
+			InsuranceNumber: vehicleData.Insurance.InsuranceNumber,
+			RcNumber:        vehicleData.Rc.RcNumber,
 		}
 
 		response.VehcileRes = append(response.VehcileRes, itemDataRes)
+	}
+
+	completedBookingCount := getVehicleCompletedBookingCount(vehicleIds)
+
+	for i, vehilcleRes := range response.VehcileRes {
+		response.VehcileRes[i].BookingsCompleted = int64(completedBookingCount[vehilcleRes.Id])
 	}
 
 	totalCount, err := vehicleColl.CountDocuments(ctx, filter)
@@ -107,4 +114,26 @@ func FetchVehicleWithPagination(c *fiber.Ctx) error {
 		Data:    response,
 	}
 	return c.Status(fiber.StatusOK).JSON(finalResponse)
+}
+
+func getVehicleCompletedBookingCount(vehicleIds []primitive.ObjectID) map[primitive.ObjectID]int {
+	completedBookingCount := make(map[primitive.ObjectID]int)
+
+	bookingFilter := bson.M{"guardVechileInformation.vehicleId": bson.M{"$in": vehicleIds}, "status": "completed"}
+	bookingCursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
+	if err != nil {
+		return completedBookingCount
+	}
+	defer bookingCursor.Close(ctx)
+
+	for bookingCursor.Next(ctx) {
+		var bookingData entity.BookingEntity
+		err := bookingCursor.Decode(&bookingData)
+		if err != nil {
+			continue
+		}
+		completedBookingCount[bookingData.GuardVechileInformation.VehicleId]++
+	}
+
+	return completedBookingCount
 }

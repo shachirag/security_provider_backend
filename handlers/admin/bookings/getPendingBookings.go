@@ -5,6 +5,7 @@ import (
 	"security_provider_backend/database"
 	bookings "security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
+	dataAccess "security_provider_backend/utils/dataAccess"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -68,35 +69,19 @@ func FetchPendingBookingsWithPagination(c *fiber.Ctx) error {
 			Type:            booking.Type,
 			GuardType:       booking.GuardType,
 			SubType:         &subType,
+			Status:          booking.Status,
 			BookingDateTime: &booking.DateTime,
 			TotalAmount:     &booking.Price.TotalAmount,
 			Customer:        bookings.Customer{},
 		})
 	}
 
-	customerDetails := map[primitive.ObjectID]entity.CustomerEntity{}
-	if len(customerIDs) > 0 {
-		customerFilter := bson.M{"_id": bson.M{"$in": customerIDs}}
-		customerCur, err := database.GetCollection("customer").Find(ctx, customerFilter)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
-				Status:  false,
-				Message: "Failed to fetch customer details: " + err.Error(),
-			})
-		}
-		defer customerCur.Close(ctx)
-
-		for customerCur.Next(ctx) {
-			var customer entity.CustomerEntity
-			err := customerCur.Decode(&customer)
-			if err != nil {
-				return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
-					Status:  false,
-					Message: "Failed to decode customer data: " + err.Error(),
-				})
-			}
-			customerDetails[customer.Id] = customer
-		}
+	customerDetails, err := dataAccess.FetchCustomerDetails(customerIDs)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
+			Status:  false,
+			Message: "Failed to fetch customer details: " + err.Error(),
+		})
 	}
 
 	for i, _ := range bookingData {

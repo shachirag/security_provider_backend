@@ -355,7 +355,7 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "description": "login admin",
-                        "name": "customer",
+                        "name": "admin",
                         "in": "body",
                         "required": true,
                         "schema": {
@@ -1247,6 +1247,47 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/booking/add-review": {
+            "post": {
+                "description": "Add Review for guard",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "Add Review for guard",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "Review data",
+                        "name": "review",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/onsiteProtection.ReviewsReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/onsiteProtection.ReviewsResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/bookings/add-onsiteProtection-booking": {
             "post": {
                 "description": "add booking",
@@ -1904,6 +1945,76 @@ const docTemplate = `{
                 }
             }
         },
+        "/guard/booking/add-review": {
+            "post": {
+                "description": "Add Review for customer",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Add Review for customer",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "Review data",
+                        "name": "review",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.ReviewsReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.ReviewsResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/guard/bookings/complete-booking": {
+            "put": {
+                "description": "Complete booking",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Complete booking",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "booking Id",
+                        "name": "bookingId",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.PickupDetailResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/bookings/get-onsite-booking/{id}": {
             "get": {
                 "description": "Fetch appointments detatl",
@@ -2084,27 +2195,15 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
                         "description": "booking Id",
                         "name": "bookingId",
-                        "in": "query",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "guard Id",
-                        "name": "guardId",
-                        "in": "query",
-                        "required": true
-                    },
-                    {
-                        "enum": [
-                            "Enroute to Customer",
-                            "On the Location",
-                            "Enroute to Destination 1"
-                        ],
-                        "type": "string",
-                        "description": "Status: Enroute to Customer, On the Location, Enroute to Destination 1",
-                        "name": "status",
                         "in": "query",
                         "required": true
                     }
@@ -2844,6 +2943,17 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.Feedback": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "rating": {
+                    "type": "number"
+                }
+            }
+        },
         "bookings.GetAvailableGuardsVehiclesResDto": {
             "type": "object",
             "properties": {
@@ -2866,6 +2976,12 @@ const docTemplate = `{
                 },
                 "customer": {
                     "$ref": "#/definitions/bookings.CustomerInfo"
+                },
+                "customerFeedback": {
+                    "$ref": "#/definitions/bookings.Feedback"
+                },
+                "guardFeedback": {
+                    "$ref": "#/definitions/bookings.Feedback"
                 },
                 "guardType": {
                     "type": "string"
@@ -3994,6 +4110,34 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.ReviewsReqDto": {
+            "type": "object",
+            "properties": {
+                "customerId": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "guardId": {
+                    "type": "string"
+                },
+                "rating": {
+                    "type": "number"
+                }
+            }
+        },
+        "guardBookings.ReviewsResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "guardBookings.SecurityRideShareBookingDetailResDto": {
             "type": "object",
             "properties": {
@@ -4390,6 +4534,34 @@ const docTemplate = `{
                 },
                 "totalAmount": {
                     "type": "number"
+                }
+            }
+        },
+        "onsiteProtection.ReviewsReqDto": {
+            "type": "object",
+            "properties": {
+                "customerId": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "guardId": {
+                    "type": "string"
+                },
+                "rating": {
+                    "type": "number"
+                }
+            }
+        },
+        "onsiteProtection.ReviewsResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },

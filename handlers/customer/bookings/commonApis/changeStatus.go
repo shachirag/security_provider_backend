@@ -1,4 +1,4 @@
-package onsiteProtection
+package commonApis
 
 import (
 	"security_provider_backend/database"

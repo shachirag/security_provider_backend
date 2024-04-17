@@ -1,6 +1,7 @@
 package guardAuthentication
 
 import (
+	"fmt"
 	"security_provider_backend/database"
 	guardAuthorization "security_provider_backend/dto/securityGuard/guardAuth"
 	"security_provider_backend/entity"
@@ -65,6 +66,7 @@ func LoginGuard(c *fiber.Ctx) error {
 	}
 
 	otp := utils.Generate4DigitOtp()
+	fmt.Println(otp)
 	otpData := entity.OtpEntity{
 		Id:        primitive.NewObjectID(),
 		Otp:       otp,

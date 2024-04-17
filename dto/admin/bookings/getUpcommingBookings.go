@@ -25,11 +25,17 @@ type GetBookingRes struct {
 	SubType            *string             `json:"subType,omitempty" bson:"subType,omitempty"`
 	OngoingStatus      *string             `json:"ongoingStatus,omitempty" bson:"ongoingStatus,omitempty"`
 	CompletedOn        *time.Time          `json:"completedOn,omitempty" bson:"completedOn,omitempty"`
+	Status             string              `json:"status" bson:"status"`
+}
+
+type Feedback struct {
+	Rating      float64 `json:"rating" bson:"rating"`
+	Description string  `json:"description" bson:"description"`
 }
 
 type Customer struct {
-	Id        primitive.ObjectID `json:"id" bson:"id"`
-	Name string `json:"name" bson:"name"`
+	Id   primitive.ObjectID `json:"id" bson:"id"`
+	Name string             `json:"name" bson:"name"`
 }
 
 type GuardInformation struct {

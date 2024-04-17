@@ -4,6 +4,7 @@ import (
 	"security_provider_backend/database"
 	bookings "security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
+	dataAccess "security_provider_backend/utils/dataAccess"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -70,6 +71,7 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 			BookingId:          booking.BookingId,
 			Type:               booking.Type,
 			GuardType:          booking.GuardType,
+			Status:             booking.Status,
 			SubType:            &subType,
 			OngoingStatus:      &booking.OngoingStatus,
 			Customer:           bookings.Customer{},
@@ -78,29 +80,12 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		})
 	}
 
-	customerDetails := map[primitive.ObjectID]entity.CustomerEntity{}
-	if len(customerIDs) > 0 {
-		customerFilter := bson.M{"_id": bson.M{"$in": customerIDs}}
-		customerCur, err := database.GetCollection("customer").Find(ctx, customerFilter)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
-				Status:  false,
-				Message: "Failed to fetch customer details: " + err.Error(),
-			})
-		}
-		defer customerCur.Close(ctx)
-
-		for customerCur.Next(ctx) {
-			var customer entity.CustomerEntity
-			err := customerCur.Decode(&customer)
-			if err != nil {
-				return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
-					Status:  false,
-					Message: "Failed to decode customer data: " + err.Error(),
-				})
-			}
-			customerDetails[customer.Id] = customer
-		}
+	customerDetails, err := dataAccess.FetchCustomerDetails(customerIDs)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
+			Status:  false,
+			Message: "Failed to fetch customer details: " + err.Error(),
+		})
 	}
 
 	for i, _ := range bookingData {
@@ -111,29 +96,12 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		}
 	}
 
-	guardDetails := map[primitive.ObjectID]entity.SecurityGuardEntity{}
-	if len(guardIds) > 0 {
-		guardFilter := bson.M{"_id": bson.M{"$in": guardIds}}
-		guardCur, err := database.GetCollection("securityGuard").Find(ctx, guardFilter)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
-				Status:  false,
-				Message: "Failed to fetch guard details: " + err.Error(),
-			})
-		}
-		defer guardCur.Close(ctx)
-
-		for guardCur.Next(ctx) {
-			var guard entity.SecurityGuardEntity
-			err := guardCur.Decode(&guard)
-			if err != nil {
-				return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
-					Status:  false,
-					Message: "Failed to decode guard data: " + err.Error(),
-				})
-			}
-			guardDetails[guard.Id] = guard
-		}
+	guardDetails, err := dataAccess.FetchGuardDetails(guardIds)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
+			Status:  false,
+			Message: "Failed to fetch guard details: " + err.Error(),
+		})
 	}
 
 	for i, _ := range bookingData {
@@ -150,29 +118,12 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		}
 	}
 
-	vehicleDetails := map[primitive.ObjectID]entity.VehicleEntity{}
-	if len(vehicleIds) > 0 {
-		vehicleFilter := bson.M{"_id": bson.M{"$in": vehicleIds}}
-		vehicleCur, err := database.GetCollection("vehicle").Find(ctx, vehicleFilter)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
-				Status:  false,
-				Message: "Failed to fetch vehicle details: " + err.Error(),
-			})
-		}
-		defer vehicleCur.Close(ctx)
-
-		for vehicleCur.Next(ctx) {
-			var vehicle entity.VehicleEntity
-			err := vehicleCur.Decode(&vehicle)
-			if err != nil {
-				return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
-					Status:  false,
-					Message: "Failed to decode vehicle data: " + err.Error(),
-				})
-			}
-			vehicleDetails[vehicle.Id] = vehicle
-		}
+	vehicleDetails, err := dataAccess.FetchVehicleDetails(vehicleIds)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
+			Status:  false,
+			Message: "Failed to fetch vehicle details: " + err.Error(),
+		})
 	}
 
 	for i, _ := range bookingData {
@@ -185,13 +136,6 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 					bookingData[i].VehicleInformation.Image = vehicle.Car.Image
 				}
 			}
-		}
-	}
-
-	for i, _ := range bookingData {
-		customer, exists := customerDetails[customerIDs[i]]
-		if exists {
-			bookingData[i].Customer.Name = customer.Name
 		}
 	}
 

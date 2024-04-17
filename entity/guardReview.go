@@ -6,7 +6,7 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
-type ReviewEntity struct {
+type GuardReviewEntity struct {
 	Id          primitive.ObjectID `json:"id" bson:"_id"`
 	CustomerId  primitive.ObjectID `json:"customerId" bson:"customerId"`
 	GuardId     primitive.ObjectID `json:"guardId" bson:"guardId"`

@@ -23,7 +23,7 @@ var ctx = context.Background()
 // @Description Login admin
 // @Tags admin authorization
 // @Accept application/json
-// @Param customer body adminAuth.LoginAdminReqDto true "login admin"
+// @Param admin body adminAuth.LoginAdminReqDto true "login admin"
 // @Produce json
 // @Success 200 {object} adminAuth.LoginAdminResDto
 // @Router /admin/login [post]
@@ -32,7 +32,7 @@ func LoginAdmin(c *fiber.Ctx) error {
 	var (
 		adminColl = database.GetCollection("admin")
 		data      adminAuth.LoginAdminReqDto
-		customer  entity.AdminEntity
+		admin     entity.AdminEntity
 	)
 
 	err := c.BodyParser(&data)
@@ -47,7 +47,7 @@ func LoginAdmin(c *fiber.Ctx) error {
 
 	filter := bson.M{"email": smallEmail, "isDeleted": false}
 
-	err = adminColl.FindOne(ctx, filter).Decode(&customer)
+	err = adminColl.FindOne(ctx, filter).Decode(&admin)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
 			return c.Status(400).JSON(adminAuth.LoginAdminResDto{
@@ -62,7 +62,7 @@ func LoginAdmin(c *fiber.Ctx) error {
 		})
 	}
 
-	err = bcrypt.CompareHashAndPassword([]byte(customer.Password), []byte(strings.TrimSpace(data.Password)))
+	err = bcrypt.CompareHashAndPassword([]byte(admin.Password), []byte(strings.TrimSpace(data.Password)))
 	if err != nil {
 		return c.Status(400).JSON(adminAuth.LoginAdminResDto{
 			Status:  false,
@@ -73,7 +73,7 @@ func LoginAdmin(c *fiber.Ctx) error {
 	_secret := os.Getenv("JWT_SECRET_KEY")
 	month := (time.Hour * 24) * 30
 	claims := jtoken.MapClaims{
-		"Id":    customer.Id,
+		"Id":    admin.Id,
 		"email": smallEmail,
 		"role":  "admin",
 		"exp":   time.Now().Add(month * 6).Unix(),
@@ -92,13 +92,13 @@ func LoginAdmin(c *fiber.Ctx) error {
 		Status:  true,
 		Message: "Successfully logged in.",
 		Customer: &adminAuth.AdminResDto{
-			Id:        customer.Id,
-			FirstName: customer.FirstName,
-			LastName:  customer.LastName,
+			Id:        admin.Id,
+			FirstName: admin.FirstName,
+			LastName:  admin.LastName,
 			Email:     smallEmail,
-			Image:     customer.Image,
-			CreatedAt: customer.CreatedAt,
-			UpdatedAt: customer.UpdatedAt,
+			Image:     admin.Image,
+			CreatedAt: admin.CreatedAt,
+			UpdatedAt: admin.UpdatedAt,
 		},
 		Token: _token,
 	})

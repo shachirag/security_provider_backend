@@ -25,6 +25,8 @@ type GetBookingDetailResDto struct {
 	OnSiteLocation            *OnSiteLocation            `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
 	SecurityGuard             *SecurityGuardDetails      `json:"securityGuard,omitempty" bson:"securityGuard,omitempty"`
 	VehicleInformation        *VehicleInfo               `json:"vehicleInformation,omitempty" bson:"vehicleInformation,omitempty"`
+	CustomerFeedback          *Feedback                  `json:"customerFeedback,omitempty" bson:"customerFeedback,omitempty"`
+	GuardFeedback             *Feedback                  `json:"guardFeedback,omitempty" bson:"guardFeedback,omitempty"`
 }
 
 type SecurityRideShareLocation struct {

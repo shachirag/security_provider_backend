@@ -15,6 +15,7 @@ type CustomerEntity struct {
 	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
 	Password    string             `json:"password" bson:"password"`
 	IsDeleted   bool               `json:"isDeleted" bson:"isDeleted"`
+	Reviews     Reviews            `json:"reviews" bson:"reviews"`
 	AppleId     string             `json:"appleId" bson:"appleId"`
 	GoogleId    string             `json:"googleId" bson:"googleId"`
 	DefaultCard *DefaultCard       `json:"defaultCard" bson:"defaultCard"`

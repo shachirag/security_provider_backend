@@ -50,23 +50,10 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 		})
 	}
 
-	if data.VehicleId == &primitive.NilObjectID {
-		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
-			Status:  false,
-			Message: "vehicleId is mandatary",
-		})
-	}
-
-	if data.GuardId == &primitive.NilObjectID {
-		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
-			Status:  false,
-			Message: "guardId is mandatary",
-		})
-	}
-
 	filter := bson.M{"_id": bookingObjID}
 
 	var update bson.M
+
 	if status == "rejected" {
 		update = bson.M{
 			"$set": bson.M{
@@ -84,13 +71,6 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 					"guardId":   data.GuardId,
 					"vehicleId": data.VehicleId,
 				},
-				"updatedAt": time.Now().UTC(),
-			},
-		}
-	} else {
-		update = bson.M{
-			"$set": bson.M{
-				"status":    status,
 				"updatedAt": time.Now().UTC(),
 			},
 		}
@@ -112,8 +92,10 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 	}
 
 	if status == "rejected" {
+		// fmt.Println("96")
 		websocket.SendWebsocketBookingData(bookingObjID, true, false, false)
 	} else if status == "approved" {
+		// fmt.Println("99")
 		websocket.SendWebsocketBookingData(bookingObjID, true, true, false)
 	}
 
