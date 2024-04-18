@@ -21,14 +21,16 @@ type ApprovedPaginationResponse struct {
 }
 
 type GetApprovedBookingsRes struct {
-	Id              primitive.ObjectID `json:"id" bson:"id"`
-	Type            string             `json:"type" bson:"type"`
-	GuardType       string             `json:"guardType" bson:"guardType"`
-	BookingDateTime time.Time          `json:"bookingDateTime" bson:"bookingDateTime"`
-	DurationInHour  *int64             `json:"durationInHour,omitempty" bson:"durationInHour,omitempty"`
-	TotalAmount     float64            `json:"totalAmount" bson:"totalAmount"`
-	Status          string             `json:"status" bson:"status"`
-	SecurityGuard   SecurityGuard      `json:"securityGuard" bson:"securityGuard"`
+	Id                    primitive.ObjectID    `json:"id" bson:"id"`
+	Type                  string                `json:"type" bson:"type"`
+	GuardType             string                `json:"guardType" bson:"guardType"`
+	BookingDateTime       time.Time             `json:"bookingDateTime" bson:"bookingDateTime"`
+	DurationInHour        *int64                `json:"durationInHour,omitempty" bson:"durationInHour,omitempty"`
+	TotalAmount           float64               `json:"totalAmount" bson:"totalAmount"`
+	Status                string                `json:"status" bson:"status"`
+	SecurityGuard         SecurityGuard         `json:"securityGuard" bson:"securityGuard"`
+	CustomerAdminChatRoom CustomerAdminChatRoom `json:"customerAdminChatRoom" bson:"customerAdminChatRoom"`
+	CustomerGuradChatRoom CustomerGuradChatRoom `json:"customerGuradChatRoom" bson:"customerGuradChatRoom"`
 }
 
 type SecurityGuard struct {

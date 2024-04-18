@@ -183,6 +183,24 @@ definitions:
       status:
         type: boolean
     type: object
+  bookings.ChatData:
+    properties:
+      adminTotalUnreadMessages:
+        type: integer
+      messages:
+        items:
+          $ref: '#/definitions/bookings.Messages'
+        type: array
+    type: object
+  bookings.ChatRes:
+    properties:
+      data:
+        $ref: '#/definitions/bookings.ChatData'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   bookings.CompletedBookingsPaginationResponse:
     properties:
       bookings:
@@ -205,6 +223,11 @@ definitions:
       name:
         type: string
     type: object
+  bookings.CustomerAdminChatRoom:
+    properties:
+      adminTotalUnreadMessages:
+        type: integer
+    type: object
   bookings.CustomerInfo:
     properties:
       email:
@@ -217,6 +240,26 @@ definitions:
         type: string
       phoneNumber:
         $ref: '#/definitions/bookings.PhoneNumber'
+    type: object
+  bookings.CustomerRes:
+    properties:
+      id:
+        type: string
+      image:
+        type: string
+      name:
+        type: string
+      totalUnreadMessages:
+        type: integer
+      type:
+        type: string
+    type: object
+  bookings.Data:
+    properties:
+      customer:
+        $ref: '#/definitions/bookings.CustomerRes'
+      guard:
+        $ref: '#/definitions/bookings.GuardRes'
     type: object
   bookings.Feedback:
     properties:
@@ -275,6 +318,10 @@ definitions:
         type: string
       customer:
         $ref: '#/definitions/bookings.Customer'
+      customerAdminChatRoom:
+        $ref: '#/definitions/bookings.CustomerAdminChatRoom'
+      guardAdminChatRoom:
+        $ref: '#/definitions/bookings.GuardAdminChatRoom'
       guardInformation:
         $ref: '#/definitions/bookings.GuardInformation'
       guardType:
@@ -282,6 +329,8 @@ definitions:
       id:
         type: string
       ongoingStatus:
+        type: string
+      status:
         type: string
       subType:
         type: string
@@ -301,6 +350,22 @@ definitions:
       status:
         type: boolean
     type: object
+  bookings.GuardAdminChatRoom:
+    properties:
+      adminTotalUnreadLocations:
+        type: integer
+      adminTotalUnreadMessages:
+        type: integer
+    type: object
+  bookings.GuardCustomerResDto:
+    properties:
+      data:
+        $ref: '#/definitions/bookings.Data'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   bookings.GuardInformation:
     properties:
       firstName:
@@ -310,6 +375,36 @@ definitions:
       image:
         type: string
       lastName:
+        type: string
+    type: object
+  bookings.GuardRes:
+    properties:
+      firstName:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      lastName:
+        type: string
+      totalUnreadMessages:
+        type: integer
+      type:
+        type: string
+    type: object
+  bookings.Messages:
+    properties:
+      createdAt:
+        type: string
+      id:
+        type: string
+      message:
+        type: string
+      sendBy:
+        $ref: '#/definitions/bookings.SendBy'
+      sendTo:
+        $ref: '#/definitions/bookings.SendTo'
+      type:
         type: string
     type: object
   bookings.OnSiteLocation:
@@ -369,6 +464,22 @@ definitions:
         items:
           $ref: '#/definitions/bookings.PolyLines'
         type: array
+    type: object
+  bookings.SendBy:
+    properties:
+      id:
+        type: string
+      role:
+        type: string
+    type: object
+  bookings.SendTo:
+    properties:
+      id:
+        type: string
+      role:
+        type: string
+      status:
+        type: string
     type: object
   bookings.VehicleInfo:
     properties:
@@ -814,18 +925,27 @@ definitions:
       name:
         type: string
     type: object
+  guardBookings.CustomerGuradChatRoom:
+    properties:
+      guardTotalUnreadMessages:
+        type: integer
+    type: object
   guardBookings.GetOnsiteBookingDetailResDto:
     properties:
       bookingId:
         type: string
       customer:
         $ref: '#/definitions/guardBookings.CustomerData'
+      customerGuradChatRoom:
+        $ref: '#/definitions/guardBookings.CustomerGuradChatRoom'
       durationInHour:
         type: integer
       guardDetails:
         $ref: '#/definitions/guardBookings.GuardDetails'
       guardType:
         type: string
+      guradAdminChatRoom:
+        $ref: '#/definitions/guardBookings.GuradAdminChatRoom'
       id:
         type: string
       onSiteLocation:
@@ -836,23 +956,6 @@ definitions:
         type: string
       vehicleDetails:
         $ref: '#/definitions/guardBookings.VehicleDetails'
-    type: object
-  guardBookings.GetOnsiteBookingRes:
-    properties:
-      bookingDateTime:
-        type: string
-      customer:
-        $ref: '#/definitions/guardBookings.CustomerData'
-      guardType:
-        type: string
-      id:
-        type: string
-      status:
-        type: string
-      totalAmount:
-        type: number
-      type:
-        type: string
     type: object
   guardBookings.GetPastBookingRes:
     properties:
@@ -869,37 +972,18 @@ definitions:
       type:
         type: string
     type: object
-  guardBookings.GetSecurityRideShareBookingDetailResDto:
-    properties:
-      bookingId:
-        type: string
-      customer:
-        $ref: '#/definitions/guardBookings.CustomerData'
-      durationInHour:
-        type: integer
-      guardDetails:
-        $ref: '#/definitions/guardBookings.GuardDetails'
-      guardType:
-        type: string
-      id:
-        type: string
-      location:
-        $ref: '#/definitions/guardBookings.SecurityRideShareLocation'
-      totalAmount:
-        type: number
-      type:
-        type: string
-      vehicleDetails:
-        $ref: '#/definitions/guardBookings.VehicleDetails'
-    type: object
-  guardBookings.GetSecurityRideShareBookingRes:
+  guardBookings.GetSecurityGuardBookingRes:
     properties:
       bookingDateTime:
         type: string
       customer:
         $ref: '#/definitions/guardBookings.CustomerData'
+      customerGuradChatRoom:
+        $ref: '#/definitions/guardBookings.CustomerGuradChatRoom'
       guardType:
         type: string
+      guradAdminChatRoom:
+        $ref: '#/definitions/guardBookings.GuradAdminChatRoom'
       id:
         type: string
       status:
@@ -911,6 +995,33 @@ definitions:
       type:
         type: string
     type: object
+  guardBookings.GetSecurityRideShareBookingDetailResDto:
+    properties:
+      bookingId:
+        type: string
+      customer:
+        $ref: '#/definitions/guardBookings.CustomerData'
+      customerGuradChatRoom:
+        $ref: '#/definitions/guardBookings.CustomerGuradChatRoom'
+      durationInHour:
+        type: integer
+      guardDetails:
+        $ref: '#/definitions/guardBookings.GuardDetails'
+      guardType:
+        type: string
+      guradAdminChatRoom:
+        $ref: '#/definitions/guardBookings.GuradAdminChatRoom'
+      id:
+        type: string
+      location:
+        $ref: '#/definitions/guardBookings.SecurityRideShareLocation'
+      totalAmount:
+        type: number
+      type:
+        type: string
+      vehicleDetails:
+        $ref: '#/definitions/guardBookings.VehicleDetails'
+    type: object
   guardBookings.GuardDetails:
     properties:
       firstName:
@@ -921,6 +1032,11 @@ definitions:
         type: string
       lastName:
         type: string
+    type: object
+  guardBookings.GuradAdminChatRoom:
+    properties:
+      guardTotalUnreadMessages:
+        type: integer
     type: object
   guardBookings.OnSiteLocation:
     properties:
@@ -942,7 +1058,7 @@ definitions:
     properties:
       data:
         items:
-          $ref: '#/definitions/guardBookings.GetOnsiteBookingRes'
+          $ref: '#/definitions/guardBookings.GetSecurityGuardBookingRes'
         type: array
       message:
         type: string
@@ -1003,7 +1119,7 @@ definitions:
     properties:
       data:
         items:
-          $ref: '#/definitions/guardBookings.GetSecurityRideShareBookingRes'
+          $ref: '#/definitions/guardBookings.GetSecurityGuardBookingRes'
         type: array
       message:
         type: string
@@ -1098,6 +1214,16 @@ definitions:
       totalPages:
         type: integer
     type: object
+  onsiteProtection.CustomerAdminChatRoom:
+    properties:
+      customerTotalUnreadMessages:
+        type: integer
+    type: object
+  onsiteProtection.CustomerGuradChatRoom:
+    properties:
+      customerTotalUnreadMessages:
+        type: integer
+    type: object
   onsiteProtection.DistancePrice:
     properties:
       distanceInKm:
@@ -1125,6 +1251,10 @@ definitions:
     properties:
       bookingDateTime:
         type: string
+      customerAdminChatRoom:
+        $ref: '#/definitions/onsiteProtection.CustomerAdminChatRoom'
+      customerGuradChatRoom:
+        $ref: '#/definitions/onsiteProtection.CustomerGuradChatRoom'
       durationInHour:
         type: integer
       guardType:
@@ -1142,8 +1272,10 @@ definitions:
     type: object
   onsiteProtection.GetBookingDetailResDto:
     properties:
-      customerCareSupportNumer:
-        $ref: '#/definitions/onsiteProtection.PhoneNumber'
+      customerAdminChatRoom:
+        $ref: '#/definitions/onsiteProtection.CustomerAdminChatRoom'
+      customerGuradChatRoom:
+        $ref: '#/definitions/onsiteProtection.CustomerGuradChatRoom'
       guardType:
         type: string
       id:
@@ -1743,6 +1875,37 @@ paths:
       summary: Fetch appointments detatl
       tags:
       - admin bookings
+  /admin/bookings/get-chats:
+    get:
+      consumes:
+      - application/json
+      description: Fetch cbhat
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: booking ID
+        in: query
+        name: bookingId
+        required: true
+        type: string
+      - description: type
+        in: query
+        name: type
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/bookings.ChatRes'
+      summary: Fetch chat
+      tags:
+      - admin bookings
   /admin/bookings/get-completed-bookings:
     get:
       consumes:
@@ -1772,6 +1935,32 @@ paths:
       summary: Fetch appointments
       tags:
       - admin booking
+  /admin/bookings/get-guard-customer:
+    get:
+      consumes:
+      - application/json
+      description: Fetch guard-customer
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: booking ID
+        in: query
+        name: bookingId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/bookings.GuardCustomerResDto'
+      summary: Fetch guard-customer
+      tags:
+      - admin bookings
   /admin/bookings/get-ongoing-bookings:
     get:
       consumes:
@@ -2933,7 +3122,7 @@ paths:
       summary: Verify OTP for signup
       tags:
       - customer authorization
-  /guard/booking/add-review:
+  /guard/bookings/add-review:
     post:
       consumes:
       - application/json

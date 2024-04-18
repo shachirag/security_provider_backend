@@ -97,6 +97,12 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 			TotalAmount:     booking.Price.TotalAmount,
 			Status:          booking.Status,
 			DurationInHour:  &durationTime,
+			CustomerAdminChatRoom: onsiteProtection.CustomerAdminChatRoom{
+				CustomerTotalUnreadMessages: booking.Chat.CustomerGuardChatRoom.CustomerTotalUnreadMessaegs,
+			},
+			CustomerGuradChatRoom: onsiteProtection.CustomerGuradChatRoom{
+				CustomerTotalUnreadMessages: booking.Chat.CustomerGuardChatRoom.CustomerTotalUnreadMessaegs,
+			},
 		}
 
 		response.BookingsRes = append(response.BookingsRes, appointmentRes)

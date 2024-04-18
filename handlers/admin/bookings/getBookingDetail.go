@@ -50,12 +50,12 @@ func FetchBookingById(c *fiber.Ctx) error {
 		})
 	}
 
-	guarId := primitive.ObjectID{}
+	guardId := primitive.ObjectID{}
 	var guard entity.SecurityGuardEntity
 
 	if booking.GuardVechileInformation != nil {
-		guarId = booking.GuardVechileInformation.GuardId
-		err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": guarId}).Decode(&guard)
+		guardId = booking.GuardVechileInformation.GuardId
+		err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": guardId}).Decode(&guard)
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingDetailResDto{
 				Status:  false,
@@ -65,8 +65,13 @@ func FetchBookingById(c *fiber.Ctx) error {
 	}
 
 	var customerReview entity.CustomerReviewEntity
-	// customerReviewFilter := bson.M{}
-	if err := database.GetCollection("customerReview").FindOne(ctx, bson.M{"customerId": booking.CustomerId}).Decode(&customerReview); err != nil {
+
+	customerReviewFilter := bson.M{
+		"customerId": booking.CustomerId,
+		"guardId":    guardId,
+	}
+
+	if err := database.GetCollection("customerReview").FindOne(ctx, customerReviewFilter).Decode(&customerReview); err != nil {
 		if err != mongo.ErrNoDocuments {
 			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingDetailResDto{
 				Status:  false,
@@ -76,7 +81,13 @@ func FetchBookingById(c *fiber.Ctx) error {
 	}
 
 	var guardReview entity.GuardReviewEntity
-	if err := database.GetCollection("guardReview").FindOne(ctx, bson.M{"guardId": guarId}).Decode(&guardReview); err != nil {
+
+	guardReviewFilter := bson.M{
+		"customerId": booking.CustomerId,
+		"guardId":    guardId,
+	}
+
+	if err := database.GetCollection("guardReview").FindOne(ctx, guardReviewFilter).Decode(&guardReview); err != nil {
 		if err != mongo.ErrNoDocuments {
 			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingDetailResDto{
 				Status:  false,

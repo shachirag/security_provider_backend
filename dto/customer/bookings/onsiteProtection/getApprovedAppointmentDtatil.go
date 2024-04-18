@@ -18,7 +18,16 @@ type GetBookingDetailResDto struct {
 	SecurityRideShareLocation *SecurityRideShareLocation `json:"location,omitempty" bson:"location,omitempty"`
 	OnSiteLocation            *OnSiteLocation            `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
 	SecurityGuard             SecurityGuardDetails       `json:"securityGuard" bson:"securityGuard"`
-	CustomerCareSupportNumer  PhoneNumber                `json:"customerCareSupportNumer" bson:"customerCareSupportNumer"`
+	CustomerAdminChatRoom     *CustomerAdminChatRoom     `json:"customerAdminChatRoom" bson:"customerAdminChatRoom"`
+	CustomerGuradChatRoom     *CustomerGuradChatRoom     `json:"customerGuradChatRoom" bson:"customerGuradChatRoom"`
+}
+
+type CustomerAdminChatRoom struct {
+	CustomerTotalUnreadMessages int32 `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
+}
+
+type CustomerGuradChatRoom struct {
+	CustomerTotalUnreadMessages int32 `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
 }
 
 type SecurityRideShareLocation struct {

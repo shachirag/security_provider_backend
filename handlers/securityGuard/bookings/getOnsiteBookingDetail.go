@@ -143,6 +143,12 @@ func FetchOnsiteBookingById(c *fiber.Ctx) error {
 				OtherLocations: &onsiteLocationLocations,
 			},
 		},
+		GuradAdminChatRoom: guardBookings.GuradAdminChatRoom{
+			GuardTotalUnreadMessages: booking.Chat.GuardAdminChatRoom.GuardTotalUnreadMessaegs,
+		},
+		CustomerGuradChatRoom: guardBookings.CustomerGuradChatRoom{
+			GuardTotalUnreadMessages: booking.Chat.CustomerGuardChatRoom.GuardTotalUnreadMessaegs,
+		},
 	}
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.OnsiteBookingDetailResDto{

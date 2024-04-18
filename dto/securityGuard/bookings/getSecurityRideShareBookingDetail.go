@@ -21,6 +21,8 @@ type GetSecurityRideShareBookingDetailResDto struct {
 	GuardDetails              GuardDetails              `json:"guardDetails" bson:"guardDetails"`
 	SecurityRideShareLocation SecurityRideShareLocation `json:"location" bson:"location"`
 	BookingId                 string                    `json:"bookingId" bson:"bookingId"`
+	GuradAdminChatRoom        GuradAdminChatRoom        `json:"guradAdminChatRoom" bson:"guradAdminChatRoom"`
+	CustomerGuradChatRoom     CustomerGuradChatRoom     `json:"customerGuradChatRoom" bson:"customerGuradChatRoom"`
 }
 
 type SecurityRideShareLocation struct {

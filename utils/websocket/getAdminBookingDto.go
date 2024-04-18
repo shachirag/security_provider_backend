@@ -9,7 +9,7 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
-func GetBookingDto(bookingId primitive.ObjectID) *bookings.GetBookingRes {
+func GetAdminBookingDto(bookingId primitive.ObjectID) *bookings.GetBookingRes {
 
 	var booking entity.BookingEntity
 
@@ -47,6 +47,13 @@ func GetBookingDto(bookingId primitive.ObjectID) *bookings.GetBookingRes {
 		SubType:         booking.SubType,
 		OngoingStatus:   &booking.OngoingStatus,
 		CompletedOn:     &booking.UpdatedAt,
+		GuardAdminChatRoom: &bookings.GuardAdminChatRoom{
+			AdminTotalUnreadMessages:  booking.Chat.GuardAdminChatRoom.AdminTotalUnreadMessaegs,
+			AdminTotalUnreadLocations: booking.Chat.GuardAdminChatRoom.AdminTotalUnreadLocations,
+		},
+		CustomerAdminChatRoom: &bookings.CustomerAdminChatRoom{
+			AdminTotalUnreadMessages: booking.Chat.CustomerAdminChatRoom.AdminTotalUnreadMessaegs,
+		},
 	}
 
 	if booking.GuardVechileInformation != nil {

@@ -23,7 +23,7 @@ import (
 // @Param review body guardBookings.ReviewsReqDto true "Review data"
 // @Produce json
 // @Success 200 {object} guardBookings.ReviewsResDto
-// @Router /guard/booking/add-review [post]
+// @Router /guard/bookings/add-review [post]
 func AddCustomerReview(c *fiber.Ctx) error {
 	var data guardBookings.ReviewsReqDto
 

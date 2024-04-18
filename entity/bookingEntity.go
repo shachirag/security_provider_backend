@@ -26,6 +26,71 @@ type BookingEntity struct {
 	OngoingStatus           string                   `json:"ongoingStatus" bson:"ongoingStatus"`
 	CreatedAt               time.Time                `json:"createdAt" bson:"createdAt"`
 	UpdatedAt               time.Time                `json:"updatedAt" bson:"updatedAt"`
+	Chat                    Chat                     `json:"chat" bson:"chat"`
+}
+
+type Chat struct {
+	CustomerGuardChatRoom *CustomerGuardChatRoom `json:"customerGuardChatRoom,omitempty" bson:"customerGuardChatRoom,omitempty"`
+	CustomerAdminChatRoom *CustomerAdminChatRoom `json:"customerAdminChatRoom,omitempty" bson:"customerAdminChatRoom,omitempty"`
+	GuardAdminChatRoom    *GuardAdminChatRoom    `json:"guardAdminChatRoom,omitempty" bson:"guardAdminChatRoom,omitempty"`
+}
+
+type GuardAdminChatRoom struct {
+	Messages                  []GuardAdminChatRoomMessages `json:"messages" bson:"messages"`
+	GuardTotalUnreadMessaegs  int32                        `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
+	AdminTotalUnreadMessaegs  int32                        `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
+	AdminTotalUnreadLocations int32                        `json:"adminTotalUnreadLocations" bson:"adminTotalUnreadLocations"`
+	GuardTotalUnreadLocations int32                        `json:"guardTotalUnreadLocations" bson:"guardTotalUnreadLocations"`
+}
+
+type CustomerAdminChatRoom struct {
+	Messages                    []CustomerAdminChatRoomMessages `json:"messages" bson:"messages"`
+	CustomerTotalUnreadMessaegs int32                           `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
+	AdminTotalUnreadMessaegs    int32                           `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
+}
+
+type GuardAdminChatRoomMessages struct {
+	Id        primitive.ObjectID `json:"id"`
+	Type      string             `json:"type" bson:"type"`
+	Message   string             `json:"message" bson:"message"`
+	CreatedAt time.Time          `json:"createdAt" bson:"createdAt"`
+	SendBy    SendBy             `json:"sendBy" bson:"sendBy"`
+	SendTo    SendTo             `json:"sendTo" bson:"sendTo"`
+}
+
+type CustomerAdminChatRoomMessages struct {
+	Id        primitive.ObjectID `json:"id"`
+	Type      string             `json:"type" bson:"type"`
+	Message   string             `json:"message" bson:"message"`
+	CreatedAt time.Time          `json:"createdAt" bson:"createdAt"`
+	SendBy    SendBy             `json:"sendBy" bson:"sendBy"`
+	SendTo    SendTo             `json:"sendTo" bson:"sendTo"`
+}
+
+type CustomerGuardChatRoom struct {
+	Messages                    []CustomerGuardChatRoomMessages `json:"messages" bson:"messages"`
+	CustomerTotalUnreadMessaegs int32                           `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
+	GuardTotalUnreadMessaegs    int32                           `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
+}
+
+type CustomerGuardChatRoomMessages struct {
+	Id        primitive.ObjectID `json:"id"`
+	Type      string             `json:"type" bson:"type"`
+	Message   string             `json:"message" bson:"message"`
+	CreatedAt time.Time          `json:"createdAt" bson:"createdAt"`
+	SendBy    SendBy             `json:"sendBy" bson:"sendBy"`
+	SendTo    SendTo             `json:"sendTo" bson:"sendTo"`
+}
+
+type SendBy struct {
+	Id   primitive.ObjectID `json:"id" bson:"id"`
+	Role string             `json:"role" bson:"role"`
+}
+
+type SendTo struct {
+	Id     primitive.ObjectID `json:"id" bson:"id"`
+	Role   string             `json:"role" bson:"role"`
+	Status string             `json:"status" bson:"status"`
 }
 
 type OnSiteLocation struct {

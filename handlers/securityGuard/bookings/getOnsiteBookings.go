@@ -44,27 +44,33 @@ func GetOnsiteBookings(c *fiber.Ctx) error {
 	}
 	defer cursor.Close(ctx)
 
-	var bookingData []guardBookings.GetOnsiteBookingRes
+	var bookingData []guardBookings.GetSecurityGuardBookingRes
 	var customerIDs []primitive.ObjectID
 
 	for cursor.Next(ctx) {
-		var guard entity.BookingEntity
-		if err := cursor.Decode(&guard); err != nil {
+		var booking entity.BookingEntity
+		if err := cursor.Decode(&booking); err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.OnsiteBookingResData{
 				Status:  false,
 				Message: "Failed to decode bookings data: " + err.Error(),
 			})
 		}
 
-		customerIDs = append(customerIDs, guard.CustomerId)
+		customerIDs = append(customerIDs, booking.CustomerId)
 
-		bookingData = append(bookingData, guardBookings.GetOnsiteBookingRes{
-			Id:              guard.Id,
-			Type:            guard.Type,
-			GuardType:       guard.GuardType,
-			BookingDateTime: guard.DateTime,
-			TotalAmount:     guard.Price.TotalAmount,
-			Status:          guard.Status,
+		bookingData = append(bookingData, guardBookings.GetSecurityGuardBookingRes{
+			Id:              booking.Id,
+			Type:            booking.Type,
+			GuardType:       booking.GuardType,
+			BookingDateTime: booking.DateTime,
+			TotalAmount:     booking.Price.TotalAmount,
+			Status:          booking.Status,
+			GuradAdminChatRoom: &guardBookings.GuradAdminChatRoom{
+				GuardTotalUnreadMessages: booking.Chat.GuardAdminChatRoom.GuardTotalUnreadMessaegs,
+			},
+			CustomerGuradChatRoom: &guardBookings.CustomerGuradChatRoom{
+				GuardTotalUnreadMessages: booking.Chat.CustomerGuardChatRoom.GuardTotalUnreadMessaegs,
+			},
 		})
 	}
 

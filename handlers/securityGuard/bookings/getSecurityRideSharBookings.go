@@ -45,31 +45,32 @@ func GetSecurityRideShareBookings(c *fiber.Ctx) error {
 	defer cursor.Close(ctx)
 
 	customerIds := []primitive.ObjectID{}
-	var bookingData []guardBookings.GetSecurityRideShareBookingRes
+	var bookingData []guardBookings.GetSecurityGuardBookingRes
 	for cursor.Next(ctx) {
-		var guard entity.BookingEntity
-		if err := cursor.Decode(&guard); err != nil {
+		var booking entity.BookingEntity
+		if err := cursor.Decode(&booking); err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.SecurityRideShareBookingResData{
 				Status:  false,
 				Message: "Failed to decode bookings data: " + err.Error(),
 			})
 		}
 
-		customerIds = append(customerIds, guard.CustomerId)
+		customerIds = append(customerIds, booking.CustomerId)
 
-		var subtype string
-		if guard.SubType != nil {
-			subtype = *guard.SubType
-		}
-
-		bookingData = append(bookingData, guardBookings.GetSecurityRideShareBookingRes{
-			Id:              guard.Id,
-			Type:            guard.Type,
-			SubType:         subtype,
-			GuardType:       guard.GuardType,
-			BookingDateTime: guard.DateTime,
-			TotalAmount:     guard.Price.TotalAmount,
-			Status:          guard.Status,
+		bookingData = append(bookingData, guardBookings.GetSecurityGuardBookingRes{
+			Id:              booking.Id,
+			Type:            booking.Type,
+			SubType:         booking.SubType,
+			GuardType:       booking.GuardType,
+			BookingDateTime: booking.DateTime,
+			TotalAmount:     booking.Price.TotalAmount,
+			Status:          booking.Status,
+			GuradAdminChatRoom: &guardBookings.GuradAdminChatRoom{
+				GuardTotalUnreadMessages: booking.Chat.GuardAdminChatRoom.GuardTotalUnreadMessaegs,
+			},
+			CustomerGuradChatRoom: &guardBookings.CustomerGuradChatRoom{
+				GuardTotalUnreadMessages: booking.Chat.CustomerGuardChatRoom.GuardTotalUnreadMessaegs,
+			},
 		})
 	}
 

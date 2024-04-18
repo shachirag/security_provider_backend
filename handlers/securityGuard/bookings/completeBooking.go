@@ -1,14 +1,17 @@
 package guardBookingHandler
 
 import (
+	"errors"
 	"security_provider_backend/database"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
+	"security_provider_backend/entity"
 	"security_provider_backend/utils/websocket"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.mongodb.org/mongo-driver/mongo"
 )
 
 // @Summary Complete booking
@@ -38,6 +41,15 @@ func CompleteBooking(c *fiber.Ctx) error {
 
 	filter := bson.M{"_id": bookingObjID}
 
+	var booking entity.BookingEntity
+	err = database.GetCollection("booking").FindOne(ctx, filter).Decode(&booking)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
+			Status:  false,
+			Message: "Error by finding admin " + err.Error(),
+		})
+	}
+
 	update := bson.M{
 		"$set": bson.M{
 			"status":        "completed",
@@ -46,18 +58,48 @@ func CompleteBooking(c *fiber.Ctx) error {
 		},
 	}
 
-	result, err := database.GetCollection("booking").UpdateOne(ctx, filter, update)
+	session, err := database.GetMongoClient().StartSession()
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
 			Status:  false,
-			Message: "Failed to change status: " + err.Error(),
+			Message: "Failed to start session",
 		})
 	}
+	defer session.EndSession(ctx)
 
-	if result.ModifiedCount == 0 {
-		return c.Status(fiber.StatusOK).JSON(guardBookings.PickupDetailResDto{
+	callback := func(sessCtx mongo.SessionContext) (interface{}, error) {
+
+		result, err := database.GetCollection("booking").UpdateOne(ctx, filter, update)
+		if err != nil {
+			return nil, errors.New("failed to update booking")
+		}
+
+		if result.ModifiedCount == 0 {
+			return nil, errors.New("No Documents were Modified")
+		}
+
+		guardId := primitive.ObjectID{}
+		if booking.GuardVechileInformation != nil {
+			guardId = booking.GuardVechileInformation.GuardId
+		}
+
+		// guardUpdate := bson.M{
+		// 	// "$set":,
+		// }
+		securityGuardFilter := bson.M{"_id": guardId}
+		_, err = database.GetCollection("securityGuard").UpdateOne(ctx, securityGuardFilter, update)
+		if err != nil {
+			return nil, errors.New("failed to update booking")
+		}
+
+		return nil, nil
+	}
+
+	_, err = session.WithTransaction(ctx, callback)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
 			Status:  false,
-			Message: "No documents were modified",
+			Message: "Failed to insert review data or update totalReviews" + err.Error(),
 		})
 	}
 

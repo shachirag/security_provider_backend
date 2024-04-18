@@ -134,7 +134,7 @@ func AddGuardReview(c *fiber.Ctx) error {
 			}
 			_, err = securityGuardColl.UpdateOne(
 				sessCtx,
-				bson.M{"_id": review.CustomerId},
+				bson.M{"_id": review.GuardId},
 				update,
 			)
 			if err != nil {

@@ -7,18 +7,20 @@ import (
 )
 
 type SecurityRideShareBookingResData struct {
-	Status  bool                             `json:"status"`
-	Message string                           `json:"message"`
-	Data    []GetSecurityRideShareBookingRes `json:"data"`
+	Status  bool                         `json:"status"`
+	Message string                       `json:"message"`
+	Data    []GetSecurityGuardBookingRes `json:"data"`
 }
 
-type GetSecurityRideShareBookingRes struct {
-	Id              primitive.ObjectID `json:"id" bson:"id"`
-	Type            string             `json:"type" bson:"type"`
-	SubType         string             `json:"subType" bson:"subType"`
-	GuardType       string             `json:"guardType" bson:"guardType"`
-	BookingDateTime time.Time          `json:"bookingDateTime" bson:"bookingDateTime"`
-	TotalAmount     float64            `json:"totalAmount" bson:"totalAmount"`
-	Status          string             `json:"status" bson:"status"`
-	Customer        CustomerData       `json:"customer" bson:"customer"`
+type GetSecurityGuardBookingRes struct {
+	Id                    primitive.ObjectID     `json:"id" bson:"id"`
+	Type                  string                 `json:"type" bson:"type"`
+	SubType               *string                `json:"subType,omitempty" bson:"subType,omitempty"`
+	GuardType             string                 `json:"guardType" bson:"guardType"`
+	BookingDateTime       time.Time              `json:"bookingDateTime" bson:"bookingDateTime"`
+	TotalAmount           float64                `json:"totalAmount" bson:"totalAmount"`
+	Status                string                 `json:"status" bson:"status"`
+	Customer              CustomerData           `json:"customer" bson:"customer"`
+	GuradAdminChatRoom    *GuradAdminChatRoom    `json:"guradAdminChatRoom" bson:"guradAdminChatRoom"`
+	CustomerGuradChatRoom *CustomerGuradChatRoom `json:"customerGuradChatRoom" bson:"customerGuradChatRoom"`
 }
