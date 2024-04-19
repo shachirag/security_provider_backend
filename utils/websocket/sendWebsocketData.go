@@ -35,8 +35,12 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, isSendToAdmin bool, 
 		bookingDto = GetCustomerBookingDto(bookingId)
 	}
 
+	if bookingDto == nil {
+		return
+	}
+
 	dataMap := map[string]interface{}{
-		"action":  "booking",
+		"action":  "booking-event",
 		"payload": bookingDto,
 	}
 
@@ -117,7 +121,6 @@ func sendConnectionIDToAPIGateway(connectionID string, data *[]byte) error {
 	if err != nil && strings.Contains(err.Error(), "StatusCode: 410") {
 		filter := bson.M{"connectionId": connectionID}
 		database.GetCollection("websocketConnection").DeleteOne(ctx, filter)
-
 	}
 
 	return err

@@ -52,9 +52,10 @@ func CompleteBooking(c *fiber.Ctx) error {
 
 	update := bson.M{
 		"$set": bson.M{
-			"status":        "completed",
-			"ongoingStatus": "completed",
-			"updatedAt":     time.Now().UTC(),
+			"status":               "completed",
+			"ongoingStatus":        "completed",
+			"completedBookingTime": time.Now().UTC(),
+			"updatedAt":            time.Now().UTC(),
 		},
 	}
 
@@ -69,27 +70,42 @@ func CompleteBooking(c *fiber.Ctx) error {
 
 	callback := func(sessCtx mongo.SessionContext) (interface{}, error) {
 
-		result, err := database.GetCollection("booking").UpdateOne(ctx, filter, update)
+		result, err := database.GetCollection("booking").UpdateOne(sessCtx, filter, update)
 		if err != nil {
 			return nil, errors.New("failed to update booking")
 		}
 
 		if result.ModifiedCount == 0 {
-			return nil, errors.New("No Documents were Modified")
+			return nil, errors.New("no Documents were Modified")
 		}
 
-		guardId := primitive.ObjectID{}
 		if booking.GuardVechileInformation != nil {
-			guardId = booking.GuardVechileInformation.GuardId
-		}
+			guardId := booking.GuardVechileInformation.GuardId
+			vehicleId := booking.GuardVechileInformation.VehicleId
 
-		// guardUpdate := bson.M{
-		// 	// "$set":,
-		// }
-		securityGuardFilter := bson.M{"_id": guardId}
-		_, err = database.GetCollection("securityGuard").UpdateOne(ctx, securityGuardFilter, update)
-		if err != nil {
-			return nil, errors.New("failed to update booking")
+			guardUpdate := bson.M{
+				"$set": bson.M{
+					"isAvailable": true,
+				},
+			}
+
+			securityGuardFilter := bson.M{"_id": guardId}
+			_, err = database.GetCollection("securityGuard").UpdateOne(sessCtx, securityGuardFilter, guardUpdate)
+			if err != nil {
+				return nil, errors.New("failed to update Security Guard")
+			}
+
+			vehicleUpdate := bson.M{
+				"$set": bson.M{
+					"isAvailable": true,
+				},
+			}
+
+			vehicleFilter := bson.M{"_id": vehicleId}
+			_, err = database.GetCollection("vehicle").UpdateOne(sessCtx, vehicleFilter, vehicleUpdate)
+			if err != nil {
+				return nil, errors.New("failed to update Vehicle")
+			}
 		}
 
 		return nil, nil

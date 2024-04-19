@@ -6,7 +6,7 @@ import (
 	"github.com/gofiber/fiber/v2"
 )
 
-func WebsocketBooking(c *fiber.Ctx) error {
+func WebsocketMessageStatus(c *fiber.Ctx) error {
 	fmt.Println(string(c.Request().Body()))
-	return c.Status(fiber.StatusOK).SendString("abcde")
+	return c.Status(fiber.StatusOK).SendString("success")
 }

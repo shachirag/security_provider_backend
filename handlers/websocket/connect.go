@@ -3,6 +3,7 @@ package websocket
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"security_provider_backend/database"
 	"security_provider_backend/entity"
 	middlewares "security_provider_backend/middlewares"
@@ -24,7 +25,7 @@ func WebsocketConnect(c *fiber.Ctx) error {
 	if err := json.Unmarshal(c.Body(), &connData); err != nil {
 		return err
 	}
-
+	fmt.Println(string(c.Request().Body()))
 	token := connData.Token
 	data, err := middlewares.SetWebSocketMiddlewareData(token)
 	if err != nil {

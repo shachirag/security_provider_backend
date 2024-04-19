@@ -89,7 +89,7 @@ func FetchCompletedBookingsWithPagination(c *fiber.Ctx) error {
 		appointmentRes := bookings.GetBookingRes{
 			Id:                 booking.Id,
 			BookingId:          booking.BookingId,
-			CompletedOn:        &booking.UpdatedAt,
+			CompletedOn:        &booking.CompletedBookingDateTime,
 			Status:             booking.Status,
 			Customer:           bookings.Customer{},
 			VehicleInformation: &bookings.VehicleInformation{},

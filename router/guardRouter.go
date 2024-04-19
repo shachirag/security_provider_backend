@@ -21,8 +21,8 @@ func GuardSetupsRoutes(app *fiber.App) {
 	websocket.Post("/connect", websocketHandler.WebsocketConnect)
 	websocket.Post("/disconnect", websocketHandler.WebsocketDisconnect)
 	websocket.Post("/message", websocketHandler.WebsocketMessage)
+	websocket.Post("/message-status", websocketHandler.WebsocketMessageStatus)
 	websocket.Post("/location", websocketHandler.WebsocketLocation)
-	websocket.Post("/booking", websocketHandler.WebsocketBooking)
 	/* ---------- Protected Routes ----- */
 	secret := os.Getenv("JWT_SECRET_KEY")
 	jwt := middlewares.NewAuthMiddleware(secret)

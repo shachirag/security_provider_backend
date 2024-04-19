@@ -8,5 +8,5 @@ import (
 
 func WebsocketLocation(c *fiber.Ctx) error {
 	fmt.Println(string(c.Request().Body()))
-	return c.Status(fiber.StatusOK).SendString("abcde")
+	return c.Status(fiber.StatusOK).SendString("success")
 }
