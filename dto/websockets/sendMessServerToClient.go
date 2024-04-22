@@ -2,21 +2,15 @@ package websockets
 
 import "go.mongodb.org/mongo-driver/bson/primitive"
 
+// type SendMessageServerToClient struct {
+// 	Body SendMessageServerToClientBody `json:"body" bson:"body"`
+// }
+
+// type SendMessageServerToClientBody struct {
+// 	Payload SendMessageServerToClientPayload `json:"payload" bson:"payload"`
+// }
+
 type SendMessageServerToClient struct {
-	Body         SendMessageServerToClientBody `json:"body" bson:"body"`
-	BookingId    primitive.ObjectID            `json:"bookingId" bson:"bookingId"`
-	MessageType  string                        `json:"messageType" bson:"messageType"`
-	ChatRoomType string                        `json:"chatRoomType" bson:"chatRoomType"`
-	Message      string                        `json:"message" bson:"message"`
-	SendBy       ServerToClientSendBy          `json:"sendBy" bson:"sendBy"`
-	SendTo       ServerToClientSendTo          `json:"sendTo" bson:"sendTo"`
-}
-
-type SendMessageServerToClientBody struct {
-	Payload SendMessageServerToClientPayload `json:"payload" bson:"payload"`
-}
-
-type SendMessageServerToClientPayload struct {
 	BookingId    primitive.ObjectID   `json:"bookingId" bson:"bookingId"`
 	MessageType  string               `json:"messageType" bson:"messageType"`
 	ChatRoomType string               `json:"chatRoomType" bson:"chatRoomType"`

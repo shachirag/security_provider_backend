@@ -1,11 +1,11 @@
 package websocket
 
 import (
-	"encoding/json"
 	"fmt"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/websockets"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils/websocket"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -15,35 +15,32 @@ import (
 
 func WebsocketMessage(c *fiber.Ctx) error {
 
-	var messageConnectionData websockets.SendMessageClientToServer
-	if err := json.Unmarshal(c.Body(), &messageConnectionData); err != nil {
-		return err
-	}
-	fmt.Println(string(c.Request().Body()))
-	filter := bson.M{
-		"_id": messageConnectionData.Body.Payload.BookingId,
-	}
+	var (
+		data        websockets.SendMessageClientToServer
+		bookingData entity.BookingWebSocketSubEntity
+	)
 
-	fmt.Println(messageConnectionData.Body.Payload.BookingId)
-
-	var bookingData entity.BookingWebSocketSubEntity
-
-	err := database.GetCollection("booking").FindOne(ctx, filter).Decode(&bookingData)
+	err := c.BodyParser(&data)
 	if err != nil {
-		return c.Status(fiber.StatusBadRequest).SendString("fi")
+		return c.Status(fiber.StatusBadRequest).SendString("failed to parse body")
 	}
-	fmt.Println(messageConnectionData.Body.Payload.ChatRoomType)
-	switch messageConnectionData.Body.Payload.ChatRoomType {
+
+	fmt.Println(string(c.Request().Body()))
+
+	filter := bson.M{
+		"_id": data.Body.Payload.BookingId,
+	}
+
+	fmt.Println(data.Body.Payload.BookingId)
+
+	switch data.Body.Payload.ChatRoomType {
 
 	case "guardAdminChatRoom":
-
-		fmt.Println(messageConnectionData.Body.Payload.ChatRoomType)
-
-		bookingData = appendMessageToguardAdminChatRoom(messageConnectionData)
+		bookingData = appendMessageToguardAdminChatRoom(data)
 	case "customerAdminChatRoom":
-		bookingData = appendMessageToCustomerAdminChatRoom(messageConnectionData)
+		bookingData = appendMessageToCustomerAdminChatRoom(data)
 	case "customerGuardChatRoom":
-		bookingData = appendMessageToCustomerGuardChatRoom(messageConnectionData)
+		bookingData = appendMessageToCustomerGuardChatRoom(data)
 
 	default:
 		return c.Status(fiber.StatusBadRequest).SendString("unrecognized chat room type")
@@ -52,7 +49,7 @@ func WebsocketMessage(c *fiber.Ctx) error {
 	bookingUpdate := bson.M{
 		"$set": bookingData,
 	}
-	// abc, err := json.Marshal(filter)
+
 	fmt.Println(bookingUpdate)
 	updateResult, err := database.GetCollection("booking").UpdateOne(ctx, filter, bookingUpdate)
 	if err != nil {
@@ -62,6 +59,8 @@ func WebsocketMessage(c *fiber.Ctx) error {
 	if updateResult.ModifiedCount == 0 {
 		c.Status(fiber.StatusInternalServerError).SendString("failed")
 	}
+
+	websocket.SendWebsocketChatData(data)
 
 	return c.Status(fiber.StatusOK).SendString("success")
 	// send message -  client to server
@@ -100,7 +99,7 @@ func appendMessageToCustomerGuardChatRoom(messageData websockets.SendMessageClie
 		SendTo: entity.SendToChatSubEntity{
 			Id:     messageData.Body.Payload.SendTo.Id,
 			Role:   messageData.Body.Payload.SendTo.Role,
-			Status: getConnectionStatus(messageData.Body.Payload.SendBy.Id),
+			Status: getConnectionStatus(messageData.Body.Payload.SendTo.Id),
 		},
 	}
 
@@ -126,7 +125,7 @@ func appendMessageToCustomerAdminChatRoom(messageData websockets.SendMessageClie
 		SendTo: entity.SendToChatSubEntity{
 			Id:     messageData.Body.Payload.SendTo.Id,
 			Role:   messageData.Body.Payload.SendTo.Role,
-			Status: getConnectionStatus(messageData.Body.Payload.SendBy.Id),
+			Status: getConnectionStatus(messageData.Body.Payload.SendTo.Id),
 		},
 	}
 
@@ -153,7 +152,7 @@ func appendMessageToguardAdminChatRoom(messageData websockets.SendMessageClientT
 		SendTo: entity.SendToChatSubEntity{
 			Id:     messageData.Body.Payload.SendTo.Id,
 			Role:   messageData.Body.Payload.SendTo.Role,
-			Status: getConnectionStatus(messageData.Body.Payload.SendBy.Id),
+			Status: getConnectionStatus(messageData.Body.Payload.SendTo.Id),
 		},
 	}
 
