@@ -114,7 +114,7 @@ func decrementUnreadMessageCount(sendToId primitive.ObjectID, role string, chatR
 	filter := bson.M{"_id": sendToId}
 	update := bson.M{"$inc": bson.M{updateField: -1}}
 
-	_, err := database.GetCollection("users").UpdateOne(ctx, filter, update)
+	_, err := database.GetCollection("booking").UpdateOne(ctx, filter, update)
 	return err
 }
 

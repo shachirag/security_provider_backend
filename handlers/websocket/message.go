@@ -5,7 +5,8 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/websockets"
 	"security_provider_backend/entity"
-	"security_provider_backend/utils/websocket"
+
+	// "security_provider_backend/utils/websocket"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -60,7 +61,7 @@ func WebsocketMessage(c *fiber.Ctx) error {
 		c.Status(fiber.StatusInternalServerError).SendString("failed")
 	}
 
-	websocket.SendWebsocketChatData(data)
+	// websocket.SendWebsocketChatData(data)
 
 	return c.Status(fiber.StatusOK).SendString("success")
 	// send message -  client to server
@@ -139,7 +140,6 @@ func appendMessageToCustomerAdminChatRoom(messageData websockets.SendMessageClie
 }
 
 func appendMessageToguardAdminChatRoom(messageData websockets.SendMessageClientToServer) entity.BookingWebSocketSubEntity {
-	fmt.Println(messageData.Body.Payload.Message)
 	newMessage := entity.GuardAdminChatRoomMessagesChatSubEntity{
 		Id:        primitive.NewObjectID(),
 		Type:      messageData.Body.Payload.MessageType,
