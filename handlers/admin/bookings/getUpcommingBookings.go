@@ -8,6 +8,7 @@ import (
 	dataAccess "security_provider_backend/utils/dataAccess"
 
 	"github.com/gofiber/fiber/v2"
+	"github.com/google/uuid"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo/options"
@@ -62,11 +63,6 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 			vehicleIds = append(vehicleIds, booking.GuardVechileInformation.VehicleId)
 		}
 
-		var subType string
-		if booking.SubType != nil {
-			subType = *booking.SubType
-		}
-
 		var adminTotalUnreadMessaegs int32
 		var adminTotalUnreadLocations int32
 
@@ -80,12 +76,15 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 			customerAdminChatAdminTotalUnreadMessages = booking.Chat.CustomerAdminChatRoom.AdminTotalUnreadMessaegs
 		}
 
+		abc := uuid.New().String()
+		fmt.Println(abc)
+
 		bookingData = append(bookingData, bookings.GetBookingRes{
 			Id:              booking.Id,
 			BookingId:       booking.BookingId,
 			Type:            booking.Type,
 			GuardType:       booking.GuardType,
-			SubType:         &subType,
+			SubType:         booking.SubType,
 			Status:          booking.Status,
 			BookingDateTime: &booking.DateTime,
 			TotalAmount:     &booking.Price.TotalAmount,
