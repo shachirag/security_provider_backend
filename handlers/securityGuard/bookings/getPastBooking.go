@@ -28,7 +28,7 @@ func GetPastBookings(c *fiber.Ctx) error {
 	guardData := middleware.GetMiddlewareData(c)
 
 	filter := bson.M{
-		"status":                          "pending",
+		"status":                          "completed",
 		"paymentStatus":                   "initiated",
 		"guardVehicleInformation.guardId": guardData.Id,
 	}

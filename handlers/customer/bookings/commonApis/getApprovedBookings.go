@@ -36,7 +36,7 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 	customerData := middleware.GetMiddlewareData(c)
 
 	filter := bson.M{
-		"status":        "pending",
+		"status":        "approved",
 		"paymentStatus": "initiated",
 		"customerId":    customerData.Id,
 	}
