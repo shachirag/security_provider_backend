@@ -90,6 +90,16 @@ func FetchBookingById(c *fiber.Ctx) error {
 		// continue
 	}
 
+	var customerTotalUnreadMessaegs int32
+	if booking.Chat.CustomerAdminChatRoom != nil {
+		customerTotalUnreadMessaegs = booking.Chat.CustomerAdminChatRoom.CustomerTotalUnreadMessaegs
+	}
+
+	var customerGuardChatCustomerTotalUnreadMessages int32
+	if booking.Chat.CustomerGuardChatRoom != nil {
+		customerGuardChatCustomerTotalUnreadMessages = booking.Chat.CustomerGuardChatRoom.CustomerTotalUnreadMessaegs
+	}
+
 	bookingRes := onsiteProtection.GetBookingDetailResDto{
 		Id:          booking.Id,
 		Type:        booking.Type,
@@ -117,10 +127,10 @@ func FetchBookingById(c *fiber.Ctx) error {
 			},
 		},
 		CustomerAdminChatRoom: &onsiteProtection.CustomerAdminChatRoom{
-			CustomerTotalUnreadMessages: booking.Chat.CustomerGuardChatRoom.CustomerTotalUnreadMessaegs,
+			CustomerTotalUnreadMessages: customerTotalUnreadMessaegs,
 		},
 		CustomerGuradChatRoom: &onsiteProtection.CustomerGuradChatRoom{
-			CustomerTotalUnreadMessages: booking.Chat.CustomerGuardChatRoom.CustomerTotalUnreadMessaegs,
+			CustomerTotalUnreadMessages: customerGuardChatCustomerTotalUnreadMessages,
 		},
 	}
 

@@ -1,0 +1,32 @@
+package guardBookings
+
+import (
+	"go.mongodb.org/mongo-driver/bson/primitive"
+)
+
+type BookingGuardResDto struct {
+	Status  bool                          `json:"status"`
+	Message string                        `json:"message"`
+	Data    GetCustomerDataByBookingIdRes `json:"data"`
+}
+
+type GetCustomerDataByBookingIdRes struct {
+	Id                       primitive.ObjectID `json:"id" bson:"_id"`
+	CustomerId               primitive.ObjectID `json:"customerId" bson:"customerId"`
+	Name                     string             `json:"name" bson:"name"`
+	Image                    string             `json:"image" bson:"image"`
+	PhoneNumber              PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
+	GuardTotalUnreadMessages int32              `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
+	Polylines                []Polylines        `json:"polylines" bson:"polylines"`
+}
+
+type Polylines struct {
+	Lat float64 `json:"lat" bson:"lat"`
+	Lng float64 `json:"lng" bson:"lng"`
+}
+
+type PhoneNumber struct {
+	DialCode    string `json:"dialCode" bson:"dialCode"`
+	CountryCode string `json:"countryCode" bson:"countryCode"`
+	Number      string `json:"number" bson:"number"`
+}

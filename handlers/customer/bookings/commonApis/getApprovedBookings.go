@@ -89,6 +89,16 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 			durationTime = booking.Price.DurationPrice.DurationInHour
 		}
 
+		var customerTotalUnreadMessaegs int32
+		if booking.Chat.CustomerAdminChatRoom != nil {
+			customerTotalUnreadMessaegs = booking.Chat.CustomerAdminChatRoom.CustomerTotalUnreadMessaegs
+		}
+
+		var customerGuardChatCustomerTotalUnreadMessages int32
+		if booking.Chat.CustomerGuardChatRoom != nil {
+			customerGuardChatCustomerTotalUnreadMessages = booking.Chat.CustomerGuardChatRoom.CustomerTotalUnreadMessaegs
+		}
+
 		appointmentRes := onsiteProtection.GetApprovedBookingsRes{
 			Id:              booking.Id,
 			Type:            booking.Type,
@@ -98,10 +108,10 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 			Status:          booking.Status,
 			DurationInHour:  &durationTime,
 			CustomerAdminChatRoom: onsiteProtection.CustomerAdminChatRoom{
-				CustomerTotalUnreadMessages: booking.Chat.CustomerGuardChatRoom.CustomerTotalUnreadMessaegs,
+				CustomerTotalUnreadMessages: customerTotalUnreadMessaegs,
 			},
 			CustomerGuradChatRoom: onsiteProtection.CustomerGuradChatRoom{
-				CustomerTotalUnreadMessages: booking.Chat.CustomerGuardChatRoom.CustomerTotalUnreadMessaegs,
+				CustomerTotalUnreadMessages: customerGuardChatCustomerTotalUnreadMessages,
 			},
 		}
 

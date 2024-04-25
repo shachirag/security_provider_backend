@@ -13,7 +13,6 @@ var ctx = context.Background()
 
 func FetchCustomerDetails(customerIDs []primitive.ObjectID) (map[primitive.ObjectID]entity.CustomerEntity, error) {
 	customerDetails := make(map[primitive.ObjectID]entity.CustomerEntity)
-
 	if len(customerIDs) > 0 {
 		customerFilter := bson.M{"_id": bson.M{"$in": customerIDs}}
 		customerCur, err := database.GetCollection("customer").Find(ctx, customerFilter)
@@ -31,6 +30,5 @@ func FetchCustomerDetails(customerIDs []primitive.ObjectID) (map[primitive.Objec
 			customerDetails[customer.Id] = customer
 		}
 	}
-
 	return customerDetails, nil
 }

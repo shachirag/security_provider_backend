@@ -1,6 +1,7 @@
 package bookingsHandler
 
 import (
+	"fmt"
 	"security_provider_backend/database"
 	bookings "security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
@@ -55,7 +56,7 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 		}
 
 		customerIDs = append(customerIDs, booking.CustomerId)
-
+		fmt.Println("59")
 		if booking.GuardVechileInformation != nil {
 			guardIds = append(guardIds, booking.GuardVechileInformation.GuardId)
 			vehicleIds = append(vehicleIds, booking.GuardVechileInformation.VehicleId)
@@ -64,6 +65,19 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 		var subType string
 		if booking.SubType != nil {
 			subType = *booking.SubType
+		}
+
+		var adminTotalUnreadMessaegs int32
+		var adminTotalUnreadLocations int32
+
+		if booking.Chat.GuardAdminChatRoom != nil {
+			adminTotalUnreadMessaegs = booking.Chat.GuardAdminChatRoom.AdminTotalUnreadLocations
+			adminTotalUnreadLocations = booking.Chat.GuardAdminChatRoom.AdminTotalUnreadLocations
+		}
+
+		var customerAdminChatAdminTotalUnreadMessages int32
+		if booking.Chat.CustomerAdminChatRoom != nil {
+			customerAdminChatAdminTotalUnreadMessages = booking.Chat.CustomerAdminChatRoom.AdminTotalUnreadMessaegs
 		}
 
 		bookingData = append(bookingData, bookings.GetBookingRes{
@@ -76,11 +90,11 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 			BookingDateTime: &booking.DateTime,
 			TotalAmount:     &booking.Price.TotalAmount,
 			GuardAdminChatRoom: &bookings.GuardAdminChatRoom{
-				AdminTotalUnreadMessages:  booking.Chat.GuardAdminChatRoom.AdminTotalUnreadMessaegs,
-				AdminTotalUnreadLocations: booking.Chat.GuardAdminChatRoom.AdminTotalUnreadLocations,
+				AdminTotalUnreadMessages:  adminTotalUnreadMessaegs,
+				AdminTotalUnreadLocations: adminTotalUnreadLocations,
 			},
 			CustomerAdminChatRoom: &bookings.CustomerAdminChatRoom{
-				AdminTotalUnreadMessages: booking.Chat.CustomerAdminChatRoom.AdminTotalUnreadMessaegs,
+				AdminTotalUnreadMessages: customerAdminChatAdminTotalUnreadMessages,
 			},
 			Customer:           bookings.Customer{},
 			VehicleInformation: &bookings.VehicleInformation{},

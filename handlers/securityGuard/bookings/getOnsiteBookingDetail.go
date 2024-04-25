@@ -112,6 +112,18 @@ func FetchOnsiteBookingById(c *fiber.Ctx) error {
 		durationInHour = booking.Price.DurationPrice.DurationInHour
 	}
 
+	var guardTotalUnreadMessaegs int32
+
+	if booking.Chat.GuardAdminChatRoom != nil {
+		guardTotalUnreadMessaegs = booking.Chat.GuardAdminChatRoom.GuardTotalUnreadMessaegs
+	}
+
+	var customerGuardChatGuardTotalUnreadMessages int32
+	if booking.Chat.CustomerGuardChatRoom != nil {
+		customerGuardChatGuardTotalUnreadMessages = booking.Chat.CustomerGuardChatRoom.GuardTotalUnreadMessaegs
+	}
+
+
 	bookingRes := guardBookings.GetOnsiteBookingDetailResDto{
 		Id:             booking.Id,
 		Type:           booking.Type,
@@ -144,10 +156,10 @@ func FetchOnsiteBookingById(c *fiber.Ctx) error {
 			},
 		},
 		GuradAdminChatRoom: guardBookings.GuradAdminChatRoom{
-			GuardTotalUnreadMessages: booking.Chat.GuardAdminChatRoom.GuardTotalUnreadMessaegs,
+			GuardTotalUnreadMessages: guardTotalUnreadMessaegs,
 		},
 		CustomerGuradChatRoom: guardBookings.CustomerGuradChatRoom{
-			GuardTotalUnreadMessages: booking.Chat.CustomerGuardChatRoom.GuardTotalUnreadMessaegs,
+			GuardTotalUnreadMessages: customerGuardChatGuardTotalUnreadMessages,
 		},
 	}
 

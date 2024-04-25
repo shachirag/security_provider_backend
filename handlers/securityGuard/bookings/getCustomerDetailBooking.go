@@ -1,0 +1,123 @@
+package guardBookingHandler
+
+import (
+	"fmt"
+	"security_provider_backend/database"
+	middleware "security_provider_backend/dto/middleware"
+	guardBookings "security_provider_backend/dto/securityGuard/bookings"
+
+	"security_provider_backend/entity"
+
+	"github.com/gofiber/fiber/v2"
+	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/mongo"
+)
+
+// @Summary Fetch customer by booking
+// @Description Fetch customer data by booking
+// @Tags guard bookings
+// @Accept application/json
+//
+//	@Param Authorization header	string true	"Authentication header"
+//
+// @Produce json
+// @Success 200 {object} guardBookings.BookingGuardResDto
+// @Router /guard/bookings/get-customer-data [get]
+func FetchCustomerByBooking(c *fiber.Ctx) error {
+
+	var (
+		booking      entity.BookingEntity
+		customer     entity.CustomerEntity
+		bookingColl  = database.GetCollection("booking")
+		customerColl = database.GetCollection("customer")
+	)
+
+	guardData := middleware.GetMiddlewareData(c)
+
+	filter := bson.M{
+		"status":                          "ongoing",
+		"guardVechileInformation.guardId": guardData.Id,
+	}
+
+	err := bookingColl.FindOne(ctx, filter).Decode(&booking)
+	if err != nil {
+		if err == mongo.ErrNoDocuments {
+			return c.Status(fiber.StatusNotFound).JSON(guardBookings.BookingGuardResDto{
+				Status:  false,
+				Message: "booking not found",
+			})
+		}
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.BookingGuardResDto{
+			Status:  false,
+			Message: "Failed to fetch booking from MongoDB: " + err.Error(),
+		})
+	}
+
+	customerFilter := bson.M{
+		"_id": booking.CustomerId,
+	}
+
+	err = customerColl.FindOne(ctx, customerFilter).Decode(&customer)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.BookingGuardResDto{
+			Status:  false,
+			Message: "Failed to fetch customer from MongoDB: " + err.Error(),
+		})
+	}
+
+	var polylines []guardBookings.Polylines
+	switch booking.Type {
+	case "Onsite Protection":
+		fmt.Println("Onsite Protection")
+		if booking.OnSiteLocation != nil {
+			for _, line := range booking.OnSiteLocation.PolyLine {
+				polyline := guardBookings.Polylines{
+					Lat: line.Lat,
+					Lng: line.Lng,
+				}
+				polylines = append(polylines, polyline)
+			}
+		}
+	case "Security Ride Share":
+		fmt.Println("Security Ride Share")
+		if booking.Location != nil {
+			for _, line := range booking.Location.PolyLine {
+				polyline := guardBookings.Polylines{
+					Lat: line.Lat,
+					Lng: line.Lng,
+				}
+				polylines = append(polylines, polyline)
+			}
+		}
+	default:
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.BookingGuardResDto{
+			Status:  false,
+			Message: "Invalid booking type",
+		})
+	}
+
+	var guardTotalUnreadMessaegs int32
+	if booking.Chat.CustomerGuardChatRoom != nil {
+		guardTotalUnreadMessaegs = booking.Chat.CustomerGuardChatRoom.GuardTotalUnreadMessaegs
+	}
+
+	customerRes := guardBookings.GetCustomerDataByBookingIdRes{
+		Id:         booking.Id,
+		CustomerId: booking.CustomerId,
+		Name:       customer.Name,
+		Image:      customer.Image,
+		PhoneNumber: guardBookings.PhoneNumber{
+			DialCode:    customer.PhoneNumber.DialCode,
+			CountryCode: customer.PhoneNumber.CountryCode,
+			Number:      customer.PhoneNumber.Number,
+		},
+		GuardTotalUnreadMessages: guardTotalUnreadMessaegs,
+		Polylines:                polylines,
+	}
+
+	return c.Status(fiber.StatusOK).JSON(guardBookings.BookingGuardResDto{
+		Status:  true,
+		Message: "Data retrieved successfully",
+		Data:    customerRes,
+	})
+}

@@ -916,6 +916,15 @@ definitions:
       otp:
         type: string
     type: object
+  guardBookings.BookingGuardResDto:
+    properties:
+      data:
+        $ref: '#/definitions/guardBookings.GetCustomerDataByBookingIdRes'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   guardBookings.CustomerData:
     properties:
       id:
@@ -929,6 +938,25 @@ definitions:
     properties:
       guardTotalUnreadMessages:
         type: integer
+    type: object
+  guardBookings.GetCustomerDataByBookingIdRes:
+    properties:
+      customerId:
+        type: string
+      guardTotalUnreadMessages:
+        type: integer
+      id:
+        type: string
+      image:
+        type: string
+      name:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/guardBookings.PhoneNumber'
+      polylines:
+        items:
+          $ref: '#/definitions/guardBookings.Polylines'
+        type: array
     type: object
   guardBookings.GetOnsiteBookingDetailResDto:
     properties:
@@ -1081,12 +1109,28 @@ definitions:
       status:
         type: boolean
     type: object
+  guardBookings.PhoneNumber:
+    properties:
+      countryCode:
+        type: string
+      dialCode:
+        type: string
+      number:
+        type: string
+    type: object
   guardBookings.PickupDetailResDto:
     properties:
       message:
         type: string
       status:
         type: boolean
+    type: object
+  guardBookings.Polylines:
+    properties:
+      lat:
+        type: number
+      lng:
+        type: number
     type: object
   guardBookings.ReviewsReqDto:
     properties:
@@ -1144,6 +1188,18 @@ definitions:
       name:
         type: string
     type: object
+  guardBookings.VerifyOtpForBookingReqDto:
+    properties:
+      otp:
+        type: string
+    type: object
+  guardBookings.VerifyOtpForBookingResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   guardBookings.WillGuardLeavePropertyRes:
     properties:
       otherLocations:
@@ -1189,6 +1245,15 @@ definitions:
         type: integer
       totalPages:
         type: integer
+    type: object
+  onsiteProtection.BookingCustomerResDto:
+    properties:
+      data:
+        $ref: '#/definitions/onsiteProtection.GetGuardDataByBookingRes'
+      message:
+        type: string
+      status:
+        type: boolean
     type: object
   onsiteProtection.BookingDetailResDto:
     properties:
@@ -1319,6 +1384,36 @@ definitions:
       type:
         type: string
     type: object
+  onsiteProtection.GetGuardDataByBookingRes:
+    properties:
+      customerTotalUnreadMessages:
+        type: integer
+      guardInformation:
+        $ref: '#/definitions/onsiteProtection.GuardInformation'
+      id:
+        type: string
+      otp:
+        type: string
+      polylines:
+        items:
+          $ref: '#/definitions/onsiteProtection.Polylines'
+        type: array
+      vehicleInformation:
+        $ref: '#/definitions/onsiteProtection.VehicleInformation'
+    type: object
+  onsiteProtection.GuardInformation:
+    properties:
+      firstName:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      lastName:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/onsiteProtection.PhoneNumber'
+    type: object
   onsiteProtection.Location:
     properties:
       distanceInKm:
@@ -1365,6 +1460,13 @@ definitions:
         type: string
     type: object
   onsiteProtection.PolyLine:
+    properties:
+      lat:
+        type: number
+      lng:
+        type: number
+    type: object
+  onsiteProtection.Polylines:
     properties:
       lat:
         type: number
@@ -1444,6 +1546,15 @@ definitions:
         type: string
       status:
         type: boolean
+    type: object
+  onsiteProtection.VehicleInformation:
+    properties:
+      carNumber:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
     type: object
   onsiteProtection.WillGuardLeaveProperty:
     properties:
@@ -2831,6 +2942,27 @@ paths:
       summary: Fetch appointments
       tags:
       - customer booking
+  /customer/bookings/get-guard-data:
+    get:
+      consumes:
+      - application/json
+      description: Fetch guard data By ID
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/onsiteProtection.BookingCustomerResDto'
+      summary: Fetch guard data By ID
+      tags:
+      - customer booking
   /customer/bookings/get-pending-bookings:
     get:
       consumes:
@@ -3168,6 +3300,27 @@ paths:
       summary: Complete booking
       tags:
       - guard bookings
+  /guard/bookings/get-customer-data:
+    get:
+      consumes:
+      - application/json
+      description: Fetch customer data by booking
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardBookings.BookingGuardResDto'
+      summary: Fetch customer by booking
+      tags:
+      - guard bookings
   /guard/bookings/get-onsite-booking/{id}:
     get:
       consumes:
@@ -3300,6 +3453,28 @@ paths:
           schema:
             $ref: '#/definitions/guardBookings.PickupDetailResDto'
       summary: PickUp Point
+      tags:
+      - guard bookings
+  /guard/bookings/verify-otp-for-booking:
+    post:
+      consumes:
+      - application/json
+      description: Verify the entered 6 digit OTP
+      parameters:
+      - description: Verify 4 digit OTP
+        in: body
+        name: guard
+        required: true
+        schema:
+          $ref: '#/definitions/guardBookings.VerifyOtpForBookingReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardBookings.VerifyOtpForBookingResDto'
+      summary: Verify customer OTP
       tags:
       - guard bookings
   /guard/forgot-password:

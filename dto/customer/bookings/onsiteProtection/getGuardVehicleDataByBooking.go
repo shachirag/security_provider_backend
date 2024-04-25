@@ -1,0 +1,39 @@
+package onsiteProtection
+
+import (
+	"go.mongodb.org/mongo-driver/bson/primitive"
+)
+
+type BookingCustomerResDto struct {
+	Status  bool                     `json:"status"`
+	Message string                   `json:"message"`
+	Data    GetGuardDataByBookingRes `json:"data"`
+}
+
+type GetGuardDataByBookingRes struct {
+	Id                          primitive.ObjectID `json:"id" bson:"_id"`
+	GuardInformation            GuardInformation   `json:"guardInformation" bson:"guardInformation"`
+	VehicleInformation          VehicleInformation `json:"vehicleInformation" bson:"vehicleInformation"`
+	CustomerTotalUnreadMessages int32              `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
+	Polylines                   []Polylines        `json:"polylines" bson:"polylines"`
+	Otp                         string             `json:"otp" bson:"otp"`
+}
+
+type GuardInformation struct {
+	Id          primitive.ObjectID `json:"id" bson:"id"`
+	FirstName   string             `json:"firstName" bson:"firstName"`
+	LastName    string             `json:"lastName" bson:"lastName"`
+	Image       string             `json:"image" bson:"image"`
+	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
+}
+
+type VehicleInformation struct {
+	Id        primitive.ObjectID `json:"id" bson:"id"`
+	CarNumber string             `json:"carNumber" bson:"carNumber"`
+	Image     string             `json:"image" bson:"image"`
+}
+
+type Polylines struct {
+	Lat float64 `json:"lat" bson:"lat"`
+	Lng float64 `json:"lng" bson:"lng"`
+}

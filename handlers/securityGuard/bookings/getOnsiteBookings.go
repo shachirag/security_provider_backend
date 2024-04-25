@@ -58,6 +58,17 @@ func GetOnsiteBookings(c *fiber.Ctx) error {
 
 		customerIDs = append(customerIDs, booking.CustomerId)
 
+		var guardTotalUnreadMessaegs int32
+
+		if booking.Chat.GuardAdminChatRoom != nil {
+			guardTotalUnreadMessaegs = booking.Chat.GuardAdminChatRoom.GuardTotalUnreadMessaegs
+		}
+
+		var customerGuardChatGuardTotalUnreadMessages int32
+		if booking.Chat.CustomerGuardChatRoom != nil {
+			customerGuardChatGuardTotalUnreadMessages = booking.Chat.CustomerGuardChatRoom.GuardTotalUnreadMessaegs
+		}
+
 		bookingData = append(bookingData, guardBookings.GetSecurityGuardBookingRes{
 			Id:              booking.Id,
 			Type:            booking.Type,
@@ -66,10 +77,10 @@ func GetOnsiteBookings(c *fiber.Ctx) error {
 			TotalAmount:     booking.Price.TotalAmount,
 			Status:          booking.Status,
 			GuradAdminChatRoom: &guardBookings.GuradAdminChatRoom{
-				GuardTotalUnreadMessages: booking.Chat.GuardAdminChatRoom.GuardTotalUnreadMessaegs,
+				GuardTotalUnreadMessages: guardTotalUnreadMessaegs,
 			},
 			CustomerGuradChatRoom: &guardBookings.CustomerGuradChatRoom{
-				GuardTotalUnreadMessages: booking.Chat.CustomerGuardChatRoom.GuardTotalUnreadMessaegs,
+				GuardTotalUnreadMessages: customerGuardChatGuardTotalUnreadMessages,
 			},
 		})
 	}

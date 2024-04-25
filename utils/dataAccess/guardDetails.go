@@ -10,7 +10,6 @@ import (
 
 func FetchGuardDetails(guardIDs []primitive.ObjectID) (map[primitive.ObjectID]entity.SecurityGuardEntity, error) {
 	guardDetails := make(map[primitive.ObjectID]entity.SecurityGuardEntity)
-
 	if len(guardIDs) > 0 {
 		guardFilter := bson.M{"_id": bson.M{"$in": guardIDs}}
 		guardCur, err := database.GetCollection("securityGuard").Find(ctx, guardFilter)

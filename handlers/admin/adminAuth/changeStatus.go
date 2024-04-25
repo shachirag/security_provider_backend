@@ -123,52 +123,52 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 			return nil, errors.New("no Documents were Modified")
 		}
 
-		// if booking.GuardVechileInformation != nil {
-		// 	guardId := booking.GuardVechileInformation.GuardId
-		// 	vehicleId := booking.GuardVechileInformation.VehicleId
+		if booking.GuardVechileInformation != nil {
+			guardId := booking.GuardVechileInformation.GuardId
+			vehicleId := booking.GuardVechileInformation.VehicleId
 
-		// 	var guardUpdate bson.M
-		// 	if status == "approved" {
-		// 		guardUpdate = bson.M{
-		// 			"$set": bson.M{
-		// 				"isAvailable": false,
-		// 			},
-		// 		}
-		// 	} else {
-		// 		guardUpdate = bson.M{
-		// 			"$set": bson.M{
-		// 				"isAvailable": true,
-		// 			},
-		// 		}
-		// 	}
+			var guardUpdate bson.M
+			if status == "approved" {
+				guardUpdate = bson.M{
+					"$set": bson.M{
+						"isAvailable": false,
+					},
+				}
+			} else {
+				guardUpdate = bson.M{
+					"$set": bson.M{
+						"isAvailable": true,
+					},
+				}
+			}
 
-		// 	securityGuardFilter := bson.M{"_id": guardId}
-		// 	_, err = database.GetCollection("securityGuard").UpdateOne(sessCtx, securityGuardFilter, guardUpdate)
-		// 	if err != nil {
-		// 		return nil, errors.New("failed to update Security Guard")
-		// 	}
+			securityGuardFilter := bson.M{"_id": guardId}
+			_, err = database.GetCollection("securityGuard").UpdateOne(sessCtx, securityGuardFilter, guardUpdate)
+			if err != nil {
+				return nil, errors.New("failed to update Security Guard")
+			}
 
-		// 	var vehicleUpdate bson.M
-		// 	if status == "approved" {
-		// 		vehicleUpdate = bson.M{
-		// 			"$set": bson.M{
-		// 				"isAvailable": false,
-		// 			},
-		// 		}
-		// 	} else {
-		// 		vehicleUpdate = bson.M{
-		// 			"$set": bson.M{
-		// 				"isAvailable": true,
-		// 			},
-		// 		}
-		// 	}
+			var vehicleUpdate bson.M
+			if status == "approved" {
+				vehicleUpdate = bson.M{
+					"$set": bson.M{
+						"isAvailable": false,
+					},
+				}
+			} else {
+				vehicleUpdate = bson.M{
+					"$set": bson.M{
+						"isAvailable": true,
+					},
+				}
+			}
 
-		// 	vehicleFilter := bson.M{"_id": vehicleId}
-		// 	_, err = database.GetCollection("vehicle").UpdateOne(sessCtx, vehicleFilter, vehicleUpdate)
-		// 	if err != nil {
-		// 		return nil, errors.New("failed to update Vehicle")
-		// 	}
-		// }
+			vehicleFilter := bson.M{"_id": vehicleId}
+			_, err = database.GetCollection("vehicle").UpdateOne(sessCtx, vehicleFilter, vehicleUpdate)
+			if err != nil {
+				return nil, errors.New("failed to update Vehicle")
+			}
+		}
 
 		return nil, nil
 	}
