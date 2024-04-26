@@ -20,12 +20,12 @@ import (
 var ctx = context.Background()
 
 func SendWebsocketBookingData(bookingId primitive.ObjectID, isSendToAdmin bool, isSendToGuard bool, isSendToCustomer bool) {
-
 	if bookingId.IsZero() || (!isSendToAdmin && !isSendToGuard && !isSendToCustomer) {
 		return
 	}
 
 	var bookingDto interface{}
+
 	switch {
 	case isSendToAdmin:
 		bookingDto = GetAdminBookingDto(bookingId)
@@ -96,7 +96,7 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, isSendToAdmin bool, 
 		filter = bson.M{"role": "admin"}
 	} else if len(customerOrGuardIds) > 0 {
 		filter = bson.M{"roleId": bson.M{"$in": customerOrGuardIds}}
-	}
+	} 
 
 	cur, err := database.GetCollection("websocketConnection").Find(ctx, filter)
 	if err == nil {
