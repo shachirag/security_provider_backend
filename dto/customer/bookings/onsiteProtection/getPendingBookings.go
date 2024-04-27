@@ -24,9 +24,11 @@ type GetBookingsRes struct {
 	Id               primitive.ObjectID `json:"id" bson:"id"`
 	Type             string             `json:"type" bson:"type"`
 	GuardType        string             `json:"guardType" bson:"guardType"`
+	SubType          *string            `json:"subType,omitempty" bson:"subType,omitempty"`
 	BookingDateTime  time.Time          `json:"bookingDateTime" bson:"bookingDateTime"`
 	TotalAmount      float64            `json:"totalAmount" bson:"totalAmount"`
 	Status           string             `json:"status" bson:"status"`
 	DurationInHour   int64              `json:"durationInHour" bson:"durationInHour"`
+	DistanceInKm     float64            `json:"distanceInKm" bson:"distanceInKm"`
 	SiteLocationName string             `json:"siteLocationName" bson:"siteLocationName"`
 }

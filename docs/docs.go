@@ -4908,6 +4908,9 @@ const docTemplate = `{
                 "bookingDateTime": {
                     "type": "string"
                 },
+                "distanceInKm": {
+                    "type": "number"
+                },
                 "durationInHour": {
                     "type": "integer"
                 },
@@ -4921,6 +4924,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "status": {
+                    "type": "string"
+                },
+                "subType": {
                     "type": "string"
                 },
                 "totalAmount": {

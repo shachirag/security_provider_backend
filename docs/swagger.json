@@ -4901,6 +4901,9 @@
                 "bookingDateTime": {
                     "type": "string"
                 },
+                "distanceInKm": {
+                    "type": "number"
+                },
                 "durationInHour": {
                     "type": "integer"
                 },
@@ -4914,6 +4917,9 @@
                     "type": "string"
                 },
                 "status": {
+                    "type": "string"
+                },
+                "subType": {
                     "type": "string"
                 },
                 "totalAmount": {

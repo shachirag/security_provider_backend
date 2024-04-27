@@ -1369,6 +1369,8 @@ definitions:
     properties:
       bookingDateTime:
         type: string
+      distanceInKm:
+        type: number
       durationInHour:
         type: integer
       guardType:
@@ -1378,6 +1380,8 @@ definitions:
       siteLocationName:
         type: string
       status:
+        type: string
+      subType:
         type: string
       totalAmount:
         type: number
