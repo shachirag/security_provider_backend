@@ -115,7 +115,7 @@ func CompleteBooking(c *fiber.Ctx) error {
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
 			Status:  false,
-			Message: "Failed to insert review data or update totalReviews" + err.Error(),
+			Message: err.Error(),
 		})
 	}
 

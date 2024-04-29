@@ -88,21 +88,6 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 		}
 	}
 
-	result, err := bookingColl.UpdateOne(ctx, filter, update)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
-			Status:  false,
-			Message: "Failed to change status: " + err.Error(),
-		})
-	}
-
-	if result.ModifiedCount == 0 {
-		return c.Status(fiber.StatusOK).JSON(adminAuth.StatusResDto{
-			Status:  false,
-			Message: "No documents were modified",
-		})
-	}
-
 	session, err := database.GetMongoClient().StartSession()
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
@@ -177,7 +162,7 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
 			Status:  false,
-			Message: "Failed to insert review data or update totalReviews" + err.Error(),
+			Message: err.Error(),
 		})
 	}
 
