@@ -42,9 +42,12 @@ func FetchChats(c *fiber.Ctx) error {
 	err = database.GetCollection("booking").FindOne(ctx, bson.M{"_id": bookingObjID}).Decode(&booking)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
-			return c.Status(fiber.StatusNotFound).JSON(guardBookings.ChatRes{
-				Status:  false,
-				Message: "Booking not found",
+			return c.Status(fiber.StatusOK).JSON(guardBookings.ChatRes{
+				Status:  true,
+				Message: "No Chat Found",
+				Data: guardBookings.ChatData{
+					Messages: []guardBookings.Messages{},
+				},
 			})
 		}
 		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.ChatRes{
@@ -58,9 +61,12 @@ func FetchChats(c *fiber.Ctx) error {
 	switch messageType {
 	case "Customer":
 		if booking.Chat.CustomerGuardChatRoom == nil {
-			return c.Status(fiber.StatusNotFound).JSON(guardBookings.ChatRes{
-				Status:  false,
-				Message: "customer chat room does not exist",
+			return c.Status(fiber.StatusOK).JSON(guardBookings.ChatRes{
+				Status:  true,
+				Message: "No Chat Found",
+				Data: guardBookings.ChatData{
+					Messages: []guardBookings.Messages{},
+				},
 			})
 		}
 		update = bson.M{
@@ -71,14 +77,17 @@ func FetchChats(c *fiber.Ctx) error {
 		}
 	case "Admin":
 		if booking.Chat.CustomerAdminChatRoom == nil {
-			return c.Status(fiber.StatusNotFound).JSON(guardBookings.ChatRes{
-				Status:  false,
-				Message: "admin chat room does not exist",
+			return c.Status(fiber.StatusOK).JSON(guardBookings.ChatRes{
+				Status:  true,
+				Message: "No Chat Found",
+				Data: guardBookings.ChatData{
+					Messages: []guardBookings.Messages{},
+				},
 			})
 		}
 		update = bson.M{
 			"$set": bson.M{
-				"chat.guardAdminChatRoom.guardTotalUnreadMessages":    0,
+				"chat.guardAdminChatRoom.guardTotalUnreadMessages":       0,
 				"chat.guardAdminChatRoom.messages.$[elem].sendTo.status": "viewed",
 			},
 		}
@@ -124,7 +133,7 @@ func FetchChats(c *fiber.Ctx) error {
 	}
 
 	chatRes := guardBookings.ChatData{
-		Messages:                    messages,
+		Messages:                 messages,
 		GuardTotalUnreadMessages: 0,
 	}
 

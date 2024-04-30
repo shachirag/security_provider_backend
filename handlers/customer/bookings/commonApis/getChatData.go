@@ -61,9 +61,12 @@ func FetchChats(c *fiber.Ctx) error {
 	switch messageType {
 	case "Guard":
 		if booking.Chat.CustomerGuardChatRoom == nil {
-			return c.Status(fiber.StatusNotFound).JSON(commonApis.ChatRes{
-				Status:  false,
-				Message: "guard chat room does not exist",
+			return c.Status(fiber.StatusOK).JSON(commonApis.ChatRes{
+				Status:  true,
+				Message: "No Chat Found",
+				Data: commonApis.ChatData{
+					Messages: []commonApis.Messages{},
+				},
 			})
 		}
 		update = bson.M{
@@ -74,9 +77,12 @@ func FetchChats(c *fiber.Ctx) error {
 		}
 	case "Admin":
 		if booking.Chat.CustomerAdminChatRoom == nil {
-			return c.Status(fiber.StatusNotFound).JSON(commonApis.ChatRes{
-				Status:  false,
-				Message: "admin chat room does not exist",
+			return c.Status(fiber.StatusOK).JSON(commonApis.ChatRes{
+				Status:  true,
+				Message: "No Chat Found",
+				Data: commonApis.ChatData{
+					Messages: []commonApis.Messages{},
+				},
 			})
 		}
 		update = bson.M{
