@@ -47,14 +47,21 @@ func GetCustomerBookingDto(bookingId primitive.ObjectID) *onsiteProtection.GetAp
 		customerGuardChatCustomerTotalUnreadMessages = booking.Chat.CustomerGuardChatRoom.CustomerTotalUnreadMessaegs
 	}
 
+	var distanceInKm float64
+	if booking.Price.DistancePrice != nil {
+		distanceInKm = booking.Price.DistancePrice.DistanceInKm
+	}
+
 	bookinObj := onsiteProtection.GetApprovedBookingsRes{
 		Id:              booking.Id,
 		Type:            booking.Type,
 		GuardType:       booking.GuardType,
+		SubType:         booking.SubType,
 		BookingDateTime: booking.DateTime,
 		Status:          booking.Status,
 		TotalAmount:     booking.Price.TotalAmount,
 		DurationInHour:  &durationTime,
+		DistanceInKm:    distanceInKm,
 		CustomerAdminChatRoom: onsiteProtection.CustomerAdminChatRoom{
 			CustomerTotalUnreadMessages: customerTotalUnreadMessaegs,
 		},
