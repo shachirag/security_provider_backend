@@ -9,7 +9,7 @@ import (
 type GuardCustomerResDto struct {
 	Status  bool   `json:"status"`
 	Message string `json:"message"`
-	Data    Data `json:"data"`
+	Data    Data   `json:"data"`
 }
 
 type Data struct {
@@ -22,6 +22,7 @@ type CustomerRes struct {
 	Type                string             `json:"type"`
 	Name                string             `json:"name"`
 	Image               string             `json:"image"`
+	ChatRoomType        string             `json:"chatRoomType"`
 	TotalUnreadMessages int32              `json:"totalUnreadMessages"`
 }
 
@@ -31,6 +32,7 @@ type GuardRes struct {
 	Image               string             `json:"image"`
 	FirstName           string             `json:"firstName"`
 	LastName            string             `json:"lastName"`
+	ChatRoomType        string             `json:"chatRoomType"`
 	TotalUnreadMessages int32              `json:"totalUnreadMessages"`
 }
 

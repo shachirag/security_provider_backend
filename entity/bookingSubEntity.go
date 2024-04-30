@@ -18,22 +18,22 @@ type ChatSubEntity struct {
 
 type GuardAdminChatRoomChatSubEntity struct {
 	Messages []GuardAdminChatRoomMessagesChatSubEntity `json:"messages" bson:"messages"`
-	// GuardTotalUnreadMessaegs  int32                        `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
-	// AdminTotalUnreadMessaegs  int32                        `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
+	GuardTotalUnreadMessaegs  int32                        `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
+	AdminTotalUnreadMessaegs  int32                        `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
 	// AdminTotalUnreadLocations int32                        `json:"adminTotalUnreadLocations" bson:"adminTotalUnreadLocations"`
 	// GuardTotalUnreadLocations int32                        `json:"guardTotalUnreadLocations" bson:"guardTotalUnreadLocations"`
 }
 
 type CustomerAdminChatRoomChatSubEntity struct {
 	Messages []CustomerAdminChatRoomMessagesChatSubEntity `json:"messages" bson:"messages"`
-	// CustomerTotalUnreadMessaegs int32                           `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
-	// AdminTotalUnreadMessaegs    int32                           `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
+	CustomerTotalUnreadMessaegs int32                           `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
+	AdminTotalUnreadMessaegs    int32                           `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
 }
 
 type CustomerGuardChatRoomChatSubEntity struct {
 	Messages []CustomerGuardChatRoomMessagesChatSubEntity `json:"messages" bson:"messages"`
-	// CustomerTotalUnreadMessaegs int32                           `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
-	// GuardTotalUnreadMessaegs    int32                           `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
+	CustomerTotalUnreadMessaegs int32                           `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
+	GuardTotalUnreadMessaegs    int32                           `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
 }
 
 type CustomerGuardChatRoomMessagesChatSubEntity struct {

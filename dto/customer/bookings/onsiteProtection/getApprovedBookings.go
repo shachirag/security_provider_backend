@@ -26,9 +26,11 @@ type GetApprovedBookingsRes struct {
 	GuardType             string                `json:"guardType" bson:"guardType"`
 	BookingDateTime       time.Time             `json:"bookingDateTime" bson:"bookingDateTime"`
 	DurationInHour        *int64                `json:"durationInHour,omitempty" bson:"durationInHour,omitempty"`
+	DistanceInKm          float64               `json:"distanceInKm" bson:"distanceInKmy"`
 	TotalAmount           float64               `json:"totalAmount" bson:"totalAmount"`
 	Status                string                `json:"status" bson:"status"`
 	SecurityGuard         SecurityGuard         `json:"securityGuard" bson:"securityGuard"`
+	SubType               *string               `json:"subType,omitempty" bson:"subType,omitempty"`
 	CustomerAdminChatRoom CustomerAdminChatRoom `json:"customerAdminChatRoom" bson:"customerAdminChatRoom"`
 	CustomerGuradChatRoom CustomerGuradChatRoom `json:"customerGuradChatRoom" bson:"customerGuradChatRoom"`
 }

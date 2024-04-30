@@ -243,6 +243,8 @@ definitions:
     type: object
   bookings.CustomerRes:
     properties:
+      chatRoomType:
+        type: string
       id:
         type: string
       image:
@@ -379,6 +381,8 @@ definitions:
     type: object
   bookings.GuardRes:
     properties:
+      chatRoomType:
+        type: string
       firstName:
         type: string
       id:
@@ -505,6 +509,55 @@ definitions:
         type: array
       status:
         type: boolean
+    type: object
+  commonApis.ChatData:
+    properties:
+      customerTotalUnreadMessages:
+        type: integer
+      messages:
+        items:
+          $ref: '#/definitions/commonApis.Messages'
+        type: array
+    type: object
+  commonApis.ChatRes:
+    properties:
+      data:
+        $ref: '#/definitions/commonApis.ChatData'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  commonApis.Messages:
+    properties:
+      createdAt:
+        type: string
+      id:
+        type: string
+      message:
+        type: string
+      sendBy:
+        $ref: '#/definitions/commonApis.SendBy'
+      sendTo:
+        $ref: '#/definitions/commonApis.SendTo'
+      type:
+        type: string
+    type: object
+  commonApis.SendBy:
+    properties:
+      id:
+        type: string
+      role:
+        type: string
+    type: object
+  commonApis.SendTo:
+    properties:
+      id:
+        type: string
+      role:
+        type: string
+      status:
+        type: string
     type: object
   customerAuth.ChangeCustomerPasswordReqDto:
     properties:
@@ -925,6 +978,33 @@ definitions:
       status:
         type: boolean
     type: object
+  guardBookings.Car:
+    properties:
+      brand:
+        type: string
+      carNumber:
+        type: string
+      image:
+        type: string
+    type: object
+  guardBookings.ChatData:
+    properties:
+      guardTotalUnreadMessages:
+        type: integer
+      messages:
+        items:
+          $ref: '#/definitions/guardBookings.Messages'
+        type: array
+    type: object
+  guardBookings.ChatRes:
+    properties:
+      data:
+        $ref: '#/definitions/guardBookings.ChatData'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   guardBookings.CustomerData:
     properties:
       id:
@@ -1050,6 +1130,15 @@ definitions:
       vehicleDetails:
         $ref: '#/definitions/guardBookings.VehicleDetails'
     type: object
+  guardBookings.GetVehicleRes:
+    properties:
+      data:
+        $ref: '#/definitions/guardBookings.VehicleResponse'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   guardBookings.GuardDetails:
     properties:
       firstName:
@@ -1065,6 +1154,28 @@ definitions:
     properties:
       guardTotalUnreadMessages:
         type: integer
+    type: object
+  guardBookings.Insurance:
+    properties:
+      insuranceDoc:
+        type: string
+      insuranceNumber:
+        type: string
+    type: object
+  guardBookings.Messages:
+    properties:
+      createdAt:
+        type: string
+      id:
+        type: string
+      message:
+        type: string
+      sendBy:
+        $ref: '#/definitions/guardBookings.SendBy'
+      sendTo:
+        $ref: '#/definitions/guardBookings.SendTo'
+      type:
+        type: string
     type: object
   guardBookings.OnSiteLocation:
     properties:
@@ -1132,6 +1243,13 @@ definitions:
       lng:
         type: number
     type: object
+  guardBookings.Rc:
+    properties:
+      rcDoc:
+        type: string
+      rcNumber:
+        type: string
+    type: object
   guardBookings.ReviewsReqDto:
     properties:
       customerId:
@@ -1177,6 +1295,22 @@ definitions:
       pickUp:
         type: string
     type: object
+  guardBookings.SendBy:
+    properties:
+      id:
+        type: string
+      role:
+        type: string
+    type: object
+  guardBookings.SendTo:
+    properties:
+      id:
+        type: string
+      role:
+        type: string
+      status:
+        type: string
+    type: object
   guardBookings.VehicleDetails:
     properties:
       carNumber:
@@ -1187,6 +1321,17 @@ definitions:
         type: string
       name:
         type: string
+    type: object
+  guardBookings.VehicleResponse:
+    properties:
+      car:
+        $ref: '#/definitions/guardBookings.Car'
+      id:
+        type: string
+      insurance:
+        $ref: '#/definitions/guardBookings.Insurance'
+      rc:
+        $ref: '#/definitions/guardBookings.Rc'
     type: object
   guardBookings.VerifyOtpForBookingReqDto:
     properties:
@@ -1320,6 +1465,8 @@ definitions:
         $ref: '#/definitions/onsiteProtection.CustomerAdminChatRoom'
       customerGuradChatRoom:
         $ref: '#/definitions/onsiteProtection.CustomerGuradChatRoom'
+      distanceInKm:
+        type: number
       durationInHour:
         type: integer
       guardType:
@@ -1329,6 +1476,8 @@ definitions:
       securityGuard:
         $ref: '#/definitions/onsiteProtection.SecurityGuard'
       status:
+        type: string
+      subType:
         type: string
       totalAmount:
         type: number
@@ -2946,6 +3095,37 @@ paths:
       summary: Fetch appointments
       tags:
       - customer booking
+  /customer/bookings/get-chats:
+    get:
+      consumes:
+      - application/json
+      description: Fetch cbhat
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: booking ID
+        in: query
+        name: bookingId
+        required: true
+        type: string
+      - description: type - Guard or Admin
+        in: query
+        name: type
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/commonApis.ChatRes'
+      summary: Fetch chat
+      tags:
+      - customer booking
   /customer/bookings/get-guard-data:
     get:
       consumes:
@@ -3304,6 +3484,37 @@ paths:
       summary: Complete booking
       tags:
       - guard bookings
+  /guard/bookings/get-chats:
+    get:
+      consumes:
+      - application/json
+      description: Fetch cbhat
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: booking ID
+        in: query
+        name: bookingId
+        required: true
+        type: string
+      - description: type - Customer or Admin
+        in: query
+        name: type
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardBookings.ChatRes'
+      summary: Fetch chat
+      tags:
+      - guard bookings
   /guard/bookings/get-customer-data:
     get:
       consumes:
@@ -3414,6 +3625,30 @@ paths:
           schema:
             $ref: '#/definitions/guardBookings.SecurityRideShareBookingResData'
       summary: Get bookings
+      tags:
+      - guard bookings
+  /guard/bookings/get-vehicle/{id}:
+    get:
+      description: Get vehicle
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: vehicle ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardBookings.GetVehicleRes'
+      summary: Get vehicle
       tags:
       - guard bookings
   /guard/bookings/pickUp-arrived:

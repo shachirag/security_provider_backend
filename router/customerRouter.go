@@ -65,6 +65,7 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	bookings.Get("/get-guard-data", commonApis.FetchGuardByBooking)
 	bookings.Get("/get-approved-booking-detail/:id", commonApis.FetchBookingById)
 	bookings.Post("/add-review", commonApis.AddGuardReview)
+	bookings.Get("/get-chats", commonApis.FetchChats)
 
 	//google apis
 	app.Get("/placeId", googleApiHandlers.GooglePlacesAutocomplete)

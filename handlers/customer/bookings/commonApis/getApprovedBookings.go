@@ -99,6 +99,11 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 			customerGuardChatCustomerTotalUnreadMessages = booking.Chat.CustomerGuardChatRoom.CustomerTotalUnreadMessaegs
 		}
 
+		var distanceInKm float64
+		if booking.Price.DistancePrice != nil {
+			distanceInKm = booking.Price.DistancePrice.DistanceInKm
+		}
+
 		appointmentRes := onsiteProtection.GetApprovedBookingsRes{
 			Id:              booking.Id,
 			Type:            booking.Type,
@@ -106,7 +111,9 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 			BookingDateTime: booking.DateTime,
 			TotalAmount:     booking.Price.TotalAmount,
 			Status:          booking.Status,
+			SubType:         booking.SubType,
 			DurationInHour:  &durationTime,
+			DistanceInKm:    distanceInKm,
 			CustomerAdminChatRoom: onsiteProtection.CustomerAdminChatRoom{
 				CustomerTotalUnreadMessages: customerTotalUnreadMessaegs,
 			},

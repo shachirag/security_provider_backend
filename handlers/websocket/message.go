@@ -6,7 +6,7 @@ import (
 	"security_provider_backend/dto/websockets"
 	"security_provider_backend/entity"
 
-	// "security_provider_backend/utils/websocket"
+	"security_provider_backend/utils/websocket"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -21,37 +21,58 @@ func WebsocketMessage(c *fiber.Ctx) error {
 		bookingData entity.BookingWebSocketSubEntity
 	)
 
+	fmt.Println(string(c.Request().Body()))
+
 	err := c.BodyParser(&data)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).SendString("failed to parse body")
 	}
-
+	fmt.Println("28")
 	fmt.Println(string(c.Request().Body()))
+	fmt.Println(data)
 
 	filter := bson.M{
 		"_id": data.Body.Payload.BookingId,
 	}
 
-	fmt.Println(data.Body.Payload.BookingId)
-
 	switch data.Body.Payload.ChatRoomType {
 
 	case "guardAdminChatRoom":
-		bookingData = appendMessageToguardAdminChatRoom(data)
+		bookingData, err = fetchBookingData(data.Body.Payload.BookingId, "guardAdminChatRoom")
+		if err != nil {
+			fmt.Println("43")
+			bookingData = appendNewMessageToguardAdminChatRoom(data)
+		} else {
+			fmt.Println("46")
+			bookingData = appendMessageToguardAdminChatRoom(bookingData, data)
+		}
 	case "customerAdminChatRoom":
-		bookingData = appendMessageToCustomerAdminChatRoom(data)
+		fmt.Println("customerAdminChatRoom")
+		bookingData, err = fetchBookingData(data.Body.Payload.BookingId, "customerAdminChatRoom")
+		if err != nil {
+			fmt.Println("53")
+			bookingData = appendNewMessageToCustomerAdminChatRoom(data)
+		} else {
+			fmt.Println("56")
+			bookingData = appendMessageToCustomerAdminChatRoom(bookingData, data)
+		}
 	case "customerGuardChatRoom":
-		bookingData = appendMessageToCustomerGuardChatRoom(data)
-
+		bookingData, err = fetchBookingData(data.Body.Payload.BookingId, "customerGuardChatRoom")
+		if err != nil {
+			bookingData = appendNewMessageToCustomerGuardChatRoom(data)
+		} else {
+			bookingData = appendMessageToCustomerGuardChatRoom(bookingData, data)
+		}
 	default:
 		return c.Status(fiber.StatusBadRequest).SendString("unrecognized chat room type")
 	}
 
 	bookingUpdate := bson.M{
-		"$set": bookingData,
+		"$set": bson.M{
+			getChatRoomField(data.Body.Payload.ChatRoomType): getChatRoomData(bookingData, data.Body.Payload.ChatRoomType),
+		},
 	}
 
-	fmt.Println(bookingUpdate)
 	updateResult, err := database.GetCollection("booking").UpdateOne(ctx, filter, bookingUpdate)
 	if err != nil {
 		c.Status(fiber.StatusInternalServerError).SendString("failed")
@@ -61,7 +82,7 @@ func WebsocketMessage(c *fiber.Ctx) error {
 		c.Status(fiber.StatusInternalServerError).SendString("failed")
 	}
 
-	// websocket.SendWebsocketChatData(data)
+	websocket.SendWebsocketChatData(data)
 
 	return c.Status(fiber.StatusOK).SendString("success")
 	// send message -  client to server
@@ -78,7 +99,33 @@ func WebsocketMessage(c *fiber.Ctx) error {
 // message event server to client
 // model message - model
 
-func getConnectionStatus(senderID primitive.ObjectID) string {
+func getChatRoomField(chatRoomType string) string {
+	switch chatRoomType {
+	case "guardAdminChatRoom":
+		return "chat.guardAdminChatRoom"
+	case "customerAdminChatRoom":
+		return "chat.customerAdminChatRoom"
+	case "customerGuardChatRoom":
+		return "chat.customerGuardChatRoom"
+	default:
+		return ""
+	}
+}
+
+func getChatRoomData(bookingData entity.BookingWebSocketSubEntity, chatRoomType string) interface{} {
+	switch chatRoomType {
+	case "guardAdminChatRoom":
+		return bookingData.Chat.GuardAdminChatRoom
+	case "customerAdminChatRoom":
+		return bookingData.Chat.CustomerAdminChatRoom
+	case "customerGuardChatRoom":
+		return bookingData.Chat.CustomerGuardChatRoom
+	default:
+		return nil
+	}
+}
+
+func getMessageStatus(senderID primitive.ObjectID) string {
 	var connection entity.WebsocketConnectionEntity
 	err := database.GetCollection("websocketConnection").FindOne(ctx, bson.M{"roleId": senderID}).Decode(&connection)
 	if err != nil {
@@ -87,7 +134,7 @@ func getConnectionStatus(senderID primitive.ObjectID) string {
 	return "received"
 }
 
-func appendMessageToCustomerGuardChatRoom(messageData websockets.SendMessageClientToServer) entity.BookingWebSocketSubEntity {
+func appendMessageToCustomerGuardChatRoom(existingData entity.BookingWebSocketSubEntity, messageData websockets.SendMessageClientToServer) entity.BookingWebSocketSubEntity {
 	newMessage := entity.CustomerGuardChatRoomMessagesChatSubEntity{
 		Id:        primitive.NewObjectID(),
 		Type:      messageData.Body.Payload.MessageType,
@@ -100,20 +147,26 @@ func appendMessageToCustomerGuardChatRoom(messageData websockets.SendMessageClie
 		SendTo: entity.SendToChatSubEntity{
 			Id:     messageData.Body.Payload.SendTo.Id,
 			Role:   messageData.Body.Payload.SendTo.Role,
-			Status: getConnectionStatus(messageData.Body.Payload.SendTo.Id),
+			Status: getMessageStatus(messageData.Body.Payload.SendTo.Id),
 		},
 	}
 
-	return entity.BookingWebSocketSubEntity{
-		Chat: entity.ChatSubEntity{
-			CustomerGuardChatRoom: &entity.CustomerGuardChatRoomChatSubEntity{
-				Messages: []entity.CustomerGuardChatRoomMessagesChatSubEntity{newMessage},
-			},
-		},
+	existingData.Chat.CustomerGuardChatRoom.Messages = append(existingData.Chat.CustomerGuardChatRoom.Messages, newMessage)
+
+	var customerTotalUnreadMessages int32
+	var guardTotalUnreadMessages int32
+
+	if newMessage.SendTo.Role == "guard" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
+		guardTotalUnreadMessages++
+	} else if newMessage.SendTo.Role == "customer" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
+		customerTotalUnreadMessages++
 	}
+	existingData.Chat.CustomerGuardChatRoom.GuardTotalUnreadMessaegs += guardTotalUnreadMessages
+	existingData.Chat.CustomerGuardChatRoom.CustomerTotalUnreadMessaegs += customerTotalUnreadMessages
+	return existingData
 }
 
-func appendMessageToCustomerAdminChatRoom(messageData websockets.SendMessageClientToServer) entity.BookingWebSocketSubEntity {
+func appendMessageToCustomerAdminChatRoom(existingData entity.BookingWebSocketSubEntity, messageData websockets.SendMessageClientToServer) entity.BookingWebSocketSubEntity {
 	newMessage := entity.CustomerAdminChatRoomMessagesChatSubEntity{
 		Id:        primitive.NewObjectID(),
 		Type:      messageData.Body.Payload.MessageType,
@@ -126,20 +179,27 @@ func appendMessageToCustomerAdminChatRoom(messageData websockets.SendMessageClie
 		SendTo: entity.SendToChatSubEntity{
 			Id:     messageData.Body.Payload.SendTo.Id,
 			Role:   messageData.Body.Payload.SendTo.Role,
-			Status: getConnectionStatus(messageData.Body.Payload.SendTo.Id),
+			Status: getMessageStatus(messageData.Body.Payload.SendTo.Id),
 		},
 	}
 
-	return entity.BookingWebSocketSubEntity{
-		Chat: entity.ChatSubEntity{
-			CustomerAdminChatRoom: &entity.CustomerAdminChatRoomChatSubEntity{
-				Messages: []entity.CustomerAdminChatRoomMessagesChatSubEntity{newMessage},
-			},
-		},
+	existingData.Chat.CustomerAdminChatRoom.Messages = append(existingData.Chat.CustomerAdminChatRoom.Messages, newMessage)
+
+	var customerTotalUnreadMessages int32
+	var adminTotalUnreadMessages int32
+
+	if newMessage.SendTo.Role == "admin" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
+		adminTotalUnreadMessages++
+	} else if newMessage.SendTo.Role == "customer" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
+		customerTotalUnreadMessages++
 	}
+
+	existingData.Chat.CustomerAdminChatRoom.AdminTotalUnreadMessaegs += adminTotalUnreadMessages
+	existingData.Chat.CustomerAdminChatRoom.CustomerTotalUnreadMessaegs += customerTotalUnreadMessages
+	return existingData
 }
 
-func appendMessageToguardAdminChatRoom(messageData websockets.SendMessageClientToServer) entity.BookingWebSocketSubEntity {
+func appendMessageToguardAdminChatRoom(existingData entity.BookingWebSocketSubEntity, messageData websockets.SendMessageClientToServer) entity.BookingWebSocketSubEntity {
 	newMessage := entity.GuardAdminChatRoomMessagesChatSubEntity{
 		Id:        primitive.NewObjectID(),
 		Type:      messageData.Body.Payload.MessageType,
@@ -152,14 +212,149 @@ func appendMessageToguardAdminChatRoom(messageData websockets.SendMessageClientT
 		SendTo: entity.SendToChatSubEntity{
 			Id:     messageData.Body.Payload.SendTo.Id,
 			Role:   messageData.Body.Payload.SendTo.Role,
-			Status: getConnectionStatus(messageData.Body.Payload.SendTo.Id),
+			Status: getMessageStatus(messageData.Body.Payload.SendTo.Id),
 		},
+	}
+
+	existingData.Chat.GuardAdminChatRoom.Messages = append(existingData.Chat.GuardAdminChatRoom.Messages, newMessage)
+
+	var guardTotalUnreadMessages int32
+	var adminTotalUnreadMessages int32
+
+	if newMessage.SendTo.Role == "admin" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
+		adminTotalUnreadMessages++
+	} else if newMessage.SendTo.Role == "guard" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
+		guardTotalUnreadMessages++
+	}
+
+	existingData.Chat.GuardAdminChatRoom.AdminTotalUnreadMessaegs += adminTotalUnreadMessages
+	existingData.Chat.GuardAdminChatRoom.GuardTotalUnreadMessaegs += guardTotalUnreadMessages
+
+	return existingData
+}
+
+func fetchBookingData(bookingID primitive.ObjectID, chatRoomType string) (entity.BookingWebSocketSubEntity, error) {
+	var bookingData entity.BookingWebSocketSubEntity
+
+	filter := bson.M{
+		"_id":                  bookingID,
+		"chat." + chatRoomType: bson.M{"$exists": true},
+	}
+
+	err := database.GetCollection("booking").FindOne(ctx, filter).Decode(&bookingData)
+	if err != nil {
+		return entity.BookingWebSocketSubEntity{}, err
+	}
+
+	return bookingData, nil
+}
+
+func appendNewMessageToCustomerGuardChatRoom(messageData websockets.SendMessageClientToServer) entity.BookingWebSocketSubEntity {
+	newMessage := entity.CustomerGuardChatRoomMessagesChatSubEntity{
+		Id:        primitive.NewObjectID(),
+		Type:      messageData.Body.Payload.MessageType,
+		CreatedAt: time.Now().UTC(),
+		Message:   messageData.Body.Payload.Message,
+		SendBy: entity.SendByChatSubEntity{
+			Id:   messageData.Body.Payload.SendBy.Id,
+			Role: messageData.Body.Payload.SendBy.Role,
+		},
+		SendTo: entity.SendToChatSubEntity{
+			Id:     messageData.Body.Payload.SendTo.Id,
+			Role:   messageData.Body.Payload.SendTo.Role,
+			Status: getMessageStatus(messageData.Body.Payload.SendTo.Id),
+		},
+	}
+
+	var customerTotalUnreadMessages int32
+	var guardTotalUnreadMessages int32
+
+	if newMessage.SendTo.Role == "guard" && newMessage.SendTo.Status == "recieved" {
+		guardTotalUnreadMessages++
+	} else if newMessage.SendTo.Role == "customer" && newMessage.SendTo.Status == "recieved" {
+		customerTotalUnreadMessages++
+	}
+
+	return entity.BookingWebSocketSubEntity{
+		Chat: entity.ChatSubEntity{
+			CustomerGuardChatRoom: &entity.CustomerGuardChatRoomChatSubEntity{
+				Messages:                    []entity.CustomerGuardChatRoomMessagesChatSubEntity{newMessage},
+				CustomerTotalUnreadMessaegs: customerTotalUnreadMessages,
+				GuardTotalUnreadMessaegs:    guardTotalUnreadMessages,
+			},
+		},
+	}
+}
+
+func appendNewMessageToCustomerAdminChatRoom(messageData websockets.SendMessageClientToServer) entity.BookingWebSocketSubEntity {
+	newMessage := entity.CustomerAdminChatRoomMessagesChatSubEntity{
+		Id:        primitive.NewObjectID(),
+		Type:      messageData.Body.Payload.MessageType,
+		CreatedAt: time.Now().UTC(),
+		Message:   messageData.Body.Payload.Message,
+		SendBy: entity.SendByChatSubEntity{
+			Id:   messageData.Body.Payload.SendBy.Id,
+			Role: messageData.Body.Payload.SendBy.Role,
+		},
+		SendTo: entity.SendToChatSubEntity{
+			Id:     messageData.Body.Payload.SendTo.Id,
+			Role:   messageData.Body.Payload.SendTo.Role,
+			Status: getMessageStatus(messageData.Body.Payload.SendTo.Id),
+		},
+	}
+
+	var customerTotalUnreadMessages int32
+	var adminTotalUnreadMessages int32
+
+	if newMessage.SendTo.Role == "admin" && newMessage.SendTo.Status == "recieved" {
+		adminTotalUnreadMessages++
+	} else if newMessage.SendTo.Role == "customer" && newMessage.SendTo.Status == "recieved" {
+		customerTotalUnreadMessages++
+	}
+
+	return entity.BookingWebSocketSubEntity{
+		Chat: entity.ChatSubEntity{
+			CustomerAdminChatRoom: &entity.CustomerAdminChatRoomChatSubEntity{
+				Messages:                    []entity.CustomerAdminChatRoomMessagesChatSubEntity{newMessage},
+				AdminTotalUnreadMessaegs:    adminTotalUnreadMessages,
+				CustomerTotalUnreadMessaegs: customerTotalUnreadMessages,
+			},
+		},
+	}
+}
+
+func appendNewMessageToguardAdminChatRoom(messageData websockets.SendMessageClientToServer) entity.BookingWebSocketSubEntity {
+	newMessage := entity.GuardAdminChatRoomMessagesChatSubEntity{
+		Id:        primitive.NewObjectID(),
+		Type:      messageData.Body.Payload.MessageType,
+		CreatedAt: time.Now().UTC(),
+		Message:   messageData.Body.Payload.Message,
+		SendBy: entity.SendByChatSubEntity{
+			Id:   messageData.Body.Payload.SendBy.Id,
+			Role: messageData.Body.Payload.SendBy.Role,
+		},
+		SendTo: entity.SendToChatSubEntity{
+			Id:     messageData.Body.Payload.SendTo.Id,
+			Role:   messageData.Body.Payload.SendTo.Role,
+			Status: getMessageStatus(messageData.Body.Payload.SendTo.Id),
+		},
+	}
+
+	var guardTotalUnreadMessages int32
+	var adminTotalUnreadMessages int32
+
+	if newMessage.SendTo.Role == "admin" && newMessage.SendTo.Status == "recieved" {
+		adminTotalUnreadMessages++
+	} else if newMessage.SendTo.Role == "guard" && newMessage.SendTo.Status == "recieved" {
+		guardTotalUnreadMessages++
 	}
 
 	return entity.BookingWebSocketSubEntity{
 		Chat: entity.ChatSubEntity{
 			GuardAdminChatRoom: &entity.GuardAdminChatRoomChatSubEntity{
-				Messages: []entity.GuardAdminChatRoomMessagesChatSubEntity{newMessage},
+				Messages:                 []entity.GuardAdminChatRoomMessagesChatSubEntity{newMessage},
+				GuardTotalUnreadMessaegs: guardTotalUnreadMessages,
+				AdminTotalUnreadMessaegs: adminTotalUnreadMessages,
 			},
 		},
 	}

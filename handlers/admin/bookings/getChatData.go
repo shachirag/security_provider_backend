@@ -42,9 +42,14 @@ func FetchChats(c *fiber.Ctx) error {
 	err = database.GetCollection("booking").FindOne(ctx, bson.M{"_id": bookingObjID}).Decode(&booking)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
-			return c.Status(fiber.StatusNotFound).JSON(bookings.ChatRes{
-				Status:  false,
-				Message: "Booking not found",
+			chatRes := bookings.ChatData{
+				Messages:                 []bookings.Messages{},
+				AdminTotalUnreadMessages: 0,
+			}
+			return c.Status(fiber.StatusOK).JSON(bookings.ChatRes{
+				Status:  true,
+				Message: "No chat found",
+				Data:    chatRes,
 			})
 		}
 		return c.Status(fiber.StatusInternalServerError).JSON(bookings.ChatRes{
@@ -58,9 +63,12 @@ func FetchChats(c *fiber.Ctx) error {
 	switch messageType {
 	case "Guard":
 		if booking.Chat.GuardAdminChatRoom == nil {
-			return c.Status(fiber.StatusNotFound).JSON(bookings.ChatRes{
-				Status:  false,
-				Message: "Customer chat room does not exist",
+			return c.Status(fiber.StatusOK).JSON(bookings.ChatRes{
+				Status:  true,
+				Message: "No Chat Found",
+				Data: bookings.ChatData{
+					Messages: []bookings.Messages{},
+				},
 			})
 		}
 		update = bson.M{
@@ -72,9 +80,12 @@ func FetchChats(c *fiber.Ctx) error {
 		}
 	case "Customer":
 		if booking.Chat.CustomerAdminChatRoom == nil {
-			return c.Status(fiber.StatusNotFound).JSON(bookings.ChatRes{
-				Status:  false,
-				Message: "Customer chat room does not exist",
+			return c.Status(fiber.StatusOK).JSON(bookings.ChatRes{
+				Status:  true,
+				Message: "No Chat Found",
+				Data: bookings.ChatData{
+					Messages: []bookings.Messages{},
+				},
 			})
 		}
 		update = bson.M{
@@ -189,3 +200,5 @@ func ConvertCustomerAdminMessagesToBookingsMessages(messages []entity.CustomerAd
 	}
 	return convertedMessages
 }
+
+

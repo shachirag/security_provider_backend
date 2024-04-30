@@ -1583,6 +1583,52 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/bookings/get-chats": {
+            "get": {
+                "description": "Fetch cbhat",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "Fetch chat",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "booking ID",
+                        "name": "bookingId",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "type - Guard or Admin",
+                        "name": "type",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/commonApis.ChatRes"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/bookings/get-guard-data": {
             "get": {
                 "description": "Fetch guard data By ID",
@@ -2132,6 +2178,52 @@ const docTemplate = `{
                 }
             }
         },
+        "/guard/bookings/get-chats": {
+            "get": {
+                "description": "Fetch cbhat",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Fetch chat",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "booking ID",
+                        "name": "bookingId",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "type - Customer or Admin",
+                        "name": "type",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.ChatRes"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/bookings/get-customer-data": {
             "get": {
                 "description": "Fetch customer data by booking",
@@ -2297,6 +2389,42 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/guardBookings.SecurityRideShareBookingResData"
+                        }
+                    }
+                }
+            }
+        },
+        "/guard/bookings/get-vehicle/{id}": {
+            "get": {
+                "description": "Get vehicle",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Get vehicle",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "vehicle ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.GetVehicleRes"
                         }
                     }
                 }
@@ -3165,6 +3293,9 @@ const docTemplate = `{
         "bookings.CustomerRes": {
             "type": "object",
             "properties": {
+                "chatRoomType": {
+                    "type": "string"
+                },
                 "id": {
                     "type": "string"
                 },
@@ -3374,6 +3505,9 @@ const docTemplate = `{
         "bookings.GuardRes": {
             "type": "object",
             "properties": {
+                "chatRoomType": {
+                    "type": "string"
+                },
                 "firstName": {
                     "type": "string"
                 },
@@ -3568,6 +3702,82 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "commonApis.ChatData": {
+            "type": "object",
+            "properties": {
+                "customerTotalUnreadMessages": {
+                    "type": "integer"
+                },
+                "messages": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/commonApis.Messages"
+                    }
+                }
+            }
+        },
+        "commonApis.ChatRes": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/commonApis.ChatData"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "commonApis.Messages": {
+            "type": "object",
+            "properties": {
+                "createdAt": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "sendBy": {
+                    "$ref": "#/definitions/commonApis.SendBy"
+                },
+                "sendTo": {
+                    "$ref": "#/definitions/commonApis.SendTo"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "commonApis.SendBy": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "role": {
+                    "type": "string"
+                }
+            }
+        },
+        "commonApis.SendTo": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "role": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
                 }
             }
         },
@@ -4222,6 +4432,48 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.Car": {
+            "type": "object",
+            "properties": {
+                "brand": {
+                    "type": "string"
+                },
+                "carNumber": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.ChatData": {
+            "type": "object",
+            "properties": {
+                "guardTotalUnreadMessages": {
+                    "type": "integer"
+                },
+                "messages": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/guardBookings.Messages"
+                    }
+                }
+            }
+        },
+        "guardBookings.ChatRes": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/guardBookings.ChatData"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "guardBookings.CustomerData": {
             "type": "object",
             "properties": {
@@ -4413,6 +4665,20 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.GetVehicleRes": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/guardBookings.VehicleResponse"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "guardBookings.GuardDetails": {
             "type": "object",
             "properties": {
@@ -4435,6 +4701,40 @@ const docTemplate = `{
             "properties": {
                 "guardTotalUnreadMessages": {
                     "type": "integer"
+                }
+            }
+        },
+        "guardBookings.Insurance": {
+            "type": "object",
+            "properties": {
+                "insuranceDoc": {
+                    "type": "string"
+                },
+                "insuranceNumber": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.Messages": {
+            "type": "object",
+            "properties": {
+                "createdAt": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "sendBy": {
+                    "$ref": "#/definitions/guardBookings.SendBy"
+                },
+                "sendTo": {
+                    "$ref": "#/definitions/guardBookings.SendTo"
+                },
+                "type": {
+                    "type": "string"
                 }
             }
         },
@@ -4541,6 +4841,17 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.Rc": {
+            "type": "object",
+            "properties": {
+                "rcDoc": {
+                    "type": "string"
+                },
+                "rcNumber": {
+                    "type": "string"
+                }
+            }
+        },
         "guardBookings.ReviewsReqDto": {
             "type": "object",
             "properties": {
@@ -4611,6 +4922,31 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.SendBy": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "role": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.SendTo": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "role": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
         "guardBookings.VehicleDetails": {
             "type": "object",
             "properties": {
@@ -4625,6 +4961,23 @@ const docTemplate = `{
                 },
                 "name": {
                     "type": "string"
+                }
+            }
+        },
+        "guardBookings.VehicleResponse": {
+            "type": "object",
+            "properties": {
+                "car": {
+                    "$ref": "#/definitions/guardBookings.Car"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "insurance": {
+                    "$ref": "#/definitions/guardBookings.Insurance"
+                },
+                "rc": {
+                    "$ref": "#/definitions/guardBookings.Rc"
                 }
             }
         },
@@ -4833,6 +5186,9 @@ const docTemplate = `{
                 "customerGuradChatRoom": {
                     "$ref": "#/definitions/onsiteProtection.CustomerGuradChatRoom"
                 },
+                "distanceInKm": {
+                    "type": "number"
+                },
                 "durationInHour": {
                     "type": "integer"
                 },
@@ -4846,6 +5202,9 @@ const docTemplate = `{
                     "$ref": "#/definitions/onsiteProtection.SecurityGuard"
                 },
                 "status": {
+                    "type": "string"
+                },
+                "subType": {
                     "type": "string"
                 },
                 "totalAmount": {
