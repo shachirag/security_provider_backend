@@ -5,6 +5,7 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/websockets"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils/websocket"
 
 	"time"
 
@@ -77,7 +78,7 @@ func WebsocketMessage(c *fiber.Ctx) error {
 		c.Status(fiber.StatusInternalServerError).SendString("failed")
 	}
 
-	// websocket.SendWebsocketChatData(data)
+	websocket.SendWebsocketChatData(data)
 
 	return c.Status(fiber.StatusOK).SendString("success")
 	// send message -  client to server
