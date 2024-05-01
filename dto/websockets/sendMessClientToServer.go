@@ -3,7 +3,7 @@ package websockets
 import "go.mongodb.org/mongo-driver/bson/primitive"
 
 type SendMessageClientToServer struct {
-	ConnectionID string                        `json:"connectionId"`
+	// ConnectionID string                        `json:"connectionId"`
 	Body SendMessageClientToServerBody `json:"body" bson:"body"`
 }
 

@@ -122,7 +122,7 @@ func GetChatDto(data websockets.SendMessageClientToServer) *websockets.SendMessa
 		MessageType:  data.Body.Payload.MessageType,
 		ChatRoomType: data.Body.Payload.ChatRoomType,
 		Message:      data.Body.Payload.Message,
-		SendBy:      websockets.ServerToClientSendBy{
+		SendBy: websockets.ServerToClientSendBy{
 			Id:   data.Body.Payload.SendTo.Id,
 			Role: data.Body.Payload.SendTo.Role,
 		},
