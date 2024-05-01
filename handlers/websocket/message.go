@@ -6,7 +6,6 @@ import (
 	"security_provider_backend/dto/websockets"
 	"security_provider_backend/entity"
 
-	"security_provider_backend/utils/websocket"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -27,9 +26,8 @@ func WebsocketMessage(c *fiber.Ctx) error {
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).SendString("failed to parse body")
 	}
-	fmt.Println("28")
-	fmt.Println(string(c.Request().Body()))
-	fmt.Println(data)
+
+	// fmt.Println(string(c.Request().Body()))
 
 	filter := bson.M{
 		"_id": data.Body.Payload.BookingId,
@@ -40,14 +38,11 @@ func WebsocketMessage(c *fiber.Ctx) error {
 	case "guardAdminChatRoom":
 		bookingData, err = fetchBookingData(data.Body.Payload.BookingId, "guardAdminChatRoom")
 		if err != nil {
-			fmt.Println("43")
 			bookingData = appendNewMessageToguardAdminChatRoom(data)
 		} else {
-			fmt.Println("46")
 			bookingData = appendMessageToguardAdminChatRoom(bookingData, data)
 		}
 	case "customerAdminChatRoom":
-		fmt.Println("customerAdminChatRoom")
 		bookingData, err = fetchBookingData(data.Body.Payload.BookingId, "customerAdminChatRoom")
 		if err != nil {
 			fmt.Println("53")
@@ -82,7 +77,7 @@ func WebsocketMessage(c *fiber.Ctx) error {
 		c.Status(fiber.StatusInternalServerError).SendString("failed")
 	}
 
-	websocket.SendWebsocketChatData(data)
+	// websocket.SendWebsocketChatData(data)
 
 	return c.Status(fiber.StatusOK).SendString("success")
 	// send message -  client to server
