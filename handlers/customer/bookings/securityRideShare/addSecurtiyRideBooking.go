@@ -120,16 +120,20 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 
 	var distanceInKm float64
 	var distancePrice float64
-	if data.Price.DistancePrice != nil && data.Price.DistancePrice.DistanceInKm > 0 && data.Price.DistancePrice.Price > 0 {
+	if data.Price.DistancePrice != nil {
 		distanceInKm = data.Price.DistancePrice.DistanceInKm
 		distancePrice = data.Price.DistancePrice.Price
+	} else {
+		data.Price.DistancePrice = nil
 	}
 
 	var durationInKm int64
 	var durationPrice float64
-	if data.Price.DurationPrice != nil && data.Price.DurationPrice.DurationInHour > 0 && data.Price.DurationPrice.Price > 0 {
+	if data.Price.DurationPrice != nil {
 		durationInKm = data.Price.DurationPrice.DurationInHour
 		durationPrice = data.Price.DurationPrice.Price
+	} else {
+		data.Price.DurationPrice = nil
 	}
 
 	otp := utils.Generate4DigitOtp()

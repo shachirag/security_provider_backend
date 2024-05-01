@@ -1,6 +1,10 @@
 package websockets
 
-import "go.mongodb.org/mongo-driver/bson/primitive"
+import (
+	"time"
+
+	"go.mongodb.org/mongo-driver/bson/primitive"
+)
 
 // type SendMessageServerToClient struct {
 // 	Body SendMessageServerToClientBody `json:"body" bson:"body"`
@@ -14,6 +18,7 @@ type SendMessageServerToClient struct {
 	BookingId    primitive.ObjectID   `json:"bookingId" bson:"bookingId"`
 	MessageType  string               `json:"messageType" bson:"messageType"`
 	ChatRoomType string               `json:"chatRoomType" bson:"chatRoomType"`
+	CreatedAt    time.Time            `json:"createdAt" bson:"createdAt"`
 	Message      string               `json:"message" bson:"message"`
 	SendBy       ServerToClientSendBy `json:"sendBy" bson:"sendBy"`
 	SendTo       ServerToClientSendTo `json:"sendTo" bson:"sendTo"`

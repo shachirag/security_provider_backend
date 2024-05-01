@@ -6,7 +6,7 @@ import (
 	"security_provider_backend/dto/websockets"
 	"security_provider_backend/entity"
 
-	// "security_provider_backend/utils/websocket"
+	"security_provider_backend/utils/websocket"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -21,12 +21,15 @@ func WebsocketMessage(c *fiber.Ctx) error {
 		bookingData entity.BookingWebSocketSubEntity
 	)
 
+	fmt.Println(string(c.Request().Body()))
+
 	err := c.BodyParser(&data)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).SendString("failed to parse body")
 	}
-
+	fmt.Println("28")
 	fmt.Println(string(c.Request().Body()))
+	fmt.Println(data)
 
 	filter := bson.M{
 		"_id": data.Body.Payload.BookingId,
@@ -79,7 +82,7 @@ func WebsocketMessage(c *fiber.Ctx) error {
 		c.Status(fiber.StatusInternalServerError).SendString("failed")
 	}
 
-	// websocket.SendWebsocketChatData(data)
+	websocket.SendWebsocketChatData(data)
 
 	return c.Status(fiber.StatusOK).SendString("success")
 	// send message -  client to server
@@ -266,9 +269,9 @@ func appendNewMessageToCustomerGuardChatRoom(messageData websockets.SendMessageC
 	var customerTotalUnreadMessages int32
 	var guardTotalUnreadMessages int32
 
-	if newMessage.SendTo.Role == "guard" && newMessage.SendTo.Status == "recieved" {
+	if newMessage.SendTo.Role == "guard" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
 		guardTotalUnreadMessages++
-	} else if newMessage.SendTo.Role == "customer" && newMessage.SendTo.Status == "recieved" {
+	} else if newMessage.SendTo.Role == "customer" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
 		customerTotalUnreadMessages++
 	}
 
@@ -303,9 +306,9 @@ func appendNewMessageToCustomerAdminChatRoom(messageData websockets.SendMessageC
 	var customerTotalUnreadMessages int32
 	var adminTotalUnreadMessages int32
 
-	if newMessage.SendTo.Role == "admin" && newMessage.SendTo.Status == "recieved" {
+	if newMessage.SendTo.Role == "admin" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
 		adminTotalUnreadMessages++
-	} else if newMessage.SendTo.Role == "customer" && newMessage.SendTo.Status == "recieved" {
+	} else if newMessage.SendTo.Role == "customer" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
 		customerTotalUnreadMessages++
 	}
 
@@ -340,9 +343,9 @@ func appendNewMessageToguardAdminChatRoom(messageData websockets.SendMessageClie
 	var guardTotalUnreadMessages int32
 	var adminTotalUnreadMessages int32
 
-	if newMessage.SendTo.Role == "admin" && newMessage.SendTo.Status == "recieved" {
+	if newMessage.SendTo.Role == "admin" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
 		adminTotalUnreadMessages++
-	} else if newMessage.SendTo.Role == "guard" && newMessage.SendTo.Status == "recieved" {
+	} else if newMessage.SendTo.Role == "guard" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
 		guardTotalUnreadMessages++
 	}
 

@@ -2,6 +2,7 @@ package onsiteProtection
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"time"
 
@@ -43,6 +44,9 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 			Message: err.Error(),
 		})
 	}
+
+	abcd, _ := json.Marshal(data)
+	fmt.Println(string(abcd))
 
 	customerID, err := primitive.ObjectIDFromHex(data.UserID)
 	if err != nil {
@@ -99,16 +103,21 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 
 	var distanceInKm float64
 	var distancePrice float64
-	if data.Price.DistancePrice.DistanceInKm > 0 && data.Price.DistancePrice.Price > 0 {
+
+	if data.Price.DistancePrice != nil {
 		distanceInKm = data.Price.DistancePrice.DistanceInKm
 		distancePrice = data.Price.DistancePrice.Price
+	} else {
+		data.Price.DistancePrice = nil
 	}
 
 	var durationInHour int64
 	var durationPrice float64
-	if data.Price.DurationPrice.DurationInHour > 0 && data.Price.DurationPrice.Price > 0 {
+	if data.Price.DurationPrice != nil {
 		durationInHour = data.Price.DurationPrice.DurationInHour
 		durationPrice = data.Price.DurationPrice.Price
+	} else {
+		data.Price.DurationPrice = nil
 	}
 
 	otp := utils.Generate4DigitOtp()
@@ -155,6 +164,9 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		CreatedAt:     time.Now().UTC(),
 		UpdatedAt:     time.Now().UTC(),
 	}
+
+	abc, _ := json.Marshal(bookingEntity)
+	fmt.Println(string(abc))
 
 	_, err = bookingColl.InsertOne(ctx, bookingEntity)
 	if err != nil {

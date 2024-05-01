@@ -36,7 +36,14 @@ func SendWebsocketChatData(data websockets.SendMessageClientToServer) {
 		return
 	}
 
-	filter := bson.M{"roleId": data.Body.Payload.SendTo.Id}
+	// filter := bson.M{"roleId": data.Body.Payload.SendTo.Id}
+
+	filter := bson.M{
+		"$or": []bson.M{
+			{"roleId": data.Body.Payload.SendTo.Id},
+			{"roleId": data.Body.Payload.SendBy.Id},
+		},
+	}
 
 	cur, err := database.GetCollection("websocketConnection").Find(ctx, filter)
 	if err == nil {
