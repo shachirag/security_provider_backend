@@ -96,7 +96,7 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, isSendToAdmin bool, 
 		filter = bson.M{"role": "admin"}
 	} else if len(customerOrGuardIds) > 0 {
 		filter = bson.M{"roleId": bson.M{"$in": customerOrGuardIds}}
-	} 
+	}
 
 	cur, err := database.GetCollection("websocketConnection").Find(ctx, filter)
 	if err == nil {
@@ -106,7 +106,9 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, isSendToAdmin bool, 
 		if err == nil && len(websocketConnectionEntities) > 0 {
 			for _, ws := range websocketConnectionEntities {
 				err := sendConnectionIDToAPIGateway(ws.ConnectionId, &dataBytes)
-				fmt.Println("73", err)
+				if err != nil {
+					fmt.Println(err)
+				}
 			}
 		}
 	}

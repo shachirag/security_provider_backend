@@ -53,7 +53,9 @@ func SendWebsocketChatData(data websockets.SendMessageClientToServer) {
 		if err == nil && len(websocketConnectionEntities) > 0 {
 			for _, ws := range websocketConnectionEntities {
 				err := sendConnectionIDToAPIGateway(ws.ConnectionId, &dataBytes)
-				fmt.Println("73", err)
+				if err != nil {
+					fmt.Println(err)
+				}
 			}
 		}
 	}

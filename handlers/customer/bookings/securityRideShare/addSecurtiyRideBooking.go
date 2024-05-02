@@ -137,8 +137,6 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 	}
 
 	otp := utils.Generate4DigitOtp()
-	fmt.Println(otp)
-
 	id := primitive.NewObjectID()
 	bookingEntity = entity.BookingEntity{
 		Id:            id,

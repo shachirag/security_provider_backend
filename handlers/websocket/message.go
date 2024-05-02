@@ -28,8 +28,6 @@ func WebsocketMessage(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusBadRequest).SendString("failed to parse body")
 	}
 
-	// fmt.Println(string(c.Request().Body()))
-
 	filter := bson.M{
 		"_id": data.Body.Payload.BookingId,
 	}
@@ -46,10 +44,8 @@ func WebsocketMessage(c *fiber.Ctx) error {
 	case "customerAdminChatRoom":
 		bookingData, err = fetchBookingData(data.Body.Payload.BookingId, "customerAdminChatRoom")
 		if err != nil {
-			fmt.Println("53")
 			bookingData = appendNewMessageToCustomerAdminChatRoom(data)
 		} else {
-			fmt.Println("56")
 			bookingData = appendMessageToCustomerAdminChatRoom(bookingData, data)
 		}
 	case "customerGuardChatRoom":

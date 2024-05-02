@@ -1,7 +1,6 @@
 package guardBookingHandler
 
 import (
-	"fmt"
 	"security_provider_backend/database"
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
@@ -68,7 +67,6 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 	var polylines []guardBookings.Polylines
 	switch booking.Type {
 	case "Onsite Protection":
-		fmt.Println("Onsite Protection")
 		if booking.OnSiteLocation != nil {
 			for _, line := range booking.OnSiteLocation.PolyLine {
 				polyline := guardBookings.Polylines{
@@ -79,7 +77,6 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 			}
 		}
 	case "Security Ride Share":
-		fmt.Println("Security Ride Share")
 		if booking.Location != nil {
 			for _, line := range booking.Location.PolyLine {
 				polyline := guardBookings.Polylines{

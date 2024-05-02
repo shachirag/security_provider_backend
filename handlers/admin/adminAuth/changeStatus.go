@@ -167,10 +167,8 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 	}
 
 	if status == "rejected" {
-		// fmt.Println("96")
 		websocket.SendWebsocketBookingData(bookingObjID, true, false, false)
 	} else if status == "approved" {
-		// fmt.Println("99")
 		websocket.SendWebsocketBookingData(bookingObjID, true, true, false)
 	}
 

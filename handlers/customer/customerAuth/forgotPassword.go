@@ -1,7 +1,6 @@
 package customerAuthentication
 
 import (
-	"fmt"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/customerAuth"
 	"security_provider_backend/entity"
@@ -60,7 +59,6 @@ func ForgotPassword(c *fiber.Ctx) error {
 	}
 
 	otp := utils.Generate4DigitOtp()
-	fmt.Println(otp)
 	otpData := entity.OtpEntity{
 		Id:        primitive.NewObjectID(),
 		Otp:       otp,

@@ -1,14 +1,12 @@
 package bookingsHandler
 
 import (
-	"fmt"
 	"security_provider_backend/database"
 	bookings "security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
 	dataAccess "security_provider_backend/utils/dataAccess"
 
 	"github.com/gofiber/fiber/v2"
-	"github.com/google/uuid"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo/options"
@@ -57,7 +55,6 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 		}
 
 		customerIDs = append(customerIDs, booking.CustomerId)
-		fmt.Println("59")
 		if booking.GuardVechileInformation != nil {
 			guardIds = append(guardIds, booking.GuardVechileInformation.GuardId)
 			vehicleIds = append(vehicleIds, booking.GuardVechileInformation.VehicleId)
@@ -75,9 +72,6 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 		if booking.Chat.CustomerAdminChatRoom != nil {
 			customerAdminChatAdminTotalUnreadMessages = booking.Chat.CustomerAdminChatRoom.AdminTotalUnreadMessaegs
 		}
-
-		abc := uuid.New().String()
-		fmt.Println(abc)
 
 		bookingData = append(bookingData, bookings.GetBookingRes{
 			Id:              booking.Id,

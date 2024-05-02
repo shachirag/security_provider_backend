@@ -2,7 +2,6 @@ package onsiteProtection
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"time"
 
@@ -44,9 +43,6 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 			Message: err.Error(),
 		})
 	}
-
-	abcd, _ := json.Marshal(data)
-	fmt.Println(string(abcd))
 
 	customerID, err := primitive.ObjectIDFromHex(data.UserID)
 	if err != nil {
@@ -121,7 +117,6 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 	}
 
 	otp := utils.Generate4DigitOtp()
-	fmt.Println(otp)
 
 	id := primitive.NewObjectID()
 	bookingEntity = entity.BookingEntity{
@@ -164,9 +159,6 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		CreatedAt:     time.Now().UTC(),
 		UpdatedAt:     time.Now().UTC(),
 	}
-
-	abc, _ := json.Marshal(bookingEntity)
-	fmt.Println(string(abc))
 
 	_, err = bookingColl.InsertOne(ctx, bookingEntity)
 	if err != nil {

@@ -1,7 +1,6 @@
 package adminAuthentication
 
 import (
-	"fmt"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/adminAuth"
 	"security_provider_backend/entity"
@@ -59,7 +58,6 @@ func ForgotPassword(c *fiber.Ctx) error {
 	}
 
 	otp := utils.Generate6DigitOtp()
-	fmt.Println(otp)
 	otpData := entity.OtpEntity{
 		Id:        primitive.NewObjectID(),
 		Otp:       otp,

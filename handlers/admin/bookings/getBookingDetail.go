@@ -106,12 +106,14 @@ func FetchBookingById(c *fiber.Ctx) error {
 	}
 
 	var vehicle entity.VehicleEntity
-	err = database.GetCollection("vehicle").FindOne(ctx, bson.M{"_id": booking.GuardVechileInformation.VehicleId}).Decode(&vehicle)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingDetailResDto{
-			Status:  false,
-			Message: "Failed to get the vehicle: " + err.Error(),
-		})
+	if booking.GuardVechileInformation != nil {
+		err = database.GetCollection("vehicle").FindOne(ctx, bson.M{"_id": booking.GuardVechileInformation.VehicleId}).Decode(&vehicle)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingDetailResDto{
+				Status:  false,
+				Message: "Failed to get the vehicle: " + err.Error(),
+			})
+		}
 	}
 
 	bookingRes := bookings.GetBookingDetailResDto{
