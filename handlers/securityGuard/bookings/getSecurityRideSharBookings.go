@@ -30,7 +30,7 @@ func GetSecurityRideShareBookings(c *fiber.Ctx) error {
 	filter := bson.M{
 		"status":                          "approved",
 		"type":                            "Security Ride Share",
-		"guardVehicleInformation.guardId": guardData.Id,
+		"guardVechileInformation.guardId": guardData.Id,
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
