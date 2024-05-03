@@ -117,10 +117,13 @@ func FetchBookingById(c *fiber.Ctx) error {
 	}
 
 	bookingRes := bookings.GetBookingDetailResDto{
-		Id:          booking.Id,
-		Type:        booking.Type,
-		GuardType:   booking.GuardType,
-		TotalAmount: booking.Price.TotalAmount,
+		Id:              booking.Id,
+		Type:            booking.Type,
+		GuardType:       booking.GuardType,
+		TotalAmount:     booking.Price.TotalAmount,
+		SubType:         booking.SubType,
+		BookingDateTime: booking.CreatedAt,
+		Purpose:         booking.Reason,
 		SecurityGuard: &bookings.SecurityGuardDetails{
 			Id:        guard.Id,
 			FirstName: guard.FirstName,

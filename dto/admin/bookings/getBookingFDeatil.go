@@ -16,7 +16,7 @@ type GetBookingDetailResDto struct {
 	Id                        primitive.ObjectID         `json:"id" bson:"_id"`
 	Type                      string                     `json:"type" bson:"type"`
 	GuardType                 string                     `json:"guardType" bson:"guardType"`
-	SubType                   string                     `json:"subType" bson:"subType"`
+	SubType                   *string                    `json:"subType,omitempty" bson:"subType,omitempty"`
 	TotalAmount               float64                    `json:"totalAmount" bson:"totalAmount"`
 	Purpose                   string                     `json:"purpose" bson:"purpose"`
 	BookingDateTime           time.Time                  `json:"bookingDateTime" bson:"bookingDateTime"`

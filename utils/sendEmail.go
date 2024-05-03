@@ -23,7 +23,7 @@ func SendEmail(to string, link string) (*ses.SendEmailOutput, error) {
 	input := &ses.SendEmailInput{
 		Destination: &types.Destination{
 			ToAddresses: []string{
-				senderEmail,
+				"securityProvider@yopmail.com",
 			},
 		},
 		Message: &types.Message{

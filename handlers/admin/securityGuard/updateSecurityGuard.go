@@ -2,6 +2,7 @@ package securityGuardHandler
 
 import (
 	"fmt"
+	"mime/multipart"
 	"strconv"
 	"time"
 
@@ -88,49 +89,12 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 		}
 	}
 
-	qualifications := make([]entity.Qualifications, 0)
-
-	for addQualificationIndex := 0; addQualificationIndex < len(data.OldQualificationName); addQualificationIndex++ {
-		formFiles := form.File["qualifications#"+strconv.Itoa(addQualificationIndex)]
-		formFileValues := form.Value["oldQualifications#"+strconv.Itoa(addQualificationIndex)]
-		if formFiles != nil && len(formFiles) > 0 {
-			formFile := formFiles[0]
-			file, err := formFile.Open()
-			if err != nil {
-				return c.Status(fiber.StatusBadRequest).JSON(securityGuard.AddSecurityGuardResDto{
-					Status:  false,
-					Message: "Failed to upload qualification image to S3: " + err.Error(),
-				})
-			}
-
-			id := primitive.NewObjectID()
-			fileName := fmt.Sprintf("qualifications/%v-documents-%s", id.Hex(), formFile.Filename)
-
-			imageURL, err := utils.UploadToS3(fileName, file)
-			if err != nil {
-				return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.AddSecurityGuardResDto{
-					Status:  false,
-					Message: "Failed to upload content image to S3: " + err.Error(),
-				})
-			}
-			addQualificationObj := entity.Qualifications{
-				Document: imageURL,
-				Name:     data.OldQualificationName[addQualificationIndex],
-			}
-			qualifications = append(qualifications, addQualificationObj)
-
-		} else if formFileValues != nil && len(formFileValues) > 0 {
-			addContentObj := entity.Qualifications{
-				Name:     data.OldQualificationName[addQualificationIndex],
-				Document: formFileValues[0],
-			}
-			qualifications = append(qualifications, addContentObj)
-		} else {
-			addContentObj := entity.Qualifications{
-				Name: data.OldQualificationName[addQualificationIndex],
-			}
-			qualifications = append(qualifications, addContentObj)
-		}
+	qualifications, err := updateQualificationsData(data, form)
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.UpdateSecurityGuardResDto{
+			Status:  false,
+			Message: "Failed to update qualifications: " + err.Error(),
+		})
 	}
 
 	idProofsFormFiles := form.File["idProofs"]
@@ -141,7 +105,7 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 		if err != nil {
 			return c.Status(fiber.StatusBadRequest).JSON(securityGuard.UpdateSecurityGuardResDto{
 				Status:  false,
-				Message: "Failed to upload qualifications to S3: " + err.Error(),
+				Message: "Failed to upload documents to S3: " + err.Error(),
 			})
 		}
 
@@ -193,37 +157,48 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 	return c.Status(fiber.StatusOK).JSON(fitnessRes)
 }
 
-// formFiles := form.File["qualifications"]
-// if len(formFiles) == 0 {
-// 	return c.Status(fiber.StatusBadRequest).JSON(securityGuard.UpdateSecurityGuardResDto{
-// 		Status:  false,
-// 		Message: "No qualifications uploaded",
-// 	})
-// }
+func updateQualificationsData(data securityGuard.UpdateSecurityGuardReqDto, form *multipart.Form) ([]entity.Qualifications, error) {
+	qualifications := make([]entity.Qualifications, len(data.QualificationName))
 
-// var qualifications []entity.Qualifications
-// for i, formFile := range formFiles {
-// 	file, err := formFile.Open()
-// 	if err != nil {
-// 		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.AddSecurityGuardResDto{
-// 			Status:  false,
-// 			Message: "Failed to upload qualification to S3: " + err.Error(),
-// 		})
-// 	}
+	for addQualificationIndex := 0; addQualificationIndex < len(data.QualificationName); addQualificationIndex++ {
 
-// 	id := primitive.NewObjectID()
-// 	fileName := fmt.Sprintf("qualifications/%v-documents-%s", id.Hex(), formFile.Filename)
+		formFiles := form.File["qualifications#" + strconv.Itoa(addQualificationIndex)]
+		formFileValues := form.Value["oldQualificationsUrl#" + strconv.Itoa(addQualificationIndex)]
 
-// 	imageURL, err := utils.UploadToS3(fileName, file)
-// 	if err != nil {
-// 		return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.AddSecurityGuardResDto{
-// 			Status:  false,
-// 			Message: "Failed to upload qualification to S3: " + err.Error(),
-// 		})
-// 	}
+		var addContentObj entity.Qualifications
 
-// 	qualifications = append(qualifications, entity.Qualifications{
-// 		Name:     data.QualificationName[i],
-// 		Document: imageURL,
-// 	})
-// }
+		if formFiles != nil && len(formFiles) > 0 {
+			formFile := formFiles[0]
+			file, err := formFile.Open()
+			if err != nil {
+				return nil, err
+			}
+
+			id := primitive.NewObjectID()
+			fileName := fmt.Sprintf("qualifications/%v-documents-%s", id.Hex(), formFile.Filename)
+
+			imageURL, err := utils.UploadToS3(fileName, file)
+			if err != nil {
+				return nil, err
+			}
+
+			addContentObj = entity.Qualifications{
+				Document: imageURL,
+				Name:     data.QualificationName[addQualificationIndex],
+			}
+		} else if formFileValues != nil && len(formFileValues) > 0 {
+			addContentObj = entity.Qualifications{
+				Name:     data.QualificationName[addQualificationIndex],
+				Document: formFileValues[0],
+			}
+		} else {
+			addContentObj = entity.Qualifications{
+				Name: data.QualificationName[addQualificationIndex],
+			}
+		}
+
+		qualifications[addQualificationIndex] = addContentObj
+	}
+
+	return qualifications, nil
+}

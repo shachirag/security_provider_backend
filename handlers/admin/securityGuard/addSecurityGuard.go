@@ -147,7 +147,7 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 		})
 	}
 
-	_, err = utils.SendEmail(data.Email, string(password))
+	_, err = utils.SendEmailToGuardForPassword(data.Email, data.FirstName+" "+data.LastName, string(password))
 	if err != nil {
 		return c.Status(500).JSON(securityGuard.AddSecurityGuardResDto{
 			Status:  false,
