@@ -1,13 +1,13 @@
 package vehicle
 
 type UpdateVehicleReqDto struct {
-	Brand           string `json:"brand" bson:"brand"`
-	CarNumber       string `json:"carNumber" bson:"carNumber"`
-	InsuranceNumber string `json:"insuranceNumber" bson:"insuranceNumber"`
-	RcNumber        string `json:"rcNumber" bson:"rcNumber"`
-	OldRcDoc        string `json:"oldRcDoc" bson:"oldRcDoc"`
-	OldInsuranceDoc string `json:"oldInsuranceDoc" bson:"oldInsuranceDoc"`
-	OldCarImage     string `json:"oldCarImage" bson:"oldCarImage"`
+	Brand           string `json:"brand" form:"brand" bson:"brand"`
+	CarNumber       string `json:"carNumber" form:"carNumber" bson:"carNumber"`
+	InsuranceNumber string `json:"insuranceNumber" form:"insuranceNumber" bson:"insuranceNumber"`
+	RcNumber        string `json:"rcNumber" form:"rcNumber" bson:"rcNumber"`
+	OldRcDoc        string `json:"oldRcDoc" form:"oldRcDoc" bson:"oldRcDoc"`
+	OldInsuranceDoc string `json:"oldInsuranceDoc" form:"oldInsuranceDoc" bson:"oldInsuranceDoc"`
+	OldCarImage     string `json:"oldCarImage" form:"oldCarImage" bson:"oldCarImage"`
 }
 
 type UpdateVehicleResDto struct {

@@ -1,10 +1,10 @@
 package vehicle
 
 type AddVehicleReqDto struct {
-	Brand           string `json:"brand" bson:"brand"`
-	CarNumber       string `json:"carNumber" bson:"carNumber"`
-	InsuranceNumber string `json:"insuranceNumber" bson:"insuranceNumber"`
-	RcNumber        string `json:"rcNumber" bson:"rcNumber"`
+	Brand           string `json:"brand" form:"brand" bson:"brand"`
+	CarNumber       string `json:"carNumber" form:"carNumber" bson:"carNumber"`
+	InsuranceNumber string `json:"insuranceNumber" form:"insuranceNumber" bson:"insuranceNumber"`
+	RcNumber        string `json:"rcNumber" form:"rcNumber" bson:"rcNumber"`
 }
 
 type AddVehicleResDto struct {

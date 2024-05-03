@@ -41,7 +41,7 @@ func GuardSetupsRoutes(app *fiber.App) {
 	profile.Get("/update-guard-data", guardAuthentication.UpdateGuard)
 
 	bookings := guard.Group("/bookings")
-	bookings.Use(jwt, middlewares.Data)
+	// bookings.Use(jwt, middlewares.Data)
 	bookings.Get("/get-onsite-bookings", guardBookingHandler.GetOnsiteBookings)
 	bookings.Get("/get-securityRideShare-bookings", guardBookingHandler.GetSecurityRideShareBookings)
 	bookings.Get("/get-onsite-booking/:id", guardBookingHandler.FetchOnsiteBookingById)

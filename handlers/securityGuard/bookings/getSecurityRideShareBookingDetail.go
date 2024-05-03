@@ -51,35 +51,27 @@ func FetchSecurityRideShareById(c *fiber.Ctx) error {
 		})
 	}
 
-	guarId := primitive.ObjectID{}
-	if booking.GuardVechileInformation != nil {
-		guarId = booking.GuardVechileInformation.GuardId
-	}
-
 	var guard entity.SecurityGuardEntity
-	err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": guarId}).Decode(&guard)
-	if err != nil {
-		return c.Status(500).JSON(guardBookings.SecurityRideShareBookingDetailResDto{
-			Status:  false,
-			Message: "Internal server error, while getting the guard: " + err.Error(),
-		})
-	}
-
-	vehicleId := primitive.ObjectID{}
-	if booking.GuardVechileInformation != nil {
-		vehicleId = booking.GuardVechileInformation.VehicleId
-	}
-
 	var vehicle entity.VehicleEntity
-	vehicleFilter := bson.M{
-		"_id": vehicleId,
-	}
-	err = database.GetCollection("vehicle").FindOne(ctx, vehicleFilter).Decode(&vehicle)
-	if err != nil {
-		return c.Status(500).JSON(guardBookings.SecurityRideShareBookingDetailResDto{
-			Status:  false,
-			Message: "Internal server error, while getting the vehicle: " + err.Error(),
-		})
+	if booking.GuardVechileInformation != nil {
+		err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": booking.GuardVechileInformation.GuardId}).Decode(&guard)
+		if err != nil {
+			return c.Status(500).JSON(guardBookings.SecurityRideShareBookingDetailResDto{
+				Status:  false,
+				Message: "Internal server error, while getting the guard: " + err.Error(),
+			})
+		}
+
+		vehicleFilter := bson.M{
+			"_id": booking.GuardVechileInformation.VehicleId,
+		}
+		err = database.GetCollection("vehicle").FindOne(ctx, vehicleFilter).Decode(&vehicle)
+		if err != nil {
+			return c.Status(500).JSON(guardBookings.SecurityRideShareBookingDetailResDto{
+				Status:  false,
+				Message: "Internal server error, while getting the vehicle: " + err.Error(),
+			})
+		}
 	}
 
 	var customer entity.CustomerEntity
@@ -104,6 +96,16 @@ func FetchSecurityRideShareById(c *fiber.Ctx) error {
 	var durationInHour int64
 	if booking.Price.DurationPrice != nil {
 		durationInHour = booking.Price.DurationPrice.DurationInHour
+	}
+
+	var guardTotalUnreadMessaegs int32
+	if booking.Chat.GuardAdminChatRoom != nil {
+		guardTotalUnreadMessaegs = booking.Chat.GuardAdminChatRoom.GuardTotalUnreadMessaegs
+	}
+
+	var customerGuardChatGuardTotalUnreadMessages int32
+	if booking.Chat.CustomerGuardChatRoom != nil {
+		customerGuardChatGuardTotalUnreadMessages = booking.Chat.CustomerGuardChatRoom.GuardTotalUnreadMessaegs
 	}
 
 	bookingRes := guardBookings.GetSecurityRideShareBookingDetailResDto{
@@ -135,10 +137,10 @@ func FetchSecurityRideShareById(c *fiber.Ctx) error {
 			Drop:   securityRideDropAddress,
 		},
 		GuradAdminChatRoom: guardBookings.GuradAdminChatRoom{
-			GuardTotalUnreadMessages: booking.Chat.GuardAdminChatRoom.GuardTotalUnreadMessaegs,
+			GuardTotalUnreadMessages: guardTotalUnreadMessaegs,
 		},
 		CustomerGuradChatRoom: guardBookings.CustomerGuradChatRoom{
-			GuardTotalUnreadMessages: booking.Chat.CustomerGuardChatRoom.GuardTotalUnreadMessaegs,
+			GuardTotalUnreadMessages: customerGuardChatGuardTotalUnreadMessages,
 		},
 	}
 

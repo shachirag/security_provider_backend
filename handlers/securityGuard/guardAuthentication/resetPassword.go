@@ -22,7 +22,7 @@ import (
 // @Router /guard/reset-password [Put]
 func ResetPasswordAfterOtp(c *fiber.Ctx) error {
 	var (
-		customerColl = database.GetCollection("customer")
+		securityGuardColl = database.GetCollection("securityGuard")
 		data         guardAuthorization.ResetPasswordAfterOtpReqDto
 		guard        entity.CustomerEntity
 	)
@@ -36,7 +36,7 @@ func ResetPasswordAfterOtp(c *fiber.Ctx) error {
 
 	smallEmail := strings.ToLower(data.Email)
 
-	err = customerColl.FindOne(ctx, bson.M{"email": smallEmail, "isDeleted": false}).Decode(&guard)
+	err = securityGuardColl.FindOne(ctx, bson.M{"email": smallEmail, "isDeleted": false}).Decode(&guard)
 	if err != nil {
 		// Check if there is no documents found error
 		if err == mongo.ErrNoDocuments {
@@ -61,7 +61,7 @@ func ResetPasswordAfterOtp(c *fiber.Ctx) error {
 		})
 	}
 
-	_, err = customerColl.UpdateOne(ctx, bson.M{"_id": guard.Id}, bson.M{"$set": bson.M{"password": hashedPassword}})
+	_, err = securityGuardColl.UpdateOne(ctx, bson.M{"_id": guard.Id}, bson.M{"$set": bson.M{"password": hashedPassword}})
 	if err != nil {
 		return c.Status(500).JSON(guardAuthorization.GuardResponseDto{
 			Status:  false,
