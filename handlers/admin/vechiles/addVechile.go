@@ -92,7 +92,7 @@ func AddVehicle(c *fiber.Ctx) error {
 		})
 	}
 
-	for _, formFile := range vehicleImageImageFiles {
+	for _, formFile := range rcImageFiles {
 		file, err := formFile.Open()
 		if err != nil {
 			return c.Status(fiber.StatusBadRequest).JSON(vehicle.AddVehicleResDto{
@@ -115,7 +115,7 @@ func AddVehicle(c *fiber.Ctx) error {
 		rcImageUrl = rcImage
 	}
 
-	insuranceImageFiles := form.File["rc"]
+	insuranceImageFiles := form.File["insurance"]
 	if len(rcImageFiles) == 0 {
 		return c.Status(fiber.StatusBadRequest).JSON(vehicle.AddVehicleResDto{
 			Status:  false,
@@ -135,7 +135,7 @@ func AddVehicle(c *fiber.Ctx) error {
 		id := primitive.NewObjectID()
 		fileName := fmt.Sprintf("insurance/%v-doc-%s", id.Hex(), formFile.Filename)
 
-		rcImage, err := utils.UploadToS3(fileName, file)
+		insuranceImage, err := utils.UploadToS3(fileName, file)
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(vehicle.AddVehicleResDto{
 				Status:  false,
@@ -143,7 +143,7 @@ func AddVehicle(c *fiber.Ctx) error {
 			})
 		}
 
-		insuranceImageUrl = rcImage
+		insuranceImageUrl = insuranceImage
 	}
 
 	vehicleData = entity.VehicleEntity{
