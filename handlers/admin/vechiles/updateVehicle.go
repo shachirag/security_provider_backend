@@ -14,24 +14,10 @@ import (
 	"go.mongodb.org/mongo-driver/mongo"
 )
 
-// @Summary Update admin
-// @Description Update admin
-// @Tags admin vehicle
-// @Accept multipart/form-data
-//
-//	@Param Authorization header	string true	"Authentication header"
-//
-// @Param id path string true "customer ID"
-// @Param admin formData vehicle.UpdateVehicleReqDto true "Update data of admin"
-// @Param newVehicleImage formData file false "newVehicleImage"
-// @Param newRc formData file false "newRc"
-// @Param newInsurance formData file false "newInsurance"
-// @Produce json
-// @Success 200 {object} vehicle.UpdateVehicleResDto
-// @Router /admin/vehicle/update-vehicle/{id} [put]
 func UpdateVehicle(c *fiber.Ctx) error {
 
 	var (
+		ctx         = c.Context()
 		vehicleColl = database.GetCollection("vehicle")
 		vehicleData entity.VehicleEntity
 		data        vehicle.UpdateVehicleReqDto
@@ -39,9 +25,9 @@ func UpdateVehicle(c *fiber.Ctx) error {
 
 	err := c.BodyParser(&data)
 	if err != nil {
-		return c.Status(500).JSON(vehicle.UpdateVehicleResDto{
+		return c.Status(fiber.StatusInternalServerError).JSON(vehicle.UpdateVehicleResDto{
 			Status:  false,
-			Message: err.Error(),
+			Message: "Failed to parse request body: " + err.Error(),
 		})
 	}
 
@@ -119,7 +105,7 @@ func UpdateVehicle(c *fiber.Ctx) error {
 		defer file.Close()
 
 		id := primitive.NewObjectID()
-		fileName := fmt.Sprintf("rc/%v-doc%s", id.Hex(), formFile.Filename)
+		fileName := fmt.Sprintf("rc/%v-doc%s", id.Hex(), rcFormFile.Filename)
 
 		rcURL, err = utils.UploadToS3(fileName, file)
 		if err != nil {
@@ -145,7 +131,7 @@ func UpdateVehicle(c *fiber.Ctx) error {
 		defer file.Close()
 
 		id := primitive.NewObjectID()
-		fileName := fmt.Sprintf("insurance/%v-doc%s", id.Hex(), formFile.Filename)
+		fileName := fmt.Sprintf("insurance/%v-doc%s", id.Hex(), insuranceFormFile.Filename)
 
 		insuranceURL, err = utils.UploadToS3(fileName, file)
 		if err != nil {
