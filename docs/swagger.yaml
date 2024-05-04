@@ -1500,6 +1500,8 @@ definitions:
         $ref: '#/definitions/onsiteProtection.OnSiteLocation'
       securityGuard:
         $ref: '#/definitions/onsiteProtection.SecurityGuardDetails'
+      subType:
+        type: string
       totalAmount:
         type: number
       type:
@@ -2000,13 +2002,6 @@ definitions:
       rcNumber:
         type: string
     type: object
-  vehicle.UpdateVehicleResDto:
-    properties:
-      message:
-        type: string
-      status:
-        type: boolean
-    type: object
   vehicle.VehcilePaginationResponse:
     properties:
       currentPage:
@@ -2054,7 +2049,7 @@ definitions:
       updatedAt:
         type: string
     type: object
-host: zn2j5663-5062.inc1.devtunnels.ms
+host: p99327unip.eu-west-1.awsapprunner.com
 info:
   contact:
     name: Chirag Sharma
@@ -2846,65 +2841,6 @@ paths:
           schema:
             $ref: '#/definitions/vehicle.GetVehcilePaginationRes'
       summary: Fetch vehicle
-      tags:
-      - admin vehicle
-  /admin/vehicle/update-vehicle/{id}:
-    put:
-      consumes:
-      - multipart/form-data
-      description: Update admin
-      parameters:
-      - description: Authentication header
-        in: header
-        name: Authorization
-        required: true
-        type: string
-      - description: customer ID
-        in: path
-        name: id
-        required: true
-        type: string
-      - in: formData
-        name: brand
-        type: string
-      - in: formData
-        name: carNumber
-        type: string
-      - in: formData
-        name: insuranceNumber
-        type: string
-      - in: formData
-        name: oldCarImage
-        type: string
-      - in: formData
-        name: oldInsuranceDoc
-        type: string
-      - in: formData
-        name: oldRcDoc
-        type: string
-      - in: formData
-        name: rcNumber
-        type: string
-      - description: newVehicleImage
-        in: formData
-        name: newVehicleImage
-        type: file
-      - description: newRc
-        in: formData
-        name: newRc
-        type: file
-      - description: newInsurance
-        in: formData
-        name: newInsurance
-        type: file
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/vehicle.UpdateVehicleResDto'
-      summary: Update admin
       tags:
       - admin vehicle
   /admin/verify-otp:

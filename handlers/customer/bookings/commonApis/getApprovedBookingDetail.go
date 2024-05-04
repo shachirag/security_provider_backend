@@ -115,6 +115,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 				Number:      guard.PhoneNumber.Number,
 			},
 		},
+		SubType: booking.SubType,
 		SecurityRideShareLocation: &onsiteProtection.SecurityRideShareLocation{
 			PickUp: securityRidePickupAddress,
 			Drop:   securityRideDropAddress,

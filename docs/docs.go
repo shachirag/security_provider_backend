@@ -1206,98 +1206,6 @@ const docTemplate = `{
                 }
             }
         },
-        "/admin/vehicle/update-vehicle/{id}": {
-            "put": {
-                "description": "Update admin",
-                "consumes": [
-                    "multipart/form-data"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "admin vehicle"
-                ],
-                "summary": "Update admin",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Authentication header",
-                        "name": "Authorization",
-                        "in": "header",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "customer ID",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "name": "brand",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "carNumber",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "insuranceNumber",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "oldCarImage",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "oldInsuranceDoc",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "oldRcDoc",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "rcNumber",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "file",
-                        "description": "newVehicleImage",
-                        "name": "newVehicleImage",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "file",
-                        "description": "newRc",
-                        "name": "newRc",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "file",
-                        "description": "newInsurance",
-                        "name": "newInsurance",
-                        "in": "formData"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/vehicle.UpdateVehicleResDto"
-                        }
-                    }
-                }
-            }
-        },
         "/admin/verify-otp": {
             "post": {
                 "description": "Verify the entered 6 digit OTP",
@@ -5239,6 +5147,9 @@ const docTemplate = `{
                 "securityGuard": {
                     "$ref": "#/definitions/onsiteProtection.SecurityGuardDetails"
                 },
+                "subType": {
+                    "type": "string"
+                },
                 "totalAmount": {
                     "type": "number"
                 },
@@ -6014,17 +5925,6 @@ const docTemplate = `{
                 }
             }
         },
-        "vehicle.UpdateVehicleResDto": {
-            "type": "object",
-            "properties": {
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
-                }
-            }
-        },
         "vehicle.VehcilePaginationResponse": {
             "type": "object",
             "properties": {
@@ -6103,7 +6003,7 @@ const docTemplate = `{
 // SwaggerInfo holds exported Swagger Info so clients can modify it
 var SwaggerInfo = &swag.Spec{
 	Version:          "0.0.1",
-	Host:             "zn2j5663-5062.inc1.devtunnels.ms",
+	Host:             "p99327unip.eu-west-1.awsapprunner.com",
 	BasePath:         "",
 	Schemes:          []string{},
 	Title:            "Security Provider",
