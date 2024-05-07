@@ -13,7 +13,6 @@ type SendMessageStatusClientToServerBody struct {
 type SendMessageStatusClientToServerPayload struct {
 	BookingId    primitive.ObjectID `json:"bookingId" bson:"bookingId"`
 	Status       string             `json:"status" bson:"status"`
-	SendToId     primitive.ObjectID `json:"sendToId" bson:"sendToId"`
-	MessageId    primitive.ObjectID `json:"messageId" bson:"messageId"`
+	SendByRole   string             `json:"sendByRole" bson:"sendByRole"`
 	ChatRoomType string             `json:"chatRoomType" bson:"chatRoomType"`
 }

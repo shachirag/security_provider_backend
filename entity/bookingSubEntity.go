@@ -17,23 +17,29 @@ type ChatSubEntity struct {
 }
 
 type GuardAdminChatRoomChatSubEntity struct {
-	Messages []GuardAdminChatRoomMessagesChatSubEntity `json:"messages" bson:"messages"`
-	GuardTotalUnreadMessaegs  int32                        `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
-	AdminTotalUnreadMessaegs  int32                        `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
+	Messages                 []GuardAdminChatRoomMessagesChatSubEntity `json:"messages" bson:"messages"`
+	GuardTotalUnreadMessaegs int32                                     `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
+	AdminTotalUnreadMessaegs int32                                     `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
+	AdminPendingMessaegs     int32                                     `json:"adminPendingMessaegs" bson:"adminPendingMessaegs"`
+	GuardPendingMessaegs     int32                                     `json:"guardPendingMessaegs" bson:"guardPendingMessaegs"`
 	// AdminTotalUnreadLocations int32                        `json:"adminTotalUnreadLocations" bson:"adminTotalUnreadLocations"`
 	// GuardTotalUnreadLocations int32                        `json:"guardTotalUnreadLocations" bson:"guardTotalUnreadLocations"`
 }
 
 type CustomerAdminChatRoomChatSubEntity struct {
-	Messages []CustomerAdminChatRoomMessagesChatSubEntity `json:"messages" bson:"messages"`
-	CustomerTotalUnreadMessaegs int32                           `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
-	AdminTotalUnreadMessaegs    int32                           `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
+	Messages                    []CustomerAdminChatRoomMessagesChatSubEntity `json:"messages" bson:"messages"`
+	CustomerTotalUnreadMessaegs int32                                        `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
+	CustomerPendingMessaegs     int32                                        `json:"customerPendingMessaegs" bson:"customerPendingMessaegs"`
+	AdminTotalUnreadMessaegs    int32                                        `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
+	AdminPendingMessaegs        int32                                        `json:"adminPendingMessaegs" bson:"adminPendingMessaegs"`
 }
 
 type CustomerGuardChatRoomChatSubEntity struct {
-	Messages []CustomerGuardChatRoomMessagesChatSubEntity `json:"messages" bson:"messages"`
-	CustomerTotalUnreadMessaegs int32                           `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
-	GuardTotalUnreadMessaegs    int32                           `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
+	Messages                    []CustomerGuardChatRoomMessagesChatSubEntity `json:"messages" bson:"messages"`
+	CustomerTotalUnreadMessaegs int32                                        `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
+	CustomerPendingMessaegs     int32                                        `json:"customerPendingMessaegs" bson:"customerPendingMessaegs"`
+	GuardPendingMessaegs        int32                                        `json:"guardPendingMessaegs" bson:"guardPendingMessaegs"`
+	GuardTotalUnreadMessaegs    int32                                        `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
 }
 
 type CustomerGuardChatRoomMessagesChatSubEntity struct {

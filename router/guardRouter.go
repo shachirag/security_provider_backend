@@ -22,7 +22,9 @@ func GuardSetupsRoutes(app *fiber.App) {
 	websocket.Post("/disconnect", websocketHandler.WebsocketDisconnect)
 	websocket.Post("/message", websocketHandler.WebsocketMessage)
 	websocket.Post("/message-status", websocketHandler.WebsocketMessageStatus)
+	websocket.Post("/admin-message-unread-counts", websocketHandler.AdminMessageUnreadCounts)
 	websocket.Post("/location", websocketHandler.WebsocketLocation)
+
 	/* ---------- Protected Routes ----- */
 	secret := os.Getenv("JWT_SECRET_KEY")
 	jwt := middlewares.NewAuthMiddleware(secret)
@@ -50,6 +52,7 @@ func GuardSetupsRoutes(app *fiber.App) {
 	bookings.Put("/pickUp-point", guardBookingHandler.GetPickUpPoint)
 	bookings.Put("/pickUp-arrived", guardBookingHandler.GetPickUpArrived)
 	bookings.Put("/complete-booking", guardBookingHandler.CompleteBooking)
+	bookings.Get("/get-booking-status", guardBookingHandler.CheckBookingStatus)
 	bookings.Post("/add-review", guardBookingHandler.AddCustomerReview)
 	bookings.Get("/get-customer-data", guardBookingHandler.FetchCustomerByBooking)
 	bookings.Post("/verify-otp-for-booking", guardBookingHandler.VerifyOtpForBooking)

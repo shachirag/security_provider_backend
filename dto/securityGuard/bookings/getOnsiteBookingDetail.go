@@ -11,20 +11,19 @@ type OnsiteBookingDetailResDto struct {
 }
 
 type GetOnsiteBookingDetailResDto struct {
-	Id             primitive.ObjectID `json:"id" bson:"_id"`
-	Type           string             `json:"type" bson:"type"`
-	GuardType      string             `json:"guardType" bson:"guardType"`
-	TotalAmount    float64            `json:"totalAmount" bson:"totalAmount"`
-	Customer       CustomerData       `json:"customer" bson:"customer"`
-	DurationInHour int64              `json:"durationInHour" bson:"durationInHour"`
-	VehicleDetails VehicleDetails     `json:"vehicleDetails" bson:"vehicleDetails"`
-	GuardDetails   GuardDetails       `json:"guardDetails" bson:"guardDetails"`
-	OnSiteLocation *OnSiteLocation    `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
-	BookingId      string             `json:"bookingId" bson:"bookingId"`
+	Id                    primitive.ObjectID    `json:"id" bson:"_id"`
+	Type                  string                `json:"type" bson:"type"`
+	GuardType             string                `json:"guardType" bson:"guardType"`
+	TotalAmount           float64               `json:"totalAmount" bson:"totalAmount"`
+	Customer              CustomerData          `json:"customer" bson:"customer"`
+	DurationInHour        int64                 `json:"durationInHour" bson:"durationInHour"`
+	VehicleDetails        VehicleDetails        `json:"vehicleDetails" bson:"vehicleDetails"`
+	GuardDetails          GuardDetails          `json:"guardDetails" bson:"guardDetails"`
+	OnSiteLocation        *OnSiteLocation       `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	BookingId             string                `json:"bookingId" bson:"bookingId"`
 	GuradAdminChatRoom    GuradAdminChatRoom    `json:"guradAdminChatRoom" bson:"guradAdminChatRoom"`
 	CustomerGuradChatRoom CustomerGuradChatRoom `json:"customerGuradChatRoom" bson:"customerGuradChatRoom"`
 }
-
 
 type VehicleDetails struct {
 	Id        primitive.ObjectID `json:"id" bson:"id"`
@@ -41,8 +40,14 @@ type GuardDetails struct {
 }
 
 type OnSiteLocation struct {
-	Site                   string                    `json:"site" bson:"site"`
+	Site                   Site                      `json:"site" bson:"site"`
 	WillGuardLeaveProperty WillGuardLeavePropertyRes `json:"willGuardLeaveProperty" bson:"willGuardLeaveProperty"`
+}
+
+type Site struct {
+	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
+	Type        string    `json:"type" vson:"type"`
+	SiteAddress string    `json:"siteAddress" vson:"siteAddress"`
 }
 
 type WillGuardLeavePropertyRes struct {
@@ -51,5 +56,7 @@ type WillGuardLeavePropertyRes struct {
 }
 
 type OtherLocationsRes struct {
-	Address string `json:"address"`
+	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
+	Type        string    `json:"type" vson:"type"`
+	Address     string    `json:"address" vson:"siteAddress"`
 }

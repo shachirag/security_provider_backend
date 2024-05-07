@@ -32,11 +32,13 @@ type GetBookingRes struct {
 
 type GuardAdminChatRoom struct {
 	AdminTotalUnreadMessages  int32 `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
+	AdminPendingMessaegs      int32 `json:"adminPendingMessaegs" bson:"adminPendingMessaegs"`
 	AdminTotalUnreadLocations int32 `json:"adminTotalUnreadLocations" bson:"adminTotalUnreadLocations"`
 }
 
 type CustomerAdminChatRoom struct {
 	AdminTotalUnreadMessages int32 `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
+	AdminPendingMessaegs     int32 `json:"adminPendingMessaegs" bson:"adminPendingMessaegs"`
 }
 
 type Feedback struct {

@@ -87,10 +87,15 @@ func FetchSecurityRideShareById(c *fiber.Ctx) error {
 	}
 
 	var securityRidePickupAddress string
+	var securityRidePickUpCoordinates []float64
 	var securityRideDropAddress string
+	var securityRideDropCoordinates []float64
+
 	if booking.Location != nil {
 		securityRidePickupAddress = booking.Location.PickUp.PickupAddress
+		securityRidePickUpCoordinates = booking.Location.PickUp.Coordinates
 		securityRideDropAddress = booking.Location.Drop.DropAddress
+		securityRideDropCoordinates = booking.Location.Drop.Coordinates
 	}
 
 	var durationInHour int64
@@ -133,8 +138,16 @@ func FetchSecurityRideShareById(c *fiber.Ctx) error {
 			Image:     guard.Image,
 		},
 		SecurityRideShareLocation: guardBookings.SecurityRideShareLocation{
-			PickUp: securityRidePickupAddress,
-			Drop:   securityRideDropAddress,
+			PickUp: guardBookings.PickUp{
+				PickupAddress: securityRidePickupAddress,
+				Coordinates:   securityRidePickUpCoordinates,
+				Type:          "Point",
+			},
+			Drop: guardBookings.Drop{
+				DropAddress: securityRideDropAddress,
+				Coordinates: securityRideDropCoordinates,
+				Type:        "Point",
+			},
 		},
 		GuradAdminChatRoom: guardBookings.GuradAdminChatRoom{
 			GuardTotalUnreadMessages: guardTotalUnreadMessaegs,

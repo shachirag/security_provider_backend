@@ -95,6 +95,7 @@ func FetchOnsiteBookingById(c *fiber.Ctx) error {
 	}
 
 	var onsiteSiteAddress string
+	var onsiteSiteCoordinates []float64
 	var onsiteSiteWillGuardLeavePropertyStatus bool
 	var onsiteSiteWillGuardOtherLocation []guardBookings.OtherLocationsRes
 	if booking.OnSiteLocation != nil && booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations != nil {
@@ -103,6 +104,7 @@ func FetchOnsiteBookingById(c *fiber.Ctx) error {
 	var onsiteLocationLocations []guardBookings.OtherLocationsRes
 	if booking.OnSiteLocation != nil {
 		onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
+		onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
 		onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
 		onsiteLocationLocations = onsiteSiteWillGuardOtherLocation
 	}
@@ -113,7 +115,6 @@ func FetchOnsiteBookingById(c *fiber.Ctx) error {
 	}
 
 	var guardTotalUnreadMessaegs int32
-
 	if booking.Chat.GuardAdminChatRoom != nil {
 		guardTotalUnreadMessaegs = booking.Chat.GuardAdminChatRoom.GuardTotalUnreadMessaegs
 	}
@@ -122,7 +123,6 @@ func FetchOnsiteBookingById(c *fiber.Ctx) error {
 	if booking.Chat.CustomerGuardChatRoom != nil {
 		customerGuardChatGuardTotalUnreadMessages = booking.Chat.CustomerGuardChatRoom.GuardTotalUnreadMessaegs
 	}
-
 
 	bookingRes := guardBookings.GetOnsiteBookingDetailResDto{
 		Id:             booking.Id,
@@ -149,7 +149,11 @@ func FetchOnsiteBookingById(c *fiber.Ctx) error {
 			Image:     guard.Image,
 		},
 		OnSiteLocation: &guardBookings.OnSiteLocation{
-			Site: onsiteSiteAddress,
+			Site: guardBookings.Site{
+				SiteAddress: onsiteSiteAddress,
+				Coordinates: onsiteSiteCoordinates,
+				Type:        "Point",
+			},
 			WillGuardLeaveProperty: guardBookings.WillGuardLeavePropertyRes{
 				Status:         onsiteSiteWillGuardLeavePropertyStatus,
 				OtherLocations: &onsiteLocationLocations,
@@ -177,7 +181,9 @@ func ConvertEntityOtherLocationsToOnsiteProtectionBookingsOtherLocations(entityL
 	onsiteLocs := make([]guardBookings.OtherLocationsRes, len(entityLoc))
 	for i, loc := range entityLoc {
 		onsiteLocs[i] = guardBookings.OtherLocationsRes{
-			Address: loc.Address,
+			Address:     loc.Address,
+			Type:        "Point",
+			Coordinates: loc.Coordinates,
 		}
 	}
 	return onsiteLocs

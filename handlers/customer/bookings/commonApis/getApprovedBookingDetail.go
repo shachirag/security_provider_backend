@@ -66,8 +66,11 @@ func FetchBookingById(c *fiber.Ctx) error {
 	}
 
 	var securityRidePickupAddress string
+	var securityRidePickupCoordinates []float64
 	var securityRideDropAddress string
+	var securityRideDropCoordinates []float64
 	var onsiteSiteAddress string
+	var onsiteSiteCoordinates []float64
 	var onsiteSiteWillGuardLeavePropertyStatus bool
 	var onsiteSiteWillGuardOtherLocation []onsiteProtection.OtherLocationsRes
 	if booking.OnSiteLocation != nil && booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations != nil {
@@ -78,16 +81,22 @@ func FetchBookingById(c *fiber.Ctx) error {
 	case "Onsite Protection":
 		if booking.OnSiteLocation != nil {
 			onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
+			onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
 			onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
 			onsiteLocationLocations = onsiteSiteWillGuardOtherLocation
 		}
 	case "Security Ride Share":
 		if booking.Location != nil {
 			securityRidePickupAddress = booking.Location.PickUp.PickupAddress
+			securityRidePickupCoordinates = booking.Location.PickUp.Coordinates
 			securityRideDropAddress = booking.Location.Drop.DropAddress
+			securityRideDropCoordinates = booking.Location.Drop.Coordinates
 		}
 	default:
-		// continue
+		return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.BookingDetailResDto{
+			Status:  false,
+			Message: "Invalid Booking Type",
+		})
 	}
 
 	var customerTotalUnreadMessaegs int32
@@ -117,11 +126,23 @@ func FetchBookingById(c *fiber.Ctx) error {
 		},
 		SubType: booking.SubType,
 		SecurityRideShareLocation: &onsiteProtection.SecurityRideShareLocation{
-			PickUp: securityRidePickupAddress,
-			Drop:   securityRideDropAddress,
+			PickUp: onsiteProtection.PickUp{
+				PickupAddress: securityRidePickupAddress,
+				Type:          "Point",
+				Coordinates:   securityRidePickupCoordinates,
+			},
+			Drop: onsiteProtection.Drop{
+				DropAddress: securityRideDropAddress,
+				Type:        "Point",
+				Coordinates: securityRideDropCoordinates,
+			},
 		},
 		OnSiteLocation: &onsiteProtection.OnSiteLocation{
-			Site: onsiteSiteAddress,
+			Site: onsiteProtection.SiteAddress{
+				SiteAddress: onsiteSiteAddress,
+				Type:        "Point",
+				Coordinates: onsiteSiteCoordinates,
+			},
 			WillGuardLeaveProperty: onsiteProtection.WillGuardLeavePropertyRes{
 				Status:         onsiteSiteWillGuardLeavePropertyStatus,
 				OtherLocations: &onsiteLocationLocations,
@@ -149,7 +170,9 @@ func ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(entityLoc []ent
 	onsiteLocs := make([]onsiteProtection.OtherLocationsRes, len(entityLoc))
 	for i, loc := range entityLoc {
 		onsiteLocs[i] = onsiteProtection.OtherLocationsRes{
-			Address: loc.Address,
+			Type:        "Point",
+			Coordinates: loc.Coordinates,
+			Address:     loc.Address,
 		}
 	}
 	return onsiteLocs

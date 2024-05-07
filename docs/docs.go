@@ -326,6 +326,26 @@ const docTemplate = `{
                 }
             }
         },
+        "/admin/bookings/get-total-unread-counts": {
+            "get": {
+                "description": "Get admin counts",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin booking"
+                ],
+                "summary": "Get admin counts",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/bookings.CountResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/admin/bookings/get-upcoming-bookings": {
             "get": {
                 "description": "Fetch appointments",
@@ -2086,6 +2106,38 @@ const docTemplate = `{
                 }
             }
         },
+        "/guard/bookings/get-booking-status": {
+            "get": {
+                "description": "Fetch booking status",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Fetch booking status",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.BokkingStatusResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/bookings/get-chats": {
             "get": {
                 "description": "Fetch cbhat",
@@ -3159,6 +3211,31 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.CountRes": {
+            "type": "object",
+            "properties": {
+                "adminTotalUnreadCount": {
+                    "type": "integer"
+                },
+                "adminTotalUnreadLocationsCount": {
+                    "type": "integer"
+                }
+            }
+        },
+        "bookings.CountResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/bookings.CountRes"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "bookings.Customer": {
             "type": "object",
             "properties": {
@@ -3173,6 +3250,9 @@ const docTemplate = `{
         "bookings.CustomerAdminChatRoom": {
             "type": "object",
             "properties": {
+                "adminPendingMessaegs": {
+                    "type": "integer"
+                },
                 "adminTotalUnreadMessages": {
                     "type": "integer"
                 }
@@ -3371,6 +3451,9 @@ const docTemplate = `{
         "bookings.GuardAdminChatRoom": {
             "type": "object",
             "properties": {
+                "adminPendingMessaegs": {
+                    "type": "integer"
+                },
                 "adminTotalUnreadLocations": {
                     "type": "integer"
                 },
@@ -4326,6 +4409,17 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.BokkingStatusResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "guardBookings.BookingGuardResDto": {
             "type": "object",
             "properties": {
@@ -4399,8 +4493,28 @@ const docTemplate = `{
         "guardBookings.CustomerGuradChatRoom": {
             "type": "object",
             "properties": {
+                "guardPendingMessaeges": {
+                    "type": "integer"
+                },
                 "guardTotalUnreadMessages": {
                     "type": "integer"
+                }
+            }
+        },
+        "guardBookings.Drop": {
+            "type": "object",
+            "properties": {
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "dropAddress": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
                 }
             }
         },
@@ -4607,6 +4721,9 @@ const docTemplate = `{
         "guardBookings.GuradAdminChatRoom": {
             "type": "object",
             "properties": {
+                "guardPendingMessaeges": {
+                    "type": "integer"
+                },
                 "guardTotalUnreadMessages": {
                     "type": "integer"
                 }
@@ -4650,7 +4767,7 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "site": {
-                    "type": "string"
+                    "$ref": "#/definitions/guardBookings.Site"
                 },
                 "willGuardLeaveProperty": {
                     "$ref": "#/definitions/guardBookings.WillGuardLeavePropertyRes"
@@ -4693,6 +4810,15 @@ const docTemplate = `{
             "properties": {
                 "address": {
                     "type": "string"
+                },
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "type": {
+                    "type": "string"
                 }
             }
         },
@@ -4723,6 +4849,23 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "number": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.PickUp": {
+            "type": "object",
+            "properties": {
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "pickupAddress": {
+                    "type": "string"
+                },
+                "type": {
                     "type": "string"
                 }
             }
@@ -4823,10 +4966,10 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "drop": {
-                    "type": "string"
+                    "$ref": "#/definitions/guardBookings.Drop"
                 },
                 "pickUp": {
-                    "type": "string"
+                    "$ref": "#/definitions/guardBookings.PickUp"
                 }
             }
         },
@@ -4851,6 +4994,23 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "status": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.Site": {
+            "type": "object",
+            "properties": {
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "siteAddress": {
+                    "type": "string"
+                },
+                "type": {
                     "type": "string"
                 }
             }
@@ -5033,6 +5193,9 @@ const docTemplate = `{
         "onsiteProtection.CustomerAdminChatRoom": {
             "type": "object",
             "properties": {
+                "customerPendingMessages": {
+                    "type": "integer"
+                },
                 "customerTotalUnreadMessages": {
                     "type": "integer"
                 }
@@ -5041,6 +5204,9 @@ const docTemplate = `{
         "onsiteProtection.CustomerGuradChatRoom": {
             "type": "object",
             "properties": {
+                "customerPendingMessages": {
+                    "type": "integer"
+                },
                 "customerTotalUnreadMessages": {
                     "type": "integer"
                 }
@@ -5054,6 +5220,23 @@ const docTemplate = `{
                 },
                 "price": {
                     "type": "number"
+                }
+            }
+        },
+        "onsiteProtection.Drop": {
+            "type": "object",
+            "properties": {
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "dropAddress": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
                 }
             }
         },
@@ -5280,7 +5463,7 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "site": {
-                    "type": "string"
+                    "$ref": "#/definitions/onsiteProtection.SiteAddress"
                 },
                 "willGuardLeaveProperty": {
                     "$ref": "#/definitions/onsiteProtection.WillGuardLeavePropertyRes"
@@ -5306,6 +5489,15 @@ const docTemplate = `{
             "properties": {
                 "address": {
                     "type": "string"
+                },
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "type": {
+                    "type": "string"
                 }
             }
         },
@@ -5319,6 +5511,23 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "number": {
+                    "type": "string"
+                }
+            }
+        },
+        "onsiteProtection.PickUp": {
+            "type": "object",
+            "properties": {
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "pickupAddress": {
+                    "type": "string"
+                },
+                "type": {
                     "type": "string"
                 }
             }
@@ -5428,10 +5637,10 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "drop": {
-                    "type": "string"
+                    "$ref": "#/definitions/onsiteProtection.Drop"
                 },
                 "pickUp": {
-                    "type": "string"
+                    "$ref": "#/definitions/onsiteProtection.PickUp"
                 }
             }
         },
@@ -5446,6 +5655,23 @@ const docTemplate = `{
                 },
                 "siteLng": {
                     "type": "number"
+                }
+            }
+        },
+        "onsiteProtection.SiteAddress": {
+            "type": "object",
+            "properties": {
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "siteAddress": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
                 }
             }
         },

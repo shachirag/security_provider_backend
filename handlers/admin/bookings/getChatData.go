@@ -4,6 +4,7 @@ import (
 	"security_provider_backend/database"
 	bookings "security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils/websocket"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -11,6 +12,9 @@ import (
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
+
+// admin message unread count
+// websocket booking send to customerAdmin-both  and guard Admin-both
 
 // @Summary Fetch chat
 // @Description Fetch cbhat
@@ -140,6 +144,15 @@ func FetchChats(c *fiber.Ctx) error {
 		AdminTotalUnreadMessages: 0,
 	}
 
+	switch messageType {
+	case "Guard":
+		websocket.SendWebsocketBookingData(bookingObjID, true, true, false)
+	case "Customer":
+		websocket.SendWebsocketBookingData(bookingObjID, true, false, true)
+	}
+
+	// websocket.SendWebsocketAdminCountData(adminData.Id, response.CountRes)
+
 	return c.Status(fiber.StatusOK).JSON(bookings.ChatRes{
 		Status:  true,
 		Message: "Chats Fetched Successfully",
@@ -200,5 +213,3 @@ func ConvertCustomerAdminMessagesToBookingsMessages(messages []entity.CustomerAd
 	}
 	return convertedMessages
 }
-
-

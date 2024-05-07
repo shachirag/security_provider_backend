@@ -41,12 +41,16 @@ type GuardAdminChatRoom struct {
 	GuardTotalUnreadMessaegs  int32                        `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
 	AdminTotalUnreadMessaegs  int32                        `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
 	AdminTotalUnreadLocations int32                        `json:"adminTotalUnreadLocations" bson:"adminTotalUnreadLocations"`
+	GuardPendingMessaegs      int32                        `json:"guardPendingMessaegs" bson:"guardPendingMessaegs"`
+	AdminPendingMessaegs      int32                        `json:"adminPendingMessaegs" bson:"adminPendingMessaegs"`
 	GuardTotalUnreadLocations int32                        `json:"guardTotalUnreadLocations" bson:"guardTotalUnreadLocations"`
 }
 
 type CustomerAdminChatRoom struct {
 	Messages                    []CustomerAdminChatRoomMessages `json:"messages" bson:"messages"`
 	CustomerTotalUnreadMessaegs int32                           `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
+	CustomerPendingMessaegs     int32                           `json:"customerPendingMessaegs" bson:"customerPendingMessaegs"`
+	AdminPendingMessaegs        int32                           `json:"adminPendingMessaegs" bson:"adminPendingMessaegs"`
 	AdminTotalUnreadMessaegs    int32                           `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
 }
 
@@ -71,7 +75,9 @@ type CustomerAdminChatRoomMessages struct {
 type CustomerGuardChatRoom struct {
 	Messages                    []CustomerGuardChatRoomMessages `json:"messages" bson:"messages"`
 	CustomerTotalUnreadMessaegs int32                           `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
+	CustomerPendingMessaegs     int32                           `json:"customerPendingMessaegs" bson:"customerPendingMessaegs"`
 	GuardTotalUnreadMessaegs    int32                           `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
+	GuardPendingMessaegs        int32                           `json:"guardPendingMessaegs" bson:"guardPendingMessaegs"`
 }
 
 type CustomerGuardChatRoomMessages struct {

@@ -58,13 +58,17 @@ func GetSecurityRideShareBookings(c *fiber.Ctx) error {
 		customerIds = append(customerIds, booking.CustomerId)
 
 		var guardTotalUnreadMessaegs int32
+		var guardPendingMessaegs int32
 		if booking.Chat.GuardAdminChatRoom != nil {
 			guardTotalUnreadMessaegs = booking.Chat.GuardAdminChatRoom.GuardTotalUnreadMessaegs
+			guardPendingMessaegs = booking.Chat.GuardAdminChatRoom.GuardPendingMessaegs
 		}
 
 		var customerGuardChatGuardTotalUnreadMessages int32
+		var customerGuardChatGuardPendingMessages int32
 		if booking.Chat.CustomerGuardChatRoom != nil {
 			customerGuardChatGuardTotalUnreadMessages = booking.Chat.CustomerGuardChatRoom.GuardTotalUnreadMessaegs
+			customerGuardChatGuardPendingMessages = booking.Chat.CustomerGuardChatRoom.GuardPendingMessaegs
 		}
 
 		bookingData = append(bookingData, guardBookings.GetSecurityGuardBookingRes{
@@ -77,9 +81,11 @@ func GetSecurityRideShareBookings(c *fiber.Ctx) error {
 			Status:          booking.Status,
 			GuradAdminChatRoom: &guardBookings.GuradAdminChatRoom{
 				GuardTotalUnreadMessages: guardTotalUnreadMessaegs,
+				GuardPendingMessaeges:    guardPendingMessaegs,
 			},
 			CustomerGuradChatRoom: &guardBookings.CustomerGuradChatRoom{
 				GuardTotalUnreadMessages: customerGuardChatGuardTotalUnreadMessages,
+				GuardPendingMessaeges:    customerGuardChatGuardPendingMessages,
 			},
 		})
 	}

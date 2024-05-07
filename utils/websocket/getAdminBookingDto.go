@@ -34,14 +34,19 @@ func GetAdminBookingDto(bookingId primitive.ObjectID) *bookings.GetBookingRes {
 
 	var adminTotalUnreadMessaegs int32
 	var adminTotalUnreadLocations int32
+	var adminPendingMessaegs int32
 	if booking.Chat.GuardAdminChatRoom != nil {
-		adminTotalUnreadMessaegs = booking.Chat.GuardAdminChatRoom.AdminTotalUnreadLocations
+		adminTotalUnreadMessaegs = booking.Chat.GuardAdminChatRoom.AdminTotalUnreadMessaegs
 		adminTotalUnreadLocations = booking.Chat.GuardAdminChatRoom.AdminTotalUnreadLocations
+		adminPendingMessaegs = booking.Chat.GuardAdminChatRoom.AdminPendingMessaegs
 	}
 
 	var customerAdminChatAdminTotalUnreadMessages int32
+	var customerAdminChatAdminPendingMessages int32
+
 	if booking.Chat.CustomerAdminChatRoom != nil {
 		customerAdminChatAdminTotalUnreadMessages = booking.Chat.CustomerAdminChatRoom.AdminTotalUnreadMessaegs
+		customerAdminChatAdminPendingMessages = booking.Chat.CustomerAdminChatRoom.AdminPendingMessaegs
 	}
 
 	bookinObj := bookings.GetBookingRes{
@@ -62,9 +67,11 @@ func GetAdminBookingDto(bookingId primitive.ObjectID) *bookings.GetBookingRes {
 		GuardAdminChatRoom: &bookings.GuardAdminChatRoom{
 			AdminTotalUnreadMessages:  adminTotalUnreadMessaegs,
 			AdminTotalUnreadLocations: adminTotalUnreadLocations,
+			AdminPendingMessaegs:      adminPendingMessaegs,
 		},
 		CustomerAdminChatRoom: &bookings.CustomerAdminChatRoom{
 			AdminTotalUnreadMessages: customerAdminChatAdminTotalUnreadMessages,
+			AdminPendingMessaegs:     customerAdminChatAdminPendingMessages,
 		},
 	}
 

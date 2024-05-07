@@ -24,7 +24,9 @@ func WebsocketConnect(c *fiber.Ctx) error {
 	if err := json.Unmarshal(c.Body(), &connData); err != nil {
 		return err
 	}
+
 	// fmt.Println(string(c.Request().Body()))
+	
 	token := connData.Token
 	data, err := middlewares.SetWebSocketMiddlewareData(token)
 	if err != nil {

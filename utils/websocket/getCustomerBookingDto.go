@@ -38,13 +38,17 @@ func GetCustomerBookingDto(bookingId primitive.ObjectID) *onsiteProtection.GetAp
 	}
 
 	var customerTotalUnreadMessaegs int32
+	var customerPendingMessaegs int32
 	if booking.Chat.CustomerAdminChatRoom != nil {
+		customerPendingMessaegs = booking.Chat.CustomerAdminChatRoom.CustomerPendingMessaegs
 		customerTotalUnreadMessaegs = booking.Chat.CustomerAdminChatRoom.CustomerTotalUnreadMessaegs
 	}
 
 	var customerGuardChatCustomerTotalUnreadMessages int32
+	var customerGuardChatCustomerPendingMessages int32
 	if booking.Chat.CustomerGuardChatRoom != nil {
 		customerGuardChatCustomerTotalUnreadMessages = booking.Chat.CustomerGuardChatRoom.CustomerTotalUnreadMessaegs
+		customerGuardChatCustomerPendingMessages = booking.Chat.CustomerGuardChatRoom.CustomerPendingMessaegs
 	}
 
 	var distanceInKm float64
@@ -64,9 +68,11 @@ func GetCustomerBookingDto(bookingId primitive.ObjectID) *onsiteProtection.GetAp
 		DistanceInKm:    distanceInKm,
 		CustomerAdminChatRoom: onsiteProtection.CustomerAdminChatRoom{
 			CustomerTotalUnreadMessages: customerTotalUnreadMessaegs,
+			CustomerPendingMessages:     customerPendingMessaegs,
 		},
 		CustomerGuradChatRoom: onsiteProtection.CustomerGuradChatRoom{
 			CustomerTotalUnreadMessages: customerGuardChatCustomerTotalUnreadMessages,
+			CustomerPendingMessages:     customerGuardChatCustomerPendingMessages,
 		},
 	}
 

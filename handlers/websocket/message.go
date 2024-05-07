@@ -14,6 +14,8 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
+// admin message unread count
+
 func WebsocketMessage(c *fiber.Ctx) error {
 
 	var (
@@ -75,6 +77,15 @@ func WebsocketMessage(c *fiber.Ctx) error {
 	}
 
 	websocket.SendWebsocketChatData(data)
+
+	switch data.Body.Payload.ChatRoomType {
+	case "guardAdminChatRoom":
+		websocket.SendWebsocketBookingData(data.Body.Payload.BookingId, true, true, false)
+	case "customerAdminChatRoom":
+		websocket.SendWebsocketBookingData(data.Body.Payload.BookingId, true, false, true)
+	case "customerGuardChatRoom":
+		websocket.SendWebsocketBookingData(data.Body.Payload.BookingId, false, true, true)
+	}
 
 	return c.Status(fiber.StatusOK).SendString("success")
 	// send message -  client to server
@@ -147,14 +158,27 @@ func appendMessageToCustomerGuardChatRoom(existingData entity.BookingWebSocketSu
 
 	var customerTotalUnreadMessages int32
 	var guardTotalUnreadMessages int32
+	var guardPendingMessages int32
+	var customerPendingMessages int32
 
-	if newMessage.SendTo.Role == "guard" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
-		guardTotalUnreadMessages++
-	} else if newMessage.SendTo.Role == "customer" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
-		customerTotalUnreadMessages++
+	switch newMessage.SendTo.Status {
+	case "pending":
+		if newMessage.SendTo.Role == "guard" {
+			guardPendingMessages++
+		} else if newMessage.SendTo.Role == "customer" {
+			customerPendingMessages++
+		}
+	case "received":
+		if newMessage.SendTo.Role == "guard" {
+			guardTotalUnreadMessages++
+		} else if newMessage.SendTo.Role == "customer" {
+			customerTotalUnreadMessages++
+		}
 	}
 	existingData.Chat.CustomerGuardChatRoom.GuardTotalUnreadMessaegs += guardTotalUnreadMessages
 	existingData.Chat.CustomerGuardChatRoom.CustomerTotalUnreadMessaegs += customerTotalUnreadMessages
+	existingData.Chat.CustomerGuardChatRoom.CustomerPendingMessaegs += customerPendingMessages
+	existingData.Chat.CustomerGuardChatRoom.GuardPendingMessaegs += customerPendingMessages
 	return existingData
 }
 
@@ -179,15 +203,28 @@ func appendMessageToCustomerAdminChatRoom(existingData entity.BookingWebSocketSu
 
 	var customerTotalUnreadMessages int32
 	var adminTotalUnreadMessages int32
+	var customerPendingMessages int32
+	var adminPendingMessages int32
 
-	if newMessage.SendTo.Role == "admin" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
-		adminTotalUnreadMessages++
-	} else if newMessage.SendTo.Role == "customer" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
-		customerTotalUnreadMessages++
+	switch newMessage.SendTo.Status {
+	case "pending":
+		if newMessage.SendTo.Role == "admin" {
+			adminPendingMessages++
+		} else if newMessage.SendTo.Role == "customer" {
+			customerPendingMessages++
+		}
+	case "received":
+		if newMessage.SendTo.Role == "admin" {
+			adminTotalUnreadMessages++
+		} else if newMessage.SendTo.Role == "customer" {
+			customerTotalUnreadMessages++
+		}
 	}
 
 	existingData.Chat.CustomerAdminChatRoom.AdminTotalUnreadMessaegs += adminTotalUnreadMessages
+	existingData.Chat.CustomerAdminChatRoom.AdminPendingMessaegs += adminPendingMessages
 	existingData.Chat.CustomerAdminChatRoom.CustomerTotalUnreadMessaegs += customerTotalUnreadMessages
+	existingData.Chat.CustomerAdminChatRoom.CustomerPendingMessaegs += customerPendingMessages
 	return existingData
 }
 
@@ -212,15 +249,28 @@ func appendMessageToguardAdminChatRoom(existingData entity.BookingWebSocketSubEn
 
 	var guardTotalUnreadMessages int32
 	var adminTotalUnreadMessages int32
+	var guardPendingMessages int32
+	var adminPendingMessages int32
 
-	if newMessage.SendTo.Role == "admin" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
-		adminTotalUnreadMessages++
-	} else if newMessage.SendTo.Role == "guard" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
-		guardTotalUnreadMessages++
+	switch newMessage.SendTo.Status {
+	case "pending":
+		if newMessage.SendTo.Role == "admin" {
+			adminPendingMessages++
+		} else if newMessage.SendTo.Role == "guard" {
+			guardPendingMessages++
+		}
+	case "received":
+		if newMessage.SendTo.Role == "admin" {
+			adminTotalUnreadMessages++
+		} else if newMessage.SendTo.Role == "guard" {
+			guardTotalUnreadMessages++
+		}
 	}
 
 	existingData.Chat.GuardAdminChatRoom.AdminTotalUnreadMessaegs += adminTotalUnreadMessages
+	existingData.Chat.GuardAdminChatRoom.AdminPendingMessaegs += adminPendingMessages
 	existingData.Chat.GuardAdminChatRoom.GuardTotalUnreadMessaegs += guardTotalUnreadMessages
+	existingData.Chat.GuardAdminChatRoom.GuardPendingMessaegs += guardPendingMessages
 
 	return existingData
 }
@@ -258,13 +308,24 @@ func appendNewMessageToCustomerGuardChatRoom(messageData websockets.SendMessageC
 		},
 	}
 
-	var customerTotalUnreadMessages int32
 	var guardTotalUnreadMessages int32
+	var customerTotalUnreadMessages int32
+	var guardPendingMessages int32
+	var customerPendingMessages int32
 
-	if newMessage.SendTo.Role == "guard" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
-		guardTotalUnreadMessages++
-	} else if newMessage.SendTo.Role == "customer" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
-		customerTotalUnreadMessages++
+	switch newMessage.SendTo.Status {
+	case "pending":
+		if newMessage.SendTo.Role == "customer" {
+			customerPendingMessages++
+		} else if newMessage.SendTo.Role == "guard" {
+			guardPendingMessages++
+		}
+	case "received":
+		if newMessage.SendTo.Role == "customer" {
+			customerPendingMessages++
+		} else if newMessage.SendTo.Role == "guard" {
+			guardTotalUnreadMessages++
+		}
 	}
 
 	return entity.BookingWebSocketSubEntity{
@@ -272,7 +333,9 @@ func appendNewMessageToCustomerGuardChatRoom(messageData websockets.SendMessageC
 			CustomerGuardChatRoom: &entity.CustomerGuardChatRoomChatSubEntity{
 				Messages:                    []entity.CustomerGuardChatRoomMessagesChatSubEntity{newMessage},
 				CustomerTotalUnreadMessaegs: customerTotalUnreadMessages,
+				CustomerPendingMessaegs:     customerPendingMessages,
 				GuardTotalUnreadMessaegs:    guardTotalUnreadMessages,
+				GuardPendingMessaegs:        guardPendingMessages,
 			},
 		},
 	}
@@ -297,11 +360,22 @@ func appendNewMessageToCustomerAdminChatRoom(messageData websockets.SendMessageC
 
 	var customerTotalUnreadMessages int32
 	var adminTotalUnreadMessages int32
+	var adminPendingMessages int32
+	var customerPendingMessages int32
 
-	if newMessage.SendTo.Role == "admin" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
-		adminTotalUnreadMessages++
-	} else if newMessage.SendTo.Role == "customer" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
-		customerTotalUnreadMessages++
+	switch newMessage.SendTo.Status {
+	case "pending":
+		if newMessage.SendTo.Role == "admin" {
+			adminPendingMessages++
+		} else if newMessage.SendTo.Role == "customer" {
+			customerPendingMessages++
+		}
+	case "received":
+		if newMessage.SendTo.Role == "admin" {
+			adminTotalUnreadMessages++
+		} else if newMessage.SendTo.Role == "customer" {
+			customerTotalUnreadMessages++
+		}
 	}
 
 	return entity.BookingWebSocketSubEntity{
@@ -309,6 +383,8 @@ func appendNewMessageToCustomerAdminChatRoom(messageData websockets.SendMessageC
 			CustomerAdminChatRoom: &entity.CustomerAdminChatRoomChatSubEntity{
 				Messages:                    []entity.CustomerAdminChatRoomMessagesChatSubEntity{newMessage},
 				AdminTotalUnreadMessaegs:    adminTotalUnreadMessages,
+				AdminPendingMessaegs:        adminPendingMessages,
+				CustomerPendingMessaegs:     customerPendingMessages,
 				CustomerTotalUnreadMessaegs: customerTotalUnreadMessages,
 			},
 		},
@@ -334,11 +410,22 @@ func appendNewMessageToguardAdminChatRoom(messageData websockets.SendMessageClie
 
 	var guardTotalUnreadMessages int32
 	var adminTotalUnreadMessages int32
+	var guardPendingMessages int32
+	var adminPendingMessages int32
 
-	if newMessage.SendTo.Role == "admin" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
-		adminTotalUnreadMessages++
-	} else if newMessage.SendTo.Role == "guard" && (newMessage.SendTo.Status == "pending" || newMessage.SendTo.Status == "recieved") {
-		guardTotalUnreadMessages++
+	switch newMessage.SendTo.Status {
+	case "pending":
+		if newMessage.SendTo.Role == "admin" {
+			adminPendingMessages++
+		} else if newMessage.SendTo.Role == "guard" {
+			guardPendingMessages++
+		}
+	case "received":
+		if newMessage.SendTo.Role == "admin" {
+			adminTotalUnreadMessages++
+		} else if newMessage.SendTo.Role == "guard" {
+			guardTotalUnreadMessages++
+		}
 	}
 
 	return entity.BookingWebSocketSubEntity{
@@ -346,7 +433,9 @@ func appendNewMessageToguardAdminChatRoom(messageData websockets.SendMessageClie
 			GuardAdminChatRoom: &entity.GuardAdminChatRoomChatSubEntity{
 				Messages:                 []entity.GuardAdminChatRoomMessagesChatSubEntity{newMessage},
 				GuardTotalUnreadMessaegs: guardTotalUnreadMessages,
+				GuardPendingMessaegs:     guardPendingMessages,
 				AdminTotalUnreadMessaegs: adminTotalUnreadMessages,
+				AdminPendingMessaegs:     adminPendingMessages,
 			},
 		},
 	}

@@ -68,14 +68,18 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 
 		var adminTotalUnreadMessaegs int32
 		var adminTotalUnreadLocations int32
+		var adminPendingMessages int32
 
 		if booking.Chat.GuardAdminChatRoom != nil {
 			adminTotalUnreadMessaegs = booking.Chat.GuardAdminChatRoom.AdminTotalUnreadLocations
+			adminPendingMessages = booking.Chat.GuardAdminChatRoom.AdminPendingMessaegs
 			adminTotalUnreadLocations = booking.Chat.GuardAdminChatRoom.AdminTotalUnreadLocations
 		}
 
 		var customerAdminChatAdminTotalUnreadMessages int32
+		var customerAdminChatAdminPendingMessages int32
 		if booking.Chat.CustomerAdminChatRoom != nil {
+			customerAdminChatAdminPendingMessages = booking.Chat.CustomerAdminChatRoom.AdminPendingMessaegs
 			customerAdminChatAdminTotalUnreadMessages = booking.Chat.CustomerAdminChatRoom.AdminTotalUnreadMessaegs
 		}
 
@@ -90,9 +94,11 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 			GuardAdminChatRoom: &bookings.GuardAdminChatRoom{
 				AdminTotalUnreadMessages:  adminTotalUnreadMessaegs,
 				AdminTotalUnreadLocations: adminTotalUnreadLocations,
+				AdminPendingMessaegs:      adminPendingMessages,
 			},
 			CustomerAdminChatRoom: &bookings.CustomerAdminChatRoom{
 				AdminTotalUnreadMessages: customerAdminChatAdminTotalUnreadMessages,
+				AdminPendingMessaegs:     customerAdminChatAdminPendingMessages,
 			},
 			Customer:           bookings.Customer{},
 			VehicleInformation: &bookings.VehicleInformation{},

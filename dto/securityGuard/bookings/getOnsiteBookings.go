@@ -12,10 +12,12 @@ type OnsiteBookingResData struct {
 
 type GuradAdminChatRoom struct {
 	GuardTotalUnreadMessages int32 `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
+	GuardPendingMessaeges    int32 `json:"guardPendingMessaeges" bson:"guardPendingMessaeges"`
 }
 
 type CustomerGuradChatRoom struct {
 	GuardTotalUnreadMessages int32 `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
+	GuardPendingMessaeges    int32 `json:"guardPendingMessaeges" bson:"guardPendingMessaeges"`
 }
 
 type CustomerData struct {

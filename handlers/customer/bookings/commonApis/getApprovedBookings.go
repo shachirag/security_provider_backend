@@ -90,13 +90,17 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 		}
 
 		var customerTotalUnreadMessaegs int32
+		var customerPendingMessaegs int32
 		if booking.Chat.CustomerAdminChatRoom != nil {
 			customerTotalUnreadMessaegs = booking.Chat.CustomerAdminChatRoom.CustomerTotalUnreadMessaegs
+			customerPendingMessaegs = booking.Chat.CustomerAdminChatRoom.CustomerPendingMessaegs
 		}
 
 		var customerGuardChatCustomerTotalUnreadMessages int32
+		var customerGuardChatCustomerPendingMessages int32
 		if booking.Chat.CustomerGuardChatRoom != nil {
 			customerGuardChatCustomerTotalUnreadMessages = booking.Chat.CustomerGuardChatRoom.CustomerTotalUnreadMessaegs
+			customerGuardChatCustomerPendingMessages = booking.Chat.CustomerGuardChatRoom.CustomerPendingMessaegs
 		}
 
 		var distanceInKm float64
@@ -116,9 +120,11 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 			DistanceInKm:    distanceInKm,
 			CustomerAdminChatRoom: onsiteProtection.CustomerAdminChatRoom{
 				CustomerTotalUnreadMessages: customerTotalUnreadMessaegs,
+				CustomerPendingMessages:     customerPendingMessaegs,
 			},
 			CustomerGuradChatRoom: onsiteProtection.CustomerGuradChatRoom{
 				CustomerTotalUnreadMessages: customerGuardChatCustomerTotalUnreadMessages,
+				CustomerPendingMessages:     customerGuardChatCustomerPendingMessages,
 			},
 		}
 

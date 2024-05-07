@@ -24,21 +24,41 @@ type GetBookingDetailResDto struct {
 }
 
 type CustomerAdminChatRoom struct {
+	CustomerPendingMessages     int32 `json:"customerPendingMessages" bson:"customerPendingMessages"`
 	CustomerTotalUnreadMessages int32 `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
 }
 
 type CustomerGuradChatRoom struct {
 	CustomerTotalUnreadMessages int32 `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
+	CustomerPendingMessages     int32 `json:"customerPendingMessages" bson:"customerPendingMessages"`
 }
 
 type SecurityRideShareLocation struct {
-	PickUp string `json:"pickUp"`
-	Drop   string `json:"drop"`
+	PickUp PickUp `json:"pickUp"`
+	Drop   Drop   `json:"drop"`
+}
+
+type PickUp struct {
+	Coordinates   []float64 `json:"coordinates" bson:"coordinates"`
+	Type          string    `json:"type" vson:"type"`
+	PickupAddress string    `json:"pickupAddress" vson:"pickupAddress"`
+}
+
+type Drop struct {
+	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
+	Type        string    `json:"type" vson:"type"`
+	DropAddress string    `json:"dropAddress"`
 }
 
 type OnSiteLocation struct {
-	Site                   string                    `json:"site" bson:"site"`
+	Site                   SiteAddress               `json:"site" bson:"site"`
 	WillGuardLeaveProperty WillGuardLeavePropertyRes `json:"willGuardLeaveProperty" bson:"willGuardLeaveProperty"`
+}
+
+type SiteAddress struct {
+	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
+	Type        string    `json:"type" vson:"type"`
+	SiteAddress string    `json:"siteAddress" vson:"siteAddress"`
 }
 
 type WillGuardLeavePropertyRes struct {
@@ -47,7 +67,9 @@ type WillGuardLeavePropertyRes struct {
 }
 
 type OtherLocationsRes struct {
-	Address string `json:"address"`
+	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
+	Type        string    `json:"type" vson:"type"`
+	Address     string    `json:"address" vson:"siteAddress"`
 }
 
 type SecurityGuardDetails struct {

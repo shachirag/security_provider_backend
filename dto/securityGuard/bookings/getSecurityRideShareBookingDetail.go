@@ -26,6 +26,18 @@ type GetSecurityRideShareBookingDetailResDto struct {
 }
 
 type SecurityRideShareLocation struct {
-	PickUp string `json:"pickUp"`
-	Drop   string `json:"drop"`
+	PickUp PickUp `json:"pickUp"`
+	Drop   Drop   `json:"drop"`
+}
+
+type PickUp struct {
+	Coordinates   []float64 `json:"coordinates" bson:"coordinates"`
+	Type          string    `json:"type" vson:"type"`
+	PickupAddress string    `json:"pickupAddress" vson:"pickupAddress"`
+}
+
+type Drop struct {
+	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
+	Type        string    `json:"type" vson:"type"`
+	DropAddress string    `json:"dropAddress"`
 }
