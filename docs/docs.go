@@ -2407,6 +2407,15 @@ const docTemplate = `{
                         "name": "bookingId",
                         "in": "query",
                         "required": true
+                    },
+                    {
+                        "description": "Review data",
+                        "name": "booking",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.PickupArrivedDetailReqDto"
+                        }
                     }
                 ],
                 "responses": {
@@ -4866,6 +4875,14 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.PickupArrivedDetailReqDto": {
+            "type": "object",
+            "properties": {
+                "otp": {
                     "type": "string"
                 }
             }

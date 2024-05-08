@@ -3,6 +3,7 @@ package bookingsHandler
 import (
 	"security_provider_backend/database"
 	bookings "security_provider_backend/dto/admin/bookings"
+	"security_provider_backend/dto/middleware"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils/websocket"
 
@@ -13,8 +14,13 @@ import (
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
+type AdminUnreadCountResponse struct {
+	AdminTotalUnreadCount          int32 `json:"adminTotalUnreadCount"`
+	AdminTotalUnreadLocationsCount int32 `json:"adminTotalUnreadLocationsCount"`
+}
+
 // admin message unread count
-// websocket booking send to customerAdmin-both  and guard Admin-both
+// websocket booking send to customerAdmin-both  and guard Admin-both    done
 
 // @Summary Fetch chat
 // @Description Fetch cbhat
@@ -29,6 +35,8 @@ import (
 // @Success 200 {object} bookings.ChatRes
 // @Router /admin/bookings/get-chats [get]
 func FetchChats(c *fiber.Ctx) error {
+
+	adminData := middleware.GetMiddlewareData(c)
 
 	var booking entity.BookingEntity
 
@@ -144,6 +152,41 @@ func FetchChats(c *fiber.Ctx) error {
 		AdminTotalUnreadMessages: 0,
 	}
 
+	filter := bson.M{}
+
+	cursor, err := database.GetCollection("booking").Find(ctx, filter)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).SendString("failed to find bookings")
+	}
+	defer cursor.Close(ctx)
+
+	var totalAdminUnreadMessages int32
+	var totalAdminUnreadLocations int32
+
+	for cursor.Next(ctx) {
+		var bookingData entity.BookingEntity
+		if err := cursor.Decode(&bookingData); err != nil {
+			return c.Status(fiber.StatusInternalServerError).SendString("failed to decode booking data")
+		}
+
+		if bookingData.Chat.CustomerAdminChatRoom != nil {
+			totalAdminUnreadMessages += bookingData.Chat.CustomerAdminChatRoom.AdminTotalUnreadMessaegs + bookingData.Chat.CustomerAdminChatRoom.AdminPendingMessaegs
+		}
+		if bookingData.Chat.GuardAdminChatRoom != nil {
+			totalAdminUnreadMessages += bookingData.Chat.GuardAdminChatRoom.AdminTotalUnreadMessaegs + bookingData.Chat.GuardAdminChatRoom.AdminPendingMessaegs
+			totalAdminUnreadLocations += bookingData.Chat.GuardAdminChatRoom.AdminTotalUnreadLocations
+		}
+	}
+
+	if err := cursor.Err(); err != nil {
+		return c.Status(fiber.StatusInternalServerError).SendString("cursor error while iterating through bookings")
+	}
+
+	response := AdminUnreadCountResponse{
+		AdminTotalUnreadCount:          totalAdminUnreadMessages,
+		AdminTotalUnreadLocationsCount: totalAdminUnreadLocations,
+	}
+
 	switch messageType {
 	case "Guard":
 		websocket.SendWebsocketBookingData(bookingObjID, true, true, false)
@@ -151,7 +194,7 @@ func FetchChats(c *fiber.Ctx) error {
 		websocket.SendWebsocketBookingData(bookingObjID, true, false, true)
 	}
 
-	// websocket.SendWebsocketAdminCountData(adminData.Id, response.CountRes)
+	websocket.SendWebsocketAdminCountData(adminData.Id, response)
 
 	return c.Status(fiber.StatusOK).JSON(bookings.ChatRes{
 		Status:  true,

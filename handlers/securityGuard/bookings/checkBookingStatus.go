@@ -49,7 +49,7 @@ func CheckBookingStatus(c *fiber.Ctx) error {
 	if booking.Status == "ongoing" {
 		return c.Status(fiber.StatusBadRequest).JSON(guardBookings.BokkingStatusResDto{
 			Status:  false,
-			Message: "Booking is ongoing for this guard.",
+			Message: "Booking is ongoing for this guard",
 		})
 	}
 

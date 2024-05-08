@@ -3,7 +3,6 @@ package bookingsHandler
 import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/bookings"
-	"security_provider_backend/dto/middleware"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils/websocket"
 
@@ -14,7 +13,7 @@ import (
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
-// pending messages convert to recieved    done
+// pending messages convert to received    done
 // booking socket data send to all    done
 
 // @Summary Get admin counts
@@ -24,8 +23,6 @@ import (
 // @Success 200 {object} bookings.CountResDto
 // @Router /admin/bookings/get-total-unread-counts [get]
 func GetAdminTotalUnreadCounts(c *fiber.Ctx) error {
-
-	adminData := middleware.GetMiddlewareData(c)
 
 	var bookingColl = database.GetCollection("booking")
 
@@ -59,16 +56,16 @@ func GetAdminTotalUnreadCounts(c *fiber.Ctx) error {
 			})
 		}
 
-		if bookingData.Chat.GuardAdminChatRoom != nil {
-			totalAdminUnreadMessages += bookingData.Chat.GuardAdminChatRoom.AdminTotalUnreadMessaegs
-			totalAdminUnreadLocations += bookingData.Chat.GuardAdminChatRoom.AdminTotalUnreadLocations
+		if bookingData.Chat.CustomerAdminChatRoom != nil || bookingData.Chat.GuardAdminChatRoom != nil {
+			if bookingData.Chat.CustomerAdminChatRoom != nil {
+				totalAdminUnreadMessages += bookingData.Chat.CustomerAdminChatRoom.AdminTotalUnreadMessaegs + bookingData.Chat.CustomerAdminChatRoom.AdminPendingMessaegs
+			}
+			if bookingData.Chat.GuardAdminChatRoom != nil {
+				totalAdminUnreadMessages += bookingData.Chat.GuardAdminChatRoom.AdminTotalUnreadMessaegs + bookingData.Chat.GuardAdminChatRoom.AdminPendingMessaegs
+				totalAdminUnreadLocations += bookingData.Chat.GuardAdminChatRoom.AdminTotalUnreadLocations
+			}
+			bookingIds = append(bookingIds, bookingData.Id)
 		}
-		if bookingData.Chat.CustomerAdminChatRoom != nil {
-			totalAdminUnreadMessages += bookingData.Chat.CustomerAdminChatRoom.AdminTotalUnreadMessaegs
-		}
-
-		bookingIds = append(bookingIds, bookingData.Id)
-
 	}
 
 	if err := cursor.Err(); err != nil {
@@ -78,28 +75,30 @@ func GetAdminTotalUnreadCounts(c *fiber.Ctx) error {
 		})
 	}
 
-	update := bson.M{
-		"$set": bson.M{
-			"chat.guardAdminChatRoom.messages.$[elem].status":    "received",
-			"chat.customerAdminChatRoom.messages.$[elem].status": "received",
-			"chat.customerGuardChatRoom.messages.$[elem].status": "received",
-		},
-	}
-	arrayFilters := options.ArrayFilters{
-		Filters: []interface{}{
-			bson.M{"elem.status": "pending"},
-		},
-	}
-	opts := options.UpdateOptions{
-		ArrayFilters: &arrayFilters,
-	}
+	if len(bookingIds) > 0 {
+		update := bson.M{
+			"$set": bson.M{
+				"chat.guardAdminChatRoom.messages.$[elem].status":    "received",
+				"chat.customerAdminChatRoom.messages.$[elem].status": "received",
+				// "chat.customerGuardChatRoom.messages.$[elem].status": "received",
+			},
+		}
+		arrayFilters := options.ArrayFilters{
+			Filters: []interface{}{
+				bson.M{"elem.status": "pending"},
+			},
+		}
+		opts := options.UpdateOptions{
+			ArrayFilters: &arrayFilters,
+		}
 
-	_, err = bookingColl.UpdateMany(ctx, bson.M{"_id": bson.M{"$in": bookingIds}}, update, &opts)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(bookings.CountResDto{
-			Status:  false,
-			Message: "Failed to update message status: " + err.Error(),
-		})
+		_, err = bookingColl.UpdateMany(ctx, bson.M{"_id": bson.M{"$in": bookingIds}}, update, &opts)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(bookings.CountResDto{
+				Status:  false,
+				Message: "Failed to update message status: " + err.Error(),
+			})
+		}
 	}
 
 	response := bookings.CountResDto{
@@ -114,8 +113,6 @@ func GetAdminTotalUnreadCounts(c *fiber.Ctx) error {
 	for _, bookingID := range bookingIds {
 		websocket.SendWebsocketBookingData(bookingID, true, true, true)
 	}
-
-	websocket.SendWebsocketAdminCountData(adminData.Id, response.CountRes)
 
 	return c.Status(fiber.StatusOK).JSON(response)
 }

@@ -1288,6 +1288,11 @@ definitions:
       type:
         type: string
     type: object
+  guardBookings.PickupArrivedDetailReqDto:
+    properties:
+      otp:
+        type: string
+    type: object
   guardBookings.PickupDetailResDto:
     properties:
       message:
@@ -3743,6 +3748,12 @@ paths:
         name: bookingId
         required: true
         type: string
+      - description: Review data
+        in: body
+        name: booking
+        required: true
+        schema:
+          $ref: '#/definitions/guardBookings.PickupArrivedDetailReqDto'
       produces:
       - application/json
       responses:

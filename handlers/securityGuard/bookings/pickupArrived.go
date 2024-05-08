@@ -16,6 +16,7 @@ import (
 // @Tags guard bookings
 // @Description PickUp Point
 // @Param bookingId query string true "booking Id"
+// @Param booking body guardBookings.PickupArrivedDetailReqDto true "Review data"
 // @Produce json
 // @Success 200 {object} guardBookings.PickupDetailResDto
 // @Router /guard/bookings/pickUp-arrived [put]
@@ -85,7 +86,5 @@ func GetPickUpArrived(c *fiber.Ctx) error {
 		Message: "Success",
 	})
 }
-
-
 
 // @Param status query string true "Status: Enroute to Customer, On the Location, Enroute to Destination 1" Enums(Enroute to Customer, On the Location, Enroute to Destination 1)
