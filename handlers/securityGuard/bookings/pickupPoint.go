@@ -52,7 +52,7 @@ func GetPickUpPoint(c *fiber.Ctx) error {
 	if booking.GuardVechileInformation == nil {
 		return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PickupDetailResDto{
 			Status:  false,
-			Message: "guard comes nil" + err.Error(),
+			Message: "guard comes nil",
 		})
 	}
 
@@ -64,7 +64,65 @@ func GetPickUpPoint(c *fiber.Ctx) error {
 			})
 		}
 	}
-	// status := c.Query("status")
+
+	var bookings []entity.BookingEntity
+	if booking.GuardVechileInformation != nil {
+		var bookingFilter = bson.M{
+			"guardVechileInformation.guardId": booking.GuardVechileInformation.GuardId,
+			"status":                          "ongoing",
+		}
+
+		cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
+				Status:  false,
+				Message: "failed to fetch bookings",
+			})
+		}
+		defer cursor.Close(ctx)
+		if err := cursor.All(ctx, &bookings); err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
+				Status:  false,
+				Message: "failed to decode bookings",
+			})
+		}
+
+		if len(bookings) > 0 {
+			return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PickupDetailResDto{
+				Status:  false,
+				Message: "This security guard has already ongoing booking associated with them",
+			})
+		}
+	}
+
+	if booking.GuardVechileInformation != nil {
+		var bookingFilter = bson.M{
+			"customerId": booking.CustomerId,
+			"status":     "ongoing",
+		}
+
+		cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
+				Status:  false,
+				Message: "failed to fetch bookings",
+			})
+		}
+		defer cursor.Close(ctx)
+		if err := cursor.All(ctx, &bookings); err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
+				Status:  false,
+				Message: "failed to decode bookings",
+			})
+		}
+
+		if len(bookings) > 0 {
+			return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PickupDetailResDto{
+				Status:  false,
+				Message: "This Customer has already ongoing booking associated with them",
+			})
+		}
+	}
 
 	update := bson.M{
 		"$set": bson.M{
