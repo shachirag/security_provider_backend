@@ -1,7 +1,6 @@
 package adminAuthentication
 
 import (
-	"errors"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/adminAuth"
 	"security_provider_backend/entity"
@@ -11,7 +10,6 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
-	"go.mongodb.org/mongo-driver/mongo"
 )
 
 // @Summary change booking status
@@ -53,6 +51,36 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 		})
 	}
 
+	var bookings []entity.BookingEntity
+	if data.GuardId != nil {
+		var bookingFilter = bson.M{
+			"guardVechileInformation.guardId": data.GuardId,
+			"status":                          "approved",
+		}
+
+		cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
+				Status:  false,
+				Message: "failed to fetch bookings",
+			})
+		}
+		defer cursor.Close(ctx)
+		if err := cursor.All(ctx, &bookings); err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
+				Status:  false,
+				Message: "failed to decode bookings",
+			})
+		}
+
+		if len(bookings) > 0 {
+			return c.Status(fiber.StatusBadRequest).JSON(adminAuth.ChangeAdminPasswordResDto{
+				Status:  false,
+				Message: "Cannot approve booking because this security guard has bookings associated with them",
+			})
+		}
+	}
+
 	filter := bson.M{"_id": bookingObjID}
 
 	var booking entity.BookingEntity
@@ -88,81 +116,18 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 		}
 	}
 
-	session, err := database.GetMongoClient().StartSession()
+	result, err := bookingColl.UpdateOne(ctx, filter, update)
 	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
+		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
 			Status:  false,
-			Message: "Failed to start session",
+			Message: "Error by update booking",
 		})
 	}
-	defer session.EndSession(ctx)
 
-	callback := func(sessCtx mongo.SessionContext) (interface{}, error) {
-
-		result, err := bookingColl.UpdateOne(ctx, filter, update)
-		if err != nil {
-			return nil, errors.New("failed to update Booking")
-		}
-
-		if result.ModifiedCount == 0 {
-			return nil, errors.New("no Documents were Modified")
-		}
-
-		if booking.GuardVechileInformation != nil {
-			guardId := booking.GuardVechileInformation.GuardId
-			vehicleId := booking.GuardVechileInformation.VehicleId
-
-			var guardUpdate bson.M
-			if status == "approved" {
-				guardUpdate = bson.M{
-					"$set": bson.M{
-						"isAvailable": false,
-					},
-				}
-			} else {
-				guardUpdate = bson.M{
-					"$set": bson.M{
-						"isAvailable": true,
-					},
-				}
-			}
-
-			securityGuardFilter := bson.M{"_id": guardId}
-			_, err = database.GetCollection("securityGuard").UpdateOne(sessCtx, securityGuardFilter, guardUpdate)
-			if err != nil {
-				return nil, errors.New("failed to update Security Guard")
-			}
-
-			var vehicleUpdate bson.M
-			if status == "approved" {
-				vehicleUpdate = bson.M{
-					"$set": bson.M{
-						"isAvailable": false,
-					},
-				}
-			} else {
-				vehicleUpdate = bson.M{
-					"$set": bson.M{
-						"isAvailable": true,
-					},
-				}
-			}
-
-			vehicleFilter := bson.M{"_id": vehicleId}
-			_, err = database.GetCollection("vehicle").UpdateOne(sessCtx, vehicleFilter, vehicleUpdate)
-			if err != nil {
-				return nil, errors.New("failed to update Vehicle")
-			}
-		}
-
-		return nil, nil
-	}
-
-	_, err = session.WithTransaction(ctx, callback)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
+	if result.ModifiedCount == 0 {
+		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
 			Status:  false,
-			Message: err.Error(),
+			Message: "No Documents were modified",
 		})
 	}
 

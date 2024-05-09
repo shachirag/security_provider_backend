@@ -37,13 +37,15 @@ type Chat struct {
 }
 
 type GuardAdminChatRoom struct {
-	Messages                  []GuardAdminChatRoomMessages `json:"messages" bson:"messages"`
-	GuardTotalUnreadMessaegs  int32                        `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
-	AdminTotalUnreadMessaegs  int32                        `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
-	AdminTotalUnreadLocations int32                        `json:"adminTotalUnreadLocations" bson:"adminTotalUnreadLocations"`
-	GuardPendingMessaegs      int32                        `json:"guardPendingMessaegs" bson:"guardPendingMessaegs"`
-	AdminPendingMessaegs      int32                        `json:"adminPendingMessaegs" bson:"adminPendingMessaegs"`
-	GuardTotalUnreadLocations int32                        `json:"guardTotalUnreadLocations" bson:"guardTotalUnreadLocations"`
+	Messages                   []GuardAdminChatRoomMessages `json:"messages" bson:"messages"`
+	GuardTotalUnreadMessaegs   int32                        `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
+	AdminTotalUnreadMessaegs   int32                        `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
+	GuardPendingMessaegs       int32                        `json:"guardPendingMessaegs" bson:"guardPendingMessaegs"`
+	AdminPendingMessaegs       int32                        `json:"adminPendingMessaegs" bson:"adminPendingMessaegs"`
+	AdminTotalPendingLocations int32                        `json:"adminTotalPendingLocations" bson:"adminTotalPendingLocations"`
+	AdminTotalUnreadLocations  int32                        `json:"adminTotalUnreadLocations" bson:"adminTotalUnreadLocations"`
+	GuardTotalUnreadLocations  int32                        `json:"guardTotalUnreadLocations" bson:"guardTotalUnreadLocations"`
+	GuardTotalPendingLocations int32                        `json:"guardTotalPendingLocations" bson:"guardTotalPendingLocations"`
 }
 
 type CustomerAdminChatRoom struct {

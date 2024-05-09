@@ -115,8 +115,6 @@ func WebsocketMessageStatus(c *fiber.Ctx) error {
 			}
 		}
 
-		
-
 		return c.Status(fiber.StatusOK).SendString("message status updated successfully")
 	}
 

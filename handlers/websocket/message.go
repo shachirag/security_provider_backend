@@ -113,7 +113,7 @@ func WebsocketMessage(c *fiber.Ctx) error {
 		}
 		if bookingData.Chat.GuardAdminChatRoom != nil {
 			totalAdminUnreadMessages += bookingData.Chat.GuardAdminChatRoom.AdminTotalUnreadMessaegs + bookingData.Chat.GuardAdminChatRoom.AdminPendingMessaegs
-			totalAdminUnreadLocations += bookingData.Chat.GuardAdminChatRoom.AdminTotalUnreadLocations
+			totalAdminUnreadLocations += bookingData.Chat.GuardAdminChatRoom.AdminTotalUnreadLocations + bookingData.Chat.GuardAdminChatRoom.AdminTotalPendingLocations
 		}
 	}
 
@@ -462,6 +462,10 @@ func appendNewMessageToguardAdminChatRoom(messageData websockets.SendMessageClie
 
 	var guardTotalUnreadMessages int32
 	var adminTotalUnreadMessages int32
+	// var adminTotalPendingLocations int32
+	// var guardTotalPendingLocations int32
+	// var guardTotalUnreadLocations int32
+	// var adminTotalUnreadLocations int32
 	var guardPendingMessages int32
 	var adminPendingMessages int32
 
@@ -469,8 +473,11 @@ func appendNewMessageToguardAdminChatRoom(messageData websockets.SendMessageClie
 	case "pending":
 		if newMessage.SendTo.Role == "admin" {
 			adminPendingMessages++
+			// adminTotalPendingLocations++
+			// adminTotalUnreadLocations++
 		} else if newMessage.SendTo.Role == "guard" {
 			guardPendingMessages++
+			// guardTotalPendingLocations++
 		}
 	case "received":
 		if newMessage.SendTo.Role == "admin" {
@@ -483,11 +490,15 @@ func appendNewMessageToguardAdminChatRoom(messageData websockets.SendMessageClie
 	return entity.BookingWebSocketSubEntity{
 		Chat: entity.ChatSubEntity{
 			GuardAdminChatRoom: &entity.GuardAdminChatRoomChatSubEntity{
-				Messages:                 []entity.GuardAdminChatRoomMessagesChatSubEntity{newMessage},
-				GuardTotalUnreadMessaegs: guardTotalUnreadMessages,
-				GuardPendingMessaegs:     guardPendingMessages,
-				AdminTotalUnreadMessaegs: adminTotalUnreadMessages,
-				AdminPendingMessaegs:     adminPendingMessages,
+				Messages:                   []entity.GuardAdminChatRoomMessagesChatSubEntity{newMessage},
+				GuardTotalUnreadMessaegs:   guardTotalUnreadMessages,
+				GuardPendingMessaegs:       guardPendingMessages,
+				AdminTotalPendingLocations: 0,
+				AdminTotalUnreadLocations:  0,
+				GuardTotalPendingLocations: 0,
+				GuardTotalUnreadLocations:  0,
+				AdminTotalUnreadMessaegs:   adminTotalUnreadMessages,
+				AdminPendingMessaegs:       adminPendingMessages,
 			},
 		},
 	}

@@ -17,13 +17,15 @@ type ChatSubEntity struct {
 }
 
 type GuardAdminChatRoomChatSubEntity struct {
-	Messages                 []GuardAdminChatRoomMessagesChatSubEntity `json:"messages" bson:"messages"`
-	GuardTotalUnreadMessaegs int32                                     `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
-	AdminTotalUnreadMessaegs int32                                     `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
-	AdminPendingMessaegs     int32                                     `json:"adminPendingMessaegs" bson:"adminPendingMessaegs"`
-	GuardPendingMessaegs     int32                                     `json:"guardPendingMessaegs" bson:"guardPendingMessaegs"`
-	// AdminTotalUnreadLocations int32                        `json:"adminTotalUnreadLocations" bson:"adminTotalUnreadLocations"`
-	// GuardTotalUnreadLocations int32                        `json:"guardTotalUnreadLocations" bson:"guardTotalUnreadLocations"`
+	Messages                   []GuardAdminChatRoomMessagesChatSubEntity `json:"messages" bson:"messages"`
+	GuardTotalUnreadMessaegs   int32                                     `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
+	AdminTotalUnreadMessaegs   int32                                     `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
+	AdminPendingMessaegs       int32                                     `json:"adminPendingMessaegs" bson:"adminPendingMessaegs"`
+	GuardPendingMessaegs       int32                                     `json:"guardPendingMessaegs" bson:"guardPendingMessaegs"`
+	AdminTotalPendingLocations int32                                     `json:"adminTotalPendingLocations" bson:"adminTotalPendingLocations"`
+	AdminTotalUnreadLocations  int32                                     `json:"adminTotalUnreadLocations" bson:"adminTotalUnreadLocations"`
+	GuardTotalUnreadLocations  int32                                     `json:"guardTotalUnreadLocations" bson:"guardTotalUnreadLocations"`
+	GuardTotalPendingLocations int32                                     `json:"guardTotalPendingLocations" bson:"guardTotalPendingLocations"`
 }
 
 type CustomerAdminChatRoomChatSubEntity struct {

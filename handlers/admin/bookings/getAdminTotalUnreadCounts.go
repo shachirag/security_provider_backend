@@ -62,7 +62,7 @@ func GetAdminTotalUnreadCounts(c *fiber.Ctx) error {
 			}
 			if bookingData.Chat.GuardAdminChatRoom != nil {
 				totalAdminUnreadMessages += bookingData.Chat.GuardAdminChatRoom.AdminTotalUnreadMessaegs + bookingData.Chat.GuardAdminChatRoom.AdminPendingMessaegs
-				totalAdminUnreadLocations += bookingData.Chat.GuardAdminChatRoom.AdminTotalUnreadLocations
+				totalAdminUnreadLocations += bookingData.Chat.GuardAdminChatRoom.AdminTotalUnreadLocations + bookingData.Chat.GuardAdminChatRoom.AdminTotalPendingLocations
 			}
 			bookingIds = append(bookingIds, bookingData.Id)
 		}
