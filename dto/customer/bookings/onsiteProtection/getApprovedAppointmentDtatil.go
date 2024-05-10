@@ -18,9 +18,16 @@ type GetBookingDetailResDto struct {
 	SecurityRideShareLocation *SecurityRideShareLocation `json:"location,omitempty" bson:"location,omitempty"`
 	OnSiteLocation            *OnSiteLocation            `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
 	SecurityGuard             SecurityGuardDetails       `json:"securityGuard" bson:"securityGuard"`
+	Vehicle                   Vehicle                    `json:"vehicle" bson:"vehicle"`
 	SubType                   *string                    `json:"subType,omitempty" bson:"subType,omitempt"`
 	CustomerAdminChatRoom     *CustomerAdminChatRoom     `json:"customerAdminChatRoom" bson:"customerAdminChatRoom"`
 	CustomerGuradChatRoom     *CustomerGuradChatRoom     `json:"customerGuradChatRoom" bson:"customerGuradChatRoom"`
+}
+
+type Vehicle struct {
+	Id        primitive.ObjectID `json:"id" bson:"id"`
+	CarNumber string             `json:"carNumber" bson:"carNumber"`
+	Image     string             `json:"image" bson:"image"`
 }
 
 type CustomerAdminChatRoom struct {

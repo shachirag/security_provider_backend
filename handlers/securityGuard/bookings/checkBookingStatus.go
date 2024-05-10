@@ -9,7 +9,6 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
-	"go.mongodb.org/mongo-driver/mongo"
 )
 
 // @Summary Fetch booking status
@@ -24,29 +23,31 @@ import (
 // @Router /guard/bookings/get-booking-status [get]
 func CheckBookingStatus(c *fiber.Ctx) error {
 
-	var booking entity.BookingEntity
-
 	guardData := middleware.GetMiddlewareData(c)
 
-	bookingColl := database.GetCollection("booking")
+	var bookings []entity.BookingEntity
 
-	if booking.GuardVechileInformation != nil {
-		err := bookingColl.FindOne(ctx, bson.M{"guardVechileInformation.guardId": guardData.Id}).Decode(&booking)
-		if err != nil {
-			if err == mongo.ErrNoDocuments {
-				return c.Status(fiber.StatusNotFound).JSON(guardBookings.BokkingStatusResDto{
-					Status:  false,
-					Message: "guard not found",
-				})
-			}
-			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.BokkingStatusResDto{
-				Status:  false,
-				Message: "Failed to fetch guard from MongoDB: " + err.Error(),
-			})
-		}
+	var bookingFilter = bson.M{
+		"guardVechileInformation.guardId": guardData.Id,
+		"status":                          "ongoing",
 	}
 
-	if booking.Status == "ongoing" {
+	cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.BokkingStatusResDto{
+			Status:  false,
+			Message: "failed to fetch bookings",
+		})
+	}
+	defer cursor.Close(ctx)
+	if err := cursor.All(ctx, &bookings); err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.BokkingStatusResDto{
+			Status:  false,
+			Message: "failed to decode bookings",
+		})
+	}
+
+	if len(bookings) > 0 {
 		return c.Status(fiber.StatusBadRequest).JSON(guardBookings.BokkingStatusResDto{
 			Status:  false,
 			Message: "Booking is ongoing for this guard",
@@ -55,6 +56,6 @@ func CheckBookingStatus(c *fiber.Ctx) error {
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.BokkingStatusResDto{
 		Status:  true,
-		Message: "Success",
+		Message: "No Ongoing Booking",
 	})
 }

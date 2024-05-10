@@ -1511,6 +1511,38 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/bookings/get-booking-status": {
+            "get": {
+                "description": "Fetch booking status",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "Fetch booking status",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/commonApis.CheckBookinStatusRes"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/bookings/get-chats": {
             "get": {
                 "description": "Fetch cbhat",
@@ -3733,6 +3765,17 @@ const docTemplate = `{
                 }
             }
         },
+        "commonApis.CheckBookinStatusRes": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "commonApis.Messages": {
             "type": "object",
             "properties": {
@@ -5355,6 +5398,9 @@ const docTemplate = `{
                 },
                 "type": {
                     "type": "string"
+                },
+                "vehicle": {
+                    "$ref": "#/definitions/onsiteProtection.Vehicle"
                 }
             }
         },
@@ -5700,6 +5746,20 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "onsiteProtection.Vehicle": {
+            "type": "object",
+            "properties": {
+                "carNumber": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
                 }
             }
         },

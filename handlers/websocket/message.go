@@ -1,12 +1,11 @@
 package websocket
 
 import (
-	"encoding/json"
 	"fmt"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/websockets"
 	"security_provider_backend/entity"
-	middlewares "security_provider_backend/middlewares"
+
 	"security_provider_backend/utils/websocket"
 
 	"time"
@@ -20,34 +19,33 @@ import (
 
 func WebsocketMessage(c *fiber.Ctx) error {
 
-	var connData ConnectionData
-	if err := json.Unmarshal(c.Body(), &connData); err != nil {
-		return err
-	}
+	// var connData ConnectionData
+	// if err := json.Unmarshal(c.Body(), &connData); err != nil {
+	// 	return err
+	// }
 
-	// fmt.Println(string(c.Request().Body()))
-
-	token := connData.Token
-	adminData, err := middlewares.SetWebSocketMiddlewareData(token)
-	if err != nil {
-		c.Status(fiber.StatusInternalServerError).SendString("failed")
-	}
+	// token := connData.Token
+	// adminData, err := middlewares.SetWebSocketMiddlewareData(token)
+	// if err != nil {
+	// 	c.Status(fiber.StatusInternalServerError).SendString("failed")
+	// }
 
 	var (
 		data        websockets.SendMessageClientToServer
 		bookingData entity.BookingWebSocketSubEntity
 	)
 
-	fmt.Println(string(c.Request().Body()))
-
-	err = c.BodyParser(&data)
+	err := c.BodyParser(&data)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).SendString("failed to parse body")
 	}
 
+	fmt.Println(string(c.Request().Body()))
+
 	filter := bson.M{
 		"_id": data.Body.Payload.BookingId,
 	}
+	fmt.Println(data.Body.Payload.BookingId)
 
 	switch data.Body.Payload.ChatRoomType {
 
@@ -59,6 +57,7 @@ func WebsocketMessage(c *fiber.Ctx) error {
 			bookingData = appendMessageToguardAdminChatRoom(bookingData, data)
 		}
 	case "customerAdminChatRoom":
+		fmt.Println("customerAdminChatRoom")
 		bookingData, err = fetchBookingData(data.Body.Payload.BookingId, "customerAdminChatRoom")
 		if err != nil {
 			bookingData = appendNewMessageToCustomerAdminChatRoom(data)
@@ -126,6 +125,16 @@ func WebsocketMessage(c *fiber.Ctx) error {
 		AdminTotalUnreadLocationsCount: totalAdminUnreadLocations,
 	}
 
+	adminId, err := GetAdminId()
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).SendString("failed to get admin Id")
+	}
+
+	adminObjId, err := primitive.ObjectIDFromHex(adminId)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).SendString("failed to covet obj Id")
+	}
+
 	websocket.SendWebsocketChatData(data)
 
 	switch data.Body.Payload.ChatRoomType {
@@ -137,7 +146,7 @@ func WebsocketMessage(c *fiber.Ctx) error {
 		websocket.SendWebsocketBookingData(data.Body.Payload.BookingId, false, true, true)
 	}
 
-	websocket.SendWebsocketAdminCountData(adminData.ID, response)
+	websocket.SendWebsocketAdminCountData(adminObjId, response)
 
 	return c.Status(fiber.StatusOK).SendString("success")
 	// send message -  client to server
@@ -178,6 +187,18 @@ func getChatRoomData(bookingData entity.BookingWebSocketSubEntity, chatRoomType 
 	default:
 		return nil
 	}
+}
+
+func GetAdminId() (string, error) {
+	var admin struct {
+		ID string `bson:"_id"`
+	}
+
+	err := database.GetCollection("admin").FindOne(ctx, bson.M{}).Decode(&admin)
+	if err != nil {
+		return "", fmt.Errorf("failed to find admin: %v", err)
+	}
+	return admin.ID, nil
 }
 
 func getMessageStatus(senderID primitive.ObjectID) string {

@@ -51,18 +51,25 @@ func FetchBookingById(c *fiber.Ctx) error {
 		})
 	}
 
-	guarId := primitive.ObjectID{}
-	if booking.GuardVechileInformation != nil {
-		guarId = booking.GuardVechileInformation.GuardId
-	}
-
 	var guard entity.SecurityGuardEntity
-	err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": guarId}).Decode(&guard)
-	if err != nil {
-		return c.Status(500).JSON(onsiteProtection.BookingDetailResDto{
-			Status:  false,
-			Message: "Internal server error, while getting the guard: " + err.Error(),
-		})
+	var vehicle entity.VehicleEntity
+	if booking.GuardVechileInformation != nil {
+		err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": booking.GuardVechileInformation.GuardId}).Decode(&guard)
+		if err != nil {
+			return c.Status(500).JSON(onsiteProtection.BookingDetailResDto{
+				Status:  false,
+				Message: "Internal server error, while getting the guard: " + err.Error(),
+			})
+		}
+
+		err = database.GetCollection("vehicle").FindOne(ctx, bson.M{"_id": booking.GuardVechileInformation.VehicleId}).Decode(&vehicle)
+		if err != nil {
+			return c.Status(500).JSON(onsiteProtection.BookingDetailResDto{
+				Status:  false,
+				Message: "Internal server error, while getting the vehicle: " + err.Error(),
+			})
+		}
+
 	}
 
 	var securityRidePickupAddress string
@@ -123,6 +130,11 @@ func FetchBookingById(c *fiber.Ctx) error {
 				CountryCode: guard.PhoneNumber.CountryCode,
 				Number:      guard.PhoneNumber.Number,
 			},
+		},
+		Vehicle: onsiteProtection.Vehicle{
+			Id:        vehicle.Id,
+			CarNumber: vehicle.Car.CarNumber,
+			Image:     vehicle.Car.Image,
 		},
 		SubType: booking.SubType,
 		SecurityRideShareLocation: &onsiteProtection.SecurityRideShareLocation{

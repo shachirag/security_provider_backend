@@ -8,7 +8,7 @@ type SendMessageClientToServer struct {
 }
 
 type SendMessageClientToServerBody struct {
-	Action  string                           `json:"action"`
+	// Action  string                           `json:"action"`
 	Payload SendMessageClientToServerPayload `json:"payload" bson:"payload"`
 }
 
