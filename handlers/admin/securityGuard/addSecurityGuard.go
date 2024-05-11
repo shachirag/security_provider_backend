@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"math/rand"
+	"strings"
 	"time"
 
 	"security_provider_backend/database"
@@ -12,6 +13,7 @@ import (
 	"security_provider_backend/utils"
 
 	"github.com/gofiber/fiber/v2"
+	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"golang.org/x/crypto/bcrypt"
 )
@@ -48,6 +50,26 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 		return c.Status(500).JSON(securityGuard.AddSecurityGuardResDto{
 			Status:  false,
 			Message: err.Error(),
+		})
+	}
+
+	filter := bson.M{
+		"email":     strings.ToLower(data.Email),
+		"isDeleted": false,
+	}
+
+	exists, err := securityGuardColl.CountDocuments(ctx, filter)
+	if err != nil {
+		return c.Status(500).JSON(securityGuard.AddSecurityGuardResDto{
+			Status:  false,
+			Message: err.Error(),
+		})
+	}
+
+	if exists > 0 {
+		return c.Status(400).JSON(securityGuard.AddSecurityGuardResDto{
+			Status:  false,
+			Message: "Email is already in use",
 		})
 	}
 
