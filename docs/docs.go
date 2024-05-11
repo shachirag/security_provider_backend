@@ -1621,6 +1621,35 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/bookings/get-past-bookings": {
+            "get": {
+                "description": "Get past bookings",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "Get past bookings",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/commonApis.PastBookingResData"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/bookings/get-pending-bookings": {
             "get": {
                 "description": "Fetch appointments",
@@ -3776,6 +3805,58 @@ const docTemplate = `{
                 }
             }
         },
+        "commonApis.GetPastBookingRes": {
+            "type": "object",
+            "properties": {
+                "bookingDateTime": {
+                    "type": "string"
+                },
+                "distanceInKm": {
+                    "type": "number"
+                },
+                "durationInHour": {
+                    "type": "integer"
+                },
+                "guard": {
+                    "$ref": "#/definitions/commonApis.GuardData"
+                },
+                "guardType": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "subType": {
+                    "type": "string"
+                },
+                "totalAmount": {
+                    "type": "number"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "commonApis.GuardData": {
+            "type": "object",
+            "properties": {
+                "firstName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                }
+            }
+        },
         "commonApis.Messages": {
             "type": "object",
             "properties": {
@@ -3796,6 +3877,23 @@ const docTemplate = `{
                 },
                 "type": {
                     "type": "string"
+                }
+            }
+        },
+        "commonApis.PastBookingResData": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/commonApis.GetPastBookingRes"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },

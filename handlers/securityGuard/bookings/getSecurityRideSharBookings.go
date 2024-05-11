@@ -90,12 +90,15 @@ func GetSecurityRideShareBookings(c *fiber.Ctx) error {
 		})
 	}
 
-	customerDetails, err := dataAccess.FetchCustomerDetails(customerIds)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.SecurityRideShareBookingResData{
-			Status:  false,
-			Message: "Failed to fetch customer details: " + err.Error(),
-		})
+	var customerDetails map[primitive.ObjectID]entity.CustomerEntity
+	if len(customerIds) > 0 {
+		customerDetails, err = dataAccess.FetchCustomerDetails(customerIds)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.SecurityRideShareBookingResData{
+				Status:  false,
+				Message: "Failed to fetch customer details: " + err.Error(),
+			})
+		}
 	}
 
 	for i, _ := range bookingData {

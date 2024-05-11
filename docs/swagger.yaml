@@ -555,6 +555,40 @@ definitions:
       status:
         type: boolean
     type: object
+  commonApis.GetPastBookingRes:
+    properties:
+      bookingDateTime:
+        type: string
+      distanceInKm:
+        type: number
+      durationInHour:
+        type: integer
+      guard:
+        $ref: '#/definitions/commonApis.GuardData'
+      guardType:
+        type: string
+      id:
+        type: string
+      status:
+        type: string
+      subType:
+        type: string
+      totalAmount:
+        type: number
+      type:
+        type: string
+    type: object
+  commonApis.GuardData:
+    properties:
+      firstName:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      lastName:
+        type: string
+    type: object
   commonApis.Messages:
     properties:
       createdAt:
@@ -569,6 +603,17 @@ definitions:
         $ref: '#/definitions/commonApis.SendTo'
       type:
         type: string
+    type: object
+  commonApis.PastBookingResData:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/commonApis.GetPastBookingRes'
+        type: array
+      message:
+        type: string
+      status:
+        type: boolean
     type: object
   commonApis.SendBy:
     properties:
@@ -3251,6 +3296,25 @@ paths:
           schema:
             $ref: '#/definitions/onsiteProtection.BookingCustomerResDto'
       summary: Fetch guard data By ID
+      tags:
+      - customer booking
+  /customer/bookings/get-past-bookings:
+    get:
+      description: Get past bookings
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/commonApis.PastBookingResData'
+      summary: Get past bookings
       tags:
       - customer booking
   /customer/bookings/get-pending-bookings:

@@ -63,6 +63,7 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	bookings.Get("/get-pending-bookings", commonApis.FetchPendingBookingsWithPagination)
 	bookings.Get("/get-approved-bookings", commonApis.FetchApprovedBookingsWithPagination)
 	bookings.Get("/get-guard-data", commonApis.FetchGuardByBooking)
+	bookings.Get("/get-past-bookings", commonApis.GetPastBookings)
 	bookings.Get("/get-approved-booking-detail/:id", commonApis.FetchBookingById)
 	bookings.Post("/add-review", commonApis.AddGuardReview)
 	bookings.Get("/get-booking-status", commonApis.CheckBookingStatus)

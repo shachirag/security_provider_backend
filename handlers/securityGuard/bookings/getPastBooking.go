@@ -4,8 +4,8 @@ import (
 	"security_provider_backend/database"
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
-	dataAccess "security_provider_backend/utils/dataAccess"
 	"security_provider_backend/entity"
+	dataAccess "security_provider_backend/utils/dataAccess"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -66,20 +66,23 @@ func GetPastBookings(c *fiber.Ctx) error {
 		})
 	}
 
-	customerDetails, err := dataAccess.FetchCustomerDetails(customerIds)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PastBookingResData{
-			Status:  false,
-			Message: "Failed to fetch customer details: " + err.Error(),
-		})
-	}
+	var customerDetails map[primitive.ObjectID]entity.CustomerEntity
+	if len(customerIds) > 0 {
+		customerDetails, err = dataAccess.FetchCustomerDetails(customerIds)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PastBookingResData{
+				Status:  false,
+				Message: "Failed to fetch customer details: " + err.Error(),
+			})
+		}
 
-	for i, _ := range bookingData {
-		guard, exists := customerDetails[customerIds[i]]
-		if exists {
-			bookingData[i].Customer.Id = guard.Id
-			bookingData[i].Customer.Name = guard.Name
-			bookingData[i].Customer.Image = guard.Image
+		for i, _ := range bookingData {
+			customer, exists := customerDetails[customerIds[i]]
+			if exists {
+				bookingData[i].Customer.Id = customer.Id
+				bookingData[i].Customer.Name = customer.Name
+				bookingData[i].Customer.Image = customer.Image
+			}
 		}
 	}
 

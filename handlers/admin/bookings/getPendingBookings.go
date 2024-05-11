@@ -76,13 +76,16 @@ func FetchPendingBookingsWithPagination(c *fiber.Ctx) error {
 		})
 	}
 
-	customerDetails, err := dataAccess.FetchCustomerDetails(customerIDs)
+	var customerDetails map[primitive.ObjectID]entity.CustomerEntity
+	if len(customerIDs) > 0 {
+	customerDetails, err = dataAccess.FetchCustomerDetails(customerIDs)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
 			Status:  false,
 			Message: "Failed to fetch customer details: " + err.Error(),
 		})
 	}
+}
 
 	for i, _ := range bookingData {
 		customer, exists := customerDetails[customerIDs[i]]

@@ -106,12 +106,15 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		})
 	}
 
-	customerDetails, err := dataAccess.FetchCustomerDetails(customerIDs)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
-			Status:  false,
-			Message: "Failed to fetch customer details: " + err.Error(),
-		})
+	var customerDetails map[primitive.ObjectID]entity.CustomerEntity
+	if len(customerIDs) > 0 {
+		customerDetails, err = dataAccess.FetchCustomerDetails(customerIDs)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
+				Status:  false,
+				Message: "Failed to fetch customer details: " + err.Error(),
+			})
+		}
 	}
 
 	for i, _ := range bookingData {
@@ -122,12 +125,15 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		}
 	}
 
-	guardDetails, err := dataAccess.FetchGuardDetails(guardIds)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
-			Status:  false,
-			Message: "Failed to fetch guard details: " + err.Error(),
-		})
+	var guardDetails map[primitive.ObjectID]entity.SecurityGuardEntity
+	if len(guardIds) > 0 {
+		guardDetails, err = dataAccess.FetchGuardDetails(guardIds)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
+				Status:  false,
+				Message: "Failed to fetch guard details: " + err.Error(),
+			})
+		}
 	}
 
 	for i, _ := range bookingData {
@@ -144,12 +150,15 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		}
 	}
 
-	vehicleDetails, err := dataAccess.FetchVehicleDetails(vehicleIds)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
-			Status:  false,
-			Message: "Failed to fetch vehicle details: " + err.Error(),
-		})
+	var vehicleDetails map[primitive.ObjectID]entity.VehicleEntity
+	if len(vehicleIds) > 0 {
+		vehicleDetails, err = dataAccess.FetchVehicleDetails(vehicleIds)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
+				Status:  false,
+				Message: "Failed to fetch vehicle details: " + err.Error(),
+			})
+		}
 	}
 
 	for i, _ := range bookingData {
