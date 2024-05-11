@@ -1941,12 +1941,54 @@ definitions:
       status:
         type: boolean
     type: object
+  securityGuard.CompletedBookings:
+    properties:
+      bookingId:
+        type: string
+      completedOn:
+        type: string
+      customer:
+        $ref: '#/definitions/securityGuard.Customer'
+      earnings:
+        type: number
+      id:
+        type: string
+      status:
+        type: string
+      vehicleInformation:
+        $ref: '#/definitions/securityGuard.VehicleInformation'
+    type: object
+  securityGuard.Counts:
+    properties:
+      bookingsAssigned:
+        type: integer
+      bookingsCompleted:
+        type: integer
+      totalEarnings:
+        type: number
+    type: object
+  securityGuard.Customer:
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+    type: object
   securityGuard.DeleteSecurityGuardResDto:
     properties:
       message:
         type: string
       status:
         type: boolean
+    type: object
+  securityGuard.GetGuardEarningBookingRes:
+    properties:
+      completedBookings:
+        items:
+          $ref: '#/definitions/securityGuard.CompletedBookings'
+        type: array
+      counts:
+        $ref: '#/definitions/securityGuard.Counts'
     type: object
   securityGuard.GetSecurityGuardPaginationRes:
     properties:
@@ -1961,6 +2003,15 @@ definitions:
     properties:
       data:
         $ref: '#/definitions/securityGuard.SecurityGuardResponse'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  securityGuard.GuardEarningBookingRes:
+    properties:
+      data:
+        $ref: '#/definitions/securityGuard.GetGuardEarningBookingRes'
       message:
         type: string
       status:
@@ -2064,6 +2115,15 @@ definitions:
         type: string
       status:
         type: boolean
+    type: object
+  securityGuard.VehicleInformation:
+    properties:
+      carNumber:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
     type: object
   securityRideShare.AddBookingReqDto:
     properties:
@@ -2815,6 +2875,32 @@ paths:
           schema:
             $ref: '#/definitions/securityGuard.DeleteSecurityGuardResDto'
       summary: Delete security guard
+      tags:
+      - admin securityGuard
+  /admin/securityGuard/get-guard-completed-bookings:
+    get:
+      consumes:
+      - application/json
+      description: Fetch guard completed bookings
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: guard ID
+        in: query
+        name: guardId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/securityGuard.GuardEarningBookingRes'
+      summary: Fetch guard completed bookings
       tags:
       - admin securityGuard
   /admin/securityGuard/get-security-guard/{id}:

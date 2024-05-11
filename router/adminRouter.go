@@ -24,6 +24,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 	secret := os.Getenv("JWT_SECRET_KEY")
 	jwt := middlewares.NewAuthMiddleware(secret)
 
+	// provider authentication
 	admin := app.Group("/admin")
 	admin.Post("/login", adminAuthentication.LoginAdmin)
 	admin.Post("/forgot-password", adminAuthentication.ForgotPassword)
@@ -48,6 +49,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 	securityGuard.Delete("/delete-security-guard/:id", securityGuardHandler.DeleteSecurityGuard)
 	securityGuard.Get("/get-security-guards", securityGuardHandler.FetchSecurityGuardsWithPagination)
 	securityGuard.Get("/get-security-guard/:id", securityGuardHandler.GetSecurityGuardByID)
+	securityGuard.Get("/get-guard-completed-bookings", securityGuardHandler.FetchGuardCompletedBookings)
 
 	vehicle := admin.Group("/vehicle")
 	vehicle.Use(jwt, middlewares.Data)

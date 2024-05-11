@@ -821,6 +821,45 @@ const docTemplate = `{
                 }
             }
         },
+        "/admin/securityGuard/get-guard-completed-bookings": {
+            "get": {
+                "description": "Fetch guard completed bookings",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin securityGuard"
+                ],
+                "summary": "Fetch guard completed bookings",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "guard ID",
+                        "name": "guardId",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/securityGuard.GuardEarningBookingRes"
+                        }
+                    }
+                }
+            }
+        },
         "/admin/securityGuard/get-security-guard/{id}": {
             "get": {
                 "description": "Get Additional Item by ID",
@@ -5980,6 +6019,57 @@ const docTemplate = `{
                 }
             }
         },
+        "securityGuard.CompletedBookings": {
+            "type": "object",
+            "properties": {
+                "bookingId": {
+                    "type": "string"
+                },
+                "completedOn": {
+                    "type": "string"
+                },
+                "customer": {
+                    "$ref": "#/definitions/securityGuard.Customer"
+                },
+                "earnings": {
+                    "type": "number"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "vehicleInformation": {
+                    "$ref": "#/definitions/securityGuard.VehicleInformation"
+                }
+            }
+        },
+        "securityGuard.Counts": {
+            "type": "object",
+            "properties": {
+                "bookingsAssigned": {
+                    "type": "integer"
+                },
+                "bookingsCompleted": {
+                    "type": "integer"
+                },
+                "totalEarnings": {
+                    "type": "number"
+                }
+            }
+        },
+        "securityGuard.Customer": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
         "securityGuard.DeleteSecurityGuardResDto": {
             "type": "object",
             "properties": {
@@ -5988,6 +6078,20 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "securityGuard.GetGuardEarningBookingRes": {
+            "type": "object",
+            "properties": {
+                "completedBookings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/securityGuard.CompletedBookings"
+                    }
+                },
+                "counts": {
+                    "$ref": "#/definitions/securityGuard.Counts"
                 }
             }
         },
@@ -6010,6 +6114,20 @@ const docTemplate = `{
             "properties": {
                 "data": {
                     "$ref": "#/definitions/securityGuard.SecurityGuardResponse"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "securityGuard.GuardEarningBookingRes": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/securityGuard.GetGuardEarningBookingRes"
                 },
                 "message": {
                     "type": "string"
@@ -6168,6 +6286,20 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "securityGuard.VehicleInformation": {
+            "type": "object",
+            "properties": {
+                "carNumber": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
                 }
             }
         },
