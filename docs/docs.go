@@ -4625,6 +4625,24 @@ const docTemplate = `{
                 },
                 "image": {
                     "type": "string"
+                },
+                "licensePlate": {
+                    "type": "string"
+                },
+                "make": {
+                    "type": "string"
+                },
+                "model": {
+                    "type": "string"
+                },
+                "number": {
+                    "type": "string"
+                },
+                "vehicleIdentificationNumber": {
+                    "type": "string"
+                },
+                "year": {
+                    "type": "string"
                 }
             }
         },
@@ -6309,6 +6327,24 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "image": {
+                    "type": "string"
+                },
+                "licensePlate": {
+                    "type": "string"
+                },
+                "make": {
+                    "type": "string"
+                },
+                "model": {
+                    "type": "string"
+                },
+                "number": {
+                    "type": "string"
+                },
+                "vehicleIdentificationNumber": {
+                    "type": "string"
+                },
+                "year": {
                     "type": "string"
                 }
             }

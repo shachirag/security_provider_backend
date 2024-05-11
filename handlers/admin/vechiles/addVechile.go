@@ -10,6 +10,7 @@ import (
 	"security_provider_backend/utils"
 
 	"github.com/gofiber/fiber/v2"
+	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
@@ -42,6 +43,33 @@ func AddVehicle(c *fiber.Ctx) error {
 		return c.Status(500).JSON(vehicle.AddVehicleResDto{
 			Status:  false,
 			Message: err.Error(),
+		})
+	}
+
+	rcExistQuery := bson.M{"rc.rcNumber": data.RcNumber}
+	rcExist := vehicleColl.FindOne(ctx, rcExistQuery)
+	if rcExist.Err() == nil {
+		return c.Status(fiber.StatusBadRequest).JSON(vehicle.AddVehicleResDto{
+			Status:  false,
+			Message: fmt.Sprintf("RC number '%s' already exists in the database", data.RcNumber),
+		})
+	}
+
+	insuranceExistQuery := bson.M{"insurance.insuranceNumber": data.InsuranceNumber}
+	insuranceExist := vehicleColl.FindOne(ctx, insuranceExistQuery)
+	if insuranceExist.Err() == nil {
+		return c.Status(fiber.StatusBadRequest).JSON(vehicle.AddVehicleResDto{
+			Status:  false,
+			Message: fmt.Sprintf("Insurance number '%s' already exists", data.InsuranceNumber),
+		})
+	}
+
+	carExistQuery := bson.M{"car.carNumber": data.CarNumber}
+	carExist := vehicleColl.FindOne(ctx, carExistQuery)
+	if carExist.Err() == nil {
+		return c.Status(fiber.StatusBadRequest).JSON(vehicle.AddVehicleResDto{
+			Status:  false,
+			Message: fmt.Sprintf("Car number '%s' already exists", data.CarNumber),
 		})
 	}
 
@@ -149,9 +177,15 @@ func AddVehicle(c *fiber.Ctx) error {
 	vehicleData = entity.VehicleEntity{
 		Id: primitive.NewObjectID(),
 		Car: entity.Car{
-			CarNumber: data.CarNumber,
-			Image:     vehicleImageUrl,
-			Brand:     data.Brand,
+			CarNumber:                   data.CarNumber,
+			Image:                       vehicleImageUrl,
+			Brand:                       data.Brand,
+			Year:                        data.Year,
+			Make:                        data.Make,
+			VehicleIdentificationNumber: data.VehicleIdentificationNumber,
+			Number:                      data.Number,
+			Model:                       data.Model,
+			LicensePlate:                data.LicensePlate,
 		},
 		IsAvailable: true,
 		Insurance: entity.Insurance{
@@ -162,15 +196,9 @@ func AddVehicle(c *fiber.Ctx) error {
 			RcNumber: data.RcNumber,
 			RcDoc:    rcImageUrl,
 		},
-		Year:                        data.Year,
-		Make:                        data.Make,
-		VehicleIdentificationNumber: data.VehicleIdentificationNumber,
-		Number:                      data.Number,
-		Model:                       data.Model,
-		LicensePlate:                data.LicensePlate,
-		IsDeleted:                   false,
-		UpdatedAt:                   time.Now().UTC(),
-		CreatedAt:                   time.Now().UTC(),
+		IsDeleted: false,
+		UpdatedAt: time.Now().UTC(),
+		CreatedAt: time.Now().UTC(),
 	}
 
 	_, err = vehicleColl.InsertOne(ctx, vehicleData)

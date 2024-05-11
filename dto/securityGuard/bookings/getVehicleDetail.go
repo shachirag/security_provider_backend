@@ -24,9 +24,15 @@ type VehicleResponse struct {
 }
 
 type Car struct {
-	Brand     string `json:"brand" bson:"brand"`
-	CarNumber string `json:"carNumber" bson:"carNumber"`
-	Image     string `json:"image" bson:"image"`
+	Brand                       string `json:"brand" bson:"brand"`
+	CarNumber                   string `json:"carNumber" bson:"carNumber"`
+	Image                       string `json:"image" bson:"image"`
+	Year                        string `json:"year" bson:"year"`
+	Make                        string `json:"make" bson:"make"`
+	Model                       string `json:"model" bson:"model"`
+	Number                      string `json:"number" bson:"number"`
+	VehicleIdentificationNumber string `json:"vehicleIdentificationNumber" bson:"vehicleIdentificationNumber"`
+	LicensePlate                string `json:"licensePlate" bson:"licensePlate"`
 }
 
 type Insurance struct {

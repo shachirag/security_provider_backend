@@ -4618,6 +4618,24 @@
                 },
                 "image": {
                     "type": "string"
+                },
+                "licensePlate": {
+                    "type": "string"
+                },
+                "make": {
+                    "type": "string"
+                },
+                "model": {
+                    "type": "string"
+                },
+                "number": {
+                    "type": "string"
+                },
+                "vehicleIdentificationNumber": {
+                    "type": "string"
+                },
+                "year": {
+                    "type": "string"
                 }
             }
         },
@@ -6302,6 +6320,24 @@
                     "type": "string"
                 },
                 "image": {
+                    "type": "string"
+                },
+                "licensePlate": {
+                    "type": "string"
+                },
+                "make": {
+                    "type": "string"
+                },
+                "model": {
+                    "type": "string"
+                },
+                "number": {
+                    "type": "string"
+                },
+                "vehicleIdentificationNumber": {
+                    "type": "string"
+                },
+                "year": {
                     "type": "string"
                 }
             }

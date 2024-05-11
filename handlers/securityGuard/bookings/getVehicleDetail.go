@@ -49,16 +49,10 @@ func GetVehicleByID(c *fiber.Ctx) error {
 		Status:  true,
 		Message: "Data fetched successfully",
 		Data: guardBookings.VehicleResponse{
-			Id:                          vehicleData.Id,
-			Car:                         guardBookings.Car(vehicleData.Car),
-			Insurance:                   guardBookings.Insurance(vehicleData.Insurance),
-			Rc:                          guardBookings.Rc(vehicleData.Rc),
-			Year:                        vehicleData.Year,
-			Make:                        vehicleData.Make,
-			VehicleIdentificationNumber: vehicleData.VehicleIdentificationNumber,
-			Number:                      vehicleData.Number,
-			Model:                       vehicleData.Model,
-			LicensePlate:                vehicleData.LicensePlate,
+			Id:        vehicleData.Id,
+			Car:       guardBookings.Car(vehicleData.Car),
+			Insurance: guardBookings.Insurance(vehicleData.Insurance),
+			Rc:        guardBookings.Rc(vehicleData.Rc),
 		},
 	}
 

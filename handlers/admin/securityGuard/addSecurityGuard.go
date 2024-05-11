@@ -53,8 +53,10 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 		})
 	}
 
+	smallEmail := strings.ToLower(data.Email)
+
 	filter := bson.M{
-		"email":     strings.ToLower(data.Email),
+		"email":     smallEmail,
 		"isDeleted": false,
 	}
 
@@ -181,7 +183,7 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 		Id:        primitive.NewObjectID(),
 		FirstName: data.FirstName,
 		LastName:  data.LastName,
-		Email:     data.Email,
+		Email:     smallEmail,
 		Address:   data.Address,
 		PhoneNumber: entity.PhoneNumber{
 			DialCode:    data.DialCode,
