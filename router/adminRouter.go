@@ -24,7 +24,6 @@ func AdminSetupsRoutes(app *fiber.App) {
 	secret := os.Getenv("JWT_SECRET_KEY")
 	jwt := middlewares.NewAuthMiddleware(secret)
 
-	// provider authentication
 	admin := app.Group("/admin")
 	admin.Post("/login", adminAuthentication.LoginAdmin)
 	admin.Post("/forgot-password", adminAuthentication.ForgotPassword)

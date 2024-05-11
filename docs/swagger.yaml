@@ -1457,8 +1457,20 @@ definitions:
         type: string
       insurance:
         $ref: '#/definitions/guardBookings.Insurance'
+      licensePlate:
+        type: string
+      make:
+        type: string
+      model:
+        type: string
+      number:
+        type: string
       rc:
         $ref: '#/definitions/guardBookings.Rc'
+      vehicleIdentificationNumber:
+        type: string
+      year:
+        type: string
     type: object
   guardBookings.VerifyOtpForBookingReqDto:
     properties:
@@ -2225,9 +2237,21 @@ definitions:
         $ref: '#/definitions/vehicle.Insurance'
       isDeleted:
         type: boolean
+      licensePlate:
+        type: string
+      make:
+        type: string
+      model:
+        type: string
+      number:
+        type: string
       rc:
         $ref: '#/definitions/vehicle.Rc'
       updatedAt:
+        type: string
+      vehicleIdentificationNumber:
+        type: string
+      year:
         type: string
     type: object
 host: p99327unip.eu-west-1.awsapprunner.com
@@ -2930,7 +2954,25 @@ paths:
         name: insuranceNumber
         type: string
       - in: formData
+        name: licensePlate
+        type: string
+      - in: formData
+        name: make
+        type: string
+      - in: formData
+        name: model
+        type: string
+      - in: formData
+        name: number
+        type: string
+      - in: formData
         name: rcNumber
+        type: string
+      - in: formData
+        name: vehicleIdentificationNumber
+        type: string
+      - in: formData
+        name: year
         type: string
       - description: vehicleImage
         in: formData

@@ -162,9 +162,15 @@ func AddVehicle(c *fiber.Ctx) error {
 			RcNumber: data.RcNumber,
 			RcDoc:    rcImageUrl,
 		},
-		IsDeleted: false,
-		UpdatedAt: time.Now().UTC(),
-		CreatedAt: time.Now().UTC(),
+		Year:                        data.Year,
+		Make:                        data.Make,
+		VehicleIdentificationNumber: data.VehicleIdentificationNumber,
+		Number:                      data.Number,
+		Model:                       data.Model,
+		LicensePlate:                data.LicensePlate,
+		IsDeleted:                   false,
+		UpdatedAt:                   time.Now().UTC(),
+		CreatedAt:                   time.Now().UTC(),
 	}
 
 	_, err = vehicleColl.InsertOne(ctx, vehicleData)

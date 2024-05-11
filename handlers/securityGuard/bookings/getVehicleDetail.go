@@ -36,8 +36,8 @@ func GetVehicleByID(c *fiber.Ctx) error {
 
 	filter := bson.M{"_id": vehicleID}
 
-	var itemData entity.VehicleEntity
-	err = vehicleColl.FindOne(ctx, filter).Decode(&itemData)
+	var vehicleData entity.VehicleEntity
+	err = vehicleColl.FindOne(ctx, filter).Decode(&vehicleData)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.GetVehicleRes{
 			Status:  false,
@@ -49,10 +49,16 @@ func GetVehicleByID(c *fiber.Ctx) error {
 		Status:  true,
 		Message: "Data fetched successfully",
 		Data: guardBookings.VehicleResponse{
-			Id:        itemData.Id,
-			Car:       guardBookings.Car(itemData.Car),
-			Insurance: guardBookings.Insurance(itemData.Insurance),
-			Rc:        guardBookings.Rc(itemData.Rc),
+			Id:                          vehicleData.Id,
+			Car:                         guardBookings.Car(vehicleData.Car),
+			Insurance:                   guardBookings.Insurance(vehicleData.Insurance),
+			Rc:                          guardBookings.Rc(vehicleData.Rc),
+			Year:                        vehicleData.Year,
+			Make:                        vehicleData.Make,
+			VehicleIdentificationNumber: vehicleData.VehicleIdentificationNumber,
+			Number:                      vehicleData.Number,
+			Model:                       vehicleData.Model,
+			LicensePlate:                vehicleData.LicensePlate,
 		},
 	}
 

@@ -1069,7 +1069,37 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
+                        "name": "licensePlate",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "make",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "model",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "number",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
                         "name": "rcNumber",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "vehicleIdentificationNumber",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "year",
                         "in": "formData"
                     },
                     {
@@ -5202,8 +5232,26 @@ const docTemplate = `{
                 "insurance": {
                     "$ref": "#/definitions/guardBookings.Insurance"
                 },
+                "licensePlate": {
+                    "type": "string"
+                },
+                "make": {
+                    "type": "string"
+                },
+                "model": {
+                    "type": "string"
+                },
+                "number": {
+                    "type": "string"
+                },
                 "rc": {
                     "$ref": "#/definitions/guardBookings.Rc"
+                },
+                "vehicleIdentificationNumber": {
+                    "type": "string"
+                },
+                "year": {
+                    "type": "string"
                 }
             }
         },
@@ -6390,10 +6438,28 @@ const docTemplate = `{
                 "isDeleted": {
                     "type": "boolean"
                 },
+                "licensePlate": {
+                    "type": "string"
+                },
+                "make": {
+                    "type": "string"
+                },
+                "model": {
+                    "type": "string"
+                },
+                "number": {
+                    "type": "string"
+                },
                 "rc": {
                     "$ref": "#/definitions/vehicle.Rc"
                 },
                 "updatedAt": {
+                    "type": "string"
+                },
+                "vehicleIdentificationNumber": {
+                    "type": "string"
+                },
+                "year": {
                     "type": "string"
                 }
             }

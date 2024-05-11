@@ -144,14 +144,20 @@ func UpdateVehicle(c *fiber.Ctx) error {
 
 	update := bson.M{
 		"$set": bson.M{
-			"car.carNumber":             data.CarNumber,
-			"car.brand":                 data.Brand,
-			"car.image":                 imageURL,
-			"insurance.insuranceNumber": data.InsuranceNumber,
-			"insurance.insuranceDoc":    insuranceURL,
-			"rc.rcNumber":               data.RcNumber,
-			"rc.rcDoc":                  rcURL,
-			"updatedAt":                 time.Now().UTC(),
+			"car.carNumber":               data.CarNumber,
+			"car.brand":                   data.Brand,
+			"car.image":                   imageURL,
+			"insurance.insuranceNumber":   data.InsuranceNumber,
+			"insurance.insuranceDoc":      insuranceURL,
+			"rc.rcNumber":                 data.RcNumber,
+			"rc.rcDoc":                    rcURL,
+			"year":                        data.Year,
+			"make":                        data.Make,
+			"number":                      data.Make,
+			"vehicleIdentificationNumber": data.VehicleIdentificationNumber,
+			"model":                       data.Model,
+			"licensePlate":                data.LicensePlate,
+			"updatedAt":                   time.Now().UTC(),
 		},
 	}
 

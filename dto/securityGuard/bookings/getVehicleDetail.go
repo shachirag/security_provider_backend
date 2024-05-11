@@ -11,10 +11,16 @@ type GetVehicleRes struct {
 }
 
 type VehicleResponse struct {
-	Id        primitive.ObjectID `json:"id" bson:"_id"`
-	Car       Car                `json:"car" bson:"car"`
-	Insurance Insurance          `json:"insurance" bson:"insurance"`
-	Rc        Rc                 `json:"rc" bson:"rc"`
+	Id                          primitive.ObjectID `json:"id" bson:"_id"`
+	Car                         Car                `json:"car" bson:"car"`
+	Insurance                   Insurance          `json:"insurance" bson:"insurance"`
+	Rc                          Rc                 `json:"rc" bson:"rc"`
+	Year                        string             `json:"year" bson:"year"`
+	Make                        string             `json:"make" bson:"make"`
+	Model                       string             `json:"model" bson:"model"`
+	Number                      string             `json:"number" bson:"number"`
+	VehicleIdentificationNumber string             `json:"vehicleIdentificationNumber" bson:"vehicleIdentificationNumber"`
+	LicensePlate                string             `json:"licensePlate" bson:"licensePlate"`
 }
 
 type Car struct {
