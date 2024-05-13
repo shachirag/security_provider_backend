@@ -17,7 +17,7 @@ import (
 
 // @Summary Fetch appointments
 // @Description Fetch appointments
-// @Tags admin booking
+// @Tags admin bookings
 // @Accept application/json
 //
 //	@Param Authorization header	string true	"Authentication header"

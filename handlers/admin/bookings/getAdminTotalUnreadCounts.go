@@ -17,7 +17,7 @@ import (
 // booking socket data send to all    done
 
 // @Summary Get admin counts
-// @Tags admin booking
+// @Tags admin bookings
 // @Description Get admin counts
 // @Produce json
 // @Success 200 {object} bookings.CountResDto

@@ -80,6 +80,18 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 		}
 	}
 
+	var securityRidePickupAddress string
+	var securityRidePickupCoordinates []float64
+	var securityRideDropAddress string
+	var securityRideDropCoordinates []float64
+	var onsiteSiteAddress string
+	var onsiteSiteCoordinates []float64
+	var onsiteSiteWillGuardLeavePropertyStatus bool
+	var onsiteSiteWillGuardOtherLocation []onsiteProtection.OtherLocationsRes
+	if booking.OnSiteLocation != nil && booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations != nil {
+		onsiteSiteWillGuardOtherLocation = ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(*booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations)
+	}
+	var onsiteLocationLocations []onsiteProtection.OtherLocationsRes
 	var polylines []onsiteProtection.Polylines
 	switch booking.Type {
 	case "Onsite Protection":
@@ -92,6 +104,10 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 				polylines = append(polylines, polyline)
 			}
 		}
+		onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
+		onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
+		onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
+		onsiteLocationLocations = onsiteSiteWillGuardOtherLocation
 	case "Security Ride Share":
 		if booking.Location != nil {
 			for _, line := range booking.Location.PolyLine {
@@ -102,6 +118,10 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 				polylines = append(polylines, polyline)
 			}
 		}
+		securityRidePickupAddress = booking.Location.PickUp.PickupAddress
+		securityRidePickupCoordinates = booking.Location.PickUp.Coordinates
+		securityRideDropAddress = booking.Location.Drop.DropAddress
+		securityRideDropCoordinates = booking.Location.Drop.Coordinates
 	default:
 		return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.BookingCustomerResDto{
 			Status:  false,
@@ -127,6 +147,30 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 				Number:      guard.PhoneNumber.Number,
 			},
 		},
+		SecurityRideShareLocation: &onsiteProtection.SecurityRideShareLocation{
+			PickUp: onsiteProtection.PickUp{
+				PickupAddress: securityRidePickupAddress,
+				Type:          "Point",
+				Coordinates:   securityRidePickupCoordinates,
+			},
+			Drop: onsiteProtection.Drop{
+				DropAddress: securityRideDropAddress,
+				Type:        "Point",
+				Coordinates: securityRideDropCoordinates,
+			},
+		},
+		OnSiteLocation: &onsiteProtection.OnSiteLocation{
+			Site: onsiteProtection.SiteAddress{
+				SiteAddress: onsiteSiteAddress,
+				Type:        "Point",
+				Coordinates: onsiteSiteCoordinates,
+			},
+			WillGuardLeaveProperty: onsiteProtection.WillGuardLeavePropertyRes{
+				Status:         onsiteSiteWillGuardLeavePropertyStatus,
+				OtherLocations: &onsiteLocationLocations,
+			},
+		},
+		Type: booking.Type,
 		VehicleInformation: onsiteProtection.VehicleInformation{
 			Id:        vehicle.Id,
 			Image:     vehicle.Car.Image,

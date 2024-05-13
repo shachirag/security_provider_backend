@@ -4,7 +4,9 @@ import (
 	"security_provider_backend/database"
 	securityGuard "security_provider_backend/dto/admin/securityGuard"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils"
 	dataAccess "security_provider_backend/utils/dataAccess"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -19,12 +21,16 @@ import (
 //
 //	@Param Authorization header	string true	"Authentication header"
 //
+// @Param fromDate query string false "Filter plots by fromDate (in DD-MM-YYYY format)"
+// @Param toDate query string false "Filter plots by toDate (in DD-MM-YYYY format)"
 // @Param guardId query string true "guard ID"
 // @Produce json
 // @Success 200 {object} securityGuard.GuardEarningBookingRes
 // @Router /admin/securityGuard/get-guard-completed-bookings [get]
 func FetchGuardCompletedBookings(c *fiber.Ctx) error {
 	bookingColl := database.GetCollection("booking")
+	fromDateStr := c.Query("fromDate", "")
+	toDateStr := c.Query("toDate", "")
 
 	guardId := c.Query("guardId")
 
@@ -41,6 +47,48 @@ func FetchGuardCompletedBookings(c *fiber.Ctx) error {
 		"guardVechileInformation.guardId": guardObjId,
 	}
 
+	var fromDate, toDate time.Time
+	if fromDateStr != "" {
+		fromDate, err = utils.ParseDate(fromDateStr)
+		if err != nil {
+			return c.Status(400).JSON(securityGuard.GuardEarningBookingRes{
+				Status:  false,
+				Message: "fromDate must be of type DD-MM-YYYY",
+			})
+		}
+	}
+
+	if toDateStr != "" {
+		toDate, err = utils.ParseDate(toDateStr)
+		if err != nil {
+			return c.Status(400).JSON(securityGuard.GuardEarningBookingRes{
+				Status:  false,
+				Message: "toDate must be of type DD-MM-YYYY",
+			})
+		}
+	}
+
+	if !fromDate.IsZero() && !toDate.IsZero() {
+		toDate = toDate.Add(24*time.Hour - time.Nanosecond)
+		filter["completedBookingDateTime"] = bson.M{
+			"$gte": fromDate,
+			"$lte": toDate,
+		}
+	} else {
+		if !fromDate.IsZero() {
+			filter["completedBookingDateTime"] = bson.M{
+				"$gte": fromDate,
+			}
+		}
+
+		if !toDate.IsZero() {
+			toDate = toDate.Add(24*time.Hour - time.Nanosecond)
+			filter["completedBookingDateTime"] = bson.M{
+				"$lte": toDate,
+			}
+		}
+	}
+
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
 
 	cursor, err := bookingColl.Find(ctx, filter, sortOptions)
@@ -55,7 +103,7 @@ func FetchGuardCompletedBookings(c *fiber.Ctx) error {
 	var bookingData []securityGuard.CompletedBookings
 	var customerIDs []primitive.ObjectID
 	var vehicleIDs []primitive.ObjectID
-
+	var totalEarnings float64
 	for cursor.Next(ctx) {
 		var booking entity.BookingEntity
 		if err := cursor.Decode(&booking); err != nil {
@@ -71,12 +119,14 @@ func FetchGuardCompletedBookings(c *fiber.Ctx) error {
 			vehicleIDs = append(vehicleIDs, booking.GuardVechileInformation.VehicleId)
 		}
 
+		totalEarnings = totalEarnings + booking.Price.TotalAmount
+
 		bookingData = append(bookingData, securityGuard.CompletedBookings{
 			Id:                 booking.Id,
 			BookingId:          booking.BookingId,
 			Status:             booking.Status,
 			CompletedOn:        booking.CompletedBookingDateTime,
-			Earnings:           0,
+			Earnings:           booking.Price.TotalAmount,
 			VehicleInformation: securityGuard.VehicleInformation{},
 			Customer:           securityGuard.Customer{},
 		})
@@ -126,8 +176,11 @@ func FetchGuardCompletedBookings(c *fiber.Ctx) error {
 
 	if len(bookingData) == 0 {
 		return c.Status(fiber.StatusOK).JSON(securityGuard.GuardEarningBookingRes{
-			Status:  false,
+			Status:  true,
 			Message: "No bookings data found.",
+			Data: securityGuard.GetGuardEarningBookingRes{
+				CompletedBookings: []securityGuard.CompletedBookings{},
+			},
 		})
 	}
 
@@ -136,7 +189,7 @@ func FetchGuardCompletedBookings(c *fiber.Ctx) error {
 		Message: "Successfully fetched bookings",
 		Data: securityGuard.GetGuardEarningBookingRes{
 			Counts: securityGuard.Counts{
-				TotalEarnings:     0,
+				TotalEarnings:     totalEarnings,
 				BookingsCompleted: int64(len(bookingData)),
 				BookingsAssigned:  guardAssignedBookingCount,
 			},

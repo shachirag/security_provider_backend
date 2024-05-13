@@ -74,7 +74,7 @@
                     "application/json"
                 ],
                 "tags": [
-                    "admin booking"
+                    "admin bookings"
                 ],
                 "summary": "Get Sales Agents",
                 "responses": {
@@ -182,7 +182,7 @@
                     "application/json"
                 ],
                 "tags": [
-                    "admin booking"
+                    "admin bookings"
                 ],
                 "summary": "Fetch appointments",
                 "parameters": [
@@ -265,7 +265,7 @@
                     "application/json"
                 ],
                 "tags": [
-                    "admin booking"
+                    "admin bookings"
                 ],
                 "summary": "Fetch appointments",
                 "parameters": [
@@ -297,7 +297,7 @@
                     "application/json"
                 ],
                 "tags": [
-                    "admin booking"
+                    "admin bookings"
                 ],
                 "summary": "Fetch appointments",
                 "parameters": [
@@ -326,7 +326,7 @@
                     "application/json"
                 ],
                 "tags": [
-                    "admin booking"
+                    "admin bookings"
                 ],
                 "summary": "Get admin counts",
                 "responses": {
@@ -349,7 +349,7 @@
                     "application/json"
                 ],
                 "tags": [
-                    "admin booking"
+                    "admin bookings"
                 ],
                 "summary": "Fetch appointments",
                 "parameters": [
@@ -834,6 +834,18 @@
                         "name": "Authorization",
                         "in": "header",
                         "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter plots by fromDate (in DD-MM-YYYY format)",
+                        "name": "fromDate",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter plots by toDate (in DD-MM-YYYY format)",
+                        "name": "toDate",
+                        "in": "query"
                     },
                     {
                         "type": "string",
@@ -4763,8 +4775,14 @@
                 "image": {
                     "type": "string"
                 },
+                "location": {
+                    "$ref": "#/definitions/guardBookings.SecurityRideShareLocation"
+                },
                 "name": {
                     "type": "string"
+                },
+                "onSiteLocation": {
+                    "$ref": "#/definitions/guardBookings.OnSiteLocation"
                 },
                 "phoneNumber": {
                     "$ref": "#/definitions/guardBookings.PhoneNumber"
@@ -5661,6 +5679,12 @@
                 "id": {
                     "type": "string"
                 },
+                "location": {
+                    "$ref": "#/definitions/onsiteProtection.SecurityRideShareLocation"
+                },
+                "onSiteLocation": {
+                    "$ref": "#/definitions/onsiteProtection.OnSiteLocation"
+                },
                 "otp": {
                     "type": "string"
                 },
@@ -5669,6 +5693,9 @@
                     "items": {
                         "$ref": "#/definitions/onsiteProtection.Polylines"
                     }
+                },
+                "type": {
+                    "type": "string"
                 },
                 "vehicleInformation": {
                     "$ref": "#/definitions/onsiteProtection.VehicleInformation"

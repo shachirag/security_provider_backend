@@ -53,6 +53,14 @@ func GetSecurityGuardByID(c *fiber.Ctx) error {
 		})
 	}
 
+	totalEarnings, err := calculateTotalEarnings(securityGuardID)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.GetSecurityGuardRes{
+			Status:  false,
+			Message: "Failed to calculate total earnings: " + err.Error(),
+		})
+	}
+
 	itemRes := securityGuard.GetSecurityGuardRes{
 		Status:  true,
 		Message: "Data fetched successfully",
@@ -67,7 +75,7 @@ func GetSecurityGuardByID(c *fiber.Ctx) error {
 				CountryCode: itemData.PhoneNumber.CountryCode,
 				Number:      itemData.PhoneNumber.Number,
 			},
-			TotalEarnings: 0,
+			TotalEarnings: totalEarnings,
 			Address:       itemData.Address,
 			Reviews: securityGuard.Reviews{
 				TotalReviews: itemData.Reviews.TotalReviews,
@@ -82,4 +90,29 @@ func GetSecurityGuardByID(c *fiber.Ctx) error {
 	}
 
 	return c.Status(fiber.StatusOK).JSON(itemRes)
+}
+
+func calculateTotalEarnings(securityGuardID primitive.ObjectID) (float64, error) {
+	filter := bson.M{
+		"status":                          "completed",
+		"guardVechileInformation.guardId": securityGuardID,
+	}
+
+	cursor, err := database.GetCollection("booking").Find(ctx, filter)
+	if err != nil {
+		return 0, err
+	}
+	defer cursor.Close(ctx)
+
+	var totalEarnings float64
+
+	for cursor.Next(ctx) {
+		var booking entity.BookingEntity
+		if err := cursor.Decode(&booking); err != nil {
+			return 0, err
+		}
+		totalEarnings += booking.Price.TotalAmount
+	}
+
+	return totalEarnings, nil
 }

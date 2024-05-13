@@ -11,12 +11,15 @@ type BookingCustomerResDto struct {
 }
 
 type GetGuardDataByBookingRes struct {
-	Id                          primitive.ObjectID `json:"id" bson:"_id"`
-	GuardInformation            GuardInformation   `json:"guardInformation" bson:"guardInformation"`
-	VehicleInformation          VehicleInformation `json:"vehicleInformation" bson:"vehicleInformation"`
-	CustomerTotalUnreadMessages int32              `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
-	Polylines                   []Polylines        `json:"polylines" bson:"polylines"`
-	Otp                         string             `json:"otp" bson:"otp"`
+	Id                          primitive.ObjectID         `json:"id" bson:"_id"`
+	GuardInformation            GuardInformation           `json:"guardInformation" bson:"guardInformation"`
+	VehicleInformation          VehicleInformation         `json:"vehicleInformation" bson:"vehicleInformation"`
+	SecurityRideShareLocation   *SecurityRideShareLocation `json:"location,omitempty" bson:"location,omitempty"`
+	OnSiteLocation              *OnSiteLocation            `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	CustomerTotalUnreadMessages int32                      `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
+	Polylines                   []Polylines                `json:"polylines" bson:"polylines"`
+	Otp                         string                     `json:"otp" bson:"otp"`
+	Type                        string                     `json:"type" bson:"type"`
 }
 
 type GuardInformation struct {

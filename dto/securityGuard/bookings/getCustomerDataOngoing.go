@@ -11,13 +11,15 @@ type BookingGuardResDto struct {
 }
 
 type GetCustomerDataByBookingIdRes struct {
-	Id                       primitive.ObjectID `json:"id" bson:"_id"`
-	CustomerId               primitive.ObjectID `json:"customerId" bson:"customerId"`
-	Name                     string             `json:"name" bson:"name"`
-	Image                    string             `json:"image" bson:"image"`
-	PhoneNumber              PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
-	GuardTotalUnreadMessages int32              `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
-	Polylines                []Polylines        `json:"polylines" bson:"polylines"`
+	Id                        primitive.ObjectID         `json:"id" bson:"_id"`
+	CustomerId                primitive.ObjectID         `json:"customerId" bson:"customerId"`
+	Name                      string                     `json:"name" bson:"name"`
+	Image                     string                     `json:"image" bson:"image"`
+	PhoneNumber               PhoneNumber                `json:"phoneNumber" bson:"phoneNumber"`
+	SecurityRideShareLocation *SecurityRideShareLocation `json:"location,omitempty" bson:"location,omitempty"`
+	OnSiteLocation            *OnSiteLocation            `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	GuardTotalUnreadMessages  int32                      `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
+	Polylines                 []Polylines                `json:"polylines" bson:"polylines"`
 }
 
 type Polylines struct {

@@ -81,7 +81,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "admin booking"
+                    "admin bookings"
                 ],
                 "summary": "Get Sales Agents",
                 "responses": {
@@ -189,7 +189,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "admin booking"
+                    "admin bookings"
                 ],
                 "summary": "Fetch appointments",
                 "parameters": [
@@ -272,7 +272,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "admin booking"
+                    "admin bookings"
                 ],
                 "summary": "Fetch appointments",
                 "parameters": [
@@ -304,7 +304,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "admin booking"
+                    "admin bookings"
                 ],
                 "summary": "Fetch appointments",
                 "parameters": [
@@ -333,7 +333,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "admin booking"
+                    "admin bookings"
                 ],
                 "summary": "Get admin counts",
                 "responses": {
@@ -356,7 +356,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "admin booking"
+                    "admin bookings"
                 ],
                 "summary": "Fetch appointments",
                 "parameters": [
@@ -841,6 +841,18 @@ const docTemplate = `{
                         "name": "Authorization",
                         "in": "header",
                         "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter plots by fromDate (in DD-MM-YYYY format)",
+                        "name": "fromDate",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter plots by toDate (in DD-MM-YYYY format)",
+                        "name": "toDate",
+                        "in": "query"
                     },
                     {
                         "type": "string",
@@ -4770,8 +4782,14 @@ const docTemplate = `{
                 "image": {
                     "type": "string"
                 },
+                "location": {
+                    "$ref": "#/definitions/guardBookings.SecurityRideShareLocation"
+                },
                 "name": {
                     "type": "string"
+                },
+                "onSiteLocation": {
+                    "$ref": "#/definitions/guardBookings.OnSiteLocation"
                 },
                 "phoneNumber": {
                     "$ref": "#/definitions/guardBookings.PhoneNumber"
@@ -5668,6 +5686,12 @@ const docTemplate = `{
                 "id": {
                     "type": "string"
                 },
+                "location": {
+                    "$ref": "#/definitions/onsiteProtection.SecurityRideShareLocation"
+                },
+                "onSiteLocation": {
+                    "$ref": "#/definitions/onsiteProtection.OnSiteLocation"
+                },
                 "otp": {
                     "type": "string"
                 },
@@ -5676,6 +5700,9 @@ const docTemplate = `{
                     "items": {
                         "$ref": "#/definitions/onsiteProtection.Polylines"
                     }
+                },
+                "type": {
+                    "type": "string"
                 },
                 "vehicleInformation": {
                     "$ref": "#/definitions/onsiteProtection.VehicleInformation"

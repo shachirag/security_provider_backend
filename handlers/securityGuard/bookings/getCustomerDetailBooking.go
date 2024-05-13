@@ -64,6 +64,18 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		})
 	}
 
+	var securityRidePickupAddress string
+	var securityRidePickupCoordinates []float64
+	var securityRideDropAddress string
+	var securityRideDropCoordinates []float64
+	var onsiteSiteAddress string
+	var onsiteSiteCoordinates []float64
+	var onsiteSiteWillGuardLeavePropertyStatus bool
+	var onsiteSiteWillGuardOtherLocation []guardBookings.OtherLocationsRes
+	if booking.OnSiteLocation != nil && booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations != nil {
+		onsiteSiteWillGuardOtherLocation = ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(*booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations)
+	}
+	var onsiteLocationLocations []guardBookings.OtherLocationsRes
 	var polylines []guardBookings.Polylines
 	switch booking.Type {
 	case "Onsite Protection":
@@ -76,6 +88,10 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 				polylines = append(polylines, polyline)
 			}
 		}
+		onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
+		onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
+		onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
+		onsiteLocationLocations = onsiteSiteWillGuardOtherLocation
 	case "Security Ride Share":
 		if booking.Location != nil {
 			for _, line := range booking.Location.PolyLine {
@@ -86,6 +102,10 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 				polylines = append(polylines, polyline)
 			}
 		}
+		securityRidePickupAddress = booking.Location.PickUp.PickupAddress
+		securityRidePickupCoordinates = booking.Location.PickUp.Coordinates
+		securityRideDropAddress = booking.Location.Drop.DropAddress
+		securityRideDropCoordinates = booking.Location.Drop.Coordinates
 	default:
 		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.BookingGuardResDto{
 			Status:  false,
@@ -108,6 +128,29 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 			CountryCode: customer.PhoneNumber.CountryCode,
 			Number:      customer.PhoneNumber.Number,
 		},
+		SecurityRideShareLocation: &guardBookings.SecurityRideShareLocation{
+			PickUp: guardBookings.PickUp{
+				PickupAddress: securityRidePickupAddress,
+				Type:          "Point",
+				Coordinates:   securityRidePickupCoordinates,
+			},
+			Drop: guardBookings.Drop{
+				DropAddress: securityRideDropAddress,
+				Type:        "Point",
+				Coordinates: securityRideDropCoordinates,
+			},
+		},
+		OnSiteLocation: &guardBookings.OnSiteLocation{
+			Site: guardBookings.Site{
+				SiteAddress: onsiteSiteAddress,
+				Type:        "Point",
+				Coordinates: onsiteSiteCoordinates,
+			},
+			WillGuardLeaveProperty: guardBookings.WillGuardLeavePropertyRes{
+				Status:         onsiteSiteWillGuardLeavePropertyStatus,
+				OtherLocations: &onsiteLocationLocations,
+			},
+		},
 		GuardTotalUnreadMessages: guardTotalUnreadMessaegs,
 		Polylines:                polylines,
 	}
@@ -117,4 +160,19 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		Message: "Data retrieved successfully",
 		Data:    customerRes,
 	})
+}
+
+func ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(entityLoc []entity.OtherLocations) []guardBookings.OtherLocationsRes {
+	if entityLoc == nil {
+		return nil
+	}
+	onsiteLocs := make([]guardBookings.OtherLocationsRes, len(entityLoc))
+	for i, loc := range entityLoc {
+		onsiteLocs[i] = guardBookings.OtherLocationsRes{
+			Type:        "Point",
+			Coordinates: loc.Coordinates,
+			Address:     loc.Address,
+		}
+	}
+	return onsiteLocs
 }

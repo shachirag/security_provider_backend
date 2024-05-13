@@ -11,7 +11,7 @@ import (
 )
 
 // @Summary Get Sales Agents
-// @Tags admin booking
+// @Tags admin bookings
 // @Description Get Sales Agents
 // @Produce json
 // @Success 200 {object} bookings.GetAvailableGuardsVehiclesResDto

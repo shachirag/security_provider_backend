@@ -1133,8 +1133,12 @@ definitions:
         type: string
       image:
         type: string
+      location:
+        $ref: '#/definitions/guardBookings.SecurityRideShareLocation'
       name:
         type: string
+      onSiteLocation:
+        $ref: '#/definitions/guardBookings.OnSiteLocation'
       phoneNumber:
         $ref: '#/definitions/guardBookings.PhoneNumber'
       polylines:
@@ -1715,12 +1719,18 @@ definitions:
         $ref: '#/definitions/onsiteProtection.GuardInformation'
       id:
         type: string
+      location:
+        $ref: '#/definitions/onsiteProtection.SecurityRideShareLocation'
+      onSiteLocation:
+        $ref: '#/definitions/onsiteProtection.OnSiteLocation'
       otp:
         type: string
       polylines:
         items:
           $ref: '#/definitions/onsiteProtection.Polylines'
         type: array
+      type:
+        type: string
       vehicleInformation:
         $ref: '#/definitions/onsiteProtection.VehicleInformation'
     type: object
@@ -2396,7 +2406,7 @@ paths:
             $ref: '#/definitions/bookings.GetAvailableGuardsVehiclesResDto'
       summary: Get Sales Agents
       tags:
-      - admin booking
+      - admin bookings
   /admin/bookings/get-booking-detail/{id}:
     get:
       consumes:
@@ -2482,7 +2492,7 @@ paths:
             $ref: '#/definitions/bookings.GetCompletedBookingsPaginationRes'
       summary: Fetch appointments
       tags:
-      - admin booking
+      - admin bookings
   /admin/bookings/get-guard-customer:
     get:
       consumes:
@@ -2529,7 +2539,7 @@ paths:
             $ref: '#/definitions/bookings.BookingRes'
       summary: Fetch appointments
       tags:
-      - admin booking
+      - admin bookings
   /admin/bookings/get-pending-bookings:
     get:
       consumes:
@@ -2550,7 +2560,7 @@ paths:
             $ref: '#/definitions/bookings.BookingRes'
       summary: Fetch appointments
       tags:
-      - admin booking
+      - admin bookings
   /admin/bookings/get-total-unread-counts:
     get:
       description: Get admin counts
@@ -2563,7 +2573,7 @@ paths:
             $ref: '#/definitions/bookings.CountResDto'
       summary: Get admin counts
       tags:
-      - admin booking
+      - admin bookings
   /admin/bookings/get-upcoming-bookings:
     get:
       consumes:
@@ -2584,7 +2594,7 @@ paths:
             $ref: '#/definitions/bookings.BookingRes'
       summary: Fetch appointments
       tags:
-      - admin booking
+      - admin bookings
   /admin/dashboard/get-counts:
     get:
       consumes:
@@ -2887,6 +2897,14 @@ paths:
         in: header
         name: Authorization
         required: true
+        type: string
+      - description: Filter plots by fromDate (in DD-MM-YYYY format)
+        in: query
+        name: fromDate
+        type: string
+      - description: Filter plots by toDate (in DD-MM-YYYY format)
+        in: query
+        name: toDate
         type: string
       - description: guard ID
         in: query
