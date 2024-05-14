@@ -5183,9 +5183,26 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.ReviewsRes": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "rating": {
+                    "type": "number"
+                }
+            }
+        },
         "guardBookings.ReviewsResDto": {
             "type": "object",
             "properties": {
+                "data": {
+                    "$ref": "#/definitions/guardBookings.ReviewsRes"
+                },
                 "message": {
                     "type": "string"
                 },
@@ -5878,9 +5895,26 @@ const docTemplate = `{
                 }
             }
         },
+        "onsiteProtection.ReviewsRes": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "rating": {
+                    "type": "number"
+                }
+            }
+        },
         "onsiteProtection.ReviewsResDto": {
             "type": "object",
             "properties": {
+                "data": {
+                    "$ref": "#/definitions/onsiteProtection.ReviewsRes"
+                },
                 "message": {
                     "type": "string"
                 },

@@ -1393,8 +1393,19 @@ definitions:
       rating:
         type: number
     type: object
+  guardBookings.ReviewsRes:
+    properties:
+      description:
+        type: string
+      id:
+        type: string
+      rating:
+        type: number
+    type: object
   guardBookings.ReviewsResDto:
     properties:
+      data:
+        $ref: '#/definitions/guardBookings.ReviewsRes'
       message:
         type: string
       status:
@@ -1843,8 +1854,19 @@ definitions:
       rating:
         type: number
     type: object
+  onsiteProtection.ReviewsRes:
+    properties:
+      description:
+        type: string
+      id:
+        type: string
+      rating:
+        type: number
+    type: object
   onsiteProtection.ReviewsResDto:
     properties:
+      data:
+        $ref: '#/definitions/onsiteProtection.ReviewsRes'
       message:
         type: string
       status:

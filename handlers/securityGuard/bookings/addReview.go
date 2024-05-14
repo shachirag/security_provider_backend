@@ -34,8 +34,9 @@ func AddCustomerReview(c *fiber.Ctx) error {
 		})
 	}
 
+	id := primitive.NewObjectID()
 	review := entity.CustomerReviewEntity{
-		Id:          primitive.NewObjectID(),
+		Id:          id,
 		CustomerId:  data.CustomerId,
 		Description: data.Description,
 		GuardId:     data.GuardId,
@@ -155,5 +156,10 @@ func AddCustomerReview(c *fiber.Ctx) error {
 	return c.Status(fiber.StatusOK).JSON(guardBookings.ReviewsResDto{
 		Status:  true,
 		Message: "Review added successfully",
+		Data: guardBookings.ReviewsRes{
+			Id:          id,
+			Description: data.Description,
+			Rating:      data.Rating,
+		},
 	})
 }

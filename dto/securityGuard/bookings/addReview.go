@@ -10,7 +10,13 @@ type (
 		GuardId     primitive.ObjectID `json:"guardId" bson:"guardId"`
 	}
 	ReviewsResDto struct {
-		Status  bool   `json:"status"`
-		Message string `json:"message"`
+		Status  bool       `json:"status"`
+		Message string     `json:"message"`
+		Data    ReviewsRes `json:"data"`
+	}
+	ReviewsRes struct {
+		Id          primitive.ObjectID `json:"id" bson:"id"`
+		Description string             `json:"description" bson:"description"`
+		Rating      float64            `json:"rating" bson:"rating"`
 	}
 )
