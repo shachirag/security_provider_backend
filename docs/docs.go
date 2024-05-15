@@ -1341,47 +1341,6 @@ const docTemplate = `{
                 }
             }
         },
-        "/customer/booking/add-review": {
-            "post": {
-                "description": "Add Review for guard",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "customer booking"
-                ],
-                "summary": "Add Review for guard",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Authentication header",
-                        "name": "Authorization",
-                        "in": "header",
-                        "required": true
-                    },
-                    {
-                        "description": "Review data",
-                        "name": "review",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/onsiteProtection.ReviewsReqDto"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/onsiteProtection.ReviewsResDto"
-                        }
-                    }
-                }
-            }
-        },
         "/customer/bookings/add-onsiteProtection-booking": {
             "post": {
                 "description": "add booking",
@@ -1418,6 +1377,47 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/onsiteProtection.AddBookingResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/bookings/add-review": {
+            "post": {
+                "description": "Add Review for guard",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "Add Review for guard",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "Review data",
+                        "name": "review",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/onsiteProtection.ReviewsReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/onsiteProtection.ReviewsResDto"
                         }
                     }
                 }
@@ -2527,44 +2527,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/guardBookings.GetVehicleRes"
-                        }
-                    }
-                }
-            }
-        },
-        "/guard/bookings/pickUp-arrived": {
-            "put": {
-                "description": "PickUp Point",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "guard bookings"
-                ],
-                "summary": "PickUp Point",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "booking Id",
-                        "name": "bookingId",
-                        "in": "query",
-                        "required": true
-                    },
-                    {
-                        "description": "Review data",
-                        "name": "booking",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/guardBookings.PickupArrivedDetailReqDto"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/guardBookings.PickupDetailResDto"
                         }
                     }
                 }
@@ -5125,14 +5087,6 @@ const docTemplate = `{
                 }
             }
         },
-        "guardBookings.PickupArrivedDetailReqDto": {
-            "type": "object",
-            "properties": {
-                "otp": {
-                    "type": "string"
-                }
-            }
-        },
         "guardBookings.PickupDetailResDto": {
             "type": "object",
             "properties": {
@@ -5607,6 +5561,9 @@ const docTemplate = `{
         "onsiteProtection.GetBookingDetailResDto": {
             "type": "object",
             "properties": {
+                "cancelReason": {
+                    "type": "string"
+                },
                 "customerAdminChatRoom": {
                     "$ref": "#/definitions/onsiteProtection.CustomerAdminChatRoom"
                 },

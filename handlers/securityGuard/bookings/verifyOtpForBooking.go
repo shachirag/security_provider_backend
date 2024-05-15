@@ -5,6 +5,8 @@ import (
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils/websocket"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -24,7 +26,7 @@ func VerifyOtpForBooking(c *fiber.Ctx) error {
 	var (
 		bookingColl = database.GetCollection("booking")
 		data        guardBookings.VerifyOtpForBookingReqDto
-		otpData     entity.BookingEntity
+		booking     entity.BookingEntity
 	)
 
 	err := c.BodyParser(&data)
@@ -49,7 +51,7 @@ func VerifyOtpForBooking(c *fiber.Ctx) error {
 		"guardVechileInformation.guardId": guardData.Id,
 	}
 
-	err = bookingColl.FindOne(ctx, filter).Decode(&otpData)
+	err = bookingColl.FindOne(ctx, filter).Decode(&booking)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
 			return c.Status(400).JSON(guardBookings.VerifyOtpForBookingResDto{
@@ -64,12 +66,29 @@ func VerifyOtpForBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	if data.EnteredOTP != otpData.Otp {
+	if data.EnteredOTP != booking.Otp {
 		return c.Status(400).JSON(guardBookings.VerifyOtpForBookingResDto{
 			Status:  false,
 			Message: "Invalid OTP",
 		})
 	}
+
+	update := bson.M{
+		"$set": bson.M{
+			"ongoingStatus": "On the Location",
+			"updatedAt":     time.Now().UTC(),
+		},
+	}
+
+	_, err = bookingColl.UpdateOne(ctx, filter, update)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
+			Status:  false,
+			Message: "Failed to update status: " + err.Error(),
+		})
+	}
+
+	websocket.SendWebsocketBookingData(booking.Id, true, false, true)
 
 	return c.Status(200).JSON(guardBookings.VerifyOtpForBookingResDto{
 		Status:  true,

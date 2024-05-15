@@ -1356,11 +1356,6 @@ definitions:
       type:
         type: string
     type: object
-  guardBookings.PickupArrivedDetailReqDto:
-    properties:
-      otp:
-        type: string
-    type: object
   guardBookings.PickupDetailResDto:
     properties:
       message:
@@ -1667,6 +1662,8 @@ definitions:
     type: object
   onsiteProtection.GetBookingDetailResDto:
     properties:
+      cancelReason:
+        type: string
       customerAdminChatRoom:
         $ref: '#/definitions/onsiteProtection.CustomerAdminChatRoom'
       customerGuradChatRoom:
@@ -3251,33 +3248,6 @@ paths:
       summary: Verify customer OTP
       tags:
       - admin authorization
-  /customer/booking/add-review:
-    post:
-      consumes:
-      - application/json
-      description: Add Review for guard
-      parameters:
-      - description: Authentication header
-        in: header
-        name: Authorization
-        required: true
-        type: string
-      - description: Review data
-        in: body
-        name: review
-        required: true
-        schema:
-          $ref: '#/definitions/onsiteProtection.ReviewsReqDto'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/onsiteProtection.ReviewsResDto'
-      summary: Add Review for guard
-      tags:
-      - customer booking
   /customer/bookings/add-onsiteProtection-booking:
     post:
       consumes:
@@ -3303,6 +3273,33 @@ paths:
           schema:
             $ref: '#/definitions/onsiteProtection.AddBookingResDto'
       summary: add booking
+      tags:
+      - customer booking
+  /customer/bookings/add-review:
+    post:
+      consumes:
+      - application/json
+      description: Add Review for guard
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Review data
+        in: body
+        name: review
+        required: true
+        schema:
+          $ref: '#/definitions/onsiteProtection.ReviewsReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/onsiteProtection.ReviewsResDto'
+      summary: Add Review for guard
       tags:
       - customer booking
   /customer/bookings/add-securityRide-booking:
@@ -4032,31 +4029,6 @@ paths:
           schema:
             $ref: '#/definitions/guardBookings.GetVehicleRes'
       summary: Get vehicle
-      tags:
-      - guard bookings
-  /guard/bookings/pickUp-arrived:
-    put:
-      description: PickUp Point
-      parameters:
-      - description: booking Id
-        in: query
-        name: bookingId
-        required: true
-        type: string
-      - description: Review data
-        in: body
-        name: booking
-        required: true
-        schema:
-          $ref: '#/definitions/guardBookings.PickupArrivedDetailReqDto'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/guardBookings.PickupDetailResDto'
-      summary: PickUp Point
       tags:
       - guard bookings
   /guard/bookings/pickUp-point:

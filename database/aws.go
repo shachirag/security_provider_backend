@@ -27,6 +27,13 @@ func SetupAWSClient() error {
 	sesClient = ses.NewFromConfig(cfg)
 	apiClient = apigatewaymanagementapi.NewFromConfig(cfg)
 
+	// apiCfg, err := config.LoadDefaultConfig(ctx, config.WithRegion("us-east-1"))
+	// if err != nil {
+	// 	log.Printf("error loading API Gateway config: %v", err)
+	// 	return err
+	// }
+	// apiClient = apigatewaymanagementapi.NewFromConfig(apiCfg)
+
 	return nil
 }
 

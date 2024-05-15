@@ -1,6 +1,7 @@
 package guardBookingHandler
 
 import (
+	"fmt"
 	"security_provider_backend/database"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 
@@ -37,6 +38,7 @@ func FetchOnsiteBookingById(c *fiber.Ctx) error {
 		})
 	}
 
+	fmt.Println(bookingObjIdID)
 	err = database.GetCollection("booking").FindOne(ctx, bson.M{"_id": bookingObjIdID}).Decode(&booking)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
@@ -51,35 +53,27 @@ func FetchOnsiteBookingById(c *fiber.Ctx) error {
 		})
 	}
 
-	guarId := primitive.ObjectID{}
-	if booking.GuardVechileInformation != nil {
-		guarId = booking.GuardVechileInformation.GuardId
-	}
-
-	var guard entity.SecurityGuardEntity
-	err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": guarId}).Decode(&guard)
-	if err != nil {
-		return c.Status(500).JSON(guardBookings.OnsiteBookingDetailResDto{
-			Status:  false,
-			Message: "Internal server error, while getting the guard: " + err.Error(),
-		})
-	}
-
-	vehicleId := primitive.ObjectID{}
-	if booking.GuardVechileInformation != nil {
-		vehicleId = booking.GuardVechileInformation.VehicleId
-	}
-
 	var vehicle entity.VehicleEntity
-	vehicleFilter := bson.M{
-		"_id": vehicleId,
-	}
-	err = database.GetCollection("vehicle").FindOne(ctx, vehicleFilter).Decode(&vehicle)
-	if err != nil {
-		return c.Status(500).JSON(guardBookings.OnsiteBookingDetailResDto{
-			Status:  false,
-			Message: "Internal server error, while getting the vehicle: " + err.Error(),
-		})
+	var guard entity.SecurityGuardEntity
+	if booking.GuardVechileInformation != nil {
+		err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": booking.GuardVechileInformation.GuardId}).Decode(&guard)
+		if err != nil {
+			return c.Status(500).JSON(guardBookings.OnsiteBookingDetailResDto{
+				Status:  false,
+				Message: "Internal server error, while getting the guard: " + err.Error(),
+			})
+		}
+
+		vehicleFilter := bson.M{
+			"_id": booking.GuardVechileInformation.VehicleId,
+		}
+		err = database.GetCollection("vehicle").FindOne(ctx, vehicleFilter).Decode(&vehicle)
+		if err != nil {
+			return c.Status(500).JSON(guardBookings.OnsiteBookingDetailResDto{
+				Status:  false,
+				Message: "Internal server error, while getting the vehicle: " + err.Error(),
+			})
+		}
 	}
 
 	var customer entity.CustomerEntity

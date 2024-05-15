@@ -149,6 +149,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 				Coordinates: securityRideDropCoordinates,
 			},
 		},
+		CancelReason: booking.CancelReason,
 		OnSiteLocation: &onsiteProtection.OnSiteLocation{
 			Site: onsiteProtection.SiteAddress{
 				SiteAddress: onsiteSiteAddress,

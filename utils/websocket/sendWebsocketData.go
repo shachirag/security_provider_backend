@@ -46,7 +46,6 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, isSendToAdmin bool, 
 
 	dataBytes, err := json.Marshal(dataMap)
 	if err != nil {
-		fmt.Println("Error marshaling data:", err)
 		return
 	}
 
@@ -86,7 +85,7 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, isSendToAdmin bool, 
 		// }
 
 	}
-	fmt.Println("customerOrGuardIds", customerOrGuardIds)
+
 	filter := bson.M{}
 	if isSendToAdmin && len(customerOrGuardIds) > 0 {
 		filter = bson.M{"$or": []bson.M{
@@ -108,7 +107,7 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, isSendToAdmin bool, 
 			for _, ws := range websocketConnectionEntities {
 				err := sendConnectionIDToAPIGateway(ws.ConnectionId, &dataBytes)
 				if err != nil {
-					fmt.Println("customer", err)
+					fmt.Println(err)
 				}
 			}
 		}
@@ -120,45 +119,14 @@ func sendConnectionIDToAPIGateway(connectionID string, data *[]byte) error {
 		ConnectionId: aws.String(connectionID),
 		Data:         *data,
 	}
-	fmt.Println("Sending data to connectionId:", connectionID)
-	fmt.Println("Data being sent:", string(*data))
+
 	_, err := database.GetApiClient().PostToConnection(ctx, input)
 	if err != nil {
-		fmt.Printf("Error sending data to connectionId %s: %v\n", connectionID, err)
 		if strings.Contains(err.Error(), "StatusCode: 410") {
 			filter := bson.M{"connectionId": connectionID}
 			database.GetCollection("websocketConnection").DeleteOne(ctx, filter)
 		}
 		return err
 	}
-	fmt.Println("Data successfully sent to connectionId:", connectionID)
 	return nil
 }
-
-// func sendConnectionIDToAPIGateway(connectionID string, data *[]byte) error {
-// 	input := &apigatewaymanagementapi.PostToConnectionInput{
-// 		ConnectionId: aws.String(connectionID),
-// 		Data:         *data,
-// 	}
-
-// 	fmt.Println("Sending data to connectionId:", connectionID)
-// 	fmt.Println("Data being sent:", string(*data))
-
-// 	// Assuming database.GetApiClient() returns a configured ApiGatewayManagementApi client
-// 	_, err := database.GetApiClient().PostToConnection(ctx, input)
-// 	if err != nil {
-// 		fmt.Println("Error sending data:", err)
-// 		if strings.Contains(err.Error(), "StatusCode: 410") {
-// 			filter := bson.M{"connectionId": connectionID}
-// 			if _, delErr := database.GetCollection("websocketConnection").DeleteOne(ctx, filter); delErr != nil {
-// 				fmt.Println("Error deleting connectionId:", connectionID, "error:", delErr)
-// 			} else {
-// 				fmt.Println("Deleted connectionId:", connectionID)
-// 			}
-// 		}
-// 		return err
-// 	}
-
-// 	fmt.Println("Data successfully sent to connectionId:", connectionID)
-// 	return nil
-// }

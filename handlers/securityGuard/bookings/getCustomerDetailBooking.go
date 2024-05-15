@@ -82,8 +82,8 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		if booking.OnSiteLocation != nil {
 			for _, line := range booking.OnSiteLocation.PolyLine {
 				polyline := guardBookings.Polylines{
-					Lat: line.Lat,
 					Lng: line.Lng,
+					Lat: line.Lat,
 				}
 				polylines = append(polylines, polyline)
 			}
@@ -96,8 +96,8 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		if booking.Location != nil {
 			for _, line := range booking.Location.PolyLine {
 				polyline := guardBookings.Polylines{
-					Lat: line.Lat,
 					Lng: line.Lng,
+					Lat: line.Lat,
 				}
 				polylines = append(polylines, polyline)
 			}

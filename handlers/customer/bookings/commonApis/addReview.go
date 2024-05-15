@@ -23,7 +23,7 @@ import (
 // @Param review body onsiteProtection.ReviewsReqDto true "Review data"
 // @Produce json
 // @Success 200 {object} onsiteProtection.ReviewsResDto
-// @Router /customer/booking/add-review [post]
+// @Router /customer/bookings/add-review [post]
 func AddGuardReview(c *fiber.Ctx) error {
 	var data onsiteProtection.ReviewsReqDto
 

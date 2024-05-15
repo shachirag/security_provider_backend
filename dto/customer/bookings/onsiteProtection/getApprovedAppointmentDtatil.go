@@ -22,6 +22,7 @@ type GetBookingDetailResDto struct {
 	SubType                   *string                    `json:"subType,omitempty" bson:"subType,omitempt"`
 	CustomerAdminChatRoom     *CustomerAdminChatRoom     `json:"customerAdminChatRoom" bson:"customerAdminChatRoom"`
 	CustomerGuradChatRoom     *CustomerGuradChatRoom     `json:"customerGuradChatRoom" bson:"customerGuradChatRoom"`
+	CancelReason              *string                    `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
 }
 
 type Vehicle struct {

@@ -53,7 +53,6 @@ func CompleteBooking(c *fiber.Ctx) error {
 	update := bson.M{
 		"$set": bson.M{
 			"status":               "completed",
-			"ongoingStatus":        "completed",
 			"completedBookingTime": time.Now().UTC(),
 			"updatedAt":            time.Now().UTC(),
 		},
