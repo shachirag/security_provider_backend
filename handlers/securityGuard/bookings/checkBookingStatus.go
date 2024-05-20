@@ -48,8 +48,8 @@ func CheckBookingStatus(c *fiber.Ctx) error {
 
 	if len(bookings) > 0 {
 		ongoingStatus := bookings[0].OngoingStatus
-		return c.Status(fiber.StatusBadRequest).JSON(guardBookings.BokkingStatusResDto{
-			Status:        false,
+		return c.Status(fiber.StatusOK).JSON(guardBookings.BokkingStatusResDto{
+			Status:        true,
 			Message:       "Booking is ongoing for this guard",
 			OngoingStatus: ongoingStatus,
 		})
