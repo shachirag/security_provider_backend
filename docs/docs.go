@@ -4608,6 +4608,9 @@ const docTemplate = `{
                 "message": {
                     "type": "string"
                 },
+                "ongoingStatus": {
+                    "type": "string"
+                },
                 "status": {
                     "type": "boolean"
                 }

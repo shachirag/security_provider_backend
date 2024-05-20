@@ -51,35 +51,35 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 		})
 	}
 
-	var bookings []entity.BookingEntity
-	if data.GuardId != nil {
-		var bookingFilter = bson.M{
-			"guardVechileInformation.guardId": data.GuardId,
-			"status":                          "approved",
-		}
+	// var bookings []entity.BookingEntity
+	// if data.GuardId != nil {
+	// 	var bookingFilter = bson.M{
+	// 		"guardVechileInformation.guardId": data.GuardId,
+	// 		"status":                          "approved",
+	// 	}
 
-		cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
-				Status:  false,
-				Message: "failed to fetch bookings",
-			})
-		}
-		defer cursor.Close(ctx)
-		if err := cursor.All(ctx, &bookings); err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
-				Status:  false,
-				Message: "failed to decode bookings",
-			})
-		}
+	// 	cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
+	// 	if err != nil {
+	// 		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
+	// 			Status:  false,
+	// 			Message: "failed to fetch bookings",
+	// 		})
+	// 	}
+	// 	defer cursor.Close(ctx)
+	// 	if err := cursor.All(ctx, &bookings); err != nil {
+	// 		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
+	// 			Status:  false,
+	// 			Message: "failed to decode bookings",
+	// 		})
+	// 	}
 
-		if len(bookings) > 0 {
-			return c.Status(fiber.StatusBadRequest).JSON(adminAuth.ChangeAdminPasswordResDto{
-				Status:  false,
-				Message: "Cannot approve booking because this security guard has bookings associated with them",
-			})
-		}
-	}
+	// 	if len(bookings) > 0 {
+	// 		return c.Status(fiber.StatusBadRequest).JSON(adminAuth.ChangeAdminPasswordResDto{
+	// 			Status:  false,
+	// 			Message: "Cannot approve booking because this security guard has bookings associated with them",
+	// 		})
+	// 	}
+	// }
 
 	filter := bson.M{"_id": bookingObjID}
 

@@ -112,7 +112,7 @@ func GetSecurityRideShareBookings(c *fiber.Ctx) error {
 
 	if len(bookingData) == 0 {
 		return c.Status(fiber.StatusOK).JSON(guardBookings.SecurityRideShareBookingResData{
-			Status:  false,
+			Status:  true,
 			Message: "No bookings data found.",
 		})
 	}

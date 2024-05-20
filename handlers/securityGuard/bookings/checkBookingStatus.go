@@ -4,7 +4,6 @@ import (
 	"security_provider_backend/database"
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
-
 	"security_provider_backend/entity"
 
 	"github.com/gofiber/fiber/v2"
@@ -16,13 +15,12 @@ import (
 // @Tags guard bookings
 // @Accept application/json
 //
-//	@Param Authorization header	string true	"Authentication header"
+// @Param Authorization header string true "Authentication header"
 //
 // @Produce json
 // @Success 200 {object} guardBookings.BokkingStatusResDto
 // @Router /guard/bookings/get-booking-status [get]
 func CheckBookingStatus(c *fiber.Ctx) error {
-
 	guardData := middleware.GetMiddlewareData(c)
 
 	var bookings []entity.BookingEntity
@@ -40,6 +38,7 @@ func CheckBookingStatus(c *fiber.Ctx) error {
 		})
 	}
 	defer cursor.Close(ctx)
+
 	if err := cursor.All(ctx, &bookings); err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.BokkingStatusResDto{
 			Status:  false,
@@ -48,14 +47,17 @@ func CheckBookingStatus(c *fiber.Ctx) error {
 	}
 
 	if len(bookings) > 0 {
+		ongoingStatus := bookings[0].Status
 		return c.Status(fiber.StatusBadRequest).JSON(guardBookings.BokkingStatusResDto{
-			Status:  false,
-			Message: "Booking is ongoing for this guard",
+			Status:        false,
+			Message:       "Booking is ongoing for this guard",
+			OngoingStatus: ongoingStatus,
 		})
 	}
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.BokkingStatusResDto{
-		Status:  true,
-		Message: "No Ongoing Booking",
+		Status:        true,
+		Message:       "No Ongoing Booking",
+		OngoingStatus: "",
 	})
 }

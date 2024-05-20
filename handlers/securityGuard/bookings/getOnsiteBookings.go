@@ -2,6 +2,7 @@ package guardBookingHandler
 
 import (
 	"context"
+	"fmt"
 	"security_provider_backend/database"
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
@@ -111,8 +112,9 @@ func GetOnsiteBookings(c *fiber.Ctx) error {
 	}
 
 	if len(bookingData) == 0 {
+		fmt.Println(fiber.StatusOK)
 		return c.Status(fiber.StatusOK).JSON(guardBookings.OnsiteBookingResData{
-			Status:  false,
+			Status:  true,
 			Message: "No bookings data found.",
 		})
 	}
