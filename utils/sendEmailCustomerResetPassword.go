@@ -9,30 +9,32 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/ses/types"
 )
 
-var subject1 = aws.String("OTP to Reset Your Password")
+var (
+	customerResetPasswordSubject = aws.String("otp for reset your password")
+)
 
-func SendEmailForPassword(to string, link string) (*ses.SendEmailOutput, error) {
+func SendEmailCustomerResetPassword(to string, name string, otp string) (*ses.SendEmailOutput, error) {
 	sesClient := database.GetSesClient()
 
 	input := &ses.SendEmailInput{
 		Destination: &types.Destination{
 			ToAddresses: []string{
-				senderEmail,
+				"securityProvider@yopmail.com",
 			},
 		},
 		Message: &types.Message{
 			Body: &types.Body{
 				Html: &types.Content{
-					Data:    ResetPasswordOtpEmailBodyHtml(link),
+					Data:    CustomerResetPasswordEmailBodyHtml(name, otp),
 					Charset: charSet,
 				},
 				Text: &types.Content{
-					Data:    ResetPasswordOtpEmailBodyText(link),
+					Data:    CustomerResetPasswordEmailBodyText(otp),
 					Charset: charSet,
 				},
 			},
 			Subject: &types.Content{
-				Data:    subject1,
+				Data:    customerResetPasswordSubject,
 				Charset: charSet,
 			},
 		},

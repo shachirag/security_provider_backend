@@ -76,7 +76,7 @@ func ForgotPassword(c *fiber.Ctx) error {
 		})
 	}
 
-	_, err = utils.SendEmail(smallEmail, otp)
+	_, err = utils.SendEmailGuardResetPassword(smallEmail, securityGuard.FirstName+" "+securityGuard.LastName, otp)
 	if err != nil {
 		return c.Status(500).JSON(guardAuthorization.GuardResponseDto{
 			Status:  false,

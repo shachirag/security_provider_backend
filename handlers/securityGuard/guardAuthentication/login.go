@@ -80,7 +80,7 @@ func LoginGuard(c *fiber.Ctx) error {
 		})
 	}
 
-	_, err = utils.SendEmailForPassword(email, otp)
+	_, err = utils.SendEmailForGuardLogin(email, guard.FirstName+" "+guard.LastName, otp)
 	if err != nil {
 		return c.Status(500).JSON(guardAuthorization.LoginGuardResDto{
 			Status:  false,

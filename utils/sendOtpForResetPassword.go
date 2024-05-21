@@ -2,72 +2,105 @@ package utils
 
 import (
 	"fmt"
-	"os"
+	"strings"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 )
 
-func ResetPasswordOtpEmailBodyText(otp string) *string {
-	s := fmt.Sprintf(`## Otp for Reset password
+func GuardLoginOtpEmailBodyText(otp string) *string {
+	s := fmt.Sprintf(`## Otp for Login
 
-Please use the 6-digit OTP below for Reset password.
+Please use the 4-digit OTP below for Login.
 
 <strong style="font-size: 130%%">%v</strong>
 
 If you didn’t request this, you can ignore this email.
 
 Thanks,
-***Careville***`, otp)
+***Security Provider***`, otp)
 
 	return aws.String(s)
 }
 
-func ResetPasswordOtpEmailBodyHtml(otp string) *string {
-	s := `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
-	<head>
-		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Reset your password and login</title>
-		<!--[if mso]><style type="text/css">body, table, td, a { font-family: Arial, Helvetica, sans-serif !important; }</style><![endif]-->
-	</head>
-	<body style="font-family: Helvetica, Arial, sans-serif; margin: 0px; padding: 0px; background-color: #ffffff;">
-		<table role="presentation"
-			style="width: 100%%; border-collapse: collapse; border: 0px; border-spacing: 0px; font-family: Arial, Helvetica, sans-serif; background-color: rgb(255, 255, 255);">
-			<tbody>
-				<tr>
-					<td align="center" style="padding: 1rem 2rem; vertical-align: top; width: 100%%;">
-						<table role="presentation" style="max-width: 600px; border-collapse: collapse; border: 0px; border-spacing: 0px; text-align: left;">
-							<tbody>
-								<tr>
-									<td style="padding: 40px 0px 0px;">
-										<div style="text-align: center;">
-											<div style="padding-bottom: 20px;"><img src="%v/logo/MicrosoftTeams-image+(1).png" alt="careville" style="width: 100px;"></div>
-										</div>
-										<div style="padding: 20px; background-color: rgb(237, 237, 237);">
-											<div style="color: rgb(19, 17, 18); text-align: center;">
-												<h3>Otp for Reset Password</h3>
-												<p style="padding-bottom: 16px">Please use the 6-digit OTP below for reset password.</p>
-												<center style="padding-top: 8px; padding-bottom: 20px;"><strong style="font-size: 170%%;">%v</strong></center>
-
-												<p style="padding-bottom: 16px">If you didn’t request this, you can ignore this email.</p>
-
-												<p style="padding-bottom: 16px">Thanks,<br><em><strong>Careville</strong></em></p>
-											</div>
-										</div>
-										<div style="padding-top: 20px; color: rgb(254, 98, 98); text-align: center;">
-											<p style="padding-bottom: 16px">Made with ♥ in Netherland</p>
-										</div>
-									</td>
-								</tr>
-							</tbody>
-						</table>
-					</td>
-				</tr>
-			</tbody>
+func GuardLoginOtpEmailBodyHtml(name string, otp string) *string {
+	s := `<!DOCTYPE html>
+	<html lang="en">
+	  <head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title></title>
+		<style>
+		  body {
+			font-family: Arial, sans-serif;
+			line-height: 1.6;
+			margin: 0;
+			padding: 0;
+		  }
+	
+		  table {
+			width: 100%;
+			max-width: 600px;
+			margin: 0 auto;
+		  }
+	
+		  th,
+		  td {
+			padding: 10px;
+			text-align: left;
+			border-bottom: 1px solid #ddd;
+		  }
+	
+		  th {
+			background-color: #4caf50;
+			color: white;
+		  }
+		</style>
+	  </head>
+	
+	  <body>
+		<table>
+		  <tr>
+			<td style="border: none">
+			  <h2 style="margin-bottom: 0">
+				Login to the app
+			  </h2>
+			</td>
+		  </tr>
+		  <tr>
+			<td colspan="2" style="padding: 10px">
+			  <p>Dear [Guard Name],</p>
+			  <p>
+				Welcome to the Security Guard App! Use this OTP to log in.
+			  </p>
+			  <p>OTP: [OTP Code]
+			  </p>
+			  <p>If you have any issues or questions, please contact our support team at [support email or phone number].</p>
+			  <p>
+				Thank you for joining our security team!
+			  </p>
+			  
+			  <p>
+				Best Regards,<br />
+				<b>Security Guard App Team</b>
+			  </p>
+			</td>
+		  </tr>
+		  <tr>
+			<td
+			  colspan="2"
+			  style="text-align: center; padding: 15px; background-color: #f4f4f4"
+			>
+			  <p>
+				This is a notification email from <b>Security Guard App Team</b>. Please do
+				not reply to this email.
+			  </p>
+			</td>
+		  </tr>
 		</table>
-	</body>
-</html>`
-	res := fmt.Sprintf(s, os.Getenv("S3_BUCKET_URL"), otp)
-	return aws.String(res)
+	  </body>
+	</html>`
+	s = strings.ReplaceAll(s, "[Guard Name]", name)
+	s = strings.ReplaceAll(s, "[OTP Code]", otp)
+	str := aws.String(s)
+	return str
 }

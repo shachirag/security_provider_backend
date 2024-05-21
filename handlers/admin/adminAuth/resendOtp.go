@@ -52,10 +52,8 @@ func ResendOTP(c *fiber.Ctx) error {
 		})
 	}
 
-	// Generate a new 6-digit OTP
 	newOTP := utils.Generate6DigitOtp()
 
-	// Update the existing OTP with the new OTP and reset the creation time
 	otpData.Otp = newOTP
 	otpData.CreatedAt = time.Now().UTC()
 
@@ -69,7 +67,16 @@ func ResendOTP(c *fiber.Ctx) error {
 		})
 	}
 
-	_, err = utils.SendEmail(data.Email, newOTP)
+	var adminData entity.AdminEntity
+	err = database.GetCollection("admin").FindOne(ctx, bson.M{"email": smallEmail}).Decode(&adminData)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.UserPasswordResDto{
+			Status:  false,
+			Message: "Internal server error while fetching admin data: " + err.Error(),
+		})
+	}
+
+	_, err = utils.SendResendOtpEmail(data.Email, adminData.FirstName+" "+adminData.LastName, newOTP)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.UserPasswordResDto{
 			Status:  false,
