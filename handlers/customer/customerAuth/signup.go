@@ -95,7 +95,7 @@ func SignupCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	_, err = utils.SendEmail(smallEmail, otp)
+	_, err = utils.SendEmailForCustomerSighnup(smallEmail, otp)
 	if err != nil {
 		return c.Status(500).JSON(customerAuth.CustomerResponseDto{
 			Status:  false,

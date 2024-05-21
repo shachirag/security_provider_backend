@@ -17,7 +17,7 @@ var (
 	subject     = aws.String("otp for user signup")
 )
 
-func SendEmail(to string, link string) (*ses.SendEmailOutput, error) {
+func SendEmailForCustomerSighnup(to string, otp string) (*ses.SendEmailOutput, error) {
 	sesClient := database.GetSesClient()
 
 	input := &ses.SendEmailInput{
@@ -29,11 +29,11 @@ func SendEmail(to string, link string) (*ses.SendEmailOutput, error) {
 		Message: &types.Message{
 			Body: &types.Body{
 				Html: &types.Content{
-					Data:    SignupUserOtpEmailBodyHtml(link),
+					Data:    SignupUserOtpEmailBodyHtml(otp),
 					Charset: charSet,
 				},
 				Text: &types.Content{
-					Data:    SignupUserOtpEmailBodyText(link),
+					Data:    SignupUserOtpEmailBodyText(otp),
 					Charset: charSet,
 				},
 			},
