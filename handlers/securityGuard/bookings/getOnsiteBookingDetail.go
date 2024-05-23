@@ -1,7 +1,6 @@
 package guardBookingHandler
 
 import (
-	"fmt"
 	"security_provider_backend/database"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 
@@ -38,7 +37,6 @@ func FetchOnsiteBookingById(c *fiber.Ctx) error {
 		})
 	}
 
-	fmt.Println(bookingObjIdID)
 	err = database.GetCollection("booking").FindOne(ctx, bson.M{"_id": bookingObjIdID}).Decode(&booking)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
