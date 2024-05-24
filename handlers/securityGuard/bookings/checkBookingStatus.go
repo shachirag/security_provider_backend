@@ -56,8 +56,7 @@ func CheckBookingStatus(c *fiber.Ctx) error {
 	}
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.BokkingStatusResDto{
-		Status:        true,
-		Message:       "No Ongoing Booking",
-		OngoingStatus: "",
+		Status:  true,
+		Message: "No Ongoing Booking",
 	})
 }
