@@ -45,7 +45,6 @@ func WebsocketMessage(c *fiber.Ctx) error {
 	filter := bson.M{
 		"_id": data.Body.Payload.BookingId,
 	}
-	fmt.Println(data.Body.Payload.BookingId)
 
 	switch data.Body.Payload.ChatRoomType {
 
@@ -57,9 +56,9 @@ func WebsocketMessage(c *fiber.Ctx) error {
 			bookingData = appendMessageToguardAdminChatRoom(bookingData, data)
 		}
 	case "customerAdminChatRoom":
-		fmt.Println("customerAdminChatRoom")
 		bookingData, err = fetchBookingData(data.Body.Payload.BookingId, "customerAdminChatRoom")
 		if err != nil {
+
 			bookingData = appendNewMessageToCustomerAdminChatRoom(data)
 		} else {
 			bookingData = appendMessageToCustomerAdminChatRoom(bookingData, data)

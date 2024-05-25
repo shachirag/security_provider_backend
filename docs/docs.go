@@ -2178,6 +2178,47 @@ const docTemplate = `{
                 }
             }
         },
+        "/guard/bookings/add-new-polylines": {
+            "post": {
+                "description": "Add new polylines",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Add new polylines",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "Review data",
+                        "name": "guard",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.SendPolylinesReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.PolylinesResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/bookings/add-review": {
             "post": {
                 "description": "Add Review for customer",
@@ -5115,6 +5156,23 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.PolylinesResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/guardBookings.Polylines"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "guardBookings.Rc": {
             "type": "object",
             "properties": {
@@ -5221,6 +5279,20 @@ const docTemplate = `{
                 },
                 "role": {
                     "type": "string"
+                }
+            }
+        },
+        "guardBookings.SendPolylinesReqDto": {
+            "type": "object",
+            "properties": {
+                "bookingId": {
+                    "type": "string"
+                },
+                "polylines": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/guardBookings.Polylines"
+                    }
                 }
             }
         },

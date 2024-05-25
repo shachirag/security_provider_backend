@@ -25,8 +25,6 @@ func AdminMessageUnreadCounts(c *fiber.Ctx) error {
 		return err
 	}
 
-	fmt.Println(string(c.Request().Body()))
-
 	token := connData.Token
 	adminData, err := middlewares.SetWebSocketMiddlewareData(token)
 	if err != nil {
