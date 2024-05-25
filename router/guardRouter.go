@@ -24,6 +24,7 @@ func GuardSetupsRoutes(app *fiber.App) {
 	websocket.Post("/message-status", websocketHandler.WebsocketMessageStatus)
 	websocket.Post("/admin-message-unread-counts", websocketHandler.AdminMessageUnreadCounts)
 	websocket.Post("/location", websocketHandler.WebsocketLocation)
+	websocket.Post("/polyline", websocketHandler.WebsocketLocationPolylines)
 
 	/* ---------- Protected Routes ----- */
 	secret := os.Getenv("JWT_SECRET_KEY")

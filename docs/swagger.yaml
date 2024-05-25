@@ -550,6 +550,8 @@ definitions:
     type: object
   commonApis.CheckBookinStatusRes:
     properties:
+      bookingStatus:
+        type: string
       message:
         type: string
       status:

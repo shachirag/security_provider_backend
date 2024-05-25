@@ -40,7 +40,7 @@ func WebsocketMessage(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusBadRequest).SendString("failed to parse body")
 	}
 
-	fmt.Println(string(c.Request().Body()))
+	fmt.Println(data)
 
 	filter := bson.M{
 		"_id": data.Body.Payload.BookingId,

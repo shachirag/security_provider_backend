@@ -3840,6 +3840,9 @@ const docTemplate = `{
         "commonApis.CheckBookinStatusRes": {
             "type": "object",
             "properties": {
+                "bookingStatus": {
+                    "type": "string"
+                },
                 "message": {
                     "type": "string"
                 },
