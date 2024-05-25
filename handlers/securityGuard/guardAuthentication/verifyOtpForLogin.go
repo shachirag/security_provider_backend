@@ -87,7 +87,7 @@ func VerifyOtpForLogin(c *fiber.Ctx) error {
 	claims := jtoken.MapClaims{
 		"Id":    guard.Id,
 		"email": guard.Email,
-		"role":  "securityGuard",
+		"role":  "guard",
 		"exp":   time.Now().Add(month * 6).Unix(),
 	}
 	token := jtoken.NewWithClaims(jtoken.SigningMethodHS256, claims)

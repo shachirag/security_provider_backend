@@ -35,6 +35,9 @@ func WebsocketConnect(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusInternalServerError).SendString("failed")
 	}
 
+	fmt.Println(data.ID)
+	fmt.Println(data.Role)
+
 	webconnection := entity.WebsocketConnectionEntity{
 		Id:           primitive.NewObjectID(),
 		ConnectionId: connData.ConnectionID,
@@ -45,6 +48,7 @@ func WebsocketConnect(c *fiber.Ctx) error {
 	collection := database.GetCollection("websocketConnection")
 
 	if data.Role == "customer" || data.Role == "guard" {
+		fmt.Println(data.ID)
 		filter := bson.M{"role": data.Role, "roleId": data.ID}
 		update := bson.M{
 			"$set": bson.M{
