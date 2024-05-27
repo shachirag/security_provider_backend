@@ -48,7 +48,7 @@ func CheckBookingStatus(c *fiber.Ctx) error {
 
 	if len(bookings) > 0 {
 		return c.Status(fiber.StatusBadRequest).JSON(commonApis.CheckBookinStatusRes{
-			Status:           false,
+			Status:           true,
 			Message:          "Booking is ongoing for this customer",
 			IsOngoingBooking: true,
 		})
