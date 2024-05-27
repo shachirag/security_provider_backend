@@ -3881,10 +3881,13 @@ const docTemplate = `{
         "commonApis.CheckBookinStatusRes": {
             "type": "object",
             "properties": {
-                "bookingStatus": {
-                    "type": "string"
+                "isOngoingBooking": {
+                    "type": "boolean"
                 },
                 "message": {
+                    "type": "string"
+                },
+                "ongoingStatus": {
                     "type": "string"
                 },
                 "status": {
