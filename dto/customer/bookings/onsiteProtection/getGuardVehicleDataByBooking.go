@@ -11,15 +11,27 @@ type BookingCustomerResDto struct {
 }
 
 type GetGuardDataByBookingRes struct {
-	Id                          primitive.ObjectID         `json:"id" bson:"_id"`
-	GuardInformation            GuardInformation           `json:"guardInformation" bson:"guardInformation"`
-	VehicleInformation          VehicleInformation         `json:"vehicleInformation" bson:"vehicleInformation"`
-	SecurityRideShareLocation   *SecurityRideShareLocation `json:"location,omitempty" bson:"location,omitempty"`
-	OnSiteLocation              *OnSiteLocation            `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
-	CustomerTotalUnreadMessages int32                      `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
-	Polylines                   []Polylines                `json:"polylines" bson:"polylines"`
-	Otp                         string                     `json:"otp" bson:"otp"`
-	Type                        string                     `json:"type" bson:"type"`
+	Id                                     primitive.ObjectID                        `json:"id" bson:"_id"`
+	GuardInformation                       GuardInformation                          `json:"guardInformation" bson:"guardInformation"`
+	VehicleInformation                     VehicleInformation                        `json:"vehicleInformation" bson:"vehicleInformation"`
+	SecurityRideShareLocation              *SecurityRideShareLocation                `json:"location,omitempty" bson:"location,omitempty"`
+	OnSiteLocation                         *OnSiteLocation                           `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	CustomerTotalUnreadMessages            int32                                     `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
+	Polylines                              []Polylines                               `json:"polylines" bson:"polylines"`
+	Otp                                    string                                    `json:"otp" bson:"otp"`
+	Type                                   string                                    `json:"type" bson:"type"`
+	GuardCurrentLocation                   *GuardCurrentLocation                     `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
+	GuardLocationToPickupLocationPolylines *[]GuardLocationToPickupLocationPolylines `json:"guardLocationToPickupLocationPolylines,omitempty" bson:"guardLocationToPickupLocationPolylines,omitempty"`
+}
+
+type GuardLocationToPickupLocationPolylines struct {
+	Lat float64 `json:"lat" bson:"lat"`
+	Lng float64 `json:"lng" bson:"lng"`
+}
+
+type GuardCurrentLocation struct {
+	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
+	Type        string    `json:"type" vson:"type"`
 }
 
 type GuardInformation struct {

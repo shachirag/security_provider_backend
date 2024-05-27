@@ -176,9 +176,11 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 			Image:     vehicle.Car.Image,
 			CarNumber: vehicle.Car.CarNumber,
 		},
-		CustomerTotalUnreadMessages: customerTotalUnreadMessaegs,
-		Polylines:                   polylines,
-		Otp:                         booking.Otp,
+		CustomerTotalUnreadMessages:            customerTotalUnreadMessaegs,
+		Polylines:                              polylines,
+		Otp:                                    booking.Otp,
+		GuardCurrentLocation:                   (*onsiteProtection.GuardCurrentLocation)(booking.GuardCurrentLocation),
+		GuardLocationToPickupLocationPolylines: ConvertEntityPolylinesToOnsiteProtectionPolylines(booking.GuardLocationToPickupLocationPolylines),
 	}
 
 	return c.Status(fiber.StatusOK).JSON(onsiteProtection.BookingCustomerResDto{
@@ -186,4 +188,18 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 		Message: "Data retrieved successfully",
 		Data:    guardVehicleRes,
 	})
+}
+
+func ConvertEntityPolylinesToOnsiteProtectionPolylines(entityPolylines *[]entity.GuardLocationToPickupLocationPolylines) *[]onsiteProtection.GuardLocationToPickupLocationPolylines {
+	if entityPolylines == nil {
+		return nil
+	}
+	var polylines []onsiteProtection.GuardLocationToPickupLocationPolylines
+	for _, polyline := range *entityPolylines {
+		polylines = append(polylines, onsiteProtection.GuardLocationToPickupLocationPolylines{
+			Lat: polyline.Lat,
+			Lng: polyline.Lng,
+		})
+	}
+	return &polylines
 }

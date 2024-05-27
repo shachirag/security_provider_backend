@@ -8,7 +8,6 @@ type SendPolylinesReqDto struct {
 }
 
 type PolylinesResDto struct {
-	Status  bool        `json:"status"`
-	Message string      `json:"message"`
-	Data    []Polylines `json:"data"`
+	Status  bool   `json:"status"`
+	Message string `json:"message"`
 }

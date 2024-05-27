@@ -1,9 +1,10 @@
 package guardBookingHandler
 
 import (
-	"fmt"
 	"security_provider_backend/database"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
+	"security_provider_backend/entity"
+	"security_provider_backend/utils/websocket"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -30,9 +31,16 @@ func AddNewPolylines(c *fiber.Ctx) error {
 		})
 	}
 
+	var booking entity.BookingEntity
 	filter := bson.M{"_id": data.BookingId}
 
-	fmt.Println(data)
+	err := database.GetCollection("booking").FindOne(ctx, filter).Decode(&booking)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PolylinesResDto{
+			Status:  false,
+			Message: "Failed to fetch booking from MongoDB: " + err.Error(),
+		})
+	}
 
 	update := bson.M{
 		"$set": bson.M{
@@ -40,7 +48,7 @@ func AddNewPolylines(c *fiber.Ctx) error {
 		},
 	}
 
-	_, err := database.GetCollection("booking").UpdateOne(ctx, filter, update)
+	_, err = database.GetCollection("booking").UpdateOne(ctx, filter, update)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PolylinesResDto{
 			Status:  false,
@@ -48,9 +56,10 @@ func AddNewPolylines(c *fiber.Ctx) error {
 		})
 	}
 
+	websocket.SendWebsocketPolylineData(data.BookingId, booking.CustomerId)
+
 	return c.Status(fiber.StatusOK).JSON(guardBookings.PolylinesResDto{
 		Status:  true,
 		Message: "Polylines Updated Successfully",
-		Data:    data.Polylines,
 	})
 }

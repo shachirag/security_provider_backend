@@ -106,7 +106,7 @@ func GetPastBookings(c *fiber.Ctx) error {
 
 	if len(bookingData) == 0 {
 		return c.Status(fiber.StatusOK).JSON(commonApis.PastBookingResData{
-			Status:  false,
+			Status:  true,
 			Message: "No Past Bookings data found.",
 		})
 	}

@@ -35,9 +35,6 @@ func WebsocketConnect(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusInternalServerError).SendString("failed")
 	}
 
-	fmt.Println(data.ID)
-	fmt.Println(data.Role)
-
 	webconnection := entity.WebsocketConnectionEntity{
 		Id:           primitive.NewObjectID(),
 		ConnectionId: connData.ConnectionID,

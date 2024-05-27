@@ -5159,12 +5159,6 @@ const docTemplate = `{
         "guardBookings.PolylinesResDto": {
             "type": "object",
             "properties": {
-                "data": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/guardBookings.Polylines"
-                    }
-                },
                 "message": {
                     "type": "string"
                 },
@@ -5732,8 +5726,17 @@ const docTemplate = `{
                 "customerTotalUnreadMessages": {
                     "type": "integer"
                 },
+                "guardCurrentLocation": {
+                    "$ref": "#/definitions/onsiteProtection.GuardCurrentLocation"
+                },
                 "guardInformation": {
                     "$ref": "#/definitions/onsiteProtection.GuardInformation"
+                },
+                "guardLocationToPickupLocationPolylines": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/onsiteProtection.GuardLocationToPickupLocationPolylines"
+                    }
                 },
                 "id": {
                     "type": "string"
@@ -5761,6 +5764,20 @@ const docTemplate = `{
                 }
             }
         },
+        "onsiteProtection.GuardCurrentLocation": {
+            "type": "object",
+            "properties": {
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
         "onsiteProtection.GuardInformation": {
             "type": "object",
             "properties": {
@@ -5778,6 +5795,17 @@ const docTemplate = `{
                 },
                 "phoneNumber": {
                     "$ref": "#/definitions/onsiteProtection.PhoneNumber"
+                }
+            }
+        },
+        "onsiteProtection.GuardLocationToPickupLocationPolylines": {
+            "type": "object",
+            "properties": {
+                "lat": {
+                    "type": "number"
+                },
+                "lng": {
+                    "type": "number"
                 }
             }
         },

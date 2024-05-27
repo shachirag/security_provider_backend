@@ -7,29 +7,29 @@ import (
 )
 
 type BookingEntity struct {
-	Id                                     primitive.ObjectID                       `json:"id" bson:"_id"`
-	CustomerId                             primitive.ObjectID                       `json:"customerId" bson:"customerId"`
-	Type                                   string                                   `json:"type" bson:"type"`
-	Status                                 string                                   `json:"status" bson:"status"`
-	PaymentStatus                          string                                   `json:"paymentStatus" bson:"paymentStatus"`
-	Reason                                 string                                   `json:"reason" bson:"reason"`
-	BookingId                              string                                   `json:"bookingId" bson:"bookingId"`
-	Price                                  Price                                    `json:"price" bson:"price"`
-	GuardType                              string                                   `json:"guardType" bson:"guardType"`
-	DateTime                               time.Time                                `json:"dateTime" bson:"dateTime"`
-	Otp                                    string                                   `json:"otp" bson:"otp"`
-	GuardVechileInformation                *GuardVechileInformation                 `json:"guardVechileInformation,omitempty" bson:"guardVechileInformation,omitempty"`
-	SubType                                *string                                  `json:"subType,omitempty" bson:"subType,omitempty"`
-	Location                               *Locations                               `json:"location,omitempty" bson:"location,omitempty"`
-	OnSiteLocation                         *OnSiteLocation                          `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
-	CancelReason                           *string                                  `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
-	OngoingStatus                          string                                   `json:"ongoingStatus" bson:"ongoingStatus"`
-	CompletedBookingDateTime               time.Time                                `json:"completedBookingDateTime" bson:"completedBookingDateTime"`
-	CreatedAt                              time.Time                                `json:"createdAt" bson:"createdAt"`
-	UpdatedAt                              time.Time                                `json:"updatedAt" bson:"updatedAt"`
-	Chat                                   Chat                                     `json:"chat" bson:"chat"`
-	GuardLocationToPickupLocationPolylines []GuardLocationToPickupLocationPolylines `json:"guardLocationToPickupLocationPolylines" bson:"guardLocationToPickupLocationPolylines"`
-	GuardCurrentLocation                   GuardCurrentLocation                     `json:"guardCurrentLocation" bson:"guardCurrentLocation"`
+	Id                                     primitive.ObjectID                        `json:"id" bson:"_id"`
+	CustomerId                             primitive.ObjectID                        `json:"customerId" bson:"customerId"`
+	Type                                   string                                    `json:"type" bson:"type"`
+	Status                                 string                                    `json:"status" bson:"status"`
+	PaymentStatus                          string                                    `json:"paymentStatus" bson:"paymentStatus"`
+	Reason                                 string                                    `json:"reason" bson:"reason"`
+	BookingId                              string                                    `json:"bookingId" bson:"bookingId"`
+	Price                                  Price                                     `json:"price" bson:"price"`
+	GuardType                              string                                    `json:"guardType" bson:"guardType"`
+	DateTime                               time.Time                                 `json:"dateTime" bson:"dateTime"`
+	Otp                                    string                                    `json:"otp" bson:"otp"`
+	GuardVechileInformation                *GuardVechileInformation                  `json:"guardVechileInformation,omitempty" bson:"guardVechileInformation,omitempty"`
+	SubType                                *string                                   `json:"subType,omitempty" bson:"subType,omitempty"`
+	Location                               *Locations                                `json:"location,omitempty" bson:"location,omitempty"`
+	OnSiteLocation                         *OnSiteLocation                           `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	CancelReason                           *string                                   `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
+	OngoingStatus                          string                                    `json:"ongoingStatus" bson:"ongoingStatus"`
+	CompletedBookingDateTime               time.Time                                 `json:"completedBookingDateTime" bson:"completedBookingDateTime"`
+	CreatedAt                              time.Time                                 `json:"createdAt" bson:"createdAt"`
+	UpdatedAt                              time.Time                                 `json:"updatedAt" bson:"updatedAt"`
+	Chat                                   Chat                                      `json:"chat" bson:"chat"`
+	GuardLocationToPickupLocationPolylines *[]GuardLocationToPickupLocationPolylines `json:"guardLocationToPickupLocationPolylines,omitempty" bson:"guardLocationToPickupLocationPolylines,omitempty"`
+	GuardCurrentLocation                   *GuardCurrentLocation                     `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
 }
 
 type GuardLocationToPickupLocationPolylines struct {
