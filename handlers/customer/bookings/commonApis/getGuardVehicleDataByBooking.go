@@ -179,6 +179,7 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 		CustomerTotalUnreadMessages:            customerTotalUnreadMessaegs,
 		Polylines:                              polylines,
 		Otp:                                    booking.Otp,
+		RemainingDistanceInKm:                  booking.RemainingDistanceInKm,
 		GuardCurrentLocation:                   (*onsiteProtection.GuardCurrentLocation)(booking.GuardCurrentLocation),
 		GuardLocationToPickupLocationPolylines: ConvertEntityPolylinesToOnsiteProtectionPolylines(booking.GuardLocationToPickupLocationPolylines),
 	}

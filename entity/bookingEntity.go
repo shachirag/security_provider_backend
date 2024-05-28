@@ -29,6 +29,7 @@ type BookingEntity struct {
 	UpdatedAt                              time.Time                                 `json:"updatedAt" bson:"updatedAt"`
 	Chat                                   Chat                                      `json:"chat" bson:"chat"`
 	GuardLocationToPickupLocationPolylines *[]GuardLocationToPickupLocationPolylines `json:"guardLocationToPickupLocationPolylines,omitempty" bson:"guardLocationToPickupLocationPolylines,omitempty"`
+	RemainingDistanceInKm                  *float64                                  `json:"remainingDistanceInKm,omitempty" bson:"remainingDistanceInKm,omitempty"`
 	GuardCurrentLocation                   *GuardCurrentLocation                     `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
 }
 

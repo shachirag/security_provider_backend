@@ -5759,6 +5759,9 @@ const docTemplate = `{
                         "$ref": "#/definitions/onsiteProtection.Polylines"
                     }
                 },
+                "remainingDistanceInKm": {
+                    "type": "number"
+                },
                 "type": {
                     "type": "string"
                 },

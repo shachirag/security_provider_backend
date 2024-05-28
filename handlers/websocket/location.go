@@ -40,6 +40,7 @@ func WebsocketLocation(c *fiber.Ctx) error {
 				Coordinates: []float64{data.Body.Payload.Location.Longitude, data.Body.Payload.Location.Latitude},
 				Type:        "Point",
 			},
+			"remainingDistanceInKm": data.Body.Payload.RemainingDistanceInKm,
 		},
 	}
 

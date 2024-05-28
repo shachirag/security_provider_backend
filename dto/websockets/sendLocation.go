@@ -13,8 +13,9 @@ type SendGuardLocationClientToServerBody struct {
 }
 
 type SendGuardLocationClientToServerPayload struct {
-	BookingId primitive.ObjectID   `json:"bookingId" bson:"bookingId"`
-	Location  GuardCurrentLocation `json:"location" bson:"location"`
+	BookingId             primitive.ObjectID   `json:"bookingId" bson:"bookingId"`
+	RemainingDistanceInKm float64              `json:"remainingDistanceInKm" bson:"remainingDistanceInKm"`
+	Location              GuardCurrentLocation `json:"location" bson:"location"`
 }
 
 type GuardCurrentLocation struct {
@@ -23,6 +24,7 @@ type GuardCurrentLocation struct {
 }
 
 type SendGuardLocationServerToClient struct {
-	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
-	Type        string    `json:"type" vson:"type"`
+	Coordinates           []float64 `json:"coordinates" bson:"coordinates"`
+	Type                  string    `json:"type" bson:"type"`
+	RemainingDistanceInKm float64   `json:"remainingDistanceInKm" bson:"remainingDistanceInKm"`
 }

@@ -1765,6 +1765,8 @@ definitions:
         items:
           $ref: '#/definitions/onsiteProtection.Polylines'
         type: array
+      remainingDistanceInKm:
+        type: number
       type:
         type: string
       vehicleInformation:
