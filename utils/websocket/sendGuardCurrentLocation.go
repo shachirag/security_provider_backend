@@ -11,7 +11,7 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
-func SendWebsocketGuardCurrentLocationData(data websockets.SendGuardLocationClientToServer, guardId primitive.ObjectID, customerId primitive.ObjectID) {
+func SendWebsocketGuardCurrentLocationData(data websockets.SendGuardLocationClientToServer, customerId primitive.ObjectID) {
 
 	if data.Body.Payload.BookingId.IsZero() {
 		return
@@ -40,10 +40,7 @@ func SendWebsocketGuardCurrentLocationData(data websockets.SendGuardLocationClie
 	// filter := bson.M{"roleId": data.Body.Payload.SendTo.Id}
 
 	filter := bson.M{
-		"$or": []bson.M{
-			{"roleId": guardId},
-			{"roleId": customerId},
-		},
+		"roleId": customerId,
 	}
 
 	cur, err := database.GetCollection("websocketConnection").Find(ctx, filter)

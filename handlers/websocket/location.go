@@ -9,7 +9,6 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
-	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
 )
 
@@ -49,12 +48,7 @@ func WebsocketLocation(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusInternalServerError).SendString("Failed to update booking location")
 	}
 
-	guardId := primitive.ObjectID{}
-	if booking.GuardVechileInformation != nil {
-		guardId = booking.GuardVechileInformation.GuardId
-	}
-
-	websocket.SendWebsocketGuardCurrentLocationData(data, guardId, booking.CustomerId)
+	websocket.SendWebsocketGuardCurrentLocationData(data, booking.CustomerId)
 
 	return c.Status(fiber.StatusOK).SendString("Success")
 }
