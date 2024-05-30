@@ -10,6 +10,7 @@ func GetGuardCurrentLocationDto(data websockets.SendGuardLocationClientToServer)
 		Coordinates:           []float64{data.Body.Payload.Location.Longitude, data.Body.Payload.Location.Latitude},
 		Type:                  "Point",
 		RemainingDistanceInKm: data.Body.Payload.RemainingDistanceInKm,
+		Heading:               data.Body.Payload.Heading,
 	}
 
 	return &guardLocationObj

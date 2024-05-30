@@ -5741,6 +5741,9 @@ const docTemplate = `{
                         "$ref": "#/definitions/onsiteProtection.GuardLocationToPickupLocationPolylines"
                     }
                 },
+                "heading": {
+                    "type": "number"
+                },
                 "id": {
                     "type": "string"
                 },

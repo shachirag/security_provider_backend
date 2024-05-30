@@ -1753,6 +1753,8 @@ definitions:
         items:
           $ref: '#/definitions/onsiteProtection.GuardLocationToPickupLocationPolylines'
         type: array
+      heading:
+        type: number
       id:
         type: string
       location:
