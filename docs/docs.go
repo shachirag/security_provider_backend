@@ -2399,6 +2399,26 @@ const docTemplate = `{
                 }
             }
         },
+        "/guard/bookings/get-earning-bookings": {
+            "get": {
+                "description": "Get bookings by datewise",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Get bookings by datewise",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.GetEarningsDetailResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/bookings/get-onsite-booking/{id}": {
             "get": {
                 "description": "Fetch appointments detatl",
@@ -4677,6 +4697,37 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.Bookings": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "bookingId": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.BookingsCompletedByDateWise": {
+            "type": "object",
+            "properties": {
+                "bookings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/guardBookings.Bookings"
+                    }
+                },
+                "date": {
+                    "type": "string"
+                }
+            }
+        },
         "guardBookings.Car": {
             "type": "object",
             "properties": {
@@ -4811,6 +4862,37 @@ const docTemplate = `{
                     "items": {
                         "$ref": "#/definitions/guardBookings.Polylines"
                     }
+                }
+            }
+        },
+        "guardBookings.GetEarningsDetailResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/guardBookings.GetGuardEarningsDto"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "guardBookings.GetGuardEarningsDto": {
+            "type": "object",
+            "properties": {
+                "bookingsCompletedByDateWise": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/guardBookings.BookingsCompletedByDateWise"
+                    }
+                },
+                "totalEarnings": {
+                    "type": "number"
                 }
             }
         },
