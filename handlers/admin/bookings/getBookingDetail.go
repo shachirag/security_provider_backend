@@ -129,12 +129,23 @@ func FetchBookingById(c *fiber.Ctx) error {
 			FirstName: guard.FirstName,
 			LastName:  guard.LastName,
 			Email:     guard.Email,
+			Image:     guard.Image,
+			PhoneNumber: bookings.PhoneNumber{
+				DialCode:    customer.PhoneNumber.DialCode,
+				CountryCode: customer.PhoneNumber.CountryCode,
+				Number:      customer.PhoneNumber.Number,
+			},
 		},
 		Customer: bookings.CustomerInfo{
 			Id:    customer.Id,
 			Name:  customer.Name,
 			Image: customer.Image,
 			Email: customer.Email,
+			PhoneNumber: bookings.PhoneNumber{
+				DialCode:    customer.PhoneNumber.DialCode,
+				CountryCode: customer.PhoneNumber.CountryCode,
+				Number:      customer.PhoneNumber.Number,
+			},
 		},
 		VehicleInformation: &bookings.VehicleInfo{
 			Id:        vehicle.Id,
