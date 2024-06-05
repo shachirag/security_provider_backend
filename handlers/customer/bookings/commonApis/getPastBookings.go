@@ -29,9 +29,8 @@ func GetPastBookings(c *fiber.Ctx) error {
 	customerData := middleware.GetMiddlewareData(c)
 
 	filter := bson.M{
-		"status":        "completed",
-		"paymentStatus": "initiated",
-		"customerId":    customerData.Id,
+		"status":     "completed",
+		"customerId": customerData.Id,
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})

@@ -36,9 +36,8 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 	customerData := middleware.GetMiddlewareData(c)
 
 	filter := bson.M{
-		"status":        "approved",
-		"paymentStatus": "initiated",
-		"customerId":    customerData.Id,
+		"status":     "approved",
+		"customerId": customerData.Id,
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})

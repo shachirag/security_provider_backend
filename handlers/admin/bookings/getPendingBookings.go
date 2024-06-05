@@ -6,6 +6,7 @@ import (
 	bookings "security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
 	dataAccess "security_provider_backend/utils/dataAccess"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -28,9 +29,12 @@ var ctx = context.Background()
 func FetchPendingBookingsWithPagination(c *fiber.Ctx) error {
 	bookingColl := database.GetCollection("booking")
 
+	currentTime := time.Now().UTC()
+
 	filter := bson.M{
 		"status":        "pending",
 		"paymentStatus": "initiated",
+		"dateTime":      bson.M{"$gte": currentTime},
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
@@ -78,14 +82,14 @@ func FetchPendingBookingsWithPagination(c *fiber.Ctx) error {
 
 	var customerDetails map[primitive.ObjectID]entity.CustomerEntity
 	if len(customerIDs) > 0 {
-	customerDetails, err = dataAccess.FetchCustomerDetails(customerIDs)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
-			Status:  false,
-			Message: "Failed to fetch customer details: " + err.Error(),
-		})
+		customerDetails, err = dataAccess.FetchCustomerDetails(customerIDs)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
+				Status:  false,
+				Message: "Failed to fetch customer details: " + err.Error(),
+			})
+		}
 	}
-}
 
 	for i, _ := range bookingData {
 		customer, exists := customerDetails[customerIDs[i]]
