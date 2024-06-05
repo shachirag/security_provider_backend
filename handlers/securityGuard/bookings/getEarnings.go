@@ -28,7 +28,6 @@ func GetBookingsByDateWise(c *fiber.Ctx) error {
 
 	filter := bson.M{
 		"status":                          "completed",
-		"paymentStatus":                   "initiated",
 		"guardVechileInformation.guardId": guardData.Id,
 	}
 
@@ -57,13 +56,15 @@ func GetBookingsByDateWise(c *fiber.Ctx) error {
 
 		totalEarnings += booking.Price.TotalAmount
 
-		date := booking.CompletedBookingDateTime.Format("2006-01-02")
-		bookingData[date] = append(bookingData[date], guardBookings.Bookings{
-			Id:        booking.Id,
-			BookingId: booking.BookingId,
-			Type:      booking.Type,
-			Amount:    booking.Price.TotalAmount,
-		})
+		if booking.CompletedBookingDateTime != nil {
+			date := booking.CompletedBookingDateTime.Format("2006-01-02")
+			bookingData[date] = append(bookingData[date], guardBookings.Bookings{
+				Id:        booking.Id,
+				BookingId: booking.BookingId,
+				Type:      booking.Type,
+				Amount:    booking.Price.TotalAmount,
+			})
+		}
 	}
 
 	if len(bookingData) == 0 {

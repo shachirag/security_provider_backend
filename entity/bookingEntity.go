@@ -24,7 +24,7 @@ type BookingEntity struct {
 	OnSiteLocation                         *OnSiteLocation                           `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
 	CancelReason                           *string                                   `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
 	OngoingStatus                          string                                    `json:"ongoingStatus" bson:"ongoingStatus"`
-	CompletedBookingDateTime               time.Time                                 `json:"completedBookingDateTime" bson:"completedBookingDateTime"`
+	CompletedBookingDateTime               *time.Time                                `json:"completedBookingDateTime,omitempty" bson:"completedBookingDateTime,omitempty"`
 	CreatedAt                              time.Time                                 `json:"createdAt" bson:"createdAt"`
 	UpdatedAt                              time.Time                                 `json:"updatedAt" bson:"updatedAt"`
 	Chat                                   Chat                                      `json:"chat" bson:"chat"`

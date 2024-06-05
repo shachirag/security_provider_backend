@@ -63,7 +63,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID) *bookings.GetBookingRes {
 		BookingDateTime: &booking.DateTime,
 		SubType:         booking.SubType,
 		OngoingStatus:   &booking.OngoingStatus,
-		CompletedOn:     &booking.CompletedBookingDateTime,
+		CompletedOn:     booking.CompletedBookingDateTime,
 		GuardAdminChatRoom: &bookings.GuardAdminChatRoom{
 			AdminTotalUnreadMessages:  adminTotalUnreadMessaegs,
 			AdminTotalUnreadLocations: adminTotalUnreadLocations,

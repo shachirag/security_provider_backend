@@ -121,11 +121,16 @@ func FetchGuardCompletedBookings(c *fiber.Ctx) error {
 
 		totalEarnings = totalEarnings + booking.Price.TotalAmount
 
+		var CompletedBookingDateTime time.Time
+		if booking.CompletedBookingDateTime != nil {
+			CompletedBookingDateTime = *booking.CompletedBookingDateTime
+		}
+
 		bookingData = append(bookingData, securityGuard.CompletedBookings{
 			Id:                 booking.Id,
 			BookingId:          booking.BookingId,
 			Status:             booking.Status,
-			CompletedOn:        booking.CompletedBookingDateTime,
+			CompletedOn:        CompletedBookingDateTime,
 			Earnings:           booking.Price.TotalAmount,
 			VehicleInformation: securityGuard.VehicleInformation{},
 			Customer:           securityGuard.Customer{},
