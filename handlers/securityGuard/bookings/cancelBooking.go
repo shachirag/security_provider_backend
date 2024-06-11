@@ -69,6 +69,7 @@ func CancelBooking(c *fiber.Ctx) error {
 		"$set": bson.M{
 			"status":          status,
 			"cancelBy.reason": data.CancelReason,
+			"ongoingStatus":   "rejected",
 			"cancelBy.id":     guardData.Id,
 			"cancelBy.type":   "guard",
 			"updatedAt":       time.Now().UTC(),
@@ -93,9 +94,7 @@ func CancelBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	if status == "rejected" {
-		websocket.SendWebsocketBookingData(bookingObjID, true, false, false)
-	}
+	websocket.SendWebsocketBookingData(bookingObjID, true, false, true)
 
 	response := guardBookings.CancelBookingResDto{
 		Status:  true,
