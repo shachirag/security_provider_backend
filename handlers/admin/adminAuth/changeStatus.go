@@ -3,6 +3,7 @@ package adminAuthentication
 import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/adminAuth"
+	middleware "security_provider_backend/dto/middleware"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils/websocket"
 	"time"
@@ -41,6 +42,7 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 		})
 	}
 
+	adminData := middleware.GetMiddlewareData(c)
 	status := c.Query("status")
 
 	err = c.BodyParser(&data)
@@ -50,36 +52,6 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 			Message: "Failed to parse request body: " + err.Error(),
 		})
 	}
-
-	// var bookings []entity.BookingEntity
-	// if data.GuardId != nil {
-	// 	var bookingFilter = bson.M{
-	// 		"guardVechileInformation.guardId": data.GuardId,
-	// 		"status":                          "approved",
-	// 	}
-
-	// 	cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
-	// 	if err != nil {
-	// 		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
-	// 			Status:  false,
-	// 			Message: "failed to fetch bookings",
-	// 		})
-	// 	}
-	// 	defer cursor.Close(ctx)
-	// 	if err := cursor.All(ctx, &bookings); err != nil {
-	// 		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
-	// 			Status:  false,
-	// 			Message: "failed to decode bookings",
-	// 		})
-	// 	}
-
-	// 	if len(bookings) > 0 {
-	// 		return c.Status(fiber.StatusBadRequest).JSON(adminAuth.ChangeAdminPasswordResDto{
-	// 			Status:  false,
-	// 			Message: "Cannot approve booking because this security guard has bookings associated with them",
-	// 		})
-	// 	}
-	// }
 
 	filter := bson.M{"_id": bookingObjID}
 
@@ -97,9 +69,11 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 	if status == "rejected" {
 		update = bson.M{
 			"$set": bson.M{
-				"status":       status,
-				"cancelReason": data.CancelReason,
-				"updatedAt":    time.Now().UTC(),
+				"status":          status,
+				"cancelBy.reason": data.CancelReason,
+				"cancelBy.id":     adminData.Id,
+				"cancelBy.type":   "admin",
+				"updatedAt":       time.Now().UTC(),
 			},
 		}
 

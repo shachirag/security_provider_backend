@@ -2260,6 +2260,60 @@ const docTemplate = `{
                 }
             }
         },
+        "/guard/bookings/cancel-booking": {
+            "put": {
+                "description": "cancel booking",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "cancel booking",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "forgot password for Customer",
+                        "name": "guard",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.CancelBookingReqDto"
+                        }
+                    },
+                    {
+                        "type": "string",
+                        "description": "booking Id",
+                        "name": "bookingId",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "change status",
+                        "name": "status",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.CancelBookingResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/bookings/complete-booking": {
             "put": {
                 "description": "Complete booking",
@@ -4725,6 +4779,25 @@ const docTemplate = `{
                 },
                 "date": {
                     "type": "string"
+                }
+            }
+        },
+        "guardBookings.CancelBookingReqDto": {
+            "type": "object",
+            "properties": {
+                "cancelReason": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.CancelBookingResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },

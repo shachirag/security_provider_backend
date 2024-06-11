@@ -22,7 +22,7 @@ type BookingEntity struct {
 	SubType                                *string                                   `json:"subType,omitempty" bson:"subType,omitempty"`
 	Location                               *Locations                                `json:"location,omitempty" bson:"location,omitempty"`
 	OnSiteLocation                         *OnSiteLocation                           `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
-	CancelReason                           *string                                   `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
+	CancelBy                               *CancelBy                                 `json:"cancelBy,omitempty" bson:"cancelBy,omitempty"`
 	OngoingStatus                          string                                    `json:"ongoingStatus" bson:"ongoingStatus"`
 	CompletedBookingDateTime               *time.Time                                `json:"completedBookingDateTime,omitempty" bson:"completedBookingDateTime,omitempty"`
 	CreatedAt                              time.Time                                 `json:"createdAt" bson:"createdAt"`
@@ -32,6 +32,12 @@ type BookingEntity struct {
 	RemainingDistanceInKm                  *float64                                  `json:"remainingDistanceInKm,omitempty" bson:"remainingDistanceInKm,omitempty"`
 	Heading                                *float64                                  `json:"heading,omitempty" bson:"heading,omitempty"`
 	GuardCurrentLocation                   *GuardCurrentLocation                     `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
+}
+
+type CancelBy struct {
+	Id     primitive.ObjectID `json:"id" bson:"id"`
+	Type   string             `json:"type" bson:"type"`
+	Reason string             `json:"reason" bson:"reason"`
 }
 
 type GuardLocationToPickupLocationPolylines struct {

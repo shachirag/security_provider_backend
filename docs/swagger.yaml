@@ -1083,6 +1083,18 @@ definitions:
       date:
         type: string
     type: object
+  guardBookings.CancelBookingReqDto:
+    properties:
+      cancelReason:
+        type: string
+    type: object
+  guardBookings.CancelBookingResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   guardBookings.Car:
     properties:
       brand:
@@ -3937,6 +3949,42 @@ paths:
           schema:
             $ref: '#/definitions/guardBookings.ReviewsResDto'
       summary: Add Review for customer
+      tags:
+      - guard bookings
+  /guard/bookings/cancel-booking:
+    put:
+      consumes:
+      - application/json
+      description: cancel booking
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: forgot password for Customer
+        in: body
+        name: guard
+        required: true
+        schema:
+          $ref: '#/definitions/guardBookings.CancelBookingReqDto'
+      - description: booking Id
+        in: query
+        name: bookingId
+        required: true
+        type: string
+      - description: change status
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardBookings.CancelBookingResDto'
+      summary: cancel booking
       tags:
       - guard bookings
   /guard/bookings/complete-booking:

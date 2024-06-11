@@ -116,6 +116,11 @@ func FetchBookingById(c *fiber.Ctx) error {
 		customerGuardChatCustomerTotalUnreadMessages = booking.Chat.CustomerGuardChatRoom.CustomerTotalUnreadMessaegs
 	}
 
+	var cancelReason string
+	if booking.CancelBy != nil {
+		cancelReason = booking.CancelBy.Reason
+	}
+
 	bookingRes := onsiteProtection.GetBookingDetailResDto{
 		Id:          booking.Id,
 		Type:        booking.Type,
@@ -149,7 +154,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 				Coordinates: securityRideDropCoordinates,
 			},
 		},
-		CancelReason: booking.CancelReason,
+		CancelReason: &cancelReason,
 		OnSiteLocation: &onsiteProtection.OnSiteLocation{
 			Site: onsiteProtection.SiteAddress{
 				SiteAddress: onsiteSiteAddress,
