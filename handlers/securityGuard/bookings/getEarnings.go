@@ -5,6 +5,7 @@ import (
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 	"security_provider_backend/entity"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -14,6 +15,7 @@ import (
 // @Summary Get bookings by datewise
 // @Tags guard bookings
 // @Description Get bookings by datewise
+// @Param year query string false "year"
 // @Produce json
 // @Success 200 {object} guardBookings.GetEarningsDetailResDto
 // @Router /guard/bookings/get-earning-bookings [get]
@@ -22,6 +24,8 @@ func GetBookingsByDateWise(c *fiber.Ctx) error {
 	var (
 		bookingColl = database.GetCollection("booking")
 	)
+
+	year := c.Query("year")
 
 	guardData := middleware.GetMiddlewareData(c)
 	if guardData.Id.Hex() == "" {
@@ -36,7 +40,23 @@ func GetBookingsByDateWise(c *fiber.Ctx) error {
 		"guardVechileInformation.guardId": guardData.Id,
 	}
 
-	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
+	if year != "" {
+		startDate, err := time.Parse("2006", year)
+		if err != nil {
+			return c.Status(fiber.StatusBadRequest).JSON(guardBookings.GetEarningsDetailResDto{
+				Status:  false,
+				Message: "Invalid year format",
+			})
+		}
+		endDate := startDate.AddDate(1, 0, 0).Add(-time.Nanosecond)
+
+		filter["completedBookingDateTime"] = bson.M{
+			"$gte": startDate,
+			"$lt":  endDate,
+		}
+	}
+
+	sortOptions := options.Find().SetSort(bson.M{"completedBookingDateTime": -1})
 
 	cursor, err := bookingColl.Find(ctx, filter, sortOptions)
 	if err != nil {
@@ -77,6 +97,16 @@ func GetBookingsByDateWise(c *fiber.Ctx) error {
 		groupedBookings = append(groupedBookings, guardBookings.BookingsCompletedByDateWise{
 			Date:     date,
 			Bookings: bookings,
+		})
+	}
+
+	if len(bookingData) == 0 {
+		return c.Status(fiber.StatusOK).JSON(guardBookings.GetEarningsDetailResDto{
+			Status:  true,
+			Message: "No bookings found",
+			Data: guardBookings.GetGuardEarningsDto{
+				BookingsCompletedByDateWise: []guardBookings.BookingsCompletedByDateWise{},
+			},
 		})
 	}
 

@@ -4080,6 +4080,11 @@ paths:
   /guard/bookings/get-earning-bookings:
     get:
       description: Get bookings by datewise
+      parameters:
+      - description: year
+        in: query
+        name: year
+        type: string
       produces:
       - application/json
       responses:

@@ -2463,6 +2463,14 @@ const docTemplate = `{
                     "guard bookings"
                 ],
                 "summary": "Get bookings by datewise",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "year",
+                        "name": "year",
+                        "in": "query"
+                    }
+                ],
                 "responses": {
                     "200": {
                         "description": "OK",
