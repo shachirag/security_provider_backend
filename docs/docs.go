@@ -4942,10 +4942,7 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "data": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/guardBookings.GetGuardEarningsDto"
-                    }
+                    "$ref": "#/definitions/guardBookings.GetGuardEarningsDto"
                 },
                 "message": {
                     "type": "string"

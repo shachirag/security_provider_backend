@@ -1,7 +1,6 @@
 package guardBookingHandler
 
 import (
-	"context"
 	"security_provider_backend/database"
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
@@ -19,12 +18,18 @@ import (
 // @Success 200 {object} guardBookings.GetEarningsDetailResDto
 // @Router /guard/bookings/get-earning-bookings [get]
 func GetBookingsByDateWise(c *fiber.Ctx) error {
+
 	var (
 		bookingColl = database.GetCollection("booking")
 	)
 
 	guardData := middleware.GetMiddlewareData(c)
-	ctx := context.Background()
+	if guardData.Id.Hex() == "" {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.GetEarningsDetailResDto{
+			Status:  false,
+			Message: "Guard Id is missing",
+		})
+	}
 
 	filter := bson.M{
 		"status":                          "completed",
@@ -50,7 +55,7 @@ func GetBookingsByDateWise(c *fiber.Ctx) error {
 		if err := cursor.Decode(&booking); err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.GetEarningsDetailResDto{
 				Status:  false,
-				Message: "Failed to decode earnings bookings data: " + err.Error(),
+				Message: "Failed to decode booking: " + err.Error(),
 			})
 		}
 
@@ -67,13 +72,6 @@ func GetBookingsByDateWise(c *fiber.Ctx) error {
 		}
 	}
 
-	if len(bookingData) == 0 {
-		return c.Status(fiber.StatusOK).JSON(guardBookings.GetEarningsDetailResDto{
-			Status:  true,
-			Message: "No Earnings Bookings data found.",
-		})
-	}
-
 	var groupedBookings []guardBookings.BookingsCompletedByDateWise
 	for date, bookings := range bookingData {
 		groupedBookings = append(groupedBookings, guardBookings.BookingsCompletedByDateWise{
@@ -85,11 +83,9 @@ func GetBookingsByDateWise(c *fiber.Ctx) error {
 	return c.Status(fiber.StatusOK).JSON(guardBookings.GetEarningsDetailResDto{
 		Status:  true,
 		Message: "Successfully fetched Earnings",
-		Data: []guardBookings.GetGuardEarningsDto{
-			{
-				TotalEarnings:               totalEarnings,
-				BookingsCompletedByDateWise: groupedBookings,
-			},
+		Data: guardBookings.GetGuardEarningsDto{
+			TotalEarnings:               totalEarnings,
+			BookingsCompletedByDateWise: groupedBookings,
 		},
 	})
 }

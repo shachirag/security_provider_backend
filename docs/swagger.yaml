@@ -1187,9 +1187,7 @@ definitions:
   guardBookings.GetEarningsDetailResDto:
     properties:
       data:
-        items:
-          $ref: '#/definitions/guardBookings.GetGuardEarningsDto'
-        type: array
+        $ref: '#/definitions/guardBookings.GetGuardEarningsDto'
       message:
         type: string
       status:
