@@ -23,6 +23,13 @@ type GetBookingDetailResDto struct {
 	CustomerAdminChatRoom     *CustomerAdminChatRoom     `json:"customerAdminChatRoom" bson:"customerAdminChatRoom"`
 	CustomerGuradChatRoom     *CustomerGuradChatRoom     `json:"customerGuradChatRoom" bson:"customerGuradChatRoom"`
 	CancelReason              *string                    `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
+	Review                    *Review                    `json:"review" bson:"review"`
+}
+
+type Review struct {
+	Id          primitive.ObjectID `json:"id" bson:"id"`
+	Description string             `json:"description" bson:"description"`
+	Rating      float64            `json:"rating" bson:"rating"`
 }
 
 type Vehicle struct {

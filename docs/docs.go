@@ -5004,6 +5004,9 @@ const docTemplate = `{
                 "onSiteLocation": {
                     "$ref": "#/definitions/guardBookings.OnSiteLocation"
                 },
+                "review": {
+                    "$ref": "#/definitions/guardBookings.Review"
+                },
                 "totalAmount": {
                     "type": "number"
                 },
@@ -5102,6 +5105,9 @@ const docTemplate = `{
                 },
                 "location": {
                     "$ref": "#/definitions/guardBookings.SecurityRideShareLocation"
+                },
+                "review": {
+                    "$ref": "#/definitions/guardBookings.Review"
                 },
                 "totalAmount": {
                     "type": "number"
@@ -5341,9 +5347,26 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.Review": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "rating": {
+                    "type": "number"
+                }
+            }
+        },
         "guardBookings.ReviewsReqDto": {
             "type": "object",
             "properties": {
+                "bookingId": {
+                    "type": "string"
+                },
                 "customerId": {
                     "type": "string"
                 },
@@ -5817,6 +5840,9 @@ const docTemplate = `{
                 "onSiteLocation": {
                     "$ref": "#/definitions/onsiteProtection.OnSiteLocation"
                 },
+                "review": {
+                    "$ref": "#/definitions/onsiteProtection.Review"
+                },
                 "securityGuard": {
                     "$ref": "#/definitions/onsiteProtection.SecurityGuardDetails"
                 },
@@ -6110,9 +6136,26 @@ const docTemplate = `{
                 }
             }
         },
+        "onsiteProtection.Review": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "rating": {
+                    "type": "number"
+                }
+            }
+        },
         "onsiteProtection.ReviewsReqDto": {
             "type": "object",
             "properties": {
+                "bookingId": {
+                    "type": "string"
+                },
                 "customerId": {
                     "type": "string"
                 },

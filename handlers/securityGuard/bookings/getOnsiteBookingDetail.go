@@ -86,6 +86,36 @@ func FetchOnsiteBookingById(c *fiber.Ctx) error {
 		})
 	}
 
+	guardObjId := primitive.ObjectID{}
+	if booking.GuardVechileInformation != nil {
+		guardObjId = booking.GuardVechileInformation.GuardId
+	}
+
+	var review entity.CustomerReviewEntity
+	reviewFilter := bson.M{
+		"customerId": booking.CustomerId,
+		"guardId":    guardObjId,
+		"bookingId":  bookingObjIdID,
+	}
+	err = database.GetCollection("customerReview").FindOne(ctx, reviewFilter).Decode(&review)
+	var reviewRes *guardBookings.Review
+	if err != nil {
+		if err == mongo.ErrNoDocuments {
+			reviewRes = nil
+		} else {
+			return c.Status(500).JSON(guardBookings.SecurityRideShareBookingDetailResDto{
+				Status:  false,
+				Message: "Internal server error, while getting the review: " + err.Error(),
+			})
+		}
+	} else {
+		reviewRes = &guardBookings.Review{
+			Id:          review.Id,
+			Rating:      review.Rating,
+			Description: review.Description,
+		}
+	}
+
 	var onsiteSiteAddress string
 	var onsiteSiteCoordinates []float64
 	var onsiteSiteWillGuardLeavePropertyStatus bool
@@ -157,6 +187,7 @@ func FetchOnsiteBookingById(c *fiber.Ctx) error {
 		CustomerGuradChatRoom: guardBookings.CustomerGuradChatRoom{
 			GuardTotalUnreadMessages: customerGuardChatGuardTotalUnreadMessages,
 		},
+		Review: reviewRes,
 	}
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.OnsiteBookingDetailResDto{

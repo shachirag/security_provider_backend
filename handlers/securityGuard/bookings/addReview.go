@@ -41,6 +41,7 @@ func AddCustomerReview(c *fiber.Ctx) error {
 		Description: data.Description,
 		GuardId:     data.GuardId,
 		Rating:      data.Rating,
+		BookingId:   data.BookingId,
 		CreatedAt:   time.Now().UTC(),
 		UpdatedAt:   time.Now().UTC(),
 	}
@@ -60,8 +61,11 @@ func AddCustomerReview(c *fiber.Ctx) error {
 	callback := func(sessCtx mongo.SessionContext) (interface{}, error) {
 		customeReviewColl := database.GetCollection("customerReview")
 		var existingReviews entity.CustomerReviewEntity
-		err1 := customeReviewColl.FindOne(sessCtx, bson.M{"customerId": review.CustomerId,
-			"guardId": review.GuardId}).Decode(&existingReviews)
+		err1 := customeReviewColl.FindOne(sessCtx, bson.M{
+			"customerId": review.CustomerId,
+			"guardId":    review.GuardId,
+			"bookingId":  review.BookingId,
+		}).Decode(&existingReviews)
 		if err1 != nil && err1 != mongo.ErrNoDocuments {
 			return nil, err1
 		}
@@ -108,11 +112,11 @@ func AddCustomerReview(c *fiber.Ctx) error {
 					"updatedAt":   time.Now().UTC(),
 				},
 			}
-			_, err := customeReviewColl.UpdateOne(
-				sessCtx,
-				bson.M{"customerId": review.CustomerId, "guardId": review.GuardId},
-				update,
-			)
+			_, err := customeReviewColl.UpdateOne(sessCtx, bson.M{
+				"customerId": review.CustomerId,
+				"guardId":    review.GuardId,
+				"bookingId":  review.BookingId,
+			}, update)
 			if err != nil {
 				return nil, err
 			}

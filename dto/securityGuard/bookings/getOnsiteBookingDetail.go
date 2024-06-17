@@ -23,6 +23,7 @@ type GetOnsiteBookingDetailResDto struct {
 	BookingId             string                `json:"bookingId" bson:"bookingId"`
 	GuradAdminChatRoom    GuradAdminChatRoom    `json:"guradAdminChatRoom" bson:"guradAdminChatRoom"`
 	CustomerGuradChatRoom CustomerGuradChatRoom `json:"customerGuradChatRoom" bson:"customerGuradChatRoom"`
+	Review                *Review               `json:"review" bson:"review"`
 }
 
 type VehicleDetails struct {

@@ -41,6 +41,7 @@ func AddGuardReview(c *fiber.Ctx) error {
 		Description: data.Description,
 		GuardId:     data.GuardId,
 		Rating:      data.Rating,
+		BookingId:   data.BookingId,
 		CreatedAt:   time.Now().UTC(),
 		UpdatedAt:   time.Now().UTC(),
 	}
@@ -61,7 +62,7 @@ func AddGuardReview(c *fiber.Ctx) error {
 		guardReviewColl := database.GetCollection("guardReview")
 		var existingReviews entity.GuardReviewEntity
 		err1 := guardReviewColl.FindOne(sessCtx, bson.M{"guardId": review.GuardId,
-			"customerId": review.CustomerId}).Decode(&existingReviews)
+			"customerId": review.CustomerId, "bookingId": data.BookingId}).Decode(&existingReviews)
 		if err1 != nil && err1 != mongo.ErrNoDocuments {
 			return nil, err1
 		}
@@ -110,7 +111,7 @@ func AddGuardReview(c *fiber.Ctx) error {
 			}
 			_, err := guardReviewColl.UpdateOne(
 				sessCtx,
-				bson.M{"guardId": review.GuardId, "customerId": review.CustomerId},
+				bson.M{"guardId": review.GuardId, "customerId": review.CustomerId, "bookingId": data.BookingId},
 				update,
 			)
 			if err != nil {
