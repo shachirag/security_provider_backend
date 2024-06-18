@@ -116,6 +116,11 @@ func FetchOnsiteBookingById(c *fiber.Ctx) error {
 		}
 	}
 
+	var cancelReason string
+	if booking.CancelBy != nil {
+		cancelReason = booking.CancelBy.Reason
+	}
+
 	var onsiteSiteAddress string
 	var onsiteSiteCoordinates []float64
 	var onsiteSiteWillGuardLeavePropertyStatus bool
@@ -188,6 +193,7 @@ func FetchOnsiteBookingById(c *fiber.Ctx) error {
 			GuardTotalUnreadMessages: customerGuardChatGuardTotalUnreadMessages,
 		},
 		Review: reviewRes,
+		CancelReason: &cancelReason,
 	}
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.OnsiteBookingDetailResDto{

@@ -116,6 +116,11 @@ func FetchSecurityRideShareById(c *fiber.Ctx) error {
 		}
 	}
 
+	var cancelReason string
+	if booking.CancelBy != nil {
+		cancelReason = booking.CancelBy.Reason
+	}
+
 	var securityRidePickupAddress string
 	var securityRidePickUpCoordinates []float64
 	var securityRideDropAddress string
@@ -185,7 +190,8 @@ func FetchSecurityRideShareById(c *fiber.Ctx) error {
 		CustomerGuradChatRoom: guardBookings.CustomerGuradChatRoom{
 			GuardTotalUnreadMessages: customerGuardChatGuardTotalUnreadMessages,
 		},
-		Review: reviewRes,
+		Review:       reviewRes,
+		CancelReason: &cancelReason,
 	}
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.SecurityRideShareBookingDetailResDto{

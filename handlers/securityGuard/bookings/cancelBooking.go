@@ -74,9 +74,6 @@ func CancelBooking(c *fiber.Ctx) error {
 			"cancelBy.type":   "guard",
 			"updatedAt":       time.Now().UTC(),
 		},
-		"$unset": bson.M{
-			"guardVechileInformation": "",
-		},
 	}
 
 	result, err := bookingColl.UpdateOne(ctx, filter, update)
