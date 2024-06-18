@@ -75,14 +75,14 @@ func DeleteCard(cardId string) error {
 func RemoveDefaultCardFromDB(userId primitive.ObjectID) error {
 	update := bson.M{
 		"$unset": bson.M{
-			"defaultCardId": "",
+			"defaultCard": "",
 		},
 	}
 	filter := bson.M{"_id": userId, "isDeleted": false}
 	result, err := database.GetCollection("customer").UpdateOne(context.Background(), filter, update)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
-			return errors.New("No user found")
+			return errors.New("no user found")
 		}
 		return errors.New("error updating user")
 	}
