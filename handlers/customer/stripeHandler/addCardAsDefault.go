@@ -6,18 +6,6 @@ import (
 	"github.com/gofiber/fiber/v2"
 )
 
-// @Summary setDefaultCard
-// @Description setDefaultCard
-// @Tags stripe apis
-// @Accept application/json
-//
-//	@Param Authorization header	string true	"Authentication header"
-//
-// @Param stripe body stripeDetailsDto.SetCardDefaultReq true "setDefaultCard"
-// @Produce json
-// @Success 200 {object} stripeDetailsDto.SetCardDefaultRes
-// @Router /customer/stripe/setDefaultCard [post]
-
 func AddCardAsDefault(c *fiber.Ctx) error {
 	var request stripeDetailsDto.SetCardDefaultReq
 	err := c.BodyParser(&request)
@@ -27,7 +15,16 @@ func AddCardAsDefault(c *fiber.Ctx) error {
 			Message: "Parsing error,: " + err.Error(),
 		})
 	}
-	err = UpdateCustomerSetDefaultCard(request.CustomerId, request.CardID)
+
+	userDetails, err := GetUserDetailsByID(request.UserId)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(stripeDetailsDto.CardDetailsRes{
+			Status:  false,
+			Message: "failed to get user data" + err.Error(),
+		})
+	}
+
+	err = UpdateCustomerSetDefaultCard(userDetails.CustomerId, request.CardID)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(stripeDetailsDto.SetCardDefaultRes{
 			Status:  false,

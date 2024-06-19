@@ -6,24 +6,12 @@ import (
 	"github.com/gofiber/fiber/v2"
 )
 
-// @Summary AddCard
-// @Description AddCard
-// @Tags stripe apis
-// @Accept application/json
-//
-//	@Param Authorization header	string true	"Authentication header"
-//
-// @Param stripe body stripeDetailsDto.CardDetailsReq true "AddCard"
-// @Produce json
-// @Success 200 {object} stripeDetailsDto.CardDetailsRes
-// @Router /customer/stripe/addCard [post]
-
 func AddCard(c *fiber.Ctx) error {
 	var (
-		request     stripeDetailsDto.CardDetailsReq
+		request     stripeDetailsDto.AddCardDetailsReq
 		setupIntent stripeDetailsDto.SetupIntentDetails
 	)
-	
+
 	err := c.BodyParser(&request)
 	if err != nil {
 		return c.Status(400).JSON(stripeDetailsDto.CardDetailsRes{
@@ -32,7 +20,15 @@ func AddCard(c *fiber.Ctx) error {
 		})
 	}
 
-	clientSecret, ephemeralKey, err := CreateSetupIntent(request.CustomerId)
+	userDetails, err := GetUserDetailsByID(request.UserId)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(stripeDetailsDto.CardDetailsRes{
+			Status:  false,
+			Message: "failed to get user data" + err.Error(),
+		})
+	}
+
+	clientSecret, ephemeralKey, err := CreateSetupIntent(userDetails.CustomerId)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(stripeDetailsDto.CardDetailsRes{
 			Status:  false,
@@ -41,6 +37,7 @@ func AddCard(c *fiber.Ctx) error {
 	}
 	setupIntent.Ephemeralkey = ephemeralKey
 	setupIntent.ClientSecret = clientSecret
+	setupIntent.CustomerId = userDetails.CustomerId
 
 	return c.Status(fiber.StatusAccepted).JSON(stripeDetailsDto.CardDetailsRes{
 		Status:   true,

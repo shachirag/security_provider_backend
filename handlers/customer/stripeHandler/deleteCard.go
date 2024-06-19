@@ -15,18 +15,6 @@ import (
 	"go.mongodb.org/mongo-driver/mongo"
 )
 
-// @Summary DeleteCustomerCard
-// @Description DeleteCustomerCard
-// @Tags stripe apis
-// @Accept application/json
-//
-//	@Param Authorization header	string true	"Authentication header"
-//
-// @Param stripe body stripeDetailsDto.DeleteCardReq true "DeleteCustomerCard"
-// @Produce json
-// @Success 200 {object} stripeDetailsDto.DeleteCard
-// @Router /customer/stripe/deleteCard [post]
-
 func DeleteCustomerCard(c *fiber.Ctx) error {
 	var request stripeDetailsDto.DeleteCardReq
 	err := c.BodyParser(&request)
@@ -43,7 +31,7 @@ func DeleteCustomerCard(c *fiber.Ctx) error {
 			Message: "failed to delete card" + err.Error(),
 		})
 	}
-	err = RemoveDefaultCardFromDB(request.UserID)
+	err = RemoveDefaultCardFromDB(request.UserID, request.CardID)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(stripeDetailsDto.DeleteCard{
 			Status:  false,
@@ -72,23 +60,33 @@ func DeleteCard(cardId string) error {
 	return nil
 }
 
-func RemoveDefaultCardFromDB(userId primitive.ObjectID) error {
-	update := bson.M{
-		"$unset": bson.M{
-			"defaultCard": "",
-		},
-	}
-	filter := bson.M{"_id": userId, "isDeleted": false}
-	result, err := database.GetCollection("customer").UpdateOne(context.Background(), filter, update)
+func RemoveDefaultCardFromDB(userId primitive.ObjectID, cardId string) error {
+
+	userDetails, err := GetUserDetailsByID(userId)
 	if err != nil {
-		if err == mongo.ErrNoDocuments {
-			return errors.New("no user found")
-		}
-		return errors.New("error updating user")
+		return errors.New("failed to get user")
 	}
 
-	if result.ModifiedCount == 0 {
-		return errors.New("no documents were modified")
+	if userDetails.DefaultCard != nil && userDetails.DefaultCard.Id == cardId {
+
+		update := bson.M{
+			"$unset": bson.M{
+				"defaultCard.id": "",
+			},
+		}
+
+		filter := bson.M{"_id": userId}
+		result, err := database.GetCollection("customer").UpdateOne(context.Background(), filter, update)
+		if err != nil {
+			if err == mongo.ErrNoDocuments {
+				return errors.New("no user found")
+			}
+			return errors.New("error updating user")
+		}
+
+		if result.ModifiedCount == 0 {
+			return errors.New("no documents were modified")
+		}
 	}
 
 	return nil

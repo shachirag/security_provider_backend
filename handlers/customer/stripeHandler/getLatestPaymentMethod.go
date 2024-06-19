@@ -11,24 +11,20 @@ import (
 	"github.com/stripe/stripe-go/paymentmethod"
 )
 
-// @Summary GetLatestPaymentMethod
-// @Description GetLatestPaymentMethod
-// @Tags stripe apis
-// @Accept application/json
-//
-//	@Param Authorization header	string true	"Authentication header"
-//
-// @Param stripe body stripeDetailsDto.AddLatestCardAsDefaultReq true "GetLatestPaymentMethod"
-// @Produce json
-// @Success 200 {object} stripeDetailsDto.AddLatestCardAsDefaultRes
-// @Router /customer/stripe/addLatestCardAsDefault [post]
-
 func AddLatestCardAsDefault(c *fiber.Ctx) error {
 	var request stripeDetailsDto.AddLatestCardAsDefaultReq
 	if err := c.BodyParser(&request); err != nil {
 		return c.Status(400).JSON(stripeDetailsDto.AddLatestCardAsDefaultRes{
 			Status:  false,
 			Message: "Parsing error: " + err.Error(),
+		})
+	}
+
+	userDetails, err := GetUserDetailsByID(request.UserId)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(stripeDetailsDto.CardDetailsRes{
+			Status:  false,
+			Message: "failed to get user data" + err.Error(),
 		})
 	}
 
@@ -41,7 +37,7 @@ func AddLatestCardAsDefault(c *fiber.Ctx) error {
 	stripe.Key = secretKey
 
 	params := &stripe.PaymentMethodListParams{
-		Customer: stripe.String(request.CustomerId),
+		Customer: stripe.String(userDetails.CustomerId),
 		Type:     stripe.String("card"),
 	}
 
@@ -71,7 +67,7 @@ func AddLatestCardAsDefault(c *fiber.Ctx) error {
 		})
 	}
 
-	if err := UpdateCustomerSetDefaultCard(request.CustomerId, latestPaymentMethod.ID); err != nil {
+	if err := UpdateCustomerSetDefaultCard(userDetails.CustomerId, latestPaymentMethod.ID); err != nil {
 		return c.Status(400).JSON(stripeDetailsDto.AddLatestCardAsDefaultRes{
 			Status:  false,
 			Message: "Error while updating customer: " + err.Error(),

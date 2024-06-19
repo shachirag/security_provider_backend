@@ -168,10 +168,11 @@ func VerifyOtpForSignup(c *fiber.Ctx) error {
 		Message: "OTP verified successfully and user data inserted",
 		Token:   _token,
 		Customer: customerAuth.CustomerResDto{
-			Id:    customer.Id,
-			Name:  customer.Name,
-			Email: smallEmail,
-			Image: customer.Image,
+			Id:         customer.Id,
+			Name:       customer.Name,
+			Email:      smallEmail,
+			Image:      customer.Image,
+			CustomerId: customer.CustomerId,
 			PhoneNumber: customerAuth.PhoneNumber{
 				DialCode:    customer.PhoneNumber.DialCode,
 				CountryCode: customer.PhoneNumber.CountryCode,

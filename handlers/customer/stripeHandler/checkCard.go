@@ -16,21 +16,9 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
-// @Summary CheckCard
-// @Description CheckCard
-// @Tags stripe apis
-// @Accept application/json
-//
-//	@Param Authorization header	string true	"Authentication header"
-//
-// @Param stripe body stripeDetailsDto.CardDetailsReq true "CheckCard"
-// @Produce json
-// @Success 200 {object} stripeDetailsDto.CardDetailsRes
-// @Router /customer/stripe/checkCard [post]
-
 func CheckCard(c *fiber.Ctx) error {
 	var (
-		request     stripeDetailsDto.CardDetailsReq
+		request     stripeDetailsDto.CheckCardDetailsReq
 		setupIntent stripeDetailsDto.SetupIntentDetails
 	)
 	err := c.BodyParser(&request)
@@ -54,7 +42,7 @@ func CheckCard(c *fiber.Ctx) error {
 			Message: "Card already exist",
 		})
 	} else {
-		paymentmethodlist, methodIDs, err := ListPaymentMethods(request.CustomerId)
+		paymentmethodlist, methodIDs, err := ListPaymentMethods(userDetails.CustomerId)
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(stripeDetailsDto.CardDetailsRes{
 				Status:  false,
@@ -74,7 +62,7 @@ func CheckCard(c *fiber.Ctx) error {
 		}
 
 		if methodID != "" {
-			err = UpdateCustomerSetDefaultCard(request.CustomerId, methodID)
+			err = UpdateCustomerSetDefaultCard(userDetails.CustomerId, methodID)
 			if err != nil {
 				return c.Status(fiber.StatusInternalServerError).JSON(stripeDetailsDto.CardDetailsRes{
 					Status:  false,
@@ -96,7 +84,7 @@ func CheckCard(c *fiber.Ctx) error {
 
 		setupIntent.CardStatus = "cardNotAdded"
 
-		clientSecret, ephemeralKey, err := CreateSetupIntent(request.CustomerId)
+		clientSecret, ephemeralKey, err := CreateSetupIntent(userDetails.CustomerId)
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(stripeDetailsDto.CardDetailsRes{
 				Status:  false,
@@ -105,6 +93,7 @@ func CheckCard(c *fiber.Ctx) error {
 		}
 		setupIntent.Ephemeralkey = ephemeralKey
 		setupIntent.ClientSecret = clientSecret
+		setupIntent.CustomerId = userDetails.CustomerId
 
 	}
 
@@ -117,7 +106,7 @@ func CheckCard(c *fiber.Ctx) error {
 
 func GetUserDetailsByID(userId primitive.ObjectID) (*customerAuth.UserDto, error) {
 	collection := database.GetCollection("customer")
-	filter := bson.M{"_id": userId, "isDeleted": false}
+	filter := bson.M{"_id": userId}
 
 	var user entity.CustomerEntity
 	err := collection.FindOne(context.Background(), filter).Decode(&user)

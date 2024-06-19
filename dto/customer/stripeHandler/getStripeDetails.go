@@ -12,12 +12,20 @@ type CardDetailsRes struct {
 }
 
 type CardDetailsReq struct {
-	CustomerId string             `json:"customerId"`
-	UserId     primitive.ObjectID `json:"userId"`
+	UserId primitive.ObjectID `json:"userId"`
+}
+
+type CheckCardDetailsReq struct {
+	UserId primitive.ObjectID `json:"userId"`
+}
+
+type AddCardDetailsReq struct {
+	UserId primitive.ObjectID `json:"userId"`
 }
 
 type SetupIntentDetails struct {
 	CardStatus   string `json:"cardStatus"`
+	CustomerId   string `json:"customerId"`
 	ClientSecret string `json:"clientSecret"`
 	Ephemeralkey string `json:"ephemeralkey"`
 }
@@ -43,7 +51,6 @@ type DeleteCardReq struct {
 
 type SetCardDefaultReq struct {
 	UserId          primitive.ObjectID `json:"userId"`
-	CustomerId      string             `json:"customerId"`
 	CardID          string             `json:"cardID"`
 	CardExpiryMonth int32              `json:"cardExpiryMonth"`
 	CardExpiryYear  int32              `json:"cardExpiryYear"`
@@ -63,8 +70,7 @@ type SetCardDefaultRes struct {
 }
 
 type AddLatestCardAsDefaultReq struct {
-	CustomerId string             `json:"customerId"`
-	UserId     primitive.ObjectID `json:"userId"`
+	UserId primitive.ObjectID `json:"userId"`
 }
 type AddLatestCardAsDefaultRes struct {
 	Status  bool   `json:"status"`

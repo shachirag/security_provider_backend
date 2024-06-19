@@ -32,7 +32,6 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	customer.Post("/forgot-password", customerAuthentication.ForgotPassword)
 	customer.Post("/verify-otp", customerAuthentication.VerifyOtp)
 	customer.Put("/reset-password", customerAuthentication.ResetPasswordAfterOtp)
-	// customer.Post("/social-signup", customerAuthentication.SocialSignupCustomer)
 	customer.Post("/social-login", customerAuthentication.SocialSignupLoginCustomer)
 	customer.Post("/signup", customerAuthentication.SignupCustomer)
 	customer.Post("/verify-otp-for-signup", customerAuthentication.VerifyOtpForSignup)
@@ -45,13 +44,11 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	customerProfile.Put("/update-customer-data", customerAuthentication.UpdateCustomer)
 
 	stripe := customer.Group("/stripe")
-	stripe.Use(jwt, middlewares.Data)
 	stripe.Post("/checkCard", stripedetailsHandler.CheckCard)
 	stripe.Post("/setDefaultCard", stripedetailsHandler.AddCardAsDefault)
 	stripe.Post("/listCard", stripedetailsHandler.ListUserCards)
 	stripe.Post("/deleteCard", stripedetailsHandler.DeleteCustomerCard)
 	stripe.Post("/addCard", stripedetailsHandler.AddCard)
-	// stripe.Post("/payInvoice", stripedetailsHandler.PayInvoiceResumeSubs)
 	stripe.Post("/addLatestCardAsDefault", stripedetailsHandler.AddLatestCardAsDefault)
 
 	// bookings
