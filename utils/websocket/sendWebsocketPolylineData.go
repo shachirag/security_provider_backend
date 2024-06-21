@@ -36,7 +36,15 @@ func SendWebsocketPolylineData(bookingId primitive.ObjectID, customerId primitiv
 	}
 
 	filter := bson.M{
-		"roleId": customerId,
+		"$or": []bson.M{
+			{
+				"role":      "admin",
+				"bookingId": bookingId,
+			},
+			{
+				"roleId": customerId,
+			},
+		},
 	}
 
 	cur, err := database.GetCollection("websocketConnection").Find(ctx, filter)

@@ -37,10 +37,11 @@ func SendWebsocketGuardCurrentLocationData(data websockets.SendGuardLocationClie
 		return
 	}
 
-	// filter := bson.M{"roleId": data.Body.Payload.SendTo.Id}
-
 	filter := bson.M{
-		"roleId": customerId,
+		"$or": []bson.M{
+			{"roleId": customerId},
+			{"role": "admin"},
+		},
 	}
 
 	cur, err := database.GetCollection("websocketConnection").Find(ctx, filter)

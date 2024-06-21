@@ -5,8 +5,9 @@ import (
 )
 
 type WebsocketConnectionEntity struct {
-	Id           primitive.ObjectID `json:"id" bson:"_id"`
-	ConnectionId string             `json:"connectionId" bson:"connectionId"`
-	RoleId       primitive.ObjectID `json:"roleId" bson:"roleId"`
-	Role         string             `json:"role" bson:"role"`
+	Id           primitive.ObjectID  `json:"id" bson:"_id"`
+	ConnectionId string              `json:"connectionId" bson:"connectionId"`
+	RoleId       primitive.ObjectID  `json:"roleId" bson:"roleId"`
+	Role         string              `json:"role" bson:"role"`
+	BookingId    *primitive.ObjectID `json:"bookingId,omitempty" bson:"bookingId,omitempty"`
 }

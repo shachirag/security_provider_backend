@@ -63,3 +63,8 @@ type VehicleInformation struct {
 	CarNumber string             `json:"carNumber" bson:"carNumber"`
 	Image     string             `json:"image" bson:"image"`
 }
+
+type GetRealTimeData struct {
+	Status  bool   `json:"status"`
+	Message string `json:"message"`
+}

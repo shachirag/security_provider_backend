@@ -262,6 +262,38 @@ const docTemplate = `{
                 }
             }
         },
+        "/admin/bookings/get-not-real-data": {
+            "get": {
+                "description": "get real time data",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin bookings"
+                ],
+                "summary": "get real time data",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/bookings.GetRealTimeData"
+                        }
+                    }
+                }
+            }
+        },
         "/admin/bookings/get-ongoing-bookings": {
             "get": {
                 "description": "Fetch appointments",
@@ -321,6 +353,45 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/bookings.BookingRes"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/bookings/get-real-data": {
+            "post": {
+                "description": "get real time data",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin bookings"
+                ],
+                "summary": "get real time data",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "booking ID",
+                        "name": "bookingId",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/bookings.GetRealTimeData"
                         }
                     }
                 }
@@ -3684,6 +3755,17 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.GetRealTimeData": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "bookings.GuardAdminChatRoom": {
             "type": "object",
             "properties": {
@@ -4980,6 +5062,9 @@ const docTemplate = `{
                 "bookingId": {
                     "type": "string"
                 },
+                "cancelReason": {
+                    "type": "string"
+                },
                 "customer": {
                     "$ref": "#/definitions/guardBookings.CustomerData"
                 },
@@ -5080,6 +5165,9 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "bookingId": {
+                    "type": "string"
+                },
+                "cancelReason": {
                     "type": "string"
                 },
                 "customer": {
