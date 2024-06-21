@@ -370,13 +370,6 @@ definitions:
       status:
         type: boolean
     type: object
-  bookings.GetRealTimeData:
-    properties:
-      message:
-        type: string
-      status:
-        type: boolean
-    type: object
   bookings.GuardAdminChatRoom:
     properties:
       adminPendingMessaegs:
@@ -2675,27 +2668,6 @@ paths:
       summary: Fetch guard-customer
       tags:
       - admin bookings
-  /admin/bookings/get-not-real-data:
-    get:
-      consumes:
-      - application/json
-      description: get real time data
-      parameters:
-      - description: Authentication header
-        in: header
-        name: Authorization
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/bookings.GetRealTimeData'
-      summary: get real time data
-      tags:
-      - admin bookings
   /admin/bookings/get-ongoing-bookings:
     get:
       consumes:
@@ -2736,32 +2708,6 @@ paths:
           schema:
             $ref: '#/definitions/bookings.BookingRes'
       summary: Fetch appointments
-      tags:
-      - admin bookings
-  /admin/bookings/get-real-data:
-    post:
-      consumes:
-      - application/json
-      description: get real time data
-      parameters:
-      - description: Authentication header
-        in: header
-        name: Authorization
-        required: true
-        type: string
-      - description: booking ID
-        in: query
-        name: bookingId
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/bookings.GetRealTimeData'
-      summary: get real time data
       tags:
       - admin bookings
   /admin/bookings/get-total-unread-counts:

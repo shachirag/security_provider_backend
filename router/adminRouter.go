@@ -71,6 +71,4 @@ func AdminSetupsRoutes(app *fiber.App) {
 	bookings.Get("/get-guard-customer", bookingsHandler.GetGuardCustomerByBookingOd)
 	bookings.Get("/get-chats", bookingsHandler.FetchChats)
 	bookings.Get("/get-total-unread-counts", bookingsHandler.GetAdminTotalUnreadCounts)
-	bookings.Post("/get-not-real-data", bookingsHandler.GetNotRealTimeData)
-	bookings.Post("get-real-data", bookingsHandler.GetRealTimeData)
 }

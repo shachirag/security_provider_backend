@@ -37,13 +37,8 @@ func SendWebsocketPolylineData(bookingId primitive.ObjectID, customerId primitiv
 
 	filter := bson.M{
 		"$or": []bson.M{
-			{
-				"role":      "admin",
-				"bookingId": bookingId,
-			},
-			{
-				"roleId": customerId,
-			},
+			{"bookingId": bookingId},
+			{"roleId": customerId},
 		},
 	}
 

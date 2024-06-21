@@ -45,7 +45,6 @@ func WebsocketConnect(c *fiber.Ctx) error {
 	collection := database.GetCollection("websocketConnection")
 
 	if data.Role == "customer" || data.Role == "guard" {
-		fmt.Println(data.ID)
 		filter := bson.M{"role": data.Role, "roleId": data.ID}
 		update := bson.M{
 			"$set": bson.M{

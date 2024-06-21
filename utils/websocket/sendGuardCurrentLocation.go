@@ -39,8 +39,8 @@ func SendWebsocketGuardCurrentLocationData(data websockets.SendGuardLocationClie
 
 	filter := bson.M{
 		"$or": []bson.M{
+			{"bookingId": data.Body.Payload.BookingId},
 			{"roleId": customerId},
-			{"role": "admin"},
 		},
 	}
 
