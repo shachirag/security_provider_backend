@@ -559,6 +559,23 @@ definitions:
       status:
         type: boolean
     type: object
+  commonApis.GetNotificationRes:
+    properties:
+      body:
+        type: string
+      createdAt:
+        type: string
+      data:
+        additionalProperties:
+          type: string
+        type: object
+      id:
+        type: string
+      title:
+        type: string
+      updatedAt:
+        type: string
+    type: object
   commonApis.GetPastBookingRes:
     properties:
       bookingDateTime:
@@ -607,6 +624,17 @@ definitions:
         $ref: '#/definitions/commonApis.SendTo'
       type:
         type: string
+    type: object
+  commonApis.NotificationResData:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/commonApis.GetNotificationRes'
+        type: array
+      message:
+        type: string
+      status:
+        type: boolean
     type: object
   commonApis.PastBookingResData:
     properties:
@@ -1224,6 +1252,23 @@ definitions:
       totalEarnings:
         type: number
     type: object
+  guardBookings.GetNotificationRes:
+    properties:
+      body:
+        type: string
+      createdAt:
+        type: string
+      data:
+        additionalProperties:
+          type: string
+        type: object
+      id:
+        type: string
+      title:
+        type: string
+      updatedAt:
+        type: string
+    type: object
   guardBookings.GetOnsiteBookingDetailResDto:
     properties:
       bookingId:
@@ -1372,6 +1417,17 @@ definitions:
         $ref: '#/definitions/guardBookings.SendTo'
       type:
         type: string
+    type: object
+  guardBookings.NotificationResData:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/guardBookings.GetNotificationRes'
+        type: array
+      message:
+        type: string
+      status:
+        type: boolean
     type: object
   guardBookings.OnSiteLocation:
     properties:
@@ -3639,6 +3695,19 @@ paths:
       summary: Fetch guard data By ID
       tags:
       - customer booking
+  /customer/bookings/get-notifications:
+    get:
+      description: Get Notifications
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/commonApis.NotificationResData'
+      summary: Get Notifications
+      tags:
+      - customer booking
   /customer/bookings/get-past-bookings:
     get:
       description: Get past bookings
@@ -4147,6 +4216,19 @@ paths:
           schema:
             $ref: '#/definitions/guardBookings.GetEarningsDetailResDto'
       summary: Get bookings by datewise
+      tags:
+      - guard bookings
+  /guard/bookings/get-notifications:
+    get:
+      description: Get Notifications
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardBookings.NotificationResData'
+      summary: Get Notifications
       tags:
       - guard bookings
   /guard/bookings/get-onsite-booking/{id}:

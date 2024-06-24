@@ -10,7 +10,6 @@ import (
 	googleApiHandlers "security_provider_backend/handlers/customer/googleApis"
 	stripedetailsHandler "security_provider_backend/handlers/customer/stripeHandler"
 
-	// "careville_backend/handlers/customer/reviews"
 	"security_provider_backend/middlewares"
 
 	"github.com/gofiber/fiber/v2"
@@ -65,6 +64,7 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	bookings.Post("/add-review", commonApis.AddGuardReview)
 	bookings.Get("/get-booking-status", commonApis.CheckBookingStatus)
 	bookings.Get("/get-chats", commonApis.FetchChats)
+	bookings.Get("/get-notifications", commonApis.GetAllNotifications)
 
 	//google apis
 	app.Get("/placeId", googleApiHandlers.GooglePlacesAutocomplete)

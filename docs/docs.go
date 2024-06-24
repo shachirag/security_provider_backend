@@ -1702,6 +1702,26 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/bookings/get-notifications": {
+            "get": {
+                "description": "Get Notifications",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "Get Notifications",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/commonApis.NotificationResData"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/bookings/get-past-bookings": {
             "get": {
                 "description": "Get past bookings",
@@ -2476,6 +2496,26 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/guardBookings.GetEarningsDetailResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/guard/bookings/get-notifications": {
+            "get": {
+                "description": "Get Notifications",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Get Notifications",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.NotificationResData"
                         }
                     }
                 }
@@ -3977,6 +4017,32 @@ const docTemplate = `{
                 }
             }
         },
+        "commonApis.GetNotificationRes": {
+            "type": "object",
+            "properties": {
+                "body": {
+                    "type": "string"
+                },
+                "createdAt": {
+                    "type": "string"
+                },
+                "data": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                },
+                "id": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
         "commonApis.GetPastBookingRes": {
             "type": "object",
             "properties": {
@@ -4049,6 +4115,23 @@ const docTemplate = `{
                 },
                 "type": {
                     "type": "string"
+                }
+            }
+        },
+        "commonApis.NotificationResData": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/commonApis.GetNotificationRes"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },
@@ -5008,6 +5091,32 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.GetNotificationRes": {
+            "type": "object",
+            "properties": {
+                "body": {
+                    "type": "string"
+                },
+                "createdAt": {
+                    "type": "string"
+                },
+                "data": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                },
+                "id": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
         "guardBookings.GetOnsiteBookingDetailResDto": {
             "type": "object",
             "properties": {
@@ -5233,6 +5342,23 @@ const docTemplate = `{
                 },
                 "type": {
                     "type": "string"
+                }
+            }
+        },
+        "guardBookings.NotificationResData": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/guardBookings.GetNotificationRes"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },

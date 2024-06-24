@@ -8,7 +8,7 @@ import (
 
 type NotificationEntity struct {
 	Id        primitive.ObjectID  `json:"id" bson:"_id"`
-	UserId    *primitive.ObjectID `json:"userId,omitempty" bson:"userId,omitempty"`
+	UserId    *primitive.ObjectID `json:"customerId,omitempty" bson:"customerId,omitempty"`
 	GuardId   *primitive.ObjectID `json:"guardId,omitempty" bson:"guardId,omitempty"`
 	Title     string              `json:"title" bson:"title"`
 	Body      string              `json:"body" bson:"body"`

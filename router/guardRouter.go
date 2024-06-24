@@ -52,7 +52,6 @@ func GuardSetupsRoutes(app *fiber.App) {
 	bookings.Get("/get-past-bookings", guardBookingHandler.GetPastBookings)
 	bookings.Put("/pickUp-point", guardBookingHandler.GetPickUpPoint)
 
-	// bookings.Put("/pickUp-arrived", guardBookingHandler.GetPickUpArrived)
 	bookings.Put("/complete-booking", guardBookingHandler.CompleteBooking)
 	bookings.Get("/get-booking-status", guardBookingHandler.CheckBookingStatus)
 	bookings.Put("/cancel-booking", guardBookingHandler.CancelBooking)
@@ -63,4 +62,5 @@ func GuardSetupsRoutes(app *fiber.App) {
 	bookings.Get("/get-vehicle/:id", guardBookingHandler.GetVehicleByID)
 	bookings.Get("/get-chats", guardBookingHandler.FetchChats)
 	bookings.Post("/add-new-polylines", guardBookingHandler.AddNewPolylines)
+	bookings.Get("/get-notifications", guardBookingHandler.GetAllNotifications)
 }
