@@ -115,6 +115,10 @@ func VerifyOtpForSignup(c *fiber.Ctx) error {
 			Number:      data.PhoneNumber,
 			CountryCode: data.CountryCode,
 		},
+		DeviceInfo: entity.DeviceInfo{
+			Token: data.DeviceInfo.Token,
+			Type:  data.DeviceInfo.Type,
+		},
 		Password:  string(hashedPassword),
 		CreatedAt: time.Now().UTC(),
 		UpdatedAt: time.Now().UTC(),

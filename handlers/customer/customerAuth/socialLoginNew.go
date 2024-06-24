@@ -111,6 +111,14 @@ func SocialSignupLoginCustomer(c *fiber.Ctx) error {
 			isUpdate = true
 		}
 
+		if data.DeviceInfo.Token != "" {
+			update["deviceInfo"] = bson.M{
+				"token": data.DeviceInfo.Token,
+				"type":  data.DeviceInfo.Type,
+			}
+			isUpdate = true
+		}
+
 		if isUpdate {
 			_, err = customerColl.UpdateOne(ctx, bson.M{"_id": customer.Id}, bson.M{"$set": update})
 			if err != nil {
@@ -186,9 +194,13 @@ func socialSignup(data *customerAuth.SocialLoginCustomerReqDto) (*entity.Custome
 	id := primitive.NewObjectID()
 
 	customer := &entity.CustomerEntity{
-		Id:        id,
-		Email:     smallEmail,
-		Name:      data.Name,
+		Id:    id,
+		Email: smallEmail,
+		Name:  data.Name,
+		DeviceInfo: entity.DeviceInfo{
+			Token: data.DeviceInfo.Token,
+			Type:  data.DeviceInfo.Type,
+		},
 		CreatedAt: time.Now().UTC(),
 		UpdatedAt: time.Now().UTC(),
 		IsDeleted: false,

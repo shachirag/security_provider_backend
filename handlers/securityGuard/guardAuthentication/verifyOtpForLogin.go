@@ -81,6 +81,21 @@ func VerifyOtpForLogin(c *fiber.Ctx) error {
 		})
 	}
 
+	updateData := bson.M{
+		"$set": bson.M{
+			"deviceInfo.token": data.DeviceInfo.Token,
+			"deviceInfo.type":  data.DeviceInfo.Type,
+		},
+	}
+
+	_, err = securityGuardColl.UpdateOne(ctx, bson.M{"email": email}, updateData)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardAuthorization.LoginVerifyOtpResDto{
+			Status:  false,
+			Message: "Failed to update device info into MongoDB: " + err.Error(),
+		})
+	}
+
 	// create auth token
 	_secret := os.Getenv("JWT_SECRET_KEY")
 	month := (time.Hour * 24) * 30

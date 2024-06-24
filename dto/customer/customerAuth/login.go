@@ -9,6 +9,7 @@ import (
 type LoginCustomerReqDto struct {
 	Email    string `json:"email" bson:"email"`
 	Password string `json:"password" bson:"password"`
+	DeviceInfo  DeviceInfo `json:"deviceInfo" bson:"deviceInfo"`
 }
 
 type LoginCustomerResDto struct {

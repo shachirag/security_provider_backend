@@ -54,7 +54,7 @@ func DeleteCard(cardId string) error {
 	params := &stripe.PaymentMethodDetachParams{}
 	_, err := paymentmethod.Detach(cardId, params)
 	if err != nil {
-		return errors.New(" cannot detach payment method")
+		return errors.New("cannot detach payment method")
 	}
 
 	return nil

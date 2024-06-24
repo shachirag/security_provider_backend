@@ -20,6 +20,7 @@ type SecurityGuardEntity struct {
 	Reviews        Reviews            `json:"reviews" bson:"reviews"`
 	IdProofs       []string           `json:"idProofs" bson:"idProofs"`
 	IsAvailable    bool               `json:"isAvailable" bson:"isAvailable"`
+	DeviceInfo     DeviceInfo         `json:"deviceInfo" bson:"deviceInfo"`
 	CreatedAt      time.Time          `json:"createdAt" bson:"createdAt"`
 	UpdatedAt      time.Time          `json:"updatedAt" bson:"updatedAt"`
 }

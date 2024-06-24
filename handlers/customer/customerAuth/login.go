@@ -84,6 +84,21 @@ func LoginCustomer(c *fiber.Ctx) error {
 		hasPassword = true
 	}
 
+	updateData := bson.M{
+		"$set": bson.M{
+			"deviceInfo.token": data.DeviceInfo.Token,
+			"deviceInfo.type":  data.DeviceInfo.Type,
+		},
+	}
+
+	_, err = customerColl.UpdateOne(ctx, bson.M{"email": smallEmail}, updateData)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(customerAuth.LoginCustomerResDto{
+			Status:  false,
+			Message: "Failed to update device info into MongoDB: " + err.Error(),
+		})
+	}
+
 	_secret := os.Getenv("JWT_SECRET_KEY")
 	month := (time.Hour * 24) * 30
 	claims := jtoken.MapClaims{

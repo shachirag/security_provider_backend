@@ -17,8 +17,14 @@ type LoginGuardResDto struct {
 }
 
 type LoginVerifyOtpReqDto struct {
-	Email      string `json:"email" bson:"email"`
-	EnteredOTP string `json:"otp" bson:"otp"`
+	Email      string     `json:"email" bson:"email"`
+	EnteredOTP string     `json:"otp" bson:"otp"`
+	DeviceInfo DeviceInfo `json:"deviceInfo" bson:"deviceInfo"`
+}
+
+type DeviceInfo struct {
+	Token string `json:"token"`
+	Type  string `json:"type"`
 }
 
 type LoginVerifyOtpResDto struct {

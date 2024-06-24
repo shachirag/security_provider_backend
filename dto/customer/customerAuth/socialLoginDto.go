@@ -1,10 +1,11 @@
 package customerAuth
 
 type SocialLoginCustomerReqDto struct {
-	SocialId string  `json:"socialId"`
-	Type     string  `json:"type"`
-	Email    *string `json:"email"`
-	Name     string  `json:"name"`
+	SocialId   string     `json:"socialId"`
+	Type       string     `json:"type"`
+	Email      *string    `json:"email"`
+	Name       string     `json:"name"`
+	DeviceInfo DeviceInfo `json:"deviceInfo" bson:"deviceInfo"`
 }
 
 type SocialSignupLoginResDto struct {

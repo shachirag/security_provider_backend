@@ -1,10 +1,12 @@
 package adminAuthentication
 
 import (
+	"fmt"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/adminAuth"
 	middleware "security_provider_backend/dto/middleware"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils"
 	"security_provider_backend/utils/websocket"
 	"time"
 
@@ -105,10 +107,85 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 		})
 	}
 
+	var user entity.CustomerEntity
+	err = database.GetCollection("customer").FindOne(ctx, bson.M{"_id": booking.CustomerId}).Decode(&user)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
+			Status:  false,
+			Message: "Error finding customer: " + err.Error(),
+		})
+	}
+
 	if status == "rejected" {
 		websocket.SendWebsocketBookingData(bookingObjID, true, false, false)
+
+		title := "Booking Cancelled"
+		body := ""
+		if data.CancelReason != nil {
+			body = fmt.Sprintf("Your booking has been cancelled. Reason: %v.", *data.CancelReason)
+		}
+
+		notifData := map[string]string{
+			"type":      "booking-cancelled",
+			"bookingId": bookingId,
+		}
+		if data.CancelReason != nil {
+			notifData["reason"] = *data.CancelReason
+		}
+
+		err = utils.SendNotificationToUser(user.DeviceInfo.Token, user.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
+				Status:  false,
+				Message: "Error sending notification to customer: " + err.Error(),
+			})
+		}
+
 	} else if status == "approved" {
 		websocket.SendWebsocketBookingData(bookingObjID, true, true, false)
+
+		title := "Booking Confirmed"
+		body := "Your booking has been confirmed."
+
+		notifData := map[string]string{
+			"type":      "booking-confirmed",
+			"bookingId": bookingId,
+		}
+
+		err = utils.SendNotificationToUser(user.DeviceInfo.Token, user.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
+				Status:  false,
+				Message: "Error sending notification to customer: " + err.Error(),
+			})
+		}
+
+		if booking.GuardVechileInformation != nil {
+			var guard entity.SecurityGuardEntity
+			err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": booking.GuardVechileInformation.GuardId}).Decode(&guard)
+			if err != nil {
+				return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
+					Status:  false,
+					Message: "Error finding security guard: " + err.Error(),
+				})
+			}
+
+			guardTitle := "Booking Assigned"
+			guardBody := "Your booking has been confirmed."
+			guardNotifData := map[string]string{
+				"type":      "booking-completed",
+				"bookingId": bookingId,
+			}
+
+			err = utils.SendNotificationToUser(guard.DeviceInfo.Token, guard.DeviceInfo.Type, guardTitle, guardBody, guardNotifData, guard.Id)
+			if err != nil {
+				return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
+					Status:  false,
+					Message: "Error sending notification to guard: " + err.Error(),
+				})
+			}
+		}
+
 	}
 
 	response := adminAuth.StatusResDto{

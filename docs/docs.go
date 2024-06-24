@@ -4190,6 +4190,17 @@ const docTemplate = `{
                 }
             }
         },
+        "customerAuth.DeviceInfo": {
+            "type": "object",
+            "properties": {
+                "token": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
         "customerAuth.Fee": {
             "type": "object",
             "properties": {
@@ -4257,6 +4268,9 @@ const docTemplate = `{
         "customerAuth.LoginCustomerReqDto": {
             "type": "object",
             "properties": {
+                "deviceInfo": {
+                    "$ref": "#/definitions/customerAuth.DeviceInfo"
+                },
                 "email": {
                     "type": "string"
                 },
@@ -4352,6 +4366,9 @@ const docTemplate = `{
                 "countryCode": {
                     "type": "string"
                 },
+                "deviceInfo": {
+                    "$ref": "#/definitions/customerAuth.DeviceInfo"
+                },
                 "dialCode": {
                     "type": "string"
                 },
@@ -4392,6 +4409,9 @@ const docTemplate = `{
         "customerAuth.SocialLoginCustomerReqDto": {
             "type": "object",
             "properties": {
+                "deviceInfo": {
+                    "$ref": "#/definitions/customerAuth.DeviceInfo"
+                },
                 "email": {
                     "type": "string"
                 },
@@ -4569,6 +4589,17 @@ const docTemplate = `{
                 }
             }
         },
+        "guardAuthorization.DeviceInfo": {
+            "type": "object",
+            "properties": {
+                "token": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
         "guardAuthorization.GetGuardRes": {
             "type": "object",
             "properties": {
@@ -4656,6 +4687,9 @@ const docTemplate = `{
         "guardAuthorization.LoginVerifyOtpReqDto": {
             "type": "object",
             "properties": {
+                "deviceInfo": {
+                    "$ref": "#/definitions/guardAuthorization.DeviceInfo"
+                },
                 "email": {
                     "type": "string"
                 },

@@ -4183,6 +4183,17 @@
                 }
             }
         },
+        "customerAuth.DeviceInfo": {
+            "type": "object",
+            "properties": {
+                "token": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
         "customerAuth.Fee": {
             "type": "object",
             "properties": {
@@ -4250,6 +4261,9 @@
         "customerAuth.LoginCustomerReqDto": {
             "type": "object",
             "properties": {
+                "deviceInfo": {
+                    "$ref": "#/definitions/customerAuth.DeviceInfo"
+                },
                 "email": {
                     "type": "string"
                 },
@@ -4345,6 +4359,9 @@
                 "countryCode": {
                     "type": "string"
                 },
+                "deviceInfo": {
+                    "$ref": "#/definitions/customerAuth.DeviceInfo"
+                },
                 "dialCode": {
                     "type": "string"
                 },
@@ -4385,6 +4402,9 @@
         "customerAuth.SocialLoginCustomerReqDto": {
             "type": "object",
             "properties": {
+                "deviceInfo": {
+                    "$ref": "#/definitions/customerAuth.DeviceInfo"
+                },
                 "email": {
                     "type": "string"
                 },
@@ -4562,6 +4582,17 @@
                 }
             }
         },
+        "guardAuthorization.DeviceInfo": {
+            "type": "object",
+            "properties": {
+                "token": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
         "guardAuthorization.GetGuardRes": {
             "type": "object",
             "properties": {
@@ -4649,6 +4680,9 @@
         "guardAuthorization.LoginVerifyOtpReqDto": {
             "type": "object",
             "properties": {
+                "deviceInfo": {
+                    "$ref": "#/definitions/guardAuthorization.DeviceInfo"
+                },
                 "email": {
                     "type": "string"
                 },
