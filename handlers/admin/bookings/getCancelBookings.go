@@ -7,6 +7,7 @@ import (
 	"security_provider_backend/entity"
 	dataAccess "security_provider_backend/utils/dataAccess"
 	"strconv"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -86,14 +87,19 @@ func FetchCancelledBookingsWithPagination(c *fiber.Ctx) error {
 			vehicleIds = append(vehicleIds, booking.GuardVechileInformation.VehicleId)
 		}
 
+		var cancelTime time.Time
+		if booking.CancelBy != nil {
+			cancelTime = booking.CancelBy.CancelOn
+		}
+
 		appointmentRes := bookings.GetBookingRes{
 			Id:                 booking.Id,
 			BookingId:          booking.BookingId,
-			CompletedOn:        booking.CompletedBookingDateTime,
 			Status:             booking.Status,
 			Customer:           bookings.Customer{},
 			VehicleInformation: &bookings.VehicleInformation{},
 			GuardInformation:   &bookings.GuardInformation{},
+			CancelOn:           &cancelTime,
 		}
 
 		response.BookingsRes = append(response.BookingsRes, appointmentRes)

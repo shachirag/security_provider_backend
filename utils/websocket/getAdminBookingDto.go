@@ -4,6 +4,7 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
+	"time"
 
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -49,6 +50,11 @@ func GetAdminBookingDto(bookingId primitive.ObjectID) *bookings.GetBookingRes {
 		customerAdminChatAdminPendingMessages = booking.Chat.CustomerAdminChatRoom.AdminPendingMessaegs
 	}
 
+	var cancelTime time.Time
+	if booking.CancelBy != nil {
+		cancelTime = booking.CancelBy.CancelOn
+	}
+
 	bookinObj := bookings.GetBookingRes{
 		Id:        booking.Id,
 		BookingId: booking.BookingId,
@@ -73,6 +79,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID) *bookings.GetBookingRes {
 			AdminTotalUnreadMessages: customerAdminChatAdminTotalUnreadMessages,
 			AdminPendingMessaegs:     customerAdminChatAdminPendingMessages,
 		},
+		CancelOn: &cancelTime,
 	}
 
 	if booking.GuardVechileInformation != nil {
