@@ -133,6 +133,50 @@ const docTemplate = `{
                 }
             }
         },
+        "/admin/bookings/get-cancelled-bookings": {
+            "get": {
+                "description": "Fetch appointments",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin bookings"
+                ],
+                "summary": "Fetch appointments",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Page no. to fetch the products for 1",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit of products to fetch is 15",
+                        "name": "perPage",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/bookings.GetCancelledBookingsPaginationRes"
+                        }
+                    }
+                }
+            }
+        },
         "/admin/bookings/get-chats": {
             "get": {
                 "description": "Fetch cbhat",
@@ -3436,6 +3480,29 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.CancelledBookingsPaginationResponse": {
+            "type": "object",
+            "properties": {
+                "bookings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.GetBookingRes"
+                    }
+                },
+                "currentPage": {
+                    "type": "integer"
+                },
+                "perPage": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "totalPages": {
+                    "type": "integer"
+                }
+            }
+        },
         "bookings.ChatData": {
             "type": "object",
             "properties": {
@@ -3619,6 +3686,9 @@ const docTemplate = `{
                 "bookingDateTime": {
                     "type": "string"
                 },
+                "cancelReason": {
+                    "type": "string"
+                },
                 "customer": {
                     "$ref": "#/definitions/bookings.CustomerInfo"
                 },
@@ -3669,6 +3739,9 @@ const docTemplate = `{
                 "bookingId": {
                     "type": "string"
                 },
+                "cancelOn": {
+                    "type": "string"
+                },
                 "completedOn": {
                     "type": "string"
                 },
@@ -3707,6 +3780,20 @@ const docTemplate = `{
                 },
                 "vehicleInformation": {
                     "$ref": "#/definitions/bookings.VehicleInformation"
+                }
+            }
+        },
+        "bookings.GetCancelledBookingsPaginationRes": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/bookings.CancelledBookingsPaginationResponse"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },

@@ -28,6 +28,7 @@ type GetBookingRes struct {
 	Status                string                 `json:"status" bson:"status"`
 	GuardAdminChatRoom    *GuardAdminChatRoom    `json:"guardAdminChatRoom,omitempty" bson:"guardAdminChatRoom,omitempty"`
 	CustomerAdminChatRoom *CustomerAdminChatRoom `json:"customerAdminChatRoom,omitempty" bson:"customerAdminChatRoom,omitempty"`
+	CancelOn              *time.Time             `json:"cancelOn,omitempty" bson:"cancelOn,omitempty"`
 }
 
 type GuardAdminChatRoom struct {

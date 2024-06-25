@@ -69,12 +69,13 @@ func CancelBooking(c *fiber.Ctx) error {
 
 	update := bson.M{
 		"$set": bson.M{
-			"status":          status,
-			"cancelBy.reason": data.CancelReason,
-			"ongoingStatus":   "rejected",
-			"cancelBy.id":     guardData.Id,
-			"cancelBy.type":   "guard",
-			"updatedAt":       time.Now().UTC(),
+			"status":            status,
+			"cancelBy.reason":   data.CancelReason,
+			"ongoingStatus":     "rejected",
+			"cancelBy.id":       guardData.Id,
+			"cancelBy.type":     "guard",
+			"cancelBy.cancelOn": time.Now().UTC(),
+			"updatedAt":         time.Now().UTC(),
 		},
 	}
 

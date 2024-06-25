@@ -27,6 +27,7 @@ type GetBookingDetailResDto struct {
 	VehicleInformation        *VehicleInfo               `json:"vehicleInformation,omitempty" bson:"vehicleInformation,omitempty"`
 	CustomerFeedback          *Feedback                  `json:"customerFeedback,omitempty" bson:"customerFeedback,omitempty"`
 	GuardFeedback             *Feedback                  `json:"guardFeedback,omitempty" bson:"guardFeedback,omitempty"`
+	CancelReason              *string                    `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
 }
 
 type SecurityRideShareLocation struct {

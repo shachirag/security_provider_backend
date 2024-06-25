@@ -71,11 +71,12 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 	if status == "rejected" {
 		update = bson.M{
 			"$set": bson.M{
-				"status":          status,
-				"cancelBy.reason": data.CancelReason,
-				"cancelBy.id":     adminData.Id,
-				"cancelBy.type":   "admin",
-				"updatedAt":       time.Now().UTC(),
+				"status":            status,
+				"cancelBy.reason":   data.CancelReason,
+				"cancelBy.id":       adminData.Id,
+				"cancelBy.type":     "admin",
+				"cancelBy.cancelOn": time.Now().UTC(),
+				"updatedAt":         time.Now().UTC(),
 			},
 		}
 

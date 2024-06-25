@@ -116,6 +116,11 @@ func FetchBookingById(c *fiber.Ctx) error {
 		}
 	}
 
+	cancelReason := ""
+	if booking.CancelBy != nil {
+		cancelReason = booking.CancelBy.Reason
+	}
+
 	bookingRes := bookings.GetBookingDetailResDto{
 		Id:              booking.Id,
 		Type:            booking.Type,
@@ -159,6 +164,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 			Rating:      guardReview.Rating,
 			Description: guardReview.Description,
 		},
+		CancelReason: &cancelReason,
 	}
 
 	return c.Status(fiber.StatusOK).JSON(bookings.BookingDetailResDto{

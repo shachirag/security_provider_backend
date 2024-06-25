@@ -183,6 +183,21 @@ definitions:
       status:
         type: boolean
     type: object
+  bookings.CancelledBookingsPaginationResponse:
+    properties:
+      bookings:
+        items:
+          $ref: '#/definitions/bookings.GetBookingRes'
+        type: array
+      currentPage:
+        type: integer
+      perPage:
+        type: integer
+      total:
+        type: integer
+      totalPages:
+        type: integer
+    type: object
   bookings.ChatData:
     properties:
       adminTotalUnreadMessages:
@@ -301,6 +316,8 @@ definitions:
     properties:
       bookingDateTime:
         type: string
+      cancelReason:
+        type: string
       customer:
         $ref: '#/definitions/bookings.CustomerInfo'
       customerFeedback:
@@ -334,6 +351,8 @@ definitions:
         type: string
       bookingId:
         type: string
+      cancelOn:
+        type: string
       completedOn:
         type: string
       customer:
@@ -360,6 +379,15 @@ definitions:
         type: string
       vehicleInformation:
         $ref: '#/definitions/bookings.VehicleInformation'
+    type: object
+  bookings.GetCancelledBookingsPaginationRes:
+    properties:
+      data:
+        $ref: '#/definitions/bookings.CancelledBookingsPaginationResponse'
+      message:
+        type: string
+      status:
+        type: boolean
     type: object
   bookings.GetCompletedBookingsPaginationRes:
     properties:
@@ -2658,6 +2686,35 @@ paths:
           schema:
             $ref: '#/definitions/bookings.BookingDetailResDto'
       summary: Fetch appointments detatl
+      tags:
+      - admin bookings
+  /admin/bookings/get-cancelled-bookings:
+    get:
+      consumes:
+      - application/json
+      description: Fetch appointments
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Page no. to fetch the products for 1
+        in: query
+        name: page
+        type: integer
+      - description: Limit of products to fetch is 15
+        in: query
+        name: perPage
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/bookings.GetCancelledBookingsPaginationRes'
+      summary: Fetch appointments
       tags:
       - admin bookings
   /admin/bookings/get-chats:

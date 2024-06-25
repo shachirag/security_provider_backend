@@ -35,9 +35,10 @@ type BookingEntity struct {
 }
 
 type CancelBy struct {
-	Id     primitive.ObjectID `json:"id" bson:"id"`
-	Type   string             `json:"type" bson:"type"`
-	Reason string             `json:"reason" bson:"reason"`
+	Id       primitive.ObjectID `json:"id" bson:"id"`
+	Type     string             `json:"type" bson:"type"`
+	Reason   string             `json:"reason" bson:"reason"`
+	CancelOn time.Time          `json:"cancelOn" bson:"cancelOn"`
 }
 
 type GuardLocationToPickupLocationPolylines struct {
