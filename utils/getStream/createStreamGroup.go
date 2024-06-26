@@ -21,7 +21,7 @@ func CreateStreamGroup(userId string, memberId string, channelName string) (*str
 	var data = stream.ChannelRequest{
 		Members: []string{userId, memberId},
 		ExtraData: map[string]interface{}{
-			"channelName": channelName,
+			"name": channelName,
 		},
 	}
 
