@@ -138,16 +138,6 @@ func FetchSecurityRideShareById(c *fiber.Ctx) error {
 		durationInHour = booking.Price.DurationPrice.DurationInHour
 	}
 
-	var guardTotalUnreadMessaegs int32
-	if booking.Chat.GuardAdminChatRoom != nil {
-		guardTotalUnreadMessaegs = booking.Chat.GuardAdminChatRoom.GuardTotalUnreadMessaegs
-	}
-
-	var customerGuardChatGuardTotalUnreadMessages int32
-	if booking.Chat.CustomerGuardChatRoom != nil {
-		customerGuardChatGuardTotalUnreadMessages = booking.Chat.CustomerGuardChatRoom.GuardTotalUnreadMessaegs
-	}
-
 	bookingRes := guardBookings.GetSecurityRideShareBookingDetailResDto{
 		Id:             booking.Id,
 		Type:           booking.Type,
@@ -183,12 +173,6 @@ func FetchSecurityRideShareById(c *fiber.Ctx) error {
 				Coordinates: securityRideDropCoordinates,
 				Type:        "Point",
 			},
-		},
-		GuradAdminChatRoom: guardBookings.GuradAdminChatRoom{
-			GuardTotalUnreadMessages: guardTotalUnreadMessaegs,
-		},
-		CustomerGuradChatRoom: guardBookings.CustomerGuradChatRoom{
-			GuardTotalUnreadMessages: customerGuardChatGuardTotalUnreadMessages,
 		},
 		Review:       reviewRes,
 		CancelReason: &cancelReason,

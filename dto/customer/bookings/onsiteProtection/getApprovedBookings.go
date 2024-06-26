@@ -31,8 +31,6 @@ type GetApprovedBookingsRes struct {
 	Status                string                `json:"status" bson:"status"`
 	SecurityGuard         SecurityGuard         `json:"securityGuard" bson:"securityGuard"`
 	SubType               *string               `json:"subType,omitempty" bson:"subType,omitempty"`
-	CustomerAdminChatRoom CustomerAdminChatRoom `json:"customerAdminChatRoom" bson:"customerAdminChatRoom"`
-	CustomerGuradChatRoom CustomerGuradChatRoom `json:"customerGuradChatRoom" bson:"customerGuradChatRoom"`
 }
 
 type SecurityGuard struct {

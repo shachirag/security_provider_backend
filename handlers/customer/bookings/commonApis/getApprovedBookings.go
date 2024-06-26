@@ -88,20 +88,6 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 			durationTime = booking.Price.DurationPrice.DurationInHour
 		}
 
-		var customerTotalUnreadMessaegs int32
-		var customerPendingMessaegs int32
-		if booking.Chat.CustomerAdminChatRoom != nil {
-			customerTotalUnreadMessaegs = booking.Chat.CustomerAdminChatRoom.CustomerTotalUnreadMessaegs
-			customerPendingMessaegs = booking.Chat.CustomerAdminChatRoom.CustomerPendingMessaegs
-		}
-
-		var customerGuardChatCustomerTotalUnreadMessages int32
-		var customerGuardChatCustomerPendingMessages int32
-		if booking.Chat.CustomerGuardChatRoom != nil {
-			customerGuardChatCustomerTotalUnreadMessages = booking.Chat.CustomerGuardChatRoom.CustomerTotalUnreadMessaegs
-			customerGuardChatCustomerPendingMessages = booking.Chat.CustomerGuardChatRoom.CustomerPendingMessaegs
-		}
-
 		var distanceInKm float64
 		if booking.Price.DistancePrice != nil {
 			distanceInKm = booking.Price.DistancePrice.DistanceInKm
@@ -117,14 +103,6 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 			SubType:         booking.SubType,
 			DurationInHour:  &durationTime,
 			DistanceInKm:    distanceInKm,
-			CustomerAdminChatRoom: onsiteProtection.CustomerAdminChatRoom{
-				CustomerTotalUnreadMessages: customerTotalUnreadMessaegs,
-				CustomerPendingMessages:     customerPendingMessaegs,
-			},
-			CustomerGuradChatRoom: onsiteProtection.CustomerGuradChatRoom{
-				CustomerTotalUnreadMessages: customerGuardChatCustomerTotalUnreadMessages,
-				CustomerPendingMessages:     customerGuardChatCustomerPendingMessages,
-			},
 		}
 
 		response.BookingsRes = append(response.BookingsRes, appointmentRes)

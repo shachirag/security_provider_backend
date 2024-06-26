@@ -13,33 +13,20 @@ type BookingRes struct {
 }
 
 type GetBookingRes struct {
-	Id                    primitive.ObjectID     `json:"id" bson:"id"`
-	BookingId             string                 `json:"bookingId" bson:"bookingId"`
-	Type                  string                 `json:"type" bson:"type"`
-	GuardType             string                 `json:"guardType" bson:"guardType"`
-	GuardInformation      *GuardInformation      `json:"guardInformation,omitempty" bson:"guardInformation,omitempty"`
-	VehicleInformation    *VehicleInformation    `json:"vehicleInformation,omitempty" bson:"vehicleInformation,omitempty"`
-	BookingDateTime       *time.Time             `json:"bookingDateTime,omitempty" bson:"bookingDateTime,omitempty"`
-	TotalAmount           *float64               `json:"totalAmount,omitempty" bson:"totalAmount,omitempty"`
-	Customer              Customer               `json:"customer" bson:"customer"`
-	SubType               *string                `json:"subType,omitempty" bson:"subType,omitempty"`
-	OngoingStatus         *string                `json:"ongoingStatus,omitempty" bson:"ongoingStatus,omitempty"`
-	CompletedOn           *time.Time             `json:"completedOn,omitempty" bson:"completedOn,omitempty"`
-	Status                string                 `json:"status" bson:"status"`
-	GuardAdminChatRoom    *GuardAdminChatRoom    `json:"guardAdminChatRoom,omitempty" bson:"guardAdminChatRoom,omitempty"`
-	CustomerAdminChatRoom *CustomerAdminChatRoom `json:"customerAdminChatRoom,omitempty" bson:"customerAdminChatRoom,omitempty"`
-	CancelOn              *time.Time             `json:"cancelOn,omitempty" bson:"cancelOn,omitempty"`
-}
-
-type GuardAdminChatRoom struct {
-	AdminTotalUnreadMessages  int32 `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
-	AdminPendingMessaegs      int32 `json:"adminPendingMessaegs" bson:"adminPendingMessaegs"`
-	AdminTotalUnreadLocations int32 `json:"adminTotalUnreadLocations" bson:"adminTotalUnreadLocations"`
-}
-
-type CustomerAdminChatRoom struct {
-	AdminTotalUnreadMessages int32 `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
-	AdminPendingMessaegs     int32 `json:"adminPendingMessaegs" bson:"adminPendingMessaegs"`
+	Id                 primitive.ObjectID  `json:"id" bson:"id"`
+	BookingId          string              `json:"bookingId" bson:"bookingId"`
+	Type               string              `json:"type" bson:"type"`
+	GuardType          string              `json:"guardType" bson:"guardType"`
+	GuardInformation   *GuardInformation   `json:"guardInformation,omitempty" bson:"guardInformation,omitempty"`
+	VehicleInformation *VehicleInformation `json:"vehicleInformation,omitempty" bson:"vehicleInformation,omitempty"`
+	BookingDateTime    *time.Time          `json:"bookingDateTime,omitempty" bson:"bookingDateTime,omitempty"`
+	TotalAmount        *float64            `json:"totalAmount,omitempty" bson:"totalAmount,omitempty"`
+	Customer           Customer            `json:"customer" bson:"customer"`
+	SubType            *string             `json:"subType,omitempty" bson:"subType,omitempty"`
+	OngoingStatus      *string             `json:"ongoingStatus,omitempty" bson:"ongoingStatus,omitempty"`
+	CompletedOn        *time.Time          `json:"completedOn,omitempty" bson:"completedOn,omitempty"`
+	Status             string              `json:"status" bson:"status"`
+	CancelOn           *time.Time          `json:"cancelOn,omitempty" bson:"cancelOn,omitempty"`
 }
 
 type Feedback struct {

@@ -5,6 +5,7 @@ import (
 	"security_provider_backend/database"
 	guardAuthorization "security_provider_backend/dto/securityGuard/guardAuth"
 	"security_provider_backend/entity"
+	getStreamChatHandler "security_provider_backend/utils/getStream"
 	"strings"
 	"time"
 
@@ -73,7 +74,7 @@ func VerifyOtpForLogin(c *fiber.Ctx) error {
 		})
 	}
 
-	err = securityGuardColl.FindOne(ctx, bson.M{"email": email}).Decode(&guard)
+	err = securityGuardColl.FindOne(ctx, bson.M{"email": email, "isDeleted": false}).Decode(&guard)
 	if err != nil {
 		return c.Status(400).JSON(guardAuthorization.LoginVerifyOtpResDto{
 			Status:  false,
@@ -81,14 +82,24 @@ func VerifyOtpForLogin(c *fiber.Ctx) error {
 		})
 	}
 
+	getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(guard.Id, guard.FirstName+" "+guard.LastName, guard.GetStreamInfo.StreamId, guard.GetStreamInfo.StreamToken)
+	if err != nil {
+		return c.Status(500).JSON(guardAuthorization.LoginVerifyOtpResDto{
+			Status:  false,
+			Message: "Failed to create GetStream admin: " + err.Error(),
+		})
+	}
+
 	updateData := bson.M{
 		"$set": bson.M{
-			"deviceInfo.token": data.DeviceInfo.Token,
-			"deviceInfo.type":  data.DeviceInfo.Type,
+			"deviceInfo.token":          data.DeviceInfo.Token,
+			"deviceInfo.type":           data.DeviceInfo.Type,
+			"getStreamInfo.streamId":    getStreamId,
+			"getStreamInfo.streamToken": getStreamToken,
 		},
 	}
 
-	_, err = securityGuardColl.UpdateOne(ctx, bson.M{"email": email}, updateData)
+	_, err = securityGuardColl.UpdateOne(ctx, bson.M{"email": email, "isDeleted": false}, updateData)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(guardAuthorization.LoginVerifyOtpResDto{
 			Status:  false,

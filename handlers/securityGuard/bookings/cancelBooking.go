@@ -122,6 +122,14 @@ func CancelBooking(c *fiber.Ctx) error {
 		})
 	}
 
+	err = FreezeRelatedChannels(&booking)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
+			Status:  false,
+			Message: "Error freezing chat channels: " + err.Error(),
+		})
+	}
+
 	response := guardBookings.CancelBookingResDto{
 		Status:  true,
 		Message: "Success",

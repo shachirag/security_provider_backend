@@ -6,6 +6,7 @@ import (
 	"security_provider_backend/dto/customer/customerAuth"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils"
+	getStreamChatHandler "security_provider_backend/utils/getStream"
 	"strings"
 	"time"
 
@@ -53,7 +54,9 @@ func VerifyOtpForSignup(c *fiber.Ctx) error {
 
 	smallEmail := strings.ToLower(data.Email)
 
-	err = otpColl.FindOne(ctx, bson.M{"email": smallEmail}, options.FindOne().SetSort(bson.M{"createdAt": -1})).Decode(&otpData)
+	otpFilter := bson.M{"email": smallEmail}
+
+	err = otpColl.FindOne(ctx, otpFilter, options.FindOne().SetSort(bson.M{"createdAt": -1})).Decode(&otpData)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
 			return c.Status(400).JSON(customerAuth.SignupVerifyOtpResDto{
@@ -138,6 +141,29 @@ func VerifyOtpForSignup(c *fiber.Ctx) error {
 		return c.Status(500).JSON(customerAuth.SignupVerifyOtpResDto{
 			Status:  false,
 			Message: "Failed to insert user data: " + err.Error(),
+		})
+	}
+
+	getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(id, customer.Name, customer.GetStreamInfo.StreamId, customer.GetStreamInfo.StreamToken)
+	if err != nil {
+		return c.Status(500).JSON(customerAuth.SignupVerifyOtpResDto{
+			Status:  false,
+			Message: "Failed to create GetStream user: " + err.Error(),
+		})
+	}
+
+	updateData := bson.M{
+		"$set": bson.M{
+			"getStreamInfo.streamId":    getStreamId,
+			"getStreamInfo.streamToken": getStreamToken,
+		},
+	}
+
+	_, err = customerColl.UpdateOne(ctx, filter, updateData)
+	if err != nil {
+		return c.Status(500).JSON(customerAuth.SignupVerifyOtpResDto{
+			Status:  false,
+			Message: "Failed to update user data: " + err.Error(),
 		})
 	}
 

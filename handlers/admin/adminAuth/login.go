@@ -6,6 +6,7 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/adminAuth"
 	"security_provider_backend/entity"
+	getStreamChatHandler "security_provider_backend/utils/getStream"
 	"strings"
 	"time"
 
@@ -67,6 +68,29 @@ func LoginAdmin(c *fiber.Ctx) error {
 		return c.Status(400).JSON(adminAuth.LoginAdminResDto{
 			Status:  false,
 			Message: "Invalid credentials",
+		})
+	}
+
+	getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(admin.Id, admin.FirstName+" "+admin.LastName, admin.GetStreamInfo.StreamId, admin.GetStreamInfo.StreamToken)
+	if err != nil {
+		return c.Status(500).JSON(adminAuth.LoginAdminResDto{
+			Status:  false,
+			Message: "Failed to create GetStream admin: " + err.Error(),
+		})
+	}
+
+	updateData := bson.M{
+		"$set": bson.M{
+			"getStreamInfo.streamId":    getStreamId,
+			"getStreamInfo.streamToken": getStreamToken,
+		},
+	}
+
+	_, err = adminColl.UpdateOne(ctx, filter, updateData)
+	if err != nil {
+		return c.Status(500).JSON(adminAuth.LoginAdminResDto{
+			Status:  false,
+			Message: "Failed to update admin data: " + err.Error(),
 		})
 	}
 

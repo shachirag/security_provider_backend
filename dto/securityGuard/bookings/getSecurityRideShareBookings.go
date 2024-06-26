@@ -21,6 +21,4 @@ type GetSecurityGuardBookingRes struct {
 	TotalAmount           float64                `json:"totalAmount" bson:"totalAmount"`
 	Status                string                 `json:"status" bson:"status"`
 	Customer              CustomerData           `json:"customer" bson:"customer"`
-	GuradAdminChatRoom    *GuradAdminChatRoom    `json:"guradAdminChatRoom" bson:"guradAdminChatRoom"`
-	CustomerGuradChatRoom *CustomerGuradChatRoom `json:"customerGuradChatRoom" bson:"customerGuradChatRoom"`
 }

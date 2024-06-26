@@ -18,7 +18,6 @@ type GetCustomerDataByBookingIdRes struct {
 	PhoneNumber               PhoneNumber                `json:"phoneNumber" bson:"phoneNumber"`
 	SecurityRideShareLocation *SecurityRideShareLocation `json:"location,omitempty" bson:"location,omitempty"`
 	OnSiteLocation            *OnSiteLocation            `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
-	GuardTotalUnreadMessages  int32                      `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
 	Polylines                 []Polylines                `json:"polylines" bson:"polylines"`
 }
 

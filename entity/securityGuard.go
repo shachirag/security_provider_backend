@@ -23,6 +23,7 @@ type SecurityGuardEntity struct {
 	DeviceInfo     DeviceInfo         `json:"deviceInfo" bson:"deviceInfo"`
 	CreatedAt      time.Time          `json:"createdAt" bson:"createdAt"`
 	UpdatedAt      time.Time          `json:"updatedAt" bson:"updatedAt"`
+	GetStreamInfo  GetStreamInfo      `json:"getStreamInfo" bson:"getStreamInfo"`
 }
 
 type Qualifications struct {

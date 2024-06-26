@@ -20,60 +20,6 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
-        "/admin/bookings/change-booking-status": {
-            "put": {
-                "description": "change booking status",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "admin bookings"
-                ],
-                "summary": "change booking status",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Authentication header",
-                        "name": "Authorization",
-                        "in": "header",
-                        "required": true
-                    },
-                    {
-                        "description": "forgot password for Customer",
-                        "name": "admin",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/adminAuth.BookingStatusReqDto"
-                        }
-                    },
-                    {
-                        "type": "string",
-                        "description": "booking Id",
-                        "name": "bookingId",
-                        "in": "query",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "change status",
-                        "name": "status",
-                        "in": "query"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/adminAuth.StatusResDto"
-                        }
-                    }
-                }
-            }
-        },
         "/admin/bookings/get-available-guardsVehicles": {
             "get": {
                 "description": "Get Sales Agents",
@@ -172,52 +118,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/bookings.GetCancelledBookingsPaginationRes"
-                        }
-                    }
-                }
-            }
-        },
-        "/admin/bookings/get-chats": {
-            "get": {
-                "description": "Fetch cbhat",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "admin bookings"
-                ],
-                "summary": "Fetch chat",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Authentication header",
-                        "name": "Authorization",
-                        "in": "header",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "booking ID",
-                        "name": "bookingId",
-                        "in": "query",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "type",
-                        "name": "type",
-                        "in": "query",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/bookings.ChatRes"
                         }
                     }
                 }
@@ -365,26 +265,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/bookings.BookingRes"
-                        }
-                    }
-                }
-            }
-        },
-        "/admin/bookings/get-total-unread-counts": {
-            "get": {
-                "description": "Get admin counts",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "admin bookings"
-                ],
-                "summary": "Get admin counts",
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/bookings.CountResDto"
                         }
                     }
                 }
@@ -1668,52 +1548,6 @@ const docTemplate = `{
                 }
             }
         },
-        "/customer/bookings/get-chats": {
-            "get": {
-                "description": "Fetch cbhat",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "customer booking"
-                ],
-                "summary": "Fetch chat",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Authentication header",
-                        "name": "Authorization",
-                        "in": "header",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "booking ID",
-                        "name": "bookingId",
-                        "in": "query",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "type - Guard or Admin",
-                        "name": "type",
-                        "in": "query",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/commonApis.ChatRes"
-                        }
-                    }
-                }
-            }
-        },
         "/customer/bookings/get-guard-data": {
             "get": {
                 "description": "Fetch guard data By ID",
@@ -2434,52 +2268,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/guardBookings.BokkingStatusResDto"
-                        }
-                    }
-                }
-            }
-        },
-        "/guard/bookings/get-chats": {
-            "get": {
-                "description": "Fetch cbhat",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "guard bookings"
-                ],
-                "summary": "Fetch chat",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Authentication header",
-                        "name": "Authorization",
-                        "in": "header",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "booking ID",
-                        "name": "bookingId",
-                        "in": "query",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "type - Customer or Admin",
-                        "name": "type",
-                        "in": "query",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/guardBookings.ChatRes"
                         }
                     }
                 }
@@ -3239,20 +3027,6 @@ const docTemplate = `{
                 }
             }
         },
-        "adminAuth.BookingStatusReqDto": {
-            "type": "object",
-            "properties": {
-                "cancelReason": {
-                    "type": "string"
-                },
-                "guardId": {
-                    "type": "string"
-                },
-                "vehicleId": {
-                    "type": "string"
-                }
-            }
-        },
         "adminAuth.ChangeAdminPasswordReqDto": {
             "type": "object",
             "properties": {
@@ -3325,17 +3099,6 @@ const docTemplate = `{
                 },
                 "newPassword": {
                     "type": "string"
-                }
-            }
-        },
-        "adminAuth.StatusResDto": {
-            "type": "object",
-            "properties": {
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
                 }
             }
         },
@@ -3503,34 +3266,6 @@ const docTemplate = `{
                 }
             }
         },
-        "bookings.ChatData": {
-            "type": "object",
-            "properties": {
-                "adminTotalUnreadMessages": {
-                    "type": "integer"
-                },
-                "messages": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/bookings.Messages"
-                    }
-                }
-            }
-        },
-        "bookings.ChatRes": {
-            "type": "object",
-            "properties": {
-                "data": {
-                    "$ref": "#/definitions/bookings.ChatData"
-                },
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
-                }
-            }
-        },
         "bookings.CompletedBookingsPaginationResponse": {
             "type": "object",
             "properties": {
@@ -3554,31 +3289,6 @@ const docTemplate = `{
                 }
             }
         },
-        "bookings.CountRes": {
-            "type": "object",
-            "properties": {
-                "adminTotalUnreadCount": {
-                    "type": "integer"
-                },
-                "adminTotalUnreadLocationsCount": {
-                    "type": "integer"
-                }
-            }
-        },
-        "bookings.CountResDto": {
-            "type": "object",
-            "properties": {
-                "data": {
-                    "$ref": "#/definitions/bookings.CountRes"
-                },
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
-                }
-            }
-        },
         "bookings.Customer": {
             "type": "object",
             "properties": {
@@ -3587,17 +3297,6 @@ const docTemplate = `{
                 },
                 "name": {
                     "type": "string"
-                }
-            }
-        },
-        "bookings.CustomerAdminChatRoom": {
-            "type": "object",
-            "properties": {
-                "adminPendingMessaegs": {
-                    "type": "integer"
-                },
-                "adminTotalUnreadMessages": {
-                    "type": "integer"
                 }
             }
         },
@@ -3635,9 +3334,6 @@ const docTemplate = `{
                 },
                 "name": {
                     "type": "string"
-                },
-                "totalUnreadMessages": {
-                    "type": "integer"
                 },
                 "type": {
                     "type": "string"
@@ -3748,12 +3444,6 @@ const docTemplate = `{
                 "customer": {
                     "$ref": "#/definitions/bookings.Customer"
                 },
-                "customerAdminChatRoom": {
-                    "$ref": "#/definitions/bookings.CustomerAdminChatRoom"
-                },
-                "guardAdminChatRoom": {
-                    "$ref": "#/definitions/bookings.GuardAdminChatRoom"
-                },
                 "guardInformation": {
                     "$ref": "#/definitions/bookings.GuardInformation"
                 },
@@ -3811,20 +3501,6 @@ const docTemplate = `{
                 }
             }
         },
-        "bookings.GuardAdminChatRoom": {
-            "type": "object",
-            "properties": {
-                "adminPendingMessaegs": {
-                    "type": "integer"
-                },
-                "adminTotalUnreadLocations": {
-                    "type": "integer"
-                },
-                "adminTotalUnreadMessages": {
-                    "type": "integer"
-                }
-            }
-        },
         "bookings.GuardCustomerResDto": {
             "type": "object",
             "properties": {
@@ -3873,32 +3549,6 @@ const docTemplate = `{
                 },
                 "lastName": {
                     "type": "string"
-                },
-                "totalUnreadMessages": {
-                    "type": "integer"
-                },
-                "type": {
-                    "type": "string"
-                }
-            }
-        },
-        "bookings.Messages": {
-            "type": "object",
-            "properties": {
-                "createdAt": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "string"
-                },
-                "message": {
-                    "type": "string"
-                },
-                "sendBy": {
-                    "$ref": "#/definitions/bookings.SendBy"
-                },
-                "sendTo": {
-                    "$ref": "#/definitions/bookings.SendTo"
                 },
                 "type": {
                     "type": "string"
@@ -3995,31 +3645,6 @@ const docTemplate = `{
                 }
             }
         },
-        "bookings.SendBy": {
-            "type": "object",
-            "properties": {
-                "id": {
-                    "type": "string"
-                },
-                "role": {
-                    "type": "string"
-                }
-            }
-        },
-        "bookings.SendTo": {
-            "type": "object",
-            "properties": {
-                "id": {
-                    "type": "string"
-                },
-                "role": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "string"
-                }
-            }
-        },
         "bookings.VehicleInfo": {
             "type": "object",
             "properties": {
@@ -4053,34 +3678,6 @@ const docTemplate = `{
                     "items": {
                         "$ref": "#/definitions/bookings.OtherLocationsRes"
                     }
-                },
-                "status": {
-                    "type": "boolean"
-                }
-            }
-        },
-        "commonApis.ChatData": {
-            "type": "object",
-            "properties": {
-                "customerTotalUnreadMessages": {
-                    "type": "integer"
-                },
-                "messages": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/commonApis.Messages"
-                    }
-                }
-            }
-        },
-        "commonApis.ChatRes": {
-            "type": "object",
-            "properties": {
-                "data": {
-                    "$ref": "#/definitions/commonApis.ChatData"
-                },
-                "message": {
-                    "type": "string"
                 },
                 "status": {
                     "type": "boolean"
@@ -4182,29 +3779,6 @@ const docTemplate = `{
                 }
             }
         },
-        "commonApis.Messages": {
-            "type": "object",
-            "properties": {
-                "createdAt": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "string"
-                },
-                "message": {
-                    "type": "string"
-                },
-                "sendBy": {
-                    "$ref": "#/definitions/commonApis.SendBy"
-                },
-                "sendTo": {
-                    "$ref": "#/definitions/commonApis.SendTo"
-                },
-                "type": {
-                    "type": "string"
-                }
-            }
-        },
         "commonApis.NotificationResData": {
             "type": "object",
             "properties": {
@@ -4236,31 +3810,6 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
-                }
-            }
-        },
-        "commonApis.SendBy": {
-            "type": "object",
-            "properties": {
-                "id": {
-                    "type": "string"
-                },
-                "role": {
-                    "type": "string"
-                }
-            }
-        },
-        "commonApis.SendTo": {
-            "type": "object",
-            "properties": {
-                "id": {
-                    "type": "string"
-                },
-                "role": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "string"
                 }
             }
         },
@@ -5045,34 +4594,6 @@ const docTemplate = `{
                 }
             }
         },
-        "guardBookings.ChatData": {
-            "type": "object",
-            "properties": {
-                "guardTotalUnreadMessages": {
-                    "type": "integer"
-                },
-                "messages": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/guardBookings.Messages"
-                    }
-                }
-            }
-        },
-        "guardBookings.ChatRes": {
-            "type": "object",
-            "properties": {
-                "data": {
-                    "$ref": "#/definitions/guardBookings.ChatData"
-                },
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
-                }
-            }
-        },
         "guardBookings.CustomerData": {
             "type": "object",
             "properties": {
@@ -5084,17 +4605,6 @@ const docTemplate = `{
                 },
                 "name": {
                     "type": "string"
-                }
-            }
-        },
-        "guardBookings.CustomerGuradChatRoom": {
-            "type": "object",
-            "properties": {
-                "guardPendingMessaeges": {
-                    "type": "integer"
-                },
-                "guardTotalUnreadMessages": {
-                    "type": "integer"
                 }
             }
         },
@@ -5120,9 +4630,6 @@ const docTemplate = `{
             "properties": {
                 "customerId": {
                     "type": "string"
-                },
-                "guardTotalUnreadMessages": {
-                    "type": "integer"
                 },
                 "id": {
                     "type": "string"
@@ -5216,9 +4723,6 @@ const docTemplate = `{
                 "customer": {
                     "$ref": "#/definitions/guardBookings.CustomerData"
                 },
-                "customerGuradChatRoom": {
-                    "$ref": "#/definitions/guardBookings.CustomerGuradChatRoom"
-                },
                 "durationInHour": {
                     "type": "integer"
                 },
@@ -5227,9 +4731,6 @@ const docTemplate = `{
                 },
                 "guardType": {
                     "type": "string"
-                },
-                "guradAdminChatRoom": {
-                    "$ref": "#/definitions/guardBookings.GuradAdminChatRoom"
                 },
                 "id": {
                     "type": "string"
@@ -5283,14 +4784,8 @@ const docTemplate = `{
                 "customer": {
                     "$ref": "#/definitions/guardBookings.CustomerData"
                 },
-                "customerGuradChatRoom": {
-                    "$ref": "#/definitions/guardBookings.CustomerGuradChatRoom"
-                },
                 "guardType": {
                     "type": "string"
-                },
-                "guradAdminChatRoom": {
-                    "$ref": "#/definitions/guardBookings.GuradAdminChatRoom"
                 },
                 "id": {
                     "type": "string"
@@ -5321,9 +4816,6 @@ const docTemplate = `{
                 "customer": {
                     "$ref": "#/definitions/guardBookings.CustomerData"
                 },
-                "customerGuradChatRoom": {
-                    "$ref": "#/definitions/guardBookings.CustomerGuradChatRoom"
-                },
                 "durationInHour": {
                     "type": "integer"
                 },
@@ -5332,9 +4824,6 @@ const docTemplate = `{
                 },
                 "guardType": {
                     "type": "string"
-                },
-                "guradAdminChatRoom": {
-                    "$ref": "#/definitions/guardBookings.GuradAdminChatRoom"
                 },
                 "id": {
                     "type": "string"
@@ -5387,17 +4876,6 @@ const docTemplate = `{
                 }
             }
         },
-        "guardBookings.GuradAdminChatRoom": {
-            "type": "object",
-            "properties": {
-                "guardPendingMessaeges": {
-                    "type": "integer"
-                },
-                "guardTotalUnreadMessages": {
-                    "type": "integer"
-                }
-            }
-        },
         "guardBookings.Insurance": {
             "type": "object",
             "properties": {
@@ -5405,29 +4883,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "insuranceNumber": {
-                    "type": "string"
-                }
-            }
-        },
-        "guardBookings.Messages": {
-            "type": "object",
-            "properties": {
-                "createdAt": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "string"
-                },
-                "message": {
-                    "type": "string"
-                },
-                "sendBy": {
-                    "$ref": "#/definitions/guardBookings.SendBy"
-                },
-                "sendTo": {
-                    "$ref": "#/definitions/guardBookings.SendTo"
-                },
-                "type": {
                     "type": "string"
                 }
             }
@@ -5704,17 +5159,6 @@ const docTemplate = `{
                 }
             }
         },
-        "guardBookings.SendBy": {
-            "type": "object",
-            "properties": {
-                "id": {
-                    "type": "string"
-                },
-                "role": {
-                    "type": "string"
-                }
-            }
-        },
         "guardBookings.SendPolylinesReqDto": {
             "type": "object",
             "properties": {
@@ -5726,20 +5170,6 @@ const docTemplate = `{
                     "items": {
                         "$ref": "#/definitions/guardBookings.Polylines"
                     }
-                }
-            }
-        },
-        "guardBookings.SendTo": {
-            "type": "object",
-            "properties": {
-                "id": {
-                    "type": "string"
-                },
-                "role": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "string"
                 }
             }
         },
@@ -5953,28 +5383,6 @@ const docTemplate = `{
                 }
             }
         },
-        "onsiteProtection.CustomerAdminChatRoom": {
-            "type": "object",
-            "properties": {
-                "customerPendingMessages": {
-                    "type": "integer"
-                },
-                "customerTotalUnreadMessages": {
-                    "type": "integer"
-                }
-            }
-        },
-        "onsiteProtection.CustomerGuradChatRoom": {
-            "type": "object",
-            "properties": {
-                "customerPendingMessages": {
-                    "type": "integer"
-                },
-                "customerTotalUnreadMessages": {
-                    "type": "integer"
-                }
-            }
-        },
         "onsiteProtection.DistancePrice": {
             "type": "object",
             "properties": {
@@ -6034,12 +5442,6 @@ const docTemplate = `{
                 "bookingDateTime": {
                     "type": "string"
                 },
-                "customerAdminChatRoom": {
-                    "$ref": "#/definitions/onsiteProtection.CustomerAdminChatRoom"
-                },
-                "customerGuradChatRoom": {
-                    "$ref": "#/definitions/onsiteProtection.CustomerGuradChatRoom"
-                },
                 "distanceInKm": {
                     "type": "number"
                 },
@@ -6074,12 +5476,6 @@ const docTemplate = `{
             "properties": {
                 "cancelReason": {
                     "type": "string"
-                },
-                "customerAdminChatRoom": {
-                    "$ref": "#/definitions/onsiteProtection.CustomerAdminChatRoom"
-                },
-                "customerGuradChatRoom": {
-                    "$ref": "#/definitions/onsiteProtection.CustomerGuradChatRoom"
                 },
                 "guardType": {
                     "type": "string"
@@ -6165,9 +5561,6 @@ const docTemplate = `{
         "onsiteProtection.GetGuardDataByBookingRes": {
             "type": "object",
             "properties": {
-                "customerTotalUnreadMessages": {
-                    "type": "integer"
-                },
                 "guardCurrentLocation": {
                     "$ref": "#/definitions/onsiteProtection.GuardCurrentLocation"
                 },

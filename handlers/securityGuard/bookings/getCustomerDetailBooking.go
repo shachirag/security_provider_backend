@@ -113,11 +113,6 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	var guardTotalUnreadMessaegs int32
-	if booking.Chat.CustomerGuardChatRoom != nil {
-		guardTotalUnreadMessaegs = booking.Chat.CustomerGuardChatRoom.GuardTotalUnreadMessaegs
-	}
-
 	customerRes := guardBookings.GetCustomerDataByBookingIdRes{
 		Id:         booking.Id,
 		CustomerId: booking.CustomerId,
@@ -151,7 +146,6 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 				OtherLocations: &onsiteLocationLocations,
 			},
 		},
-		GuardTotalUnreadMessages: guardTotalUnreadMessaegs,
 		Polylines:                polylines,
 	}
 

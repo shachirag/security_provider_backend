@@ -20,9 +20,6 @@ func GuardSetupsRoutes(app *fiber.App) {
 	websocket := app.Group("/websocket")
 	websocket.Post("/connect", websocketHandler.WebsocketConnect)
 	websocket.Post("/disconnect", websocketHandler.WebsocketDisconnect)
-	websocket.Post("/message", websocketHandler.WebsocketMessage)
-	websocket.Post("/message-status", websocketHandler.WebsocketMessageStatus)
-	websocket.Post("/admin-message-unread-counts", websocketHandler.AdminMessageUnreadCounts)
 	websocket.Post("/location", websocketHandler.WebsocketLocation)
 	websocket.Post("/guard-real-data", websocketHandler.GuardRealTimeData)
 
@@ -60,7 +57,6 @@ func GuardSetupsRoutes(app *fiber.App) {
 	bookings.Get("/get-earning-bookings", guardBookingHandler.GetBookingsByDateWise)
 	bookings.Post("/verify-otp-for-booking", guardBookingHandler.VerifyOtpForBooking)
 	bookings.Get("/get-vehicle/:id", guardBookingHandler.GetVehicleByID)
-	bookings.Get("/get-chats", guardBookingHandler.FetchChats)
 	bookings.Post("/add-new-polylines", guardBookingHandler.AddNewPolylines)
 	bookings.Get("/get-notifications", guardBookingHandler.GetAllNotifications)
 }

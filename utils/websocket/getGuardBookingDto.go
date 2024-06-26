@@ -32,21 +32,6 @@ func GetGuardBookingDto(bookingId primitive.ObjectID) *guardBookings.GetSecurity
 		return nil
 	}
 
-	var guardTotalUnreadMessaegs int32
-	var guardPendingMessaeges int32
-
-	if booking.Chat.GuardAdminChatRoom != nil {
-		guardTotalUnreadMessaegs = booking.Chat.GuardAdminChatRoom.GuardTotalUnreadMessaegs
-		guardPendingMessaeges = booking.Chat.GuardAdminChatRoom.GuardPendingMessaegs
-	}
-
-	var customerGuardChatGuardTotalUnreadMessages int32
-	var customerGuardChatGuardPendingMessages int32
-	if booking.Chat.CustomerGuardChatRoom != nil {
-		customerGuardChatGuardPendingMessages = booking.Chat.CustomerGuardChatRoom.GuardPendingMessaegs
-		customerGuardChatGuardTotalUnreadMessages = booking.Chat.CustomerGuardChatRoom.GuardTotalUnreadMessaegs
-	}
-
 	bookinObj := guardBookings.GetSecurityGuardBookingRes{
 		Id:        booking.Id,
 		Type:      booking.Type,
@@ -60,14 +45,6 @@ func GetGuardBookingDto(bookingId primitive.ObjectID) *guardBookings.GetSecurity
 		TotalAmount:     booking.Price.TotalAmount,
 		BookingDateTime: booking.DateTime,
 		SubType:         booking.SubType,
-		GuradAdminChatRoom: &guardBookings.GuradAdminChatRoom{
-			GuardTotalUnreadMessages: guardTotalUnreadMessaegs,
-			GuardPendingMessaeges:    guardPendingMessaeges,
-		},
-		CustomerGuradChatRoom: &guardBookings.CustomerGuradChatRoom{
-			GuardTotalUnreadMessages: customerGuardChatGuardTotalUnreadMessages,
-			GuardPendingMessaeges:    customerGuardChatGuardPendingMessages,
-		},
 	}
 
 	return &bookinObj

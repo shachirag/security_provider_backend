@@ -129,11 +129,6 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	var customerTotalUnreadMessaegs int32
-	if booking.Chat.CustomerGuardChatRoom != nil {
-		customerTotalUnreadMessaegs = booking.Chat.CustomerGuardChatRoom.CustomerTotalUnreadMessaegs
-	}
-
 	guardVehicleRes := onsiteProtection.GetGuardDataByBookingRes{
 		Id: booking.Id,
 		GuardInformation: onsiteProtection.GuardInformation{
@@ -176,7 +171,6 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 			Image:     vehicle.Car.Image,
 			CarNumber: vehicle.Car.CarNumber,
 		},
-		CustomerTotalUnreadMessages:            customerTotalUnreadMessaegs,
 		Polylines:                              polylines,
 		Otp:                                    booking.Otp,
 		RemainingDistanceInKm:                  booking.RemainingDistanceInKm,

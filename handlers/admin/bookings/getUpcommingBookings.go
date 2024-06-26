@@ -60,23 +60,6 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 			vehicleIds = append(vehicleIds, booking.GuardVechileInformation.VehicleId)
 		}
 
-		var adminTotalUnreadMessaegs int32
-		var adminTotalUnreadLocations int32
-		var adminPendingMessages int32
-
-		if booking.Chat.GuardAdminChatRoom != nil {
-			adminTotalUnreadMessaegs = booking.Chat.GuardAdminChatRoom.AdminTotalUnreadLocations
-			adminTotalUnreadLocations = booking.Chat.GuardAdminChatRoom.AdminTotalUnreadLocations
-			adminPendingMessages = booking.Chat.GuardAdminChatRoom.AdminPendingMessaegs
-		}
-
-		var customerAdminChatAdminTotalUnreadMessages int32
-		var customerAdminChatAdminToPendingMessages int32
-		if booking.Chat.CustomerAdminChatRoom != nil {
-			customerAdminChatAdminToPendingMessages = booking.Chat.CustomerAdminChatRoom.AdminPendingMessaegs
-			customerAdminChatAdminTotalUnreadMessages = booking.Chat.CustomerAdminChatRoom.AdminTotalUnreadMessaegs
-		}
-
 		bookingData = append(bookingData, bookings.GetBookingRes{
 			Id:              booking.Id,
 			BookingId:       booking.BookingId,
@@ -86,15 +69,6 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 			Status:          booking.Status,
 			BookingDateTime: &booking.DateTime,
 			TotalAmount:     &booking.Price.TotalAmount,
-			GuardAdminChatRoom: &bookings.GuardAdminChatRoom{
-				AdminTotalUnreadMessages:  adminTotalUnreadMessaegs,
-				AdminTotalUnreadLocations: adminTotalUnreadLocations,
-				AdminPendingMessaegs:      adminPendingMessages,
-			},
-			CustomerAdminChatRoom: &bookings.CustomerAdminChatRoom{
-				AdminTotalUnreadMessages: customerAdminChatAdminTotalUnreadMessages,
-				AdminPendingMessaegs:     customerAdminChatAdminToPendingMessages,
-			},
 			Customer:           bookings.Customer{},
 			VehicleInformation: &bookings.VehicleInformation{},
 			GuardInformation:   &bookings.GuardInformation{},

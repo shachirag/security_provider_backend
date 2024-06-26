@@ -2,10 +2,12 @@ package guardBookingHandler
 
 import (
 	"errors"
+	"fmt"
 	"security_provider_backend/database"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils"
+	getStreamChatHandler "security_provider_backend/utils/getStream"
 	"security_provider_backend/utils/websocket"
 	"time"
 
@@ -173,8 +175,41 @@ func CompleteBooking(c *fiber.Ctx) error {
 		}
 	}
 
+	err = FreezeRelatedChannels(&booking)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
+			Status:  false,
+			Message: "Error freezing chat channels: " + err.Error(),
+		})
+	}
+
 	return c.Status(fiber.StatusOK).JSON(guardBookings.PickupPointResData{
 		Status:  true,
 		Message: "Success",
 	})
+}
+
+func FreezeRelatedChannels(booking *entity.BookingEntity) error {
+	if booking.StreamChannelIds != nil {
+		err := getStreamChatHandler.FrozeTheChannel(booking.StreamChannelIds.CustomerAdminChannelId)
+		if err != nil {
+			return fmt.Errorf("failed to freeze Customer-Admin channel: %v", err)
+		}
+	}
+
+	if booking.StreamChannelIds != nil {
+		err := getStreamChatHandler.FrozeTheChannel(booking.StreamChannelIds.CustomerGuardChannelId)
+		if err != nil {
+			return fmt.Errorf("failed to freeze Customer-Guard channel: %v", err)
+		}
+	}
+
+	if booking.StreamChannelIds != nil {
+		err := getStreamChatHandler.FrozeTheChannel(booking.StreamChannelIds.GuardAdminChannelId)
+		if err != nil {
+			return fmt.Errorf("failed to freeze Guard-Admin channel: %v", err)
+		}
+	}
+
+	return nil
 }

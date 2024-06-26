@@ -10,16 +10,6 @@ type OnsiteBookingResData struct {
 	Data    []GetSecurityGuardBookingRes `json:"data"`
 }
 
-type GuradAdminChatRoom struct {
-	GuardTotalUnreadMessages int32 `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
-	GuardPendingMessaeges    int32 `json:"guardPendingMessaeges" bson:"guardPendingMessaeges"`
-}
-
-type CustomerGuradChatRoom struct {
-	GuardTotalUnreadMessages int32 `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
-	GuardPendingMessaeges    int32 `json:"guardPendingMessaeges" bson:"guardPendingMessaeges"`
-}
-
 type CustomerData struct {
 	Id    primitive.ObjectID `json:"id" bson:"id"`
 	Name  string             `json:"name" bson:"name"`

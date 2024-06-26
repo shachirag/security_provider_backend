@@ -135,16 +135,6 @@ func FetchBookingById(c *fiber.Ctx) error {
 		})
 	}
 
-	var customerTotalUnreadMessaegs int32
-	if booking.Chat.CustomerAdminChatRoom != nil {
-		customerTotalUnreadMessaegs = booking.Chat.CustomerAdminChatRoom.CustomerTotalUnreadMessaegs
-	}
-
-	var customerGuardChatCustomerTotalUnreadMessages int32
-	if booking.Chat.CustomerGuardChatRoom != nil {
-		customerGuardChatCustomerTotalUnreadMessages = booking.Chat.CustomerGuardChatRoom.CustomerTotalUnreadMessaegs
-	}
-
 	var cancelReason string
 	if booking.CancelBy != nil {
 		cancelReason = booking.CancelBy.Reason
@@ -194,12 +184,6 @@ func FetchBookingById(c *fiber.Ctx) error {
 				Status:         onsiteSiteWillGuardLeavePropertyStatus,
 				OtherLocations: &onsiteLocationLocations,
 			},
-		},
-		CustomerAdminChatRoom: &onsiteProtection.CustomerAdminChatRoom{
-			CustomerTotalUnreadMessages: customerTotalUnreadMessaegs,
-		},
-		CustomerGuradChatRoom: &onsiteProtection.CustomerGuradChatRoom{
-			CustomerTotalUnreadMessages: customerGuardChatCustomerTotalUnreadMessages,
 		},
 		Review: reviewRes,
 	}

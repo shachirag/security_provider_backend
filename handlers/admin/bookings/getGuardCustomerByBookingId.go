@@ -73,16 +73,6 @@ func GetGuardCustomerByBookingOd(c *fiber.Ctx) error {
 		})
 	}
 
-	var totalAdminUnreadMessages int32
-	if booking.Chat.CustomerAdminChatRoom != nil {
-		totalAdminUnreadMessages = booking.Chat.CustomerAdminChatRoom.AdminTotalUnreadMessaegs
-	}
-
-	var GuardAdminChatTotalAdminUnreadMessages int32
-	if booking.Chat.GuardAdminChatRoom != nil {
-		GuardAdminChatTotalAdminUnreadMessages = booking.Chat.GuardAdminChatRoom.AdminTotalUnreadLocations
-	}
-
 	bookingRes := bookings.Data{
 		Customer: bookings.CustomerRes{
 			Id:                  customer.Id,
@@ -90,7 +80,6 @@ func GetGuardCustomerByBookingOd(c *fiber.Ctx) error {
 			Name:                customer.Name,
 			Image:               customer.Image,
 			ChatRoomType:        "customerAdminChatRoom",
-			TotalUnreadMessages: totalAdminUnreadMessages,
 		},
 		Guard: bookings.GuardRes{
 			Id:                  guard.Id,
@@ -98,7 +87,6 @@ func GetGuardCustomerByBookingOd(c *fiber.Ctx) error {
 			FirstName:           guard.FirstName,
 			LastName:            guard.LastName,
 			ChatRoomType:        "guardAdminChatRoom",
-			TotalUnreadMessages: GuardAdminChatTotalAdminUnreadMessages,
 		},
 	}
 

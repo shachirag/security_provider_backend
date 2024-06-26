@@ -27,11 +27,17 @@ type BookingEntity struct {
 	CompletedBookingDateTime               *time.Time                                `json:"completedBookingDateTime,omitempty" bson:"completedBookingDateTime,omitempty"`
 	CreatedAt                              time.Time                                 `json:"createdAt" bson:"createdAt"`
 	UpdatedAt                              time.Time                                 `json:"updatedAt" bson:"updatedAt"`
-	Chat                                   Chat                                      `json:"chat" bson:"chat"`
 	GuardLocationToPickupLocationPolylines *[]GuardLocationToPickupLocationPolylines `json:"guardLocationToPickupLocationPolylines,omitempty" bson:"guardLocationToPickupLocationPolylines,omitempty"`
 	RemainingDistanceInKm                  *float64                                  `json:"remainingDistanceInKm,omitempty" bson:"remainingDistanceInKm,omitempty"`
 	Heading                                *float64                                  `json:"heading,omitempty" bson:"heading,omitempty"`
 	GuardCurrentLocation                   *GuardCurrentLocation                     `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
+	StreamChannelIds                       *StreamChannelIds                         `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
+}
+
+type StreamChannelIds struct {
+	CustomerAdminChannelId string `json:"customerAdminChannelId" bson:"customerAdminChannelId"`
+	GuardAdminChannelId    string `json:"guardAdminChannelId" bson:"guardAdminChannelId"`
+	CustomerGuardChannelId string `json:"customerGuardChannelId" bson:"customerGuardChannelId"`
 }
 
 type CancelBy struct {
@@ -49,78 +55,6 @@ type GuardLocationToPickupLocationPolylines struct {
 type GuardCurrentLocation struct {
 	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
 	Type        string    `json:"type" vson:"type"`
-}
-
-type Chat struct {
-	CustomerGuardChatRoom *CustomerGuardChatRoom `json:"customerGuardChatRoom,omitempty" bson:"customerGuardChatRoom,omitempty"`
-	CustomerAdminChatRoom *CustomerAdminChatRoom `json:"customerAdminChatRoom,omitempty" bson:"customerAdminChatRoom,omitempty"`
-	GuardAdminChatRoom    *GuardAdminChatRoom    `json:"guardAdminChatRoom,omitempty" bson:"guardAdminChatRoom,omitempty"`
-}
-
-type GuardAdminChatRoom struct {
-	Messages                   []GuardAdminChatRoomMessages `json:"messages" bson:"messages"`
-	GuardTotalUnreadMessaegs   int32                        `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
-	AdminTotalUnreadMessaegs   int32                        `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
-	GuardPendingMessaegs       int32                        `json:"guardPendingMessaegs" bson:"guardPendingMessaegs"`
-	AdminPendingMessaegs       int32                        `json:"adminPendingMessaegs" bson:"adminPendingMessaegs"`
-	AdminTotalPendingLocations int32                        `json:"adminTotalPendingLocations" bson:"adminTotalPendingLocations"`
-	AdminTotalUnreadLocations  int32                        `json:"adminTotalUnreadLocations" bson:"adminTotalUnreadLocations"`
-	GuardTotalUnreadLocations  int32                        `json:"guardTotalUnreadLocations" bson:"guardTotalUnreadLocations"`
-	GuardTotalPendingLocations int32                        `json:"guardTotalPendingLocations" bson:"guardTotalPendingLocations"`
-}
-
-type CustomerAdminChatRoom struct {
-	Messages                    []CustomerAdminChatRoomMessages `json:"messages" bson:"messages"`
-	CustomerTotalUnreadMessaegs int32                           `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
-	CustomerPendingMessaegs     int32                           `json:"customerPendingMessaegs" bson:"customerPendingMessaegs"`
-	AdminPendingMessaegs        int32                           `json:"adminPendingMessaegs" bson:"adminPendingMessaegs"`
-	AdminTotalUnreadMessaegs    int32                           `json:"adminTotalUnreadMessages" bson:"adminTotalUnreadMessages"`
-}
-
-type GuardAdminChatRoomMessages struct {
-	Id        primitive.ObjectID `json:"id"`
-	Type      string             `json:"type" bson:"type"`
-	Message   string             `json:"message" bson:"message"`
-	CreatedAt time.Time          `json:"createdAt" bson:"createdAt"`
-	SendBy    SendBy             `json:"sendBy" bson:"sendBy"`
-	SendTo    SendTo             `json:"sendTo" bson:"sendTo"`
-}
-
-type CustomerAdminChatRoomMessages struct {
-	Id        primitive.ObjectID `json:"id"`
-	Type      string             `json:"type" bson:"type"`
-	Message   string             `json:"message" bson:"message"`
-	CreatedAt time.Time          `json:"createdAt" bson:"createdAt"`
-	SendBy    SendBy             `json:"sendBy" bson:"sendBy"`
-	SendTo    SendTo             `json:"sendTo" bson:"sendTo"`
-}
-
-type CustomerGuardChatRoom struct {
-	Messages                    []CustomerGuardChatRoomMessages `json:"messages" bson:"messages"`
-	CustomerTotalUnreadMessaegs int32                           `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
-	CustomerPendingMessaegs     int32                           `json:"customerPendingMessaegs" bson:"customerPendingMessaegs"`
-	GuardTotalUnreadMessaegs    int32                           `json:"guardTotalUnreadMessages" bson:"guardTotalUnreadMessages"`
-	GuardPendingMessaegs        int32                           `json:"guardPendingMessaegs" bson:"guardPendingMessaegs"`
-}
-
-type CustomerGuardChatRoomMessages struct {
-	Id        primitive.ObjectID `json:"id"`
-	Type      string             `json:"type" bson:"type"`
-	Message   string             `json:"message" bson:"message"`
-	CreatedAt time.Time          `json:"createdAt" bson:"createdAt"`
-	SendBy    SendBy             `json:"sendBy" bson:"sendBy"`
-	SendTo    SendTo             `json:"sendTo" bson:"sendTo"`
-}
-
-type SendBy struct {
-	Id   primitive.ObjectID `json:"id" bson:"id"`
-	Role string             `json:"role" bson:"role"`
-}
-
-type SendTo struct {
-	Id     primitive.ObjectID `json:"id" bson:"id"`
-	Role   string             `json:"role" bson:"role"`
-	Status string             `json:"status" bson:"status"`
 }
 
 type OnSiteLocation struct {

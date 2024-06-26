@@ -20,8 +20,6 @@ type GetBookingDetailResDto struct {
 	SecurityGuard             SecurityGuardDetails       `json:"securityGuard" bson:"securityGuard"`
 	Vehicle                   Vehicle                    `json:"vehicle" bson:"vehicle"`
 	SubType                   *string                    `json:"subType,omitempty" bson:"subType,omitempt"`
-	CustomerAdminChatRoom     *CustomerAdminChatRoom     `json:"customerAdminChatRoom" bson:"customerAdminChatRoom"`
-	CustomerGuradChatRoom     *CustomerGuradChatRoom     `json:"customerGuradChatRoom" bson:"customerGuradChatRoom"`
 	CancelReason              *string                    `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
 	Review                    *Review                    `json:"review" bson:"review"`
 }
@@ -36,16 +34,6 @@ type Vehicle struct {
 	Id        primitive.ObjectID `json:"id" bson:"id"`
 	CarNumber string             `json:"carNumber" bson:"carNumber"`
 	Image     string             `json:"image" bson:"image"`
-}
-
-type CustomerAdminChatRoom struct {
-	CustomerPendingMessages     int32 `json:"customerPendingMessages" bson:"customerPendingMessages"`
-	CustomerTotalUnreadMessages int32 `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
-}
-
-type CustomerGuradChatRoom struct {
-	CustomerTotalUnreadMessages int32 `json:"customerTotalUnreadMessages" bson:"customerTotalUnreadMessages"`
-	CustomerPendingMessages     int32 `json:"customerPendingMessages" bson:"customerPendingMessages"`
 }
 
 type SecurityRideShareLocation struct {
