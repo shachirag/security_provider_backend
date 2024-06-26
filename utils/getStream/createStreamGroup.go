@@ -7,7 +7,7 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
-func CreateStreamGroup(userId string, memberId string,channelName string) (*string, error) {
+func CreateStreamGroup(userId string, memberId string, channelName string) (*string, error) {
 	apiKey := os.Getenv("GET_STREAM_API_KEY")
 	apiSecret := os.Getenv("GET_STREAM_API_SECRET")
 
@@ -21,7 +21,7 @@ func CreateStreamGroup(userId string, memberId string,channelName string) (*stri
 	var data = stream.ChannelRequest{
 		Members: []string{userId, memberId},
 		ExtraData: map[string]interface{}{
-			"channelName": "memberName",
+			"channelName": channelName,
 		},
 	}
 
