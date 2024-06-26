@@ -5,7 +5,6 @@ import (
 	"security_provider_backend/database"
 	guardAuthorization "security_provider_backend/dto/securityGuard/guardAuth"
 	"security_provider_backend/entity"
-	getStreamChatHandler "security_provider_backend/utils/getStream"
 	"strings"
 	"time"
 
@@ -82,20 +81,10 @@ func VerifyOtpForLogin(c *fiber.Ctx) error {
 		})
 	}
 
-	getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(guard.Id, guard.FirstName+" "+guard.LastName, guard.GetStreamInfo.StreamId, guard.GetStreamInfo.StreamToken)
-	if err != nil {
-		return c.Status(500).JSON(guardAuthorization.LoginVerifyOtpResDto{
-			Status:  false,
-			Message: "Failed to create GetStream admin: " + err.Error(),
-		})
-	}
-
 	updateData := bson.M{
 		"$set": bson.M{
 			"deviceInfo.token":          data.DeviceInfo.Token,
 			"deviceInfo.type":           data.DeviceInfo.Type,
-			"getStreamInfo.streamId":    getStreamId,
-			"getStreamInfo.streamToken": getStreamToken,
 		},
 	}
 

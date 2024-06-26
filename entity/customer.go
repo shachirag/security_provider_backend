@@ -26,13 +26,13 @@ type CustomerEntity struct {
 }
 
 type GetStreamInfo struct {
-	StreamToken string `json:"streamToken"`
-	StreamId    string `json:"streamId"`
+	StreamToken string `json:"streamToken" bson:"streamToken"`
+	StreamId    string `json:"streamId" bson:"streamId"`
 }
 
 type DeviceInfo struct {
-	Token string `json:"token"`
-	Type  string `json:"type"`
+	Token string `json:"token" bson:"token"`
+	Type  string `json:"type" bson:"type"`
 }
 
 type DefaultCard struct {

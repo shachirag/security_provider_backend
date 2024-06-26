@@ -11,6 +11,7 @@ import (
 	securityGuard "security_provider_backend/dto/admin/securityGuard"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils"
+	getStreamChatHandler "security_provider_backend/utils/getStream"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -178,9 +179,10 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 			Message: "Internal server error, sending email: " + err.Error(),
 		})
 	}
-
+ 
+	guardId:=primitive.NewObjectID()
 	securityGuardData = entity.SecurityGuardEntity{
-		Id:        primitive.NewObjectID(),
+		Id:       guardId,
 		FirstName: data.FirstName,
 		LastName:  data.LastName,
 		Email:     smallEmail,
@@ -234,6 +236,30 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 			Message: "Failed to insert security guard data into MongoDB: " + err.Error(),
 		})
 	}
+
+	getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(guardId, data.FirstName+" "+data.LastName, securityGuardData.GetStreamInfo.StreamId, securityGuardData.GetStreamInfo.StreamToken)
+	if err != nil {
+		return c.Status(500).JSON(securityGuard.AddSecurityGuardResDto{
+			Status:  false,
+			Message: "Failed to create GetStream admin: " + err.Error(),
+		})
+	}
+
+	updateData := bson.M{
+		"$set": bson.M{
+			"getStreamInfo.streamId":    getStreamId,
+			"getStreamInfo.streamToken": getStreamToken,
+		},
+	}
+
+	_, err = securityGuardColl.UpdateOne(ctx, bson.M{"email": smallEmail, "isDeleted": false}, updateData)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.AddSecurityGuardResDto{
+			Status:  false,
+			Message: "Failed to update device info into MongoDB: " + err.Error(),
+		})
+	}
+
 
 	fitnessRes := securityGuard.AddSecurityGuardResDto{
 		Status:  true,

@@ -71,27 +71,29 @@ func LoginAdmin(c *fiber.Ctx) error {
 		})
 	}
 
-	getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(admin.Id, admin.FirstName+" "+admin.LastName, admin.GetStreamInfo.StreamId, admin.GetStreamInfo.StreamToken)
-	if err != nil {
-		return c.Status(500).JSON(adminAuth.LoginAdminResDto{
-			Status:  false,
-			Message: "Failed to create GetStream admin: " + err.Error(),
-		})
-	}
+	if admin.GetStreamInfo.StreamId == "" && admin.GetStreamInfo.StreamToken == "" {
+		getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(admin.Id, admin.FirstName+" "+admin.LastName, admin.GetStreamInfo.StreamId, admin.GetStreamInfo.StreamToken)
+		if err != nil {
+			return c.Status(500).JSON(adminAuth.LoginAdminResDto{
+				Status:  false,
+				Message: "Failed to create GetStream admin: " + err.Error(),
+			})
+		}
 
-	updateData := bson.M{
-		"$set": bson.M{
-			"getStreamInfo.streamId":    getStreamId,
-			"getStreamInfo.streamToken": getStreamToken,
-		},
-	}
+		updateData := bson.M{
+			"$set": bson.M{
+				"getStreamInfo.streamId":    getStreamId,
+				"getStreamInfo.streamToken": getStreamToken,
+			},
+		}
 
-	_, err = adminColl.UpdateOne(ctx, filter, updateData)
-	if err != nil {
-		return c.Status(500).JSON(adminAuth.LoginAdminResDto{
-			Status:  false,
-			Message: "Failed to update admin data: " + err.Error(),
-		})
+		_, err = adminColl.UpdateOne(ctx, filter, updateData)
+		if err != nil {
+			return c.Status(500).JSON(adminAuth.LoginAdminResDto{
+				Status:  false,
+				Message: "Failed to update admin data: " + err.Error(),
+			})
+		}
 	}
 
 	_secret := os.Getenv("JWT_SECRET_KEY")
