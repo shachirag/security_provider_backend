@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"security_provider_backend/database"
 	guardAuthorization "security_provider_backend/dto/securityGuard/guardAuth"
+		getStreamChatHandler "security_provider_backend/utils/getStream"
 	middleware "security_provider_backend/dto/middleware"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils"
@@ -122,6 +123,15 @@ func UpdateGuard(c *fiber.Ctx) error {
 			Message: "Security Guard not found",
 		})
 	}
+
+	err = getStreamChatHandler.UpdateStreamUserProfile(guard.Id.Hex(), data.FirstName+" "+data.LastName, imageURL)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardAuthorization.UpdateGuardResDto{
+			Status:  false,
+			Message: "Failed to update Stream user profile: " + err.Error(),
+		})
+	}
+
 
 	return c.Status(fiber.StatusOK).JSON(guardAuthorization.UpdateGuardResDto{
 		Status:  true,

@@ -179,10 +179,10 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 			Message: "Internal server error, sending email: " + err.Error(),
 		})
 	}
- 
-	guardId:=primitive.NewObjectID()
+
+	guardId := primitive.NewObjectID()
 	securityGuardData = entity.SecurityGuardEntity{
-		Id:       guardId,
+		Id:        guardId,
 		FirstName: data.FirstName,
 		LastName:  data.LastName,
 		Email:     smallEmail,
@@ -237,7 +237,7 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 		})
 	}
 
-	getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(guardId, data.FirstName+" "+data.LastName, securityGuardData.GetStreamInfo.StreamId, securityGuardData.GetStreamInfo.StreamToken)
+	getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(guardId, data.FirstName+" "+data.LastName, securityGuardImageUrl, securityGuardData.GetStreamInfo.StreamId, securityGuardData.GetStreamInfo.StreamToken)
 	if err != nil {
 		return c.Status(500).JSON(securityGuard.AddSecurityGuardResDto{
 			Status:  false,
@@ -259,7 +259,6 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 			Message: "Failed to update device info into MongoDB: " + err.Error(),
 		})
 	}
-
 
 	fitnessRes := securityGuard.AddSecurityGuardResDto{
 		Status:  true,

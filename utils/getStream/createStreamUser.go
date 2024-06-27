@@ -12,7 +12,7 @@ import (
 
 var ctx = context.Background()
 
-func CreateGetStreamUser(userId primitive.ObjectID, userName string, getStreamId, getStreamToken string) (*string, *string, error) {
+func CreateGetStreamUser(userId primitive.ObjectID, userName string, image string, getStreamId, getStreamToken string) (*string, *string, error) {
 
 	apiKey := os.Getenv("GET_STREAM_API_KEY")
 	apiSecret := os.Getenv("GET_STREAM_API_SECRET")
@@ -21,15 +21,12 @@ func CreateGetStreamUser(userId primitive.ObjectID, userName string, getStreamId
 	if err != nil {
 		return nil, nil, err
 	}
-	// userDetails, err := marketplaceHandler.GetUserDetailsByID(userId)
-	// if err != nil {
-	// 	return nil, err
-	// }
-
+	
 	userData := stream.User{
-		ID:   userId.Hex(),
-		Name: userName,
-		Role: "user",
+		ID:    userId.Hex(),
+		Name:  userName,
+		Image: image,
+		Role:  "user",
 	}
 
 	upsertedUser, err := client.UpsertUser(ctx, &userData)

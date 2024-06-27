@@ -72,7 +72,7 @@ func LoginAdmin(c *fiber.Ctx) error {
 	}
 
 	if admin.GetStreamInfo.StreamId == "" && admin.GetStreamInfo.StreamToken == "" {
-		getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(admin.Id, admin.FirstName+" "+admin.LastName, admin.GetStreamInfo.StreamId, admin.GetStreamInfo.StreamToken)
+		getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(admin.Id, admin.FirstName+" "+admin.LastName, admin.Image, admin.GetStreamInfo.StreamId, admin.GetStreamInfo.StreamToken)
 		if err != nil {
 			return c.Status(500).JSON(adminAuth.LoginAdminResDto{
 				Status:  false,

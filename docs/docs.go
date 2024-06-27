@@ -20,6 +20,60 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
+        "/admin/bookings/change-booking-status": {
+            "put": {
+                "description": "change booking status",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin bookings"
+                ],
+                "summary": "change booking status",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "forgot password for Customer",
+                        "name": "admin",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.BookingStatusReqDto"
+                        }
+                    },
+                    {
+                        "type": "string",
+                        "description": "booking Id",
+                        "name": "bookingId",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "change status",
+                        "name": "status",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.StatusResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/admin/bookings/get-available-guardsVehicles": {
             "get": {
                 "description": "Get Sales Agents",
@@ -3027,6 +3081,20 @@ const docTemplate = `{
                 }
             }
         },
+        "adminAuth.BookingStatusReqDto": {
+            "type": "object",
+            "properties": {
+                "cancelReason": {
+                    "type": "string"
+                },
+                "guardId": {
+                    "type": "string"
+                },
+                "vehicleId": {
+                    "type": "string"
+                }
+            }
+        },
         "adminAuth.ChangeAdminPasswordReqDto": {
             "type": "object",
             "properties": {
@@ -3099,6 +3167,17 @@ const docTemplate = `{
                 },
                 "newPassword": {
                     "type": "string"
+                }
+            }
+        },
+        "adminAuth.StatusResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },

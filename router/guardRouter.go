@@ -38,7 +38,7 @@ func GuardSetupsRoutes(app *fiber.App) {
 	profile.Use(jwt, middlewares.Data)
 	profile.Put("/change-password", guardAuthentication.ChangeGuardPassword)
 	profile.Get("/get-guard-data", guardAuthentication.FetchGuardById)
-	profile.Get("/update-guard-data", guardAuthentication.UpdateGuard)
+	profile.Put("/update-guard-data", guardAuthentication.UpdateGuard)
 
 	bookings := guard.Group("/bookings")
 	bookings.Use(jwt, middlewares.Data)

@@ -7,6 +7,7 @@ import (
 	middleware "security_provider_backend/dto/middleware"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils"
+	getStreamChatHandler "security_provider_backend/utils/getStream"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -119,6 +120,14 @@ func UpdateCustomer(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusNotFound).JSON(customerAuth.UpdateCustomerResDto{
 			Status:  false,
 			Message: "customer not found",
+		})
+	}
+
+	err = getStreamChatHandler.UpdateStreamUserProfile(customer.Id.Hex(), data.Name, imageURL)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(customerAuth.UpdateCustomerResDto{
+			Status:  false,
+			Message: "Failed to update Stream user profile: " + err.Error(),
 		})
 	}
 
