@@ -506,8 +506,6 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 			})
 		}
 
-		fmt.Println("guardid", guardId)
-
 		channelUpdate := bson.M{
 			"$set": bson.M{
 				"streamChannelIds.customerAdminChannelId": customerAdminChannelId,
