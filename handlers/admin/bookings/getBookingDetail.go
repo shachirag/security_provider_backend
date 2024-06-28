@@ -121,6 +121,40 @@ func FetchBookingById(c *fiber.Ctx) error {
 		cancelReason = booking.CancelBy.Reason
 	}
 
+	var securityRidePickupAddress string
+	var securityRidePickupCoordinates []float64
+	var securityRideDropAddress string
+	var securityRideDropCoordinates []float64
+	var onsiteSiteAddress string
+	var onsiteSiteCoordinates []float64
+	var onsiteSiteWillGuardLeavePropertyStatus bool
+	var onsiteSiteWillGuardOtherLocation []bookings.OtherLocationsRes
+	if booking.OnSiteLocation != nil && booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations != nil {
+		onsiteSiteWillGuardOtherLocation = ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(*booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations)
+	}
+	var onsiteLocationLocations []bookings.OtherLocationsRes
+	switch booking.Type {
+	case "Onsite Protection":
+		if booking.OnSiteLocation != nil {
+			onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
+			onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
+			onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
+			onsiteLocationLocations = onsiteSiteWillGuardOtherLocation
+		}
+	case "Security Ride Share":
+		if booking.Location != nil {
+			securityRidePickupAddress = booking.Location.PickUp.PickupAddress
+			securityRidePickupCoordinates = booking.Location.PickUp.Coordinates
+			securityRideDropAddress = booking.Location.Drop.DropAddress
+			securityRideDropCoordinates = booking.Location.Drop.Coordinates
+		}
+	default:
+		return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingDetailResDto{
+			Status:  false,
+			Message: "Invalid Booking Type",
+		})
+	}
+
 	bookingRes := bookings.GetBookingDetailResDto{
 		Id:              booking.Id,
 		Type:            booking.Type,
@@ -164,6 +198,29 @@ func FetchBookingById(c *fiber.Ctx) error {
 			Rating:      guardReview.Rating,
 			Description: guardReview.Description,
 		},
+		SecurityRideShareLocation: &bookings.SecurityRideShareLocation{
+			PickUp: bookings.PickUp{
+				PickupAddress: securityRidePickupAddress,
+				Type:          "Point",
+				Coordinates:   securityRidePickupCoordinates,
+			},
+			Drop: bookings.Drop{
+				DropAddress: securityRideDropAddress,
+				Type:        "Point",
+				Coordinates: securityRideDropCoordinates,
+			},
+		},
+		OnSiteLocation: &bookings.OnSiteLocation{
+			Site: bookings.SiteAddress{
+				SiteAddress: onsiteSiteAddress,
+				Type:        "Point",
+				Coordinates: onsiteSiteCoordinates,
+			},
+			WillGuardLeaveProperty: bookings.WillGuardLeavePropertyRes{
+				Status:         onsiteSiteWillGuardLeavePropertyStatus,
+				OtherLocations: &onsiteLocationLocations,
+			},
+		},
 		CancelReason: &cancelReason,
 	}
 
@@ -172,4 +229,19 @@ func FetchBookingById(c *fiber.Ctx) error {
 		Message:  "Booking Detail Fetched Successfully",
 		Customer: bookingRes,
 	})
+}
+
+func ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(entityLoc []entity.OtherLocations) []bookings.OtherLocationsRes {
+	if entityLoc == nil {
+		return nil
+	}
+	onsiteLocs := make([]bookings.OtherLocationsRes, len(entityLoc))
+	for i, loc := range entityLoc {
+		onsiteLocs[i] = bookings.OtherLocationsRes{
+			Type:        "Point",
+			Coordinates: loc.Coordinates,
+			Address:     loc.Address,
+		}
+	}
+	return onsiteLocs
 }

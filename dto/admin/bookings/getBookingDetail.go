@@ -31,9 +31,20 @@ type GetBookingDetailResDto struct {
 }
 
 type SecurityRideShareLocation struct {
-	PickUp    string      `json:"pickUp"`
-	Drop      string      `json:"drop"`
-	Polylines []PolyLines `json:"polyLines" bson:"polyLines"`
+	PickUp PickUp `json:"pickUp"`
+	Drop   Drop   `json:"drop"`
+}
+
+type PickUp struct {
+	Coordinates   []float64 `json:"coordinates" bson:"coordinates"`
+	Type          string    `json:"type" vson:"type"`
+	PickupAddress string    `json:"pickupAddress" vson:"pickupAddress"`
+}
+
+type Drop struct {
+	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
+	Type        string    `json:"type" vson:"type"`
+	DropAddress string    `json:"dropAddress"`
 }
 
 type CustomerInfo struct {
@@ -50,9 +61,15 @@ type VehicleInfo struct {
 }
 
 type OnSiteLocation struct {
-	Site                   string                    `json:"site" bson:"site"`
+	Site                   SiteAddress                    `json:"site" bson:"site"`
 	WillGuardLeaveProperty WillGuardLeavePropertyRes `json:"willGuardLeaveProperty" bson:"willGuardLeaveProperty"`
 	Polylines              []PolyLines               `json:"polyLines" bson:"polyLines"`
+}
+
+type SiteAddress struct {
+	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
+	Type        string    `json:"type" vson:"type"`
+	SiteAddress string    `json:"siteAddress" vson:"siteAddress"`
 }
 
 type PolyLines struct {
@@ -66,7 +83,9 @@ type WillGuardLeavePropertyRes struct {
 }
 
 type OtherLocationsRes struct {
-	Address string `json:"address"`
+	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
+	Type        string    `json:"type" vson:"type"`
+	Address     string    `json:"address" vson:"siteAddress"`
 }
 
 type SecurityGuardDetails struct {

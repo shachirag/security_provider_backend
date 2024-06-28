@@ -253,6 +253,17 @@ definitions:
       guard:
         $ref: '#/definitions/bookings.GuardRes'
     type: object
+  bookings.Drop:
+    properties:
+      coordinates:
+        items:
+          type: number
+        type: array
+      dropAddress:
+        type: string
+      type:
+        type: string
+    type: object
   bookings.Feedback:
     properties:
       description:
@@ -393,13 +404,19 @@ definitions:
           $ref: '#/definitions/bookings.PolyLines'
         type: array
       site:
-        type: string
+        $ref: '#/definitions/bookings.SiteAddress'
       willGuardLeaveProperty:
         $ref: '#/definitions/bookings.WillGuardLeavePropertyRes'
     type: object
   bookings.OtherLocationsRes:
     properties:
       address:
+        type: string
+      coordinates:
+        items:
+          type: number
+        type: array
+      type:
         type: string
     type: object
   bookings.PhoneNumber:
@@ -409,6 +426,17 @@ definitions:
       dialCode:
         type: string
       number:
+        type: string
+    type: object
+  bookings.PickUp:
+    properties:
+      coordinates:
+        items:
+          type: number
+        type: array
+      pickupAddress:
+        type: string
+      type:
         type: string
     type: object
   bookings.PolyLines:
@@ -436,13 +464,20 @@ definitions:
   bookings.SecurityRideShareLocation:
     properties:
       drop:
-        type: string
+        $ref: '#/definitions/bookings.Drop'
       pickUp:
-        type: string
-      polyLines:
+        $ref: '#/definitions/bookings.PickUp'
+    type: object
+  bookings.SiteAddress:
+    properties:
+      coordinates:
         items:
-          $ref: '#/definitions/bookings.PolyLines'
+          type: number
         type: array
+      siteAddress:
+        type: string
+      type:
+        type: string
     type: object
   bookings.VehicleInfo:
     properties:
@@ -2347,21 +2382,9 @@ definitions:
         $ref: '#/definitions/vehicle.Insurance'
       isDeleted:
         type: boolean
-      licensePlate:
-        type: string
-      make:
-        type: string
-      model:
-        type: string
-      number:
-        type: string
       rc:
         $ref: '#/definitions/vehicle.Rc'
       updatedAt:
-        type: string
-      vehicleIdentificationNumber:
-        type: string
-      year:
         type: string
     type: object
 host: p99327unip.eu-west-1.awsapprunner.com

@@ -3430,6 +3430,23 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.Drop": {
+            "type": "object",
+            "properties": {
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "dropAddress": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
         "bookings.Feedback": {
             "type": "object",
             "properties": {
@@ -3644,7 +3661,7 @@ const docTemplate = `{
                     }
                 },
                 "site": {
-                    "type": "string"
+                    "$ref": "#/definitions/bookings.SiteAddress"
                 },
                 "willGuardLeaveProperty": {
                     "$ref": "#/definitions/bookings.WillGuardLeavePropertyRes"
@@ -3655,6 +3672,15 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "address": {
+                    "type": "string"
+                },
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "type": {
                     "type": "string"
                 }
             }
@@ -3669,6 +3695,23 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "number": {
+                    "type": "string"
+                }
+            }
+        },
+        "bookings.PickUp": {
+            "type": "object",
+            "properties": {
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "pickupAddress": {
+                    "type": "string"
+                },
+                "type": {
                     "type": "string"
                 }
             }
@@ -3711,16 +3754,27 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "drop": {
-                    "type": "string"
+                    "$ref": "#/definitions/bookings.Drop"
                 },
                 "pickUp": {
-                    "type": "string"
-                },
-                "polyLines": {
+                    "$ref": "#/definitions/bookings.PickUp"
+                }
+            }
+        },
+        "bookings.SiteAddress": {
+            "type": "object",
+            "properties": {
+                "coordinates": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/bookings.PolyLines"
+                        "type": "number"
                     }
+                },
+                "siteAddress": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
                 }
             }
         },
@@ -6667,28 +6721,10 @@ const docTemplate = `{
                 "isDeleted": {
                     "type": "boolean"
                 },
-                "licensePlate": {
-                    "type": "string"
-                },
-                "make": {
-                    "type": "string"
-                },
-                "model": {
-                    "type": "string"
-                },
-                "number": {
-                    "type": "string"
-                },
                 "rc": {
                     "$ref": "#/definitions/vehicle.Rc"
                 },
                 "updatedAt": {
-                    "type": "string"
-                },
-                "vehicleIdentificationNumber": {
-                    "type": "string"
-                },
-                "year": {
                     "type": "string"
                 }
             }
