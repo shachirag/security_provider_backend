@@ -1,5 +1,5 @@
 trigger:
-  - main
+  - get-stream-work
 
 pool:
   vmImage: ubuntu-latest
