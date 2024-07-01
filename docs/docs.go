@@ -3478,6 +3478,9 @@ const docTemplate = `{
                 "bookingDateTime": {
                     "type": "string"
                 },
+                "cancelOn": {
+                    "type": "string"
+                },
                 "cancelReason": {
                     "type": "string"
                 },
@@ -3531,7 +3534,7 @@ const docTemplate = `{
                 "bookingId": {
                     "type": "string"
                 },
-                "cancelOn": {
+                "cancelBy": {
                     "type": "string"
                 },
                 "completedOn": {

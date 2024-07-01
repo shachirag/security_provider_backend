@@ -26,7 +26,7 @@ type GetBookingRes struct {
 	OngoingStatus      *string             `json:"ongoingStatus,omitempty" bson:"ongoingStatus,omitempty"`
 	CompletedOn        *time.Time          `json:"completedOn,omitempty" bson:"completedOn,omitempty"`
 	Status             string              `json:"status" bson:"status"`
-	CancelOn           *time.Time          `json:"cancelOn,omitempty" bson:"cancelOn,omitempty"`
+	CancelBy           *string             `json:"cancelBy,omitempty" bson:"cancelBy,omitempty"`
 }
 
 type Feedback struct {

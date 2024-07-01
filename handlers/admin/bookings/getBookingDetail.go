@@ -4,6 +4,7 @@ import (
 	"security_provider_backend/database"
 	bookings "security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -117,8 +118,10 @@ func FetchBookingById(c *fiber.Ctx) error {
 	}
 
 	cancelReason := ""
+	var cancelTime time.Time
 	if booking.CancelBy != nil {
 		cancelReason = booking.CancelBy.Reason
+		cancelTime = booking.CancelBy.CancelOn
 	}
 
 	var securityRidePickupAddress string
@@ -222,6 +225,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 			},
 		},
 		CancelReason: &cancelReason,
+		CancelOn:     &cancelTime,
 	}
 
 	return c.Status(fiber.StatusOK).JSON(bookings.BookingDetailResDto{

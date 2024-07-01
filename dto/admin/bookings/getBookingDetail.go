@@ -28,6 +28,7 @@ type GetBookingDetailResDto struct {
 	CustomerFeedback          *Feedback                  `json:"customerFeedback,omitempty" bson:"customerFeedback,omitempty"`
 	GuardFeedback             *Feedback                  `json:"guardFeedback,omitempty" bson:"guardFeedback,omitempty"`
 	CancelReason              *string                    `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
+	CancelOn                  *time.Time                 `json:"cancelOn,omitempty" bson:"cancelOn,omitempty"`
 }
 
 type SecurityRideShareLocation struct {
@@ -61,7 +62,7 @@ type VehicleInfo struct {
 }
 
 type OnSiteLocation struct {
-	Site                   SiteAddress                    `json:"site" bson:"site"`
+	Site                   SiteAddress               `json:"site" bson:"site"`
 	WillGuardLeaveProperty WillGuardLeavePropertyRes `json:"willGuardLeaveProperty" bson:"willGuardLeaveProperty"`
 	Polylines              []PolyLines               `json:"polyLines" bson:"polyLines"`
 }

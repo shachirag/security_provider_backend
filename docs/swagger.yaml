@@ -284,6 +284,8 @@ definitions:
     properties:
       bookingDateTime:
         type: string
+      cancelOn:
+        type: string
       cancelReason:
         type: string
       customer:
@@ -319,7 +321,7 @@ definitions:
         type: string
       bookingId:
         type: string
-      cancelOn:
+      cancelBy:
         type: string
       completedOn:
         type: string

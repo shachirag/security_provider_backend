@@ -3471,6 +3471,9 @@
                 "bookingDateTime": {
                     "type": "string"
                 },
+                "cancelOn": {
+                    "type": "string"
+                },
                 "cancelReason": {
                     "type": "string"
                 },
@@ -3524,7 +3527,7 @@
                 "bookingId": {
                     "type": "string"
                 },
-                "cancelOn": {
+                "cancelBy": {
                     "type": "string"
                 },
                 "completedOn": {

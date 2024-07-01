@@ -4,7 +4,6 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
-	"time"
 
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -33,9 +32,9 @@ func GetAdminBookingDto(bookingId primitive.ObjectID) *bookings.GetBookingRes {
 		return nil
 	}
 
-	var cancelTime time.Time
+	var cancelby string
 	if booking.CancelBy != nil {
-		cancelTime = booking.CancelBy.CancelOn
+		cancelby = booking.CancelBy.Type
 	}
 
 	bookinObj := bookings.GetBookingRes{
@@ -53,7 +52,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID) *bookings.GetBookingRes {
 		SubType:         booking.SubType,
 		OngoingStatus:   &booking.OngoingStatus,
 		CompletedOn:     booking.CompletedBookingDateTime,
-		CancelOn: &cancelTime,
+		CancelBy:        &cancelby,
 	}
 
 	if booking.GuardVechileInformation != nil {
