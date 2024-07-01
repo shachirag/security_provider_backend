@@ -118,10 +118,12 @@ func FetchBookingById(c *fiber.Ctx) error {
 	}
 
 	cancelReason := ""
+	cancelBy := ""
 	var cancelTime time.Time
 	if booking.CancelBy != nil {
 		cancelReason = booking.CancelBy.Reason
 		cancelTime = booking.CancelBy.CancelOn
+		cancelBy = booking.CancelBy.Type
 	}
 
 	var securityRidePickupAddress string
@@ -156,6 +158,11 @@ func FetchBookingById(c *fiber.Ctx) error {
 			Status:  false,
 			Message: "Invalid Booking Type",
 		})
+	}
+
+	var durationTime int64
+	if booking.Price.DurationPrice != nil {
+		durationTime = booking.Price.DurationPrice.DurationInHour
 	}
 
 	bookingRes := bookings.GetBookingDetailResDto{
@@ -224,8 +231,10 @@ func FetchBookingById(c *fiber.Ctx) error {
 				OtherLocations: &onsiteLocationLocations,
 			},
 		},
+		CancelBy:     &cancelBy,
 		CancelReason: &cancelReason,
 		CancelOn:     &cancelTime,
+		RequiredHour: &durationTime,
 	}
 
 	return c.Status(fiber.StatusOK).JSON(bookings.BookingDetailResDto{

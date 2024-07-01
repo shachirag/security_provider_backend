@@ -28,7 +28,9 @@ type GetBookingDetailResDto struct {
 	CustomerFeedback          *Feedback                  `json:"customerFeedback,omitempty" bson:"customerFeedback,omitempty"`
 	GuardFeedback             *Feedback                  `json:"guardFeedback,omitempty" bson:"guardFeedback,omitempty"`
 	CancelReason              *string                    `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
+	CancelBy                  *string                    `json:"cancelBy,omitempty" bson:"cancelBy,omitempty"`
 	CancelOn                  *time.Time                 `json:"cancelOn,omitempty" bson:"cancelOn,omitempty"`
+	RequiredHour              *int64                     `json:"requiredHour,omitempty" bson:"requiredHour,omitempty"`
 }
 
 type SecurityRideShareLocation struct {

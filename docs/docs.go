@@ -3478,6 +3478,9 @@ const docTemplate = `{
                 "bookingDateTime": {
                     "type": "string"
                 },
+                "cancelBy": {
+                    "type": "string"
+                },
                 "cancelOn": {
                     "type": "string"
                 },
@@ -3507,6 +3510,9 @@ const docTemplate = `{
                 },
                 "purpose": {
                     "type": "string"
+                },
+                "requiredHour": {
+                    "type": "integer"
                 },
                 "securityGuard": {
                     "$ref": "#/definitions/bookings.SecurityGuardDetails"
