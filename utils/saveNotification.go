@@ -13,7 +13,7 @@ import (
 var ctx = context.Background()
 
 func SaveNotification(
-	userId *primitive.ObjectID,
+	userId primitive.ObjectID,
 	title string,
 	body string,
 	data map[string]string,

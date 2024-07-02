@@ -34,13 +34,11 @@ func SendNotificationToUser(
 
 	_, err := database.GetFirebaseMessagingClient().Send(ctx, message)
 	if err != nil {
-		fmt.Println("send notification error ", err)
 		return fmt.Errorf("Error sending notification: %v\n", err)
 	}
 
-	err = SaveNotification(&userId, title, body, data)
+	err = SaveNotification(userId, title, body, data)
 	if err != nil {
-		fmt.Println("save notification error ", err)
 		return fmt.Errorf("Error saving notification: %v\n", err)
 	}
 

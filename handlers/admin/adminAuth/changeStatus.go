@@ -434,37 +434,35 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 			}
 		}
 
-		if booking.GuardVechileInformation != nil {
-			var guard entity.SecurityGuardEntity
-			err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": booking.GuardVechileInformation.GuardId}).Decode(&guard)
-			if err != nil {
-				return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
-					Status:  false,
-					Message: "Error finding security guard: " + err.Error(),
-				})
-			}
-
-			if guard.DeviceInfo.Token != "" && guard.DeviceInfo.Type != "" {
-				guardTitle := "Booking Assigned"
-				guardBody := "Your booking has been confirmed."
-				guardNotifData := map[string]string{
-					"type":      "booking-completed",
-					"bookingId": bookingId,
-				}
-
-				err = utils.SendNotificationToUser(guard.DeviceInfo.Token, guard.DeviceInfo.Type, guardTitle, guardBody, guardNotifData, guard.Id)
-				if err != nil {
-					return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
-						Status:  false,
-						Message: "Error sending notification to guard: " + err.Error(),
-					})
-				}
-			}
-		}
-
 		guardId := primitive.ObjectID{}
 		if data.GuardId != nil {
 			guardId = *data.GuardId
+		}
+
+		var guard entity.SecurityGuardEntity
+		err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": guardId}).Decode(&guard)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
+				Status:  false,
+				Message: "Error finding security guard: " + err.Error(),
+			})
+		}
+
+		if guard.DeviceInfo.Token != "" && guard.DeviceInfo.Type != "" {
+			guardTitle := "Booking Assigned"
+			guardBody := "Your booking has been confirmed."
+			guardNotifData := map[string]string{
+				"type":      "booking-confirmed",
+				"bookingId": bookingId,
+			}
+
+			err = utils.SendNotificationToUser(guard.DeviceInfo.Token, guard.DeviceInfo.Type, guardTitle, guardBody, guardNotifData, guard.Id)
+			if err != nil {
+				return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
+					Status:  false,
+					Message: "Error sending notification to guard: " + err.Error(),
+				})
+			}
 		}
 
 		customerGuardChannelId, err := getStreamChatHandler.CreateStreamGroup(guardId.Hex(), booking.CustomerId.Hex(), "Customer-Guard Channel")
