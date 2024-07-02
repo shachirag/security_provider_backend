@@ -6,6 +6,7 @@ import (
 	"security_provider_backend/database"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils"
 	getStreamChatHandler "security_provider_backend/utils/getStream"
 	"security_provider_backend/utils/websocket"
 	"time"
@@ -123,56 +124,60 @@ func CompleteBooking(c *fiber.Ctx) error {
 
 	websocket.SendWebsocketBookingData(bookingObjID, true, false, true)
 
-	// var user entity.CustomerEntity
-	// err = database.GetCollection("customer").FindOne(ctx, bson.M{"_id": booking.CustomerId}).Decode(&user)
-	// if err != nil {
-	// 	return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
-	// 		Status:  false,
-	// 		Message: "Error finding customer: " + err.Error(),
-	// 	})
-	// }
+	var user entity.CustomerEntity
+	err = database.GetCollection("customer").FindOne(ctx, bson.M{"_id": booking.CustomerId}).Decode(&user)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
+			Status:  false,
+			Message: "Error finding customer: " + err.Error(),
+		})
+	}
 
-	// title := "Trip Ended"
-	// body := "Your booking has been successfully completed. Thank you for using our service."
+	if user.DeviceInfo.Token != "" && user.DeviceInfo.Type != "" {
+		title := "Trip Ended"
+		body := "Your booking has been successfully completed. Thank you for using our service."
 
-	// notifData := map[string]string{
-	// 	"type":      "booking-completed",
-	// 	"bookingId": bookingId,
-	// }
+		notifData := map[string]string{
+			"type":      "booking-completed",
+			"bookingId": bookingId,
+		}
 
-	// err = utils.SendNotificationToUser(user.DeviceInfo.Token, user.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
-	// if err != nil {
-	// 	return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupPointResData{
-	// 		Status:  false,
-	// 		Message: "Error sending notification to customer: " + err.Error(),
-	// 	})
-	// }
+		err = utils.SendNotificationToUser(user.DeviceInfo.Token, user.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupPointResData{
+				Status:  false,
+				Message: "Error sending notification to customer: " + err.Error(),
+			})
+		}
+	}
 
-	// if booking.GuardVechileInformation != nil {
-	// 	var guard entity.SecurityGuardEntity
-	// 	err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": booking.GuardVechileInformation.GuardId}).Decode(&guard)
-	// 	if err != nil {
-	// 		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
-	// 			Status:  false,
-	// 			Message: "Error finding security guard: " + err.Error(),
-	// 		})
-	// 	}
+	if booking.GuardVechileInformation != nil {
+		var guard entity.SecurityGuardEntity
+		err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": booking.GuardVechileInformation.GuardId}).Decode(&guard)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
+				Status:  false,
+				Message: "Error finding security guard: " + err.Error(),
+			})
+		}
 
-	// 	guardTitle := "Trip Ended"
-	// 	guardBody := "The booking you were assigned to has been completed successfully."
-	// 	guardNotifData := map[string]string{
-	// 		"type":      "booking-completed",
-	// 		"bookingId": bookingId,
-	// 	}
+		if guard.DeviceInfo.Token != "" && guard.DeviceInfo.Type != "" {
+			guardTitle := "Trip Ended"
+			guardBody := "The booking you were assigned to has been completed successfully."
+			guardNotifData := map[string]string{
+				"type":      "booking-completed",
+				"bookingId": bookingId,
+			}
 
-	// 	err = utils.SendNotificationToUser(guard.DeviceInfo.Token, guard.DeviceInfo.Type, guardTitle, guardBody, guardNotifData, guard.Id)
-	// 	if err != nil {
-	// 		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupPointResData{
-	// 			Status:  false,
-	// 			Message: "Error sending notification to guard: " + err.Error(),
-	// 		})
-	// 	}
-	// }
+			err = utils.SendNotificationToUser(guard.DeviceInfo.Token, guard.DeviceInfo.Type, guardTitle, guardBody, guardNotifData, guard.Id)
+			if err != nil {
+				return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupPointResData{
+					Status:  false,
+					Message: "Error sending notification to guard: " + err.Error(),
+				})
+			}
+		}
+	}
 
 	err = FreezeRelatedChannels(&booking)
 	if err != nil {

@@ -1,10 +1,12 @@
 package guardBookingHandler
 
 import (
+	"fmt"
 	"security_provider_backend/database"
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils"
 	"security_provider_backend/utils/websocket"
 	"time"
 
@@ -103,22 +105,24 @@ func CancelBooking(c *fiber.Ctx) error {
 
 	websocket.SendWebsocketBookingData(bookingObjID, true, false, true)
 
-	// title := "Booking Cancelled"
-	// body := fmt.Sprintf("Your booking has been cancelled; Reason: %v.", data.CancelReason)
+	if user.DeviceInfo.Token != "" && user.DeviceInfo.Type != "" {
+		title := "Booking Cancelled"
+		body := fmt.Sprintf("Your booking has been cancelled; Reason: %v.", data.CancelReason)
 
-	// notifData := map[string]string{
-	// 	"type":      "booking-cancelled",
-	// 	"reason":    data.CancelReason,
-	// 	"bookingId": bookingId,
-	// }
+		notifData := map[string]string{
+			"type":      "booking-cancelled",
+			"reason":    data.CancelReason,
+			"bookingId": bookingId,
+		}
 
-	// err = utils.SendNotificationToUser(user.DeviceInfo.Token, user.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
-	// if err != nil {
-	// 	return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.CancelBookingResDto{
-	// 		Status:  false,
-	// 		Message: "Error sending notification to customer: " + err.Error(),
-	// 	})
-	// }
+		err = utils.SendNotificationToUser(user.DeviceInfo.Token, user.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.CancelBookingResDto{
+				Status:  false,
+				Message: "Error sending notification to customer: " + err.Error(),
+			})
+		}
+	}
 
 	err = FreezeRelatedChannels(&booking)
 	if err != nil {
