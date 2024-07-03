@@ -2,8 +2,8 @@ package guardBookingHandler
 
 import (
 	"security_provider_backend/database"
-	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 	middleware "security_provider_backend/dto/middleware"
+	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 	"security_provider_backend/entity"
 
 	"github.com/gofiber/fiber/v2"
@@ -26,7 +26,7 @@ func GetAllNotifications(c *fiber.Ctx) error {
 	guardData := middleware.GetMiddlewareData(c)
 
 	filter := bson.M{
-		"guardId": guardData.Id,
+		"customerId": guardData.Id,
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
