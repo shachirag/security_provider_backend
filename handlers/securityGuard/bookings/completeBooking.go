@@ -138,8 +138,9 @@ func CompleteBooking(c *fiber.Ctx) error {
 		body := "Your booking has been successfully completed. Thank you for using our service."
 
 		notifData := map[string]string{
-			"type":      "booking-completed",
-			"bookingId": bookingId,
+			"type":        "booking-completed",
+			"bookingId":   bookingId,
+			"bookingType": booking.Type,
 		}
 
 		err = utils.SendNotificationToUser(user.DeviceInfo.Token, user.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
@@ -165,8 +166,9 @@ func CompleteBooking(c *fiber.Ctx) error {
 			guardTitle := "Trip Ended"
 			guardBody := "The booking you were assigned to has been completed successfully."
 			guardNotifData := map[string]string{
-				"type":      "booking-completed",
-				"bookingId": bookingId,
+				"type":        "booking-completed",
+				"bookingId":   bookingId,
+				"bookingType": booking.Type,
 			}
 
 			err = utils.SendNotificationToUser(guard.DeviceInfo.Token, guard.DeviceInfo.Type, guardTitle, guardBody, guardNotifData, guard.Id)

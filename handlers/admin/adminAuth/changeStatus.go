@@ -396,8 +396,9 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 			}
 
 			notifData := map[string]string{
-				"type":      "booking-cancelled",
-				"bookingId": bookingId,
+				"type":        "booking-cancelled",
+				"bookingId":   bookingId,
+				"bookingType": booking.Type,
 			}
 			if data.CancelReason != nil {
 				notifData["reason"] = *data.CancelReason
@@ -421,8 +422,9 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 			body := "Your booking has been confirmed."
 
 			notifData := map[string]string{
-				"type":      "booking-confirmed",
-				"bookingId": bookingId,
+				"type":        "booking-confirmed",
+				"bookingId":   bookingId,
+				"bookingType": booking.Type,
 			}
 
 			err = utils.SendNotificationToUser(user.DeviceInfo.Token, user.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
@@ -452,8 +454,9 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 			guardTitle := "Booking Assigned"
 			guardBody := "Your booking has been confirmed."
 			guardNotifData := map[string]string{
-				"type":      "booking-confirmed",
-				"bookingId": bookingId,
+				"type":        "booking-confirmed",
+				"bookingId":   bookingId,
+				"bookingType": booking.Type,
 			}
 
 			err = utils.SendNotificationToUser(guard.DeviceInfo.Token, guard.DeviceInfo.Type, guardTitle, guardBody, guardNotifData, guard.Id)

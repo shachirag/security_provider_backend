@@ -110,9 +110,10 @@ func CancelBooking(c *fiber.Ctx) error {
 		body := fmt.Sprintf("Your booking has been cancelled; Reason: %v.", data.CancelReason)
 
 		notifData := map[string]string{
-			"type":      "booking-cancelled",
-			"reason":    data.CancelReason,
-			"bookingId": bookingId,
+			"type":        "booking-cancelled",
+			"reason":      data.CancelReason,
+			"bookingId":   bookingId,
+			"bookingType": booking.Type,
 		}
 
 		err = utils.SendNotificationToUser(user.DeviceInfo.Token, user.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
