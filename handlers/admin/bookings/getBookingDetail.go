@@ -231,10 +231,14 @@ func FetchBookingById(c *fiber.Ctx) error {
 				OtherLocations: &onsiteLocationLocations,
 			},
 		},
-		CancelBy:     &cancelBy,
-		CancelReason: &cancelReason,
-		CancelOn:     &cancelTime,
-		RequiredHour: &durationTime,
+		CancelBy:                               &cancelBy,
+		CancelReason:                           &cancelReason,
+		CancelOn:                               &cancelTime,
+		RequiredHour:                           &durationTime,
+		RemainingDistanceInKm:                  booking.RemainingDistanceInKm,
+		Heading:                                booking.Heading,
+		GuardCurrentLocation:                   (*bookings.GuardCurrentLocation)(booking.GuardCurrentLocation),
+		GuardLocationToPickupLocationPolylines: ConvertEntityPolylinesToOnsiteProtectionPolylines(booking.GuardLocationToPickupLocationPolylines),
 	}
 
 	return c.Status(fiber.StatusOK).JSON(bookings.BookingDetailResDto{
@@ -257,4 +261,18 @@ func ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(entityLoc []ent
 		}
 	}
 	return onsiteLocs
+}
+
+func ConvertEntityPolylinesToOnsiteProtectionPolylines(entityPolylines *[]entity.GuardLocationToPickupLocationPolylines) *[]bookings.GuardLocationToPickupLocationPolylines {
+	if entityPolylines == nil {
+		return nil
+	}
+	var polylines []bookings.GuardLocationToPickupLocationPolylines
+	for _, polyline := range *entityPolylines {
+		polylines = append(polylines, bookings.GuardLocationToPickupLocationPolylines{
+			Lat: polyline.Lat,
+			Lng: polyline.Lng,
+		})
+	}
+	return &polylines
 }

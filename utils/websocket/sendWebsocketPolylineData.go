@@ -42,6 +42,9 @@ func SendWebsocketPolylineData(bookingId primitive.ObjectID, customerId primitiv
 		},
 	}
 
+	// abc, _ := json.Marshal(filter)
+	// fmt.Println(string(abc))
+
 	cur, err := database.GetCollection("websocketConnection").Find(ctx, filter)
 	if err == nil {
 		defer cur.Close(ctx)
@@ -51,7 +54,7 @@ func SendWebsocketPolylineData(bookingId primitive.ObjectID, customerId primitiv
 			for _, ws := range websocketConnectionEntities {
 				err := sendConnectionIDToAPIGateway(ws.ConnectionId, &dataBytes)
 				if err != nil {
-					fmt.Println(err)
+					fmt.Println("websocket failed", err)
 				}
 			}
 		}

@@ -13,24 +13,38 @@ type BookingDetailResDto struct {
 }
 
 type GetBookingDetailResDto struct {
-	Id                        primitive.ObjectID         `json:"id" bson:"_id"`
-	Type                      string                     `json:"type" bson:"type"`
-	GuardType                 string                     `json:"guardType" bson:"guardType"`
-	SubType                   *string                    `json:"subType,omitempty" bson:"subType,omitempty"`
-	TotalAmount               float64                    `json:"totalAmount" bson:"totalAmount"`
-	Purpose                   string                     `json:"purpose" bson:"purpose"`
-	BookingDateTime           time.Time                  `json:"bookingDateTime" bson:"bookingDateTime"`
-	Customer                  CustomerInfo               `json:"customer" bson:"customer"`
-	SecurityRideShareLocation *SecurityRideShareLocation `json:"location,omitempty" bson:"location,omitempty"`
-	OnSiteLocation            *OnSiteLocation            `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
-	SecurityGuard             *SecurityGuardDetails      `json:"securityGuard,omitempty" bson:"securityGuard,omitempty"`
-	VehicleInformation        *VehicleInfo               `json:"vehicleInformation,omitempty" bson:"vehicleInformation,omitempty"`
-	CustomerFeedback          *Feedback                  `json:"customerFeedback,omitempty" bson:"customerFeedback,omitempty"`
-	GuardFeedback             *Feedback                  `json:"guardFeedback,omitempty" bson:"guardFeedback,omitempty"`
-	CancelReason              *string                    `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
-	CancelBy                  *string                    `json:"cancelBy,omitempty" bson:"cancelBy,omitempty"`
-	CancelOn                  *time.Time                 `json:"cancelOn,omitempty" bson:"cancelOn,omitempty"`
-	RequiredHour              *int64                     `json:"requiredHour,omitempty" bson:"requiredHour,omitempty"`
+	Id                                     primitive.ObjectID                        `json:"id" bson:"_id"`
+	Type                                   string                                    `json:"type" bson:"type"`
+	GuardType                              string                                    `json:"guardType" bson:"guardType"`
+	SubType                                *string                                   `json:"subType,omitempty" bson:"subType,omitempty"`
+	TotalAmount                            float64                                   `json:"totalAmount" bson:"totalAmount"`
+	Purpose                                string                                    `json:"purpose" bson:"purpose"`
+	BookingDateTime                        time.Time                                 `json:"bookingDateTime" bson:"bookingDateTime"`
+	Customer                               CustomerInfo                              `json:"customer" bson:"customer"`
+	SecurityRideShareLocation              *SecurityRideShareLocation                `json:"location,omitempty" bson:"location,omitempty"`
+	OnSiteLocation                         *OnSiteLocation                           `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	SecurityGuard                          *SecurityGuardDetails                     `json:"securityGuard,omitempty" bson:"securityGuard,omitempty"`
+	VehicleInformation                     *VehicleInfo                              `json:"vehicleInformation,omitempty" bson:"vehicleInformation,omitempty"`
+	CustomerFeedback                       *Feedback                                 `json:"customerFeedback,omitempty" bson:"customerFeedback,omitempty"`
+	GuardFeedback                          *Feedback                                 `json:"guardFeedback,omitempty" bson:"guardFeedback,omitempty"`
+	CancelReason                           *string                                   `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
+	CancelBy                               *string                                   `json:"cancelBy,omitempty" bson:"cancelBy,omitempty"`
+	CancelOn                               *time.Time                                `json:"cancelOn,omitempty" bson:"cancelOn,omitempty"`
+	RequiredHour                           *int64                                    `json:"requiredHour,omitempty" bson:"requiredHour,omitempty"`
+	GuardCurrentLocation                   *GuardCurrentLocation                     `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
+	RemainingDistanceInKm                  *float64                                  `json:"remainingDistanceInKm,omitempty" bson:"remainingDistanceInKm,omitempty"`
+	Heading                                *float64                                  `json:"heading,omitempty" bson:"heading,omitempty"`
+	GuardLocationToPickupLocationPolylines *[]GuardLocationToPickupLocationPolylines `json:"guardLocationToPickupLocationPolylines,omitempty" bson:"guardLocationToPickupLocationPolylines,omitempty"`
+}
+
+type GuardLocationToPickupLocationPolylines struct {
+	Lat float64 `json:"lat" bson:"lat"`
+	Lng float64 `json:"lng" bson:"lng"`
+}
+
+type GuardCurrentLocation struct {
+	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
+	Type        string    `json:"type" vson:"type"`
 }
 
 type SecurityRideShareLocation struct {
