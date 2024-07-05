@@ -8,6 +8,7 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/bookings/onsiteProtection"
 	"security_provider_backend/entity"
+	stripedetailsHandler "security_provider_backend/handlers/customer/stripeHandler"
 	"security_provider_backend/utils"
 	"security_provider_backend/utils/websocket"
 
@@ -49,6 +50,16 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusBadRequest).JSON(onsiteProtection.AddBookingResDto{
 			Status:  false,
 			Message: "Invalid customer ID",
+		})
+	}
+
+	var user entity.CustomerEntity
+	filter := bson.M{"_id": customerID}
+	err = database.GetCollection("customer").FindOne(ctx, filter).Decode(&user)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.AddBookingResDto{
+			Status:  false,
+			Message: "Failed to get customer",
 		})
 	}
 
@@ -159,6 +170,16 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		CreatedAt:     time.Now().UTC(),
 		UpdatedAt:     time.Now().UTC(),
 	}
+
+	paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user.CustomerId)
+	if err != nil {
+		return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
+			Status:  false,
+			Message: "Failed to create payment intent: " + err.Error(),
+		})
+	}
+
+	bookingEntity.PaymentIntentId = &paymentIntentId
 
 	_, err = bookingColl.InsertOne(ctx, bookingEntity)
 	if err != nil {

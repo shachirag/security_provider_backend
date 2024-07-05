@@ -49,6 +49,7 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	stripe.Post("/deleteCard", stripedetailsHandler.DeleteCustomerCard)
 	stripe.Post("/addCard", stripedetailsHandler.AddCard)
 	stripe.Post("/addLatestCardAsDefault", stripedetailsHandler.AddLatestCardAsDefault)
+	stripe.Post("/payment-intent-status", stripedetailsHandler.PaymentIntentStatusWebhookNew)
 
 	// bookings
 	bookings := customer.Group("/bookings")
