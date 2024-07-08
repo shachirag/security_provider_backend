@@ -21,6 +21,7 @@ import (
 // @Router /guard/bookings/get-past-bookings [get]
 func GetPastBookings(c *fiber.Ctx) error {
 
+	
 	var (
 		bookingColl = database.GetCollection("booking")
 	)
