@@ -23,6 +23,7 @@ type GetSecurityRideShareBookingDetailResDto struct {
 	BookingId                 string                    `json:"bookingId" bson:"bookingId"`
 	Review                    *Review                   `json:"review" bson:"review"`
 	CancelReason              *string                   `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
+	StreamChannelIds          *StreamChannelIds          `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 }
 
 type Review struct {

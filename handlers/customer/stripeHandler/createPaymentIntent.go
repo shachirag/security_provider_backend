@@ -4,15 +4,16 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"security_provider_backend/entity"
 
-	"github.com/stripe/stripe-go/v75"
-	"github.com/stripe/stripe-go/v75/paymentintent"
+	"github.com/stripe/stripe-go/v76"
+	"github.com/stripe/stripe-go/v76/paymentintent"
 )
 
 func CreatePaymentIntent(
 	bookingId string,
 	amount float64,
-	customerId string,
+	user entity.CustomerEntity,
 ) (string, error) {
 	var SET_STRIPE_SECRET_KEY = "Set STRIPE_SECRET_KEY environment variable"
 	// var SET_STRIPE_PUBLISHABLE_KEY = "Set STRIPE_PUBLISHABLE_KEY environment variable"
@@ -38,17 +39,36 @@ func CreatePaymentIntent(
 	// 	return "", "", "", "", "", err
 	// }
 
+	var defaultCard string
+	if user.DefaultCard != nil {
+
+		defaultCard = user.DefaultCard.Id
+	} else {
+		return "", errors.New(" this user has no default card")
+	}
+
+	address := "USA"
+
 	var piParams = stripe.PaymentIntentParams{
-		Amount:             stripe.Int64(int64(amount * 100)),
-		Customer:           &customerId,
-		Currency:           stripe.String(string(stripe.CurrencyUSD)),
-		PaymentMethodTypes: []*string{stripe.String("card")},
-		// AutomaticPaymentMethods: &stripe.PaymentIntentAutomaticPaymentMethodsParams{
-		// 	Enabled: stripe.Bool(true),
-		// },
+		PaymentMethod: &defaultCard,
+		Amount:        stripe.Int64(int64(amount * 100)),
+		Customer:      &user.CustomerId,
+		Currency:      stripe.String(string(stripe.CurrencyUSD)),
+		// PaymentMethodTypes: []*string{stripe.String("card")},
+		Confirm:    stripe.Bool(true),
+		OffSession: stripe.Bool(true),
+		AutomaticPaymentMethods: &stripe.PaymentIntentAutomaticPaymentMethodsParams{
+			Enabled: stripe.Bool(true),
+		},
 		Description: stripe.String(fmt.Sprintf("BookingID: %v", bookingId)),
 		Metadata: map[string]string{
 			"bookingId": bookingId,
+		},
+		Shipping: &stripe.ShippingDetailsParams{
+			Name: stripe.String(user.Name),
+			Address: &stripe.AddressParams{
+				Country: &address,
+			},
 		},
 	}
 	pi, err := paymentintent.New(&piParams)

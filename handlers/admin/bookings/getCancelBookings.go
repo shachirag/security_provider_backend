@@ -1,6 +1,7 @@
 package bookingsHandler
 
 import (
+	"fmt"
 	"math"
 	"security_provider_backend/database"
 	bookings "security_provider_backend/dto/admin/bookings"
@@ -67,8 +68,6 @@ func FetchCancelledBookingsWithPagination(c *fiber.Ctx) error {
 	}
 
 	customerIds := []primitive.ObjectID{}
-	guardIds := []primitive.ObjectID{}
-	vehicleIds := []primitive.ObjectID{}
 	for cursor.Next(ctx) {
 		var booking entity.BookingEntity
 		err := cursor.Decode(&booking)
@@ -81,9 +80,17 @@ func FetchCancelledBookingsWithPagination(c *fiber.Ctx) error {
 
 		customerIds = append(customerIds, booking.CustomerId)
 
+		var securityGuard entity.SecurityGuardEntity
+		var vehicle entity.VehicleEntity
 		if booking.GuardVechileInformation != nil {
-			guardIds = append(guardIds, booking.GuardVechileInformation.GuardId)
-			vehicleIds = append(vehicleIds, booking.GuardVechileInformation.VehicleId)
+			err := database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": booking.GuardVechileInformation.GuardId}).Decode(&securityGuard)
+			if err != nil {
+				return fmt.Errorf("error finding securityGuard: %v", err)
+			}
+			err = database.GetCollection("vehicle").FindOne(ctx, bson.M{"_id": booking.GuardVechileInformation.VehicleId}).Decode(&vehicle)
+			if err != nil {
+				return fmt.Errorf("error finding vehicle: %v", err)
+			}
 		}
 
 		var cancelBy string
@@ -92,13 +99,22 @@ func FetchCancelledBookingsWithPagination(c *fiber.Ctx) error {
 		}
 
 		appointmentRes := bookings.GetBookingRes{
-			Id:                 booking.Id,
-			BookingId:          booking.BookingId,
-			Status:             booking.Status,
-			Customer:           bookings.Customer{},
-			VehicleInformation: &bookings.VehicleInformation{},
-			GuardInformation:   &bookings.GuardInformation{},
-			CancelBy:           &cancelBy,
+			Id:        booking.Id,
+			BookingId: booking.BookingId,
+			Status:    booking.Status,
+			Customer:  bookings.Customer{},
+			VehicleInformation: &bookings.VehicleInformation{
+				Id:        vehicle.Id,
+				CarNumber: vehicle.Car.CarNumber,
+				Image:     vehicle.Car.Image,
+			},
+			GuardInformation: &bookings.GuardInformation{
+				Id:        securityGuard.Id,
+				FirstName: securityGuard.FirstName,
+				LastName:  securityGuard.LastName,
+				Image:     securityGuard.Image,
+			},
+			CancelBy: &cancelBy,
 		}
 
 		response.BookingsRes = append(response.BookingsRes, appointmentRes)
@@ -122,55 +138,6 @@ func FetchCancelledBookingsWithPagination(c *fiber.Ctx) error {
 			if exists {
 				response.BookingsRes[i].Customer.Name = customer.Name
 				response.BookingsRes[i].Customer.Id = customer.Id
-			}
-		}
-	}
-
-	var guardDetails map[primitive.ObjectID]entity.SecurityGuardEntity
-	if len(guardIds) > 0 {
-		guardDetails, err = dataAccess.FetchGuardDetails(guardIds)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
-				Status:  false,
-				Message: "Failed to fetch guard details: " + err.Error(),
-			})
-		}
-	}
-
-	for i, _ := range response.BookingsRes {
-		if i < len(guardIds) {
-			guard, exists := guardDetails[guardIds[i]]
-			if exists {
-				if response.BookingsRes[i].GuardInformation != nil {
-					response.BookingsRes[i].GuardInformation.Id = guard.Id
-					response.BookingsRes[i].GuardInformation.FirstName = guard.FirstName
-					response.BookingsRes[i].GuardInformation.LastName = guard.LastName
-					response.BookingsRes[i].GuardInformation.Image = guard.Image
-				}
-			}
-		}
-	}
-
-	var vehicleDetails map[primitive.ObjectID]entity.VehicleEntity
-	if len(vehicleIds) > 0 {
-		vehicleDetails, err = dataAccess.FetchVehicleDetails(vehicleIds)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
-				Status:  false,
-				Message: "Failed to fetch vehicle details: " + err.Error(),
-			})
-		}
-	}
-
-	for i, _ := range response.BookingsRes {
-		if i < len(vehicleIds) {
-			vehicle, exists := vehicleDetails[vehicleIds[i]]
-			if exists {
-				if response.BookingsRes[i].VehicleInformation != nil {
-					response.BookingsRes[i].VehicleInformation.Id = vehicle.Id
-					response.BookingsRes[i].VehicleInformation.CarNumber = vehicle.Car.CarNumber
-					response.BookingsRes[i].VehicleInformation.Image = vehicle.Car.Image
-				}
 			}
 		}
 	}

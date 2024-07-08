@@ -22,6 +22,13 @@ type GetBookingDetailResDto struct {
 	SubType                   *string                    `json:"subType,omitempty" bson:"subType,omitempt"`
 	CancelReason              *string                    `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
 	Review                    *Review                    `json:"review" bson:"review"`
+	StreamChannelIds          *StreamChannelIds          `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
+}
+
+type StreamChannelIds struct {
+	CustomerAdminChannelId string `json:"customerAdminChannelId" bson:"customerAdminChannelId"`
+	GuardAdminChannelId    string `json:"guardAdminChannelId" bson:"guardAdminChannelId"`
+	CustomerGuardChannelId string `json:"customerGuardChannelId" bson:"customerGuardChannelId"`
 }
 
 type Review struct {

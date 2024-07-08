@@ -171,7 +171,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 		GuardType:       booking.GuardType,
 		TotalAmount:     booking.Price.TotalAmount,
 		SubType:         booking.SubType,
-		BookingDateTime: booking.CreatedAt,
+		BookingDateTime: booking.DateTime,
 		Purpose:         booking.Reason,
 		SecurityGuard: &bookings.SecurityGuardDetails{
 			Id:        guard.Id,
@@ -239,6 +239,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 		Heading:                                booking.Heading,
 		GuardCurrentLocation:                   (*bookings.GuardCurrentLocation)(booking.GuardCurrentLocation),
 		GuardLocationToPickupLocationPolylines: ConvertEntityPolylinesToOnsiteProtectionPolylines(booking.GuardLocationToPickupLocationPolylines),
+		StreamChannelIds:                       (*bookings.StreamChannelIds)(booking.StreamChannelIds),
 	}
 
 	return c.Status(fiber.StatusOK).JSON(bookings.BookingDetailResDto{

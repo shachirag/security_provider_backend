@@ -185,7 +185,8 @@ func FetchBookingById(c *fiber.Ctx) error {
 				OtherLocations: &onsiteLocationLocations,
 			},
 		},
-		Review: reviewRes,
+		StreamChannelIds: (*onsiteProtection.StreamChannelIds)(booking.StreamChannelIds),
+		Review:           reviewRes,
 	}
 
 	return c.Status(fiber.StatusOK).JSON(onsiteProtection.BookingDetailResDto{

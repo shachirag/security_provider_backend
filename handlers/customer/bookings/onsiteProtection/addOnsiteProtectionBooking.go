@@ -171,7 +171,7 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		UpdatedAt:     time.Now().UTC(),
 	}
 
-	paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user.CustomerId)
+	paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user)
 	if err != nil {
 		return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
 			Status:  false,

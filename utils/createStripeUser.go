@@ -26,11 +26,6 @@ func CreateStripeUser(
 	if StringIsEmpty(user.CustomerId) {
 		customerParams := &stripego.CustomerParams{
 			Name: &user.Name,
-			// Address: &stripego.AddressParams{
-			// 	Line1: &user.Location.AddressLong,
-			// 	Line2: &user.Location.AddressShort,
-			// 	// Line2: stripego.String(""),
-			// },
 			// PaymentMethod: stripego.String(paymentMethod),
 			Email: &user.Email,
 		}

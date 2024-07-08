@@ -8,8 +8,8 @@ import (
 	"security_provider_backend/database"
 
 	"github.com/gofiber/fiber/v2"
-	"github.com/stripe/stripe-go/v75"
-	"github.com/stripe/stripe-go/v75/webhook"
+	"github.com/stripe/stripe-go/v76"
+	"github.com/stripe/stripe-go/v76/webhook"
 	"go.mongodb.org/mongo-driver/bson"
 )
 
@@ -32,7 +32,7 @@ func PaymentIntentStatusWebhookNew(c *fiber.Ctx) error {
 			"message": "Set STRIPE_PAYMENT_INTENT environment variable",
 		})
 	}
-
+	fmt.Println("35",endpointSecret)
 	stripe.Key = secretKey
 
 	var payload = c.Body()

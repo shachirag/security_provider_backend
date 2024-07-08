@@ -1,7 +1,6 @@
 package stripedetailsHandler
 
 import (
-	"fmt" // Import the fmt package for printing
 	stripeDetailsDto "security_provider_backend/dto/customer/stripeHandler"
 
 	"github.com/gofiber/fiber/v2"
@@ -35,12 +34,6 @@ func ListUserCards(c *fiber.Ctx) error {
 			Status:  false,
 			Message: "Failed to get customer data: " + err.Error(),
 		})
-	}
-
-	// Print the payment method IDs for debugging
-	fmt.Println("Payment Method IDs:")
-	for _, id := range methodId {
-		fmt.Println(id)
 	}
 
 	for i, ele := range paymentmethodlist {

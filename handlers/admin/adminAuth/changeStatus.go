@@ -85,7 +85,7 @@
 // func fetchBooking(bookingObjID primitive.ObjectID) (*entity.BookingEntity, error) {
 // 	var booking entity.BookingEntity
 // 	filter := bson.M{"_id": bookingObjID}
-// 	err := database.GetCollection("booking").FindOne(ctx, filter).Decode(&booking)
+// 	err := database.GetCollection("booking").(ctx, filter).Decode(&booking)
 // 	if err != nil {
 // 		return nil, fmt.Errorf("error finding booking: %v", err)
 // 	}
@@ -416,8 +416,8 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 	} else if status == "approved" {
 
 		websocket.SendWebsocketBookingData(bookingObjID, true, true, false)
-
 		if user.DeviceInfo.Token != "" && user.DeviceInfo.Type != "" {
+
 			title := "Booking Confirmed"
 			body := "Your booking has been confirmed."
 

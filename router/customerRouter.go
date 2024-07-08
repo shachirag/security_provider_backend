@@ -22,11 +22,14 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	/* ---------- HEALTH ---------- */
 	app.Get("/health", handlers.HealthCheck)
 
+	app.Post("/payment-intent-status", stripedetailsHandler.PaymentIntentStatusWebhookNew)
+
 	/* ---------- Protected Routes ----- */
 	secret := os.Getenv("JWT_SECRET_KEY")
 	jwt := middlewares.NewAuthMiddleware(secret)
 
 	customer := app.Group("/customer")
+
 	customer.Post("/login", customerAuthentication.LoginCustomer)
 	customer.Post("/forgot-password", customerAuthentication.ForgotPassword)
 	customer.Post("/verify-otp", customerAuthentication.VerifyOtp)
@@ -49,7 +52,6 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	stripe.Post("/deleteCard", stripedetailsHandler.DeleteCustomerCard)
 	stripe.Post("/addCard", stripedetailsHandler.AddCard)
 	stripe.Post("/addLatestCardAsDefault", stripedetailsHandler.AddLatestCardAsDefault)
-	stripe.Post("/payment-intent-status", stripedetailsHandler.PaymentIntentStatusWebhookNew)
 
 	// bookings
 	bookings := customer.Group("/bookings")

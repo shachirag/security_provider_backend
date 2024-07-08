@@ -35,6 +35,13 @@ type GetBookingDetailResDto struct {
 	RemainingDistanceInKm                  *float64                                  `json:"remainingDistanceInKm,omitempty" bson:"remainingDistanceInKm,omitempty"`
 	Heading                                *float64                                  `json:"heading,omitempty" bson:"heading,omitempty"`
 	GuardLocationToPickupLocationPolylines *[]GuardLocationToPickupLocationPolylines `json:"guardLocationToPickupLocationPolylines,omitempty" bson:"guardLocationToPickupLocationPolylines,omitempty"`
+	StreamChannelIds                       *StreamChannelIds                         `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
+}
+
+type StreamChannelIds struct {
+	CustomerAdminChannelId string `json:"customerAdminChannelId" bson:"customerAdminChannelId"`
+	GuardAdminChannelId    string `json:"guardAdminChannelId" bson:"guardAdminChannelId"`
+	CustomerGuardChannelId string `json:"customerGuardChannelId" bson:"customerGuardChannelId"`
 }
 
 type GuardLocationToPickupLocationPolylines struct {
