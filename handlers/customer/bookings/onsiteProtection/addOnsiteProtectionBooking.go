@@ -8,7 +8,6 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/bookings/onsiteProtection"
 	"security_provider_backend/entity"
-	stripedetailsHandler "security_provider_backend/handlers/customer/stripeHandler"
 	"security_provider_backend/utils"
 	"security_provider_backend/utils/websocket"
 
@@ -178,7 +177,6 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 	// 		Message: "Failed to create payment intent: " + err.Error(),
 	// 	})
 	// }
-	bookingEntity.PaymentIntentId = ""
 
 	_, err = bookingColl.InsertOne(ctx, bookingEntity)
 	if err != nil {

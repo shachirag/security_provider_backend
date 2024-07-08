@@ -200,8 +200,6 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 	// 	})
 	// }
 
-	bookingEntity.PaymentIntentId = "paymentIntentId"
-
 	// originLat := originLatitude
 	// originLong := originLongitude
 	// destLat := destinationLatitude
