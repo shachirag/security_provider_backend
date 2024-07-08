@@ -6,7 +6,6 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/bookings/securityRideShare"
 	"security_provider_backend/entity"
-	stripedetailsHandler "security_provider_backend/handlers/customer/stripeHandler"
 	"security_provider_backend/utils"
 	"security_provider_backend/utils/websocket"
 	"strconv"
