@@ -192,15 +192,15 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		UpdatedAt:     time.Now().UTC(),
 	}
 
-	paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user)
-	if err != nil {
-		return c.Status(500).JSON(securityRideShare.AddBookingResDto{
-			Status:  false,
-			Message: "Failed to create payment intent: " + err.Error(),
-		})
-	}
+	// paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user)
+	// if err != nil {
+	// 	return c.Status(500).JSON(securityRideShare.AddBookingResDto{
+	// 		Status:  false,
+	// 		Message: "Failed to create payment intent: " + err.Error(),
+	// 	})
+	// }
 
-	bookingEntity.PaymentIntentId = &paymentIntentId
+	bookingEntity.PaymentIntentId = "paymentIntentId"
 
 	// originLat := originLatitude
 	// originLong := originLongitude

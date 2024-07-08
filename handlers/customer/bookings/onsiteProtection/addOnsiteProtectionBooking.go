@@ -171,15 +171,14 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		UpdatedAt:     time.Now().UTC(),
 	}
 
-	paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user)
-	if err != nil {
-		return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
-			Status:  false,
-			Message: "Failed to create payment intent: " + err.Error(),
-		})
-	}
-
-	bookingEntity.PaymentIntentId = &paymentIntentId
+	// paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user)
+	// if err != nil {
+	// 	return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
+	// 		Status:  false,
+	// 		Message: "Failed to create payment intent: " + err.Error(),
+	// 	})
+	// }
+	bookingEntity.PaymentIntentId = ""
 
 	_, err = bookingColl.InsertOne(ctx, bookingEntity)
 	if err != nil {
