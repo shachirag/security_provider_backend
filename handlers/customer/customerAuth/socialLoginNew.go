@@ -6,6 +6,7 @@ import (
 	"security_provider_backend/dto/customer/customerAuth"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils"
+	getStreamChatHandler "security_provider_backend/utils/getStream"
 	"strings"
 	"time"
 
@@ -164,6 +165,10 @@ func SocialSignupLoginCustomer(c *fiber.Ctx) error {
 			CreatedAt:   customer.CreatedAt,
 			UpdatedAt:   customer.UpdatedAt,
 			HasPassword: hasPassword,
+			GetStreamInfo: customerAuth.GetStreamInfo{
+				StreamToken: customer.GetStreamInfo.StreamToken,
+				StreamId:    customer.GetStreamInfo.StreamId,
+			},
 		},
 		Token: token,
 	})
@@ -218,6 +223,18 @@ func socialSignup(data *customerAuth.SocialLoginCustomerReqDto) (*entity.Custome
 	if err != nil {
 		return nil, err
 	}
+
+	getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(id, customer.Name, "", customer.GetStreamInfo.StreamId, customer.GetStreamInfo.StreamToken)
+	if err != nil {
+		return nil, err
+	}
+
+	if getStreamId == nil && getStreamToken == nil {
+		return nil, err
+	}
+
+	customer.GetStreamInfo.StreamId = *getStreamId
+	customer.GetStreamInfo.StreamToken = *getStreamToken
 
 	_, err = customerColl.InsertOne(ctx, customer)
 	if err != nil {
