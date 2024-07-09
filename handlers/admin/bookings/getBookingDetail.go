@@ -208,6 +208,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 			Rating:      guardReview.Rating,
 			Description: guardReview.Description,
 		},
+
 		SecurityRideShareLocation: &bookings.SecurityRideShareLocation{
 			PickUp: bookings.PickUp{
 				PickupAddress: securityRidePickupAddress,
@@ -240,6 +241,8 @@ func FetchBookingById(c *fiber.Ctx) error {
 		GuardCurrentLocation:                   (*bookings.GuardCurrentLocation)(booking.GuardCurrentLocation),
 		GuardLocationToPickupLocationPolylines: ConvertEntityPolylinesToOnsiteProtectionPolylines(booking.GuardLocationToPickupLocationPolylines),
 		StreamChannelIds:                       (*bookings.StreamChannelIds)(booking.StreamChannelIds),
+		OngoingStatus:                          booking.OngoingStatus,
+		Status:                                 booking.Status,
 	}
 
 	return c.Status(fiber.StatusOK).JSON(bookings.BookingDetailResDto{
