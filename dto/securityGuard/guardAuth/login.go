@@ -34,15 +34,21 @@ type LoginVerifyOtpResDto struct {
 	Token   string      `json:"token"`
 }
 
+type GetStreamInfo struct {
+	StreamToken string `json:"streamToken" bson:"streamToken"`
+	StreamId    string `json:"streamId" bson:"streamId"`
+}
+
 type GetGuardRes struct {
-	Id          primitive.ObjectID `json:"id" bson:"_id"`
-	FirstName   string             `json:"firstName" bson:"firstName"`
-	LastName    string             `json:"lastName" bson:"lastName"`
-	Email       string             `json:"email" bson:"email"`
-	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
-	Image       string             `json:"image" bson:"image"`
-	CreatedAt   time.Time          `json:"createdAt" bson:"createdAt"`
-	UpdatedAt   time.Time          `json:"updatedAt" bson:"updatedAt"`
+	Id            primitive.ObjectID `json:"id" bson:"_id"`
+	FirstName     string             `json:"firstName" bson:"firstName"`
+	LastName      string             `json:"lastName" bson:"lastName"`
+	Email         string             `json:"email" bson:"email"`
+	PhoneNumber   PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
+	Image         string             `json:"image" bson:"image"`
+	GetStreamInfo GetStreamInfo      `json:"getStreamInfo" bson:"getStreamInfo"`
+	CreatedAt     time.Time          `json:"createdAt" bson:"createdAt"`
+	UpdatedAt     time.Time          `json:"updatedAt" bson:"updatedAt"`
 }
 
 type PhoneNumber struct {

@@ -4,6 +4,7 @@ import (
 	"context"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/dashboard"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -28,11 +29,14 @@ func CountAll(c *fiber.Ctx) error {
 		securityGuardColl = database.GetCollection("securityGuard")
 	)
 
+	currentTime := time.Now().UTC()
+
 	vehicleFilter := bson.M{"isDeleted": false}
 	guardFilter := bson.M{"isDeleted": false}
 	bookingRequestFilter := bson.M{
 		"status":        "pending",
-		"paymentStatus": "success",
+		"paymentStatus": "initiated",
+		"dateTime":      bson.M{"$gte": currentTime},
 	}
 	upcomingBookingsFilter := bson.M{
 		"status": "approved",

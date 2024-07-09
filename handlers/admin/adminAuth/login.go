@@ -71,7 +71,7 @@ func LoginAdmin(c *fiber.Ctx) error {
 		})
 	}
 
-	// if admin.GetStreamInfo.StreamId == "" && admin.GetStreamInfo.StreamToken == "" {
+	if admin.GetStreamInfo.StreamId == "" && admin.GetStreamInfo.StreamToken == "" {
 		getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(admin.Id, admin.FirstName+" "+admin.LastName, admin.Image, admin.GetStreamInfo.StreamId, admin.GetStreamInfo.StreamToken)
 		if err != nil {
 			return c.Status(500).JSON(adminAuth.LoginAdminResDto{
@@ -125,6 +125,10 @@ func LoginAdmin(c *fiber.Ctx) error {
 			Image:     admin.Image,
 			CreatedAt: admin.CreatedAt,
 			UpdatedAt: admin.UpdatedAt,
+			GetStreamInfo: adminAuth.GetStreamInfo{
+				StreamToken: admin.GetStreamInfo.StreamToken,
+				StreamId:    admin.GetStreamInfo.StreamId,
+			},
 		},
 		Token: _token,
 	})

@@ -208,6 +208,10 @@ func VerifyOtpForSignup(c *fiber.Ctx) error {
 				CountryCode: customer.PhoneNumber.CountryCode,
 				Number:      customer.PhoneNumber.Number,
 			},
+			GetStreamInfo: customerAuth.GetStreamInfo{
+				StreamToken: *getStreamToken,
+				StreamId:    *getStreamId,
+			},
 			GoogleId:    customer.GoogleId,
 			AppleId:     customer.AppleId,
 			CreatedAt:   customer.CreatedAt,

@@ -136,6 +136,10 @@ func LoginCustomer(c *fiber.Ctx) error {
 			CreatedAt:   customer.CreatedAt,
 			UpdatedAt:   customer.UpdatedAt,
 			HasPassword: hasPassword,
+			GetStreamInfo: customerAuth.GetStreamInfo{
+				StreamToken: customer.GetStreamInfo.StreamToken,
+				StreamId:    customer.GetStreamInfo.StreamId,
+			},
 		},
 		Token: _token,
 	})

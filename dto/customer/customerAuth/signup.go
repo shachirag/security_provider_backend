@@ -29,8 +29,8 @@ type DeviceInfo struct {
 }
 
 type SignupVerifyOtpResDto struct {
-	Status   bool           `json:"status"`
-	Message  string         `json:"message"`
-	Token    string         `json:"token"`
-	Customer CustomerResDto `json:"data"`
+	Status        bool           `json:"status"`
+	Message       string         `json:"message"`
+	Token         string         `json:"token"`
+	Customer      CustomerResDto `json:"data"`
 }

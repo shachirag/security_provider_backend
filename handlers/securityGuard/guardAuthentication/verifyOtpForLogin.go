@@ -83,8 +83,8 @@ func VerifyOtpForLogin(c *fiber.Ctx) error {
 
 	updateData := bson.M{
 		"$set": bson.M{
-			"deviceInfo.token":          data.DeviceInfo.Token,
-			"deviceInfo.type":           data.DeviceInfo.Type,
+			"deviceInfo.token": data.DeviceInfo.Token,
+			"deviceInfo.type":  data.DeviceInfo.Type,
 		},
 	}
 
@@ -126,6 +126,10 @@ func VerifyOtpForLogin(c *fiber.Ctx) error {
 				DialCode:    guard.PhoneNumber.DialCode,
 				CountryCode: guard.PhoneNumber.CountryCode,
 				Number:      guard.PhoneNumber.Number,
+			},
+			GetStreamInfo: guardAuthorization.GetStreamInfo{
+				StreamToken: guard.GetStreamInfo.StreamToken,
+				StreamId:    guard.GetStreamInfo.StreamId,
 			},
 			Image:     guard.Image,
 			CreatedAt: guard.CreatedAt,

@@ -472,29 +472,29 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
 				Status:  false,
-				Message: "Failed to create Customer-Guard channel",
+				Message: "Failed to create Customer-Guard channel" + err.Error(),
 			})
 		}
 
 		if customerGuardChannelId == nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
 				Status:  false,
-				Message: "Failed to create Customer-Guard channel",
+				Message: "Failed to create Customer-Guard channel" + err.Error(),
 			})
 		}
 
-		guardAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(guardId.Hex(), adminData.Id.Hex(), "Customer-Guard Channel")
+		guardAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(guardId.Hex(), adminData.Id.Hex(), "Guard-Admin Channel")
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
 				Status:  false,
-				Message: "Failed to create Guard-Admin channel",
+				Message: "Failed to create Guard-Admin channel" + err.Error(),
 			})
 		}
 
 		if guardAdminChannelId == nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
 				Status:  false,
-				Message: "Failed to create Guard-Admin channel",
+				Message: "Failed to create Guard-Admin channel" + err.Error(),
 			})
 		}
 
@@ -502,14 +502,14 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
 				Status:  false,
-				Message: "Failed to create Customer-Admin channel",
+				Message: "Failed to create Customer-Admin channel" + err.Error(),
 			})
 		}
 
 		if customerAdminChannelId == nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
 				Status:  false,
-				Message: "Failed to create Customer-Admin channel",
+				Message: "Failed to create Customer-Admin channel" + err.Error(),
 			})
 		}
 
