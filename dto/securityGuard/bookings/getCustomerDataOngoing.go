@@ -19,6 +19,7 @@ type GetCustomerDataByBookingIdRes struct {
 	SecurityRideShareLocation *SecurityRideShareLocation `json:"location,omitempty" bson:"location,omitempty"`
 	OnSiteLocation            *OnSiteLocation            `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
 	Polylines                 []Polylines                `json:"polylines" bson:"polylines"`
+	StreamChannelIds          *StreamChannelIds          `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 }
 
 type Polylines struct {

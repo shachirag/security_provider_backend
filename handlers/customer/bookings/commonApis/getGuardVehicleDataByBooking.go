@@ -177,6 +177,7 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 		Heading:                                booking.Heading,
 		GuardCurrentLocation:                   (*onsiteProtection.GuardCurrentLocation)(booking.GuardCurrentLocation),
 		GuardLocationToPickupLocationPolylines: ConvertEntityPolylinesToOnsiteProtectionPolylines(booking.GuardLocationToPickupLocationPolylines),
+		StreamChannelIds:                       (*onsiteProtection.StreamChannelIds)(booking.StreamChannelIds),
 	}
 
 	return c.Status(fiber.StatusOK).JSON(onsiteProtection.BookingCustomerResDto{

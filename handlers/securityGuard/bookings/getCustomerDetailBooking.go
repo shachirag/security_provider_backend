@@ -146,7 +146,8 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 				OtherLocations: &onsiteLocationLocations,
 			},
 		},
-		Polylines:                polylines,
+		Polylines:        polylines,
+		StreamChannelIds: (*guardBookings.StreamChannelIds)(booking.StreamChannelIds),
 	}
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.BookingGuardResDto{
