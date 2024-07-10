@@ -43,15 +43,16 @@ func GetCustomerBookingDto(bookingId primitive.ObjectID) *onsiteProtection.GetAp
 	}
 
 	bookinObj := onsiteProtection.GetApprovedBookingsRes{
-		Id:              booking.Id,
-		Type:            booking.Type,
-		GuardType:       booking.GuardType,
-		SubType:         booking.SubType,
-		BookingDateTime: booking.DateTime,
-		Status:          booking.Status,
-		TotalAmount:     booking.Price.TotalAmount,
-		DurationInHour:  &durationTime,
-		DistanceInKm:    distanceInKm,
+		Id:               booking.Id,
+		Type:             booking.Type,
+		GuardType:        booking.GuardType,
+		SubType:          booking.SubType,
+		BookingDateTime:  booking.DateTime,
+		Status:           booking.Status,
+		TotalAmount:      booking.Price.TotalAmount,
+		DurationInHour:   &durationTime,
+		DistanceInKm:     distanceInKm,
+		StreamChannelIds: (*onsiteProtection.StreamChannelIds)(booking.StreamChannelIds),
 	}
 
 	if booking.GuardVechileInformation != nil {

@@ -58,13 +58,14 @@ func GetSecurityRideShareBookings(c *fiber.Ctx) error {
 		customerIds = append(customerIds, booking.CustomerId)
 
 		bookingData = append(bookingData, guardBookings.GetSecurityGuardBookingRes{
-			Id:              booking.Id,
-			Type:            booking.Type,
-			SubType:         booking.SubType,
-			GuardType:       booking.GuardType,
-			BookingDateTime: booking.DateTime,
-			TotalAmount:     booking.Price.TotalAmount,
-			Status:          booking.Status,
+			Id:               booking.Id,
+			Type:             booking.Type,
+			SubType:          booking.SubType,
+			GuardType:        booking.GuardType,
+			BookingDateTime:  booking.DateTime,
+			TotalAmount:      booking.Price.TotalAmount,
+			Status:           booking.Status,
+			StreamChannelIds: (*guardBookings.StreamChannelIds)(booking.StreamChannelIds),
 		})
 	}
 

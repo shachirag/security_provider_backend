@@ -21,16 +21,17 @@ type ApprovedPaginationResponse struct {
 }
 
 type GetApprovedBookingsRes struct {
-	Id                    primitive.ObjectID    `json:"id" bson:"id"`
-	Type                  string                `json:"type" bson:"type"`
-	GuardType             string                `json:"guardType" bson:"guardType"`
-	BookingDateTime       time.Time             `json:"bookingDateTime" bson:"bookingDateTime"`
-	DurationInHour        *int64                `json:"durationInHour,omitempty" bson:"durationInHour,omitempty"`
-	DistanceInKm          float64               `json:"distanceInKm" bson:"distanceInKm"`
-	TotalAmount           float64               `json:"totalAmount" bson:"totalAmount"`
-	Status                string                `json:"status" bson:"status"`
-	SecurityGuard         SecurityGuard         `json:"securityGuard" bson:"securityGuard"`
-	SubType               *string               `json:"subType,omitempty" bson:"subType,omitempty"`
+	Id               primitive.ObjectID `json:"id" bson:"id"`
+	Type             string             `json:"type" bson:"type"`
+	GuardType        string             `json:"guardType" bson:"guardType"`
+	BookingDateTime  time.Time          `json:"bookingDateTime" bson:"bookingDateTime"`
+	DurationInHour   *int64             `json:"durationInHour,omitempty" bson:"durationInHour,omitempty"`
+	DistanceInKm     float64            `json:"distanceInKm" bson:"distanceInKm"`
+	TotalAmount      float64            `json:"totalAmount" bson:"totalAmount"`
+	Status           string             `json:"status" bson:"status"`
+	SecurityGuard    SecurityGuard      `json:"securityGuard" bson:"securityGuard"`
+	SubType          *string            `json:"subType,omitempty" bson:"subType,omitempty"`
+	StreamChannelIds *StreamChannelIds  `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 }
 
 type SecurityGuard struct {

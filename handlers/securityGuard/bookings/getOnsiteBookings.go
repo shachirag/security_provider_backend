@@ -60,12 +60,13 @@ func GetOnsiteBookings(c *fiber.Ctx) error {
 		customerIDs = append(customerIDs, booking.CustomerId)
 
 		bookingData = append(bookingData, guardBookings.GetSecurityGuardBookingRes{
-			Id:              booking.Id,
-			Type:            booking.Type,
-			GuardType:       booking.GuardType,
-			BookingDateTime: booking.DateTime,
-			TotalAmount:     booking.Price.TotalAmount,
-			Status:          booking.Status,
+			Id:               booking.Id,
+			Type:             booking.Type,
+			GuardType:        booking.GuardType,
+			BookingDateTime:  booking.DateTime,
+			TotalAmount:      booking.Price.TotalAmount,
+			Status:           booking.Status,
+			StreamChannelIds: (*guardBookings.StreamChannelIds)(booking.StreamChannelIds),
 		})
 	}
 

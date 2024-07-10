@@ -41,10 +41,11 @@ func GetGuardBookingDto(bookingId primitive.ObjectID) *guardBookings.GetSecurity
 			Name:  customer.Name,
 			Image: customer.Image,
 		},
-		Status:          booking.Status,
-		TotalAmount:     booking.Price.TotalAmount,
-		BookingDateTime: booking.DateTime,
-		SubType:         booking.SubType,
+		Status:           booking.Status,
+		TotalAmount:      booking.Price.TotalAmount,
+		BookingDateTime:  booking.DateTime,
+		SubType:          booking.SubType,
+		StreamChannelIds: (*guardBookings.StreamChannelIds)(booking.StreamChannelIds),
 	}
 
 	return &bookinObj

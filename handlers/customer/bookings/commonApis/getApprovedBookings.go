@@ -103,6 +103,7 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 			SubType:         booking.SubType,
 			DurationInHour:  &durationTime,
 			DistanceInKm:    distanceInKm,
+			StreamChannelIds: (*onsiteProtection.StreamChannelIds)(booking.StreamChannelIds),
 		}
 
 		response.BookingsRes = append(response.BookingsRes, appointmentRes)
