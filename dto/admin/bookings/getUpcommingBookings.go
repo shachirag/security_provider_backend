@@ -27,6 +27,7 @@ type GetBookingRes struct {
 	CompletedOn        *time.Time          `json:"completedOn,omitempty" bson:"completedOn,omitempty"`
 	Status             string              `json:"status" bson:"status"`
 	CancelBy           *string             `json:"cancelBy,omitempty" bson:"cancelBy,omitempty"`
+	StreamChannelIds          *StreamChannelIds          `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 }
 
 type Feedback struct {

@@ -12,6 +12,8 @@ definitions:
         type: string
       firstName:
         type: string
+      getStreamInfo:
+        $ref: '#/definitions/adminAuth.GetStreamInfo'
       id:
         type: string
       image:
@@ -52,6 +54,13 @@ definitions:
         type: string
       status:
         type: boolean
+    type: object
+  adminAuth.GetStreamInfo:
+    properties:
+      streamId:
+        type: string
+      streamToken:
+        type: string
     type: object
   adminAuth.LoginAdminReqDto:
     properties:
@@ -294,22 +303,38 @@ definitions:
         $ref: '#/definitions/bookings.CustomerInfo'
       customerFeedback:
         $ref: '#/definitions/bookings.Feedback'
+      guardCurrentLocation:
+        $ref: '#/definitions/bookings.GuardCurrentLocation'
       guardFeedback:
         $ref: '#/definitions/bookings.Feedback'
+      guardLocationToPickupLocationPolylines:
+        items:
+          $ref: '#/definitions/bookings.GuardLocationToPickupLocationPolylines'
+        type: array
       guardType:
         type: string
+      heading:
+        type: number
       id:
         type: string
       location:
         $ref: '#/definitions/bookings.SecurityRideShareLocation'
       onSiteLocation:
         $ref: '#/definitions/bookings.OnSiteLocation'
+      ongoingStatus:
+        type: string
       purpose:
         type: string
+      remainingDistanceInKm:
+        type: number
       requiredHour:
         type: integer
       securityGuard:
         $ref: '#/definitions/bookings.SecurityGuardDetails'
+      status:
+        type: string
+      streamChannelIds:
+        $ref: '#/definitions/bookings.StreamChannelIds'
       subType:
         type: string
       totalAmount:
@@ -341,6 +366,8 @@ definitions:
         type: string
       status:
         type: string
+      streamChannelIds:
+        $ref: '#/definitions/bookings.StreamChannelIds'
       subType:
         type: string
       totalAmount:
@@ -368,6 +395,15 @@ definitions:
       status:
         type: boolean
     type: object
+  bookings.GuardCurrentLocation:
+    properties:
+      coordinates:
+        items:
+          type: number
+        type: array
+      type:
+        type: string
+    type: object
   bookings.GuardCustomerResDto:
     properties:
       data:
@@ -387,6 +423,13 @@ definitions:
         type: string
       lastName:
         type: string
+    type: object
+  bookings.GuardLocationToPickupLocationPolylines:
+    properties:
+      lat:
+        type: number
+      lng:
+        type: number
     type: object
   bookings.GuardRes:
     properties:
@@ -483,6 +526,15 @@ definitions:
       siteAddress:
         type: string
       type:
+        type: string
+    type: object
+  bookings.StreamChannelIds:
+    properties:
+      customerAdminChannelId:
+        type: string
+      customerGuardChannelId:
+        type: string
+      guardAdminChannelId:
         type: string
     type: object
   bookings.VehicleInfo:
@@ -634,6 +686,8 @@ definitions:
         type: string
       email:
         type: string
+      getStreamInfo:
+        $ref: '#/definitions/customerAuth.GetStreamInfo'
       googleId:
         type: string
       hasPassword:
@@ -678,6 +732,13 @@ definitions:
         type: string
       status:
         type: boolean
+    type: object
+  customerAuth.GetStreamInfo:
+    properties:
+      streamId:
+        type: string
+      streamToken:
+        type: string
     type: object
   customerAuth.GuardInfo:
     properties:
@@ -928,6 +989,8 @@ definitions:
         type: string
       firstName:
         type: string
+      getStreamInfo:
+        $ref: '#/definitions/guardAuthorization.GetStreamInfo'
       id:
         type: string
       image:
@@ -937,6 +1000,13 @@ definitions:
       phoneNumber:
         $ref: '#/definitions/guardAuthorization.PhoneNumber'
       updatedAt:
+        type: string
+    type: object
+  guardAuthorization.GetStreamInfo:
+    properties:
+      streamId:
+        type: string
+      streamToken:
         type: string
     type: object
   guardAuthorization.GuardForgotPasswordReqDto:
@@ -1119,8 +1189,12 @@ definitions:
     type: object
   guardBookings.GetCustomerDataByBookingIdRes:
     properties:
+      adminNumber:
+        $ref: '#/definitions/guardBookings.PhoneNumber'
       customerId:
         type: string
+      guardPhoneNumber:
+        $ref: '#/definitions/guardBookings.PhoneNumber'
       id:
         type: string
       image:
@@ -1137,6 +1211,8 @@ definitions:
         items:
           $ref: '#/definitions/guardBookings.Polylines'
         type: array
+      streamChannelIds:
+        $ref: '#/definitions/guardBookings.StreamChannelIds'
     type: object
   guardBookings.GetEarningsDetailResDto:
     properties:
@@ -1193,6 +1269,8 @@ definitions:
         $ref: '#/definitions/guardBookings.OnSiteLocation'
       review:
         $ref: '#/definitions/guardBookings.Review'
+      streamChannelIds:
+        $ref: '#/definitions/guardBookings.StreamChannelIds'
       totalAmount:
         type: number
       type:
@@ -1227,6 +1305,8 @@ definitions:
         type: string
       status:
         type: string
+      streamChannelIds:
+        $ref: '#/definitions/guardBookings.StreamChannelIds'
       subType:
         type: string
       totalAmount:
@@ -1254,6 +1334,8 @@ definitions:
         $ref: '#/definitions/guardBookings.SecurityRideShareLocation'
       review:
         $ref: '#/definitions/guardBookings.Review'
+      streamChannelIds:
+        $ref: '#/definitions/guardBookings.StreamChannelIds'
       totalAmount:
         type: number
       type:
@@ -1483,6 +1565,15 @@ definitions:
       type:
         type: string
     type: object
+  guardBookings.StreamChannelIds:
+    properties:
+      customerAdminChannelId:
+        type: string
+      customerGuardChannelId:
+        type: string
+      guardAdminChannelId:
+        type: string
+    type: object
   guardBookings.VehicleDetails:
     properties:
       carNumber:
@@ -1658,6 +1749,8 @@ definitions:
         $ref: '#/definitions/onsiteProtection.SecurityGuard'
       status:
         type: string
+      streamChannelIds:
+        $ref: '#/definitions/onsiteProtection.StreamChannelIds'
       subType:
         type: string
       totalAmount:
@@ -1681,6 +1774,8 @@ definitions:
         $ref: '#/definitions/onsiteProtection.Review'
       securityGuard:
         $ref: '#/definitions/onsiteProtection.SecurityGuardDetails'
+      streamChannelIds:
+        $ref: '#/definitions/onsiteProtection.StreamChannelIds'
       subType:
         type: string
       totalAmount:
@@ -1724,6 +1819,10 @@ definitions:
     type: object
   onsiteProtection.GetGuardDataByBookingRes:
     properties:
+      adminNumber:
+        $ref: '#/definitions/onsiteProtection.PhoneNumber'
+      customerPhoneNumber:
+        $ref: '#/definitions/onsiteProtection.PhoneNumber'
       guardCurrentLocation:
         $ref: '#/definitions/onsiteProtection.GuardCurrentLocation'
       guardInformation:
@@ -1748,6 +1847,8 @@ definitions:
         type: array
       remainingDistanceInKm:
         type: number
+      streamChannelIds:
+        $ref: '#/definitions/onsiteProtection.StreamChannelIds'
       type:
         type: string
       vehicleInformation:
@@ -1964,6 +2065,15 @@ definitions:
         type: string
       status:
         type: boolean
+    type: object
+  onsiteProtection.StreamChannelIds:
+    properties:
+      customerAdminChannelId:
+        type: string
+      customerGuardChannelId:
+        type: string
+      guardAdminChannelId:
+        type: string
     type: object
   onsiteProtection.Vehicle:
     properties:

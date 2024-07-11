@@ -24,6 +24,8 @@ type GetGuardDataByBookingRes struct {
 	Heading                                *float64                                  `json:"heading,omitempty" bson:"heading,omitempty"`
 	GuardLocationToPickupLocationPolylines *[]GuardLocationToPickupLocationPolylines `json:"guardLocationToPickupLocationPolylines,omitempty" bson:"guardLocationToPickupLocationPolylines,omitempty"`
 	StreamChannelIds                       *StreamChannelIds                         `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
+	CustomerPhoneNumber                    PhoneNumber                               `json:"customerPhoneNumber" bson:"customerPhoneNumber"`
+	AdminNumber                            PhoneNumber                               `json:"adminNumber" bson:"adminNumber"`
 }
 
 type GuardLocationToPickupLocationPolylines struct {

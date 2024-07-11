@@ -180,9 +180,9 @@ func FetchBookingById(c *fiber.Ctx) error {
 			Email:     guard.Email,
 			Image:     guard.Image,
 			PhoneNumber: bookings.PhoneNumber{
-				DialCode:    customer.PhoneNumber.DialCode,
-				CountryCode: customer.PhoneNumber.CountryCode,
-				Number:      customer.PhoneNumber.Number,
+				DialCode:    guard.PhoneNumber.DialCode,
+				CountryCode: guard.PhoneNumber.CountryCode,
+				Number:      guard.PhoneNumber.Number,
 			},
 		},
 		Customer: bookings.CustomerInfo{

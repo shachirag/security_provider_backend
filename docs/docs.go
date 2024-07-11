@@ -3056,6 +3056,9 @@ const docTemplate = `{
                 "firstName": {
                     "type": "string"
                 },
+                "getStreamInfo": {
+                    "$ref": "#/definitions/adminAuth.GetStreamInfo"
+                },
                 "id": {
                     "type": "string"
                 },
@@ -3117,6 +3120,17 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "adminAuth.GetStreamInfo": {
+            "type": "object",
+            "properties": {
+                "streamId": {
+                    "type": "string"
+                },
+                "streamToken": {
+                    "type": "string"
                 }
             }
         },
@@ -3493,11 +3507,23 @@ const docTemplate = `{
                 "customerFeedback": {
                     "$ref": "#/definitions/bookings.Feedback"
                 },
+                "guardCurrentLocation": {
+                    "$ref": "#/definitions/bookings.GuardCurrentLocation"
+                },
                 "guardFeedback": {
                     "$ref": "#/definitions/bookings.Feedback"
                 },
+                "guardLocationToPickupLocationPolylines": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.GuardLocationToPickupLocationPolylines"
+                    }
+                },
                 "guardType": {
                     "type": "string"
+                },
+                "heading": {
+                    "type": "number"
                 },
                 "id": {
                     "type": "string"
@@ -3508,14 +3534,26 @@ const docTemplate = `{
                 "onSiteLocation": {
                     "$ref": "#/definitions/bookings.OnSiteLocation"
                 },
+                "ongoingStatus": {
+                    "type": "string"
+                },
                 "purpose": {
                     "type": "string"
+                },
+                "remainingDistanceInKm": {
+                    "type": "number"
                 },
                 "requiredHour": {
                     "type": "integer"
                 },
                 "securityGuard": {
                     "$ref": "#/definitions/bookings.SecurityGuardDetails"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "streamChannelIds": {
+                    "$ref": "#/definitions/bookings.StreamChannelIds"
                 },
                 "subType": {
                     "type": "string"
@@ -3564,6 +3602,9 @@ const docTemplate = `{
                 "status": {
                     "type": "string"
                 },
+                "streamChannelIds": {
+                    "$ref": "#/definitions/bookings.StreamChannelIds"
+                },
                 "subType": {
                     "type": "string"
                 },
@@ -3606,6 +3647,20 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.GuardCurrentLocation": {
+            "type": "object",
+            "properties": {
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
         "bookings.GuardCustomerResDto": {
             "type": "object",
             "properties": {
@@ -3634,6 +3689,17 @@ const docTemplate = `{
                 },
                 "lastName": {
                     "type": "string"
+                }
+            }
+        },
+        "bookings.GuardLocationToPickupLocationPolylines": {
+            "type": "object",
+            "properties": {
+                "lat": {
+                    "type": "number"
+                },
+                "lng": {
+                    "type": "number"
                 }
             }
         },
@@ -3783,6 +3849,20 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "bookings.StreamChannelIds": {
+            "type": "object",
+            "properties": {
+                "customerAdminChannelId": {
+                    "type": "string"
+                },
+                "customerGuardChannelId": {
+                    "type": "string"
+                },
+                "guardAdminChannelId": {
                     "type": "string"
                 }
             }
@@ -4017,6 +4097,9 @@ const docTemplate = `{
                 "email": {
                     "type": "string"
                 },
+                "getStreamInfo": {
+                    "$ref": "#/definitions/customerAuth.GetStreamInfo"
+                },
                 "googleId": {
                     "type": "string"
                 },
@@ -4084,6 +4167,17 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "customerAuth.GetStreamInfo": {
+            "type": "object",
+            "properties": {
+                "streamId": {
+                    "type": "string"
+                },
+                "streamToken": {
+                    "type": "string"
                 }
             }
         },
@@ -4473,6 +4567,9 @@ const docTemplate = `{
                 "firstName": {
                     "type": "string"
                 },
+                "getStreamInfo": {
+                    "$ref": "#/definitions/guardAuthorization.GetStreamInfo"
+                },
                 "id": {
                     "type": "string"
                 },
@@ -4486,6 +4583,17 @@ const docTemplate = `{
                     "$ref": "#/definitions/guardAuthorization.PhoneNumber"
                 },
                 "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardAuthorization.GetStreamInfo": {
+            "type": "object",
+            "properties": {
+                "streamId": {
+                    "type": "string"
+                },
+                "streamToken": {
                     "type": "string"
                 }
             }
@@ -4770,8 +4878,14 @@ const docTemplate = `{
         "guardBookings.GetCustomerDataByBookingIdRes": {
             "type": "object",
             "properties": {
+                "adminNumber": {
+                    "$ref": "#/definitions/guardBookings.PhoneNumber"
+                },
                 "customerId": {
                     "type": "string"
+                },
+                "guardPhoneNumber": {
+                    "$ref": "#/definitions/guardBookings.PhoneNumber"
                 },
                 "id": {
                     "type": "string"
@@ -4796,6 +4910,9 @@ const docTemplate = `{
                     "items": {
                         "$ref": "#/definitions/guardBookings.Polylines"
                     }
+                },
+                "streamChannelIds": {
+                    "$ref": "#/definitions/guardBookings.StreamChannelIds"
                 }
             }
         },
@@ -4883,6 +5000,9 @@ const docTemplate = `{
                 "review": {
                     "$ref": "#/definitions/guardBookings.Review"
                 },
+                "streamChannelIds": {
+                    "$ref": "#/definitions/guardBookings.StreamChannelIds"
+                },
                 "totalAmount": {
                     "type": "number"
                 },
@@ -4935,6 +5055,9 @@ const docTemplate = `{
                 "status": {
                     "type": "string"
                 },
+                "streamChannelIds": {
+                    "$ref": "#/definitions/guardBookings.StreamChannelIds"
+                },
                 "subType": {
                     "type": "string"
                 },
@@ -4975,6 +5098,9 @@ const docTemplate = `{
                 },
                 "review": {
                     "$ref": "#/definitions/guardBookings.Review"
+                },
+                "streamChannelIds": {
+                    "$ref": "#/definitions/guardBookings.StreamChannelIds"
                 },
                 "totalAmount": {
                     "type": "number"
@@ -5332,6 +5458,20 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.StreamChannelIds": {
+            "type": "object",
+            "properties": {
+                "customerAdminChannelId": {
+                    "type": "string"
+                },
+                "customerGuardChannelId": {
+                    "type": "string"
+                },
+                "guardAdminChannelId": {
+                    "type": "string"
+                }
+            }
+        },
         "guardBookings.VehicleDetails": {
             "type": "object",
             "properties": {
@@ -5602,6 +5742,9 @@ const docTemplate = `{
                 "status": {
                     "type": "string"
                 },
+                "streamChannelIds": {
+                    "$ref": "#/definitions/onsiteProtection.StreamChannelIds"
+                },
                 "subType": {
                     "type": "string"
                 },
@@ -5636,6 +5779,9 @@ const docTemplate = `{
                 },
                 "securityGuard": {
                     "$ref": "#/definitions/onsiteProtection.SecurityGuardDetails"
+                },
+                "streamChannelIds": {
+                    "$ref": "#/definitions/onsiteProtection.StreamChannelIds"
                 },
                 "subType": {
                     "type": "string"
@@ -5703,6 +5849,12 @@ const docTemplate = `{
         "onsiteProtection.GetGuardDataByBookingRes": {
             "type": "object",
             "properties": {
+                "adminNumber": {
+                    "$ref": "#/definitions/onsiteProtection.PhoneNumber"
+                },
+                "customerPhoneNumber": {
+                    "$ref": "#/definitions/onsiteProtection.PhoneNumber"
+                },
                 "guardCurrentLocation": {
                     "$ref": "#/definitions/onsiteProtection.GuardCurrentLocation"
                 },
@@ -5738,6 +5890,9 @@ const docTemplate = `{
                 },
                 "remainingDistanceInKm": {
                     "type": "number"
+                },
+                "streamChannelIds": {
+                    "$ref": "#/definitions/onsiteProtection.StreamChannelIds"
                 },
                 "type": {
                     "type": "string"
@@ -6073,6 +6228,20 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "onsiteProtection.StreamChannelIds": {
+            "type": "object",
+            "properties": {
+                "customerAdminChannelId": {
+                    "type": "string"
+                },
+                "customerGuardChannelId": {
+                    "type": "string"
+                },
+                "guardAdminChannelId": {
+                    "type": "string"
                 }
             }
         },

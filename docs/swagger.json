@@ -3049,6 +3049,9 @@
                 "firstName": {
                     "type": "string"
                 },
+                "getStreamInfo": {
+                    "$ref": "#/definitions/adminAuth.GetStreamInfo"
+                },
                 "id": {
                     "type": "string"
                 },
@@ -3110,6 +3113,17 @@
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "adminAuth.GetStreamInfo": {
+            "type": "object",
+            "properties": {
+                "streamId": {
+                    "type": "string"
+                },
+                "streamToken": {
+                    "type": "string"
                 }
             }
         },
@@ -3486,11 +3500,23 @@
                 "customerFeedback": {
                     "$ref": "#/definitions/bookings.Feedback"
                 },
+                "guardCurrentLocation": {
+                    "$ref": "#/definitions/bookings.GuardCurrentLocation"
+                },
                 "guardFeedback": {
                     "$ref": "#/definitions/bookings.Feedback"
                 },
+                "guardLocationToPickupLocationPolylines": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.GuardLocationToPickupLocationPolylines"
+                    }
+                },
                 "guardType": {
                     "type": "string"
+                },
+                "heading": {
+                    "type": "number"
                 },
                 "id": {
                     "type": "string"
@@ -3501,14 +3527,26 @@
                 "onSiteLocation": {
                     "$ref": "#/definitions/bookings.OnSiteLocation"
                 },
+                "ongoingStatus": {
+                    "type": "string"
+                },
                 "purpose": {
                     "type": "string"
+                },
+                "remainingDistanceInKm": {
+                    "type": "number"
                 },
                 "requiredHour": {
                     "type": "integer"
                 },
                 "securityGuard": {
                     "$ref": "#/definitions/bookings.SecurityGuardDetails"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "streamChannelIds": {
+                    "$ref": "#/definitions/bookings.StreamChannelIds"
                 },
                 "subType": {
                     "type": "string"
@@ -3557,6 +3595,9 @@
                 "status": {
                     "type": "string"
                 },
+                "streamChannelIds": {
+                    "$ref": "#/definitions/bookings.StreamChannelIds"
+                },
                 "subType": {
                     "type": "string"
                 },
@@ -3599,6 +3640,20 @@
                 }
             }
         },
+        "bookings.GuardCurrentLocation": {
+            "type": "object",
+            "properties": {
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
         "bookings.GuardCustomerResDto": {
             "type": "object",
             "properties": {
@@ -3627,6 +3682,17 @@
                 },
                 "lastName": {
                     "type": "string"
+                }
+            }
+        },
+        "bookings.GuardLocationToPickupLocationPolylines": {
+            "type": "object",
+            "properties": {
+                "lat": {
+                    "type": "number"
+                },
+                "lng": {
+                    "type": "number"
                 }
             }
         },
@@ -3776,6 +3842,20 @@
                     "type": "string"
                 },
                 "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "bookings.StreamChannelIds": {
+            "type": "object",
+            "properties": {
+                "customerAdminChannelId": {
+                    "type": "string"
+                },
+                "customerGuardChannelId": {
+                    "type": "string"
+                },
+                "guardAdminChannelId": {
                     "type": "string"
                 }
             }
@@ -4010,6 +4090,9 @@
                 "email": {
                     "type": "string"
                 },
+                "getStreamInfo": {
+                    "$ref": "#/definitions/customerAuth.GetStreamInfo"
+                },
                 "googleId": {
                     "type": "string"
                 },
@@ -4077,6 +4160,17 @@
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "customerAuth.GetStreamInfo": {
+            "type": "object",
+            "properties": {
+                "streamId": {
+                    "type": "string"
+                },
+                "streamToken": {
+                    "type": "string"
                 }
             }
         },
@@ -4466,6 +4560,9 @@
                 "firstName": {
                     "type": "string"
                 },
+                "getStreamInfo": {
+                    "$ref": "#/definitions/guardAuthorization.GetStreamInfo"
+                },
                 "id": {
                     "type": "string"
                 },
@@ -4479,6 +4576,17 @@
                     "$ref": "#/definitions/guardAuthorization.PhoneNumber"
                 },
                 "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardAuthorization.GetStreamInfo": {
+            "type": "object",
+            "properties": {
+                "streamId": {
+                    "type": "string"
+                },
+                "streamToken": {
                     "type": "string"
                 }
             }
@@ -4763,8 +4871,14 @@
         "guardBookings.GetCustomerDataByBookingIdRes": {
             "type": "object",
             "properties": {
+                "adminNumber": {
+                    "$ref": "#/definitions/guardBookings.PhoneNumber"
+                },
                 "customerId": {
                     "type": "string"
+                },
+                "guardPhoneNumber": {
+                    "$ref": "#/definitions/guardBookings.PhoneNumber"
                 },
                 "id": {
                     "type": "string"
@@ -4789,6 +4903,9 @@
                     "items": {
                         "$ref": "#/definitions/guardBookings.Polylines"
                     }
+                },
+                "streamChannelIds": {
+                    "$ref": "#/definitions/guardBookings.StreamChannelIds"
                 }
             }
         },
@@ -4876,6 +4993,9 @@
                 "review": {
                     "$ref": "#/definitions/guardBookings.Review"
                 },
+                "streamChannelIds": {
+                    "$ref": "#/definitions/guardBookings.StreamChannelIds"
+                },
                 "totalAmount": {
                     "type": "number"
                 },
@@ -4928,6 +5048,9 @@
                 "status": {
                     "type": "string"
                 },
+                "streamChannelIds": {
+                    "$ref": "#/definitions/guardBookings.StreamChannelIds"
+                },
                 "subType": {
                     "type": "string"
                 },
@@ -4968,6 +5091,9 @@
                 },
                 "review": {
                     "$ref": "#/definitions/guardBookings.Review"
+                },
+                "streamChannelIds": {
+                    "$ref": "#/definitions/guardBookings.StreamChannelIds"
                 },
                 "totalAmount": {
                     "type": "number"
@@ -5325,6 +5451,20 @@
                 }
             }
         },
+        "guardBookings.StreamChannelIds": {
+            "type": "object",
+            "properties": {
+                "customerAdminChannelId": {
+                    "type": "string"
+                },
+                "customerGuardChannelId": {
+                    "type": "string"
+                },
+                "guardAdminChannelId": {
+                    "type": "string"
+                }
+            }
+        },
         "guardBookings.VehicleDetails": {
             "type": "object",
             "properties": {
@@ -5595,6 +5735,9 @@
                 "status": {
                     "type": "string"
                 },
+                "streamChannelIds": {
+                    "$ref": "#/definitions/onsiteProtection.StreamChannelIds"
+                },
                 "subType": {
                     "type": "string"
                 },
@@ -5629,6 +5772,9 @@
                 },
                 "securityGuard": {
                     "$ref": "#/definitions/onsiteProtection.SecurityGuardDetails"
+                },
+                "streamChannelIds": {
+                    "$ref": "#/definitions/onsiteProtection.StreamChannelIds"
                 },
                 "subType": {
                     "type": "string"
@@ -5696,6 +5842,12 @@
         "onsiteProtection.GetGuardDataByBookingRes": {
             "type": "object",
             "properties": {
+                "adminNumber": {
+                    "$ref": "#/definitions/onsiteProtection.PhoneNumber"
+                },
+                "customerPhoneNumber": {
+                    "$ref": "#/definitions/onsiteProtection.PhoneNumber"
+                },
                 "guardCurrentLocation": {
                     "$ref": "#/definitions/onsiteProtection.GuardCurrentLocation"
                 },
@@ -5731,6 +5883,9 @@
                 },
                 "remainingDistanceInKm": {
                     "type": "number"
+                },
+                "streamChannelIds": {
+                    "$ref": "#/definitions/onsiteProtection.StreamChannelIds"
                 },
                 "type": {
                     "type": "string"
@@ -6066,6 +6221,20 @@
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "onsiteProtection.StreamChannelIds": {
+            "type": "object",
+            "properties": {
+                "customerAdminChannelId": {
+                    "type": "string"
+                },
+                "customerGuardChannelId": {
+                    "type": "string"
+                },
+                "guardAdminChannelId": {
+                    "type": "string"
                 }
             }
         },

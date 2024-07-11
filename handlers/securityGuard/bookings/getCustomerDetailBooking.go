@@ -52,6 +52,19 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		})
 	}
 
+	guardFilter := bson.M{
+		"_id": guardData.Id,
+	}
+
+	var guard entity.SecurityGuardEntity
+	err = database.GetCollection("securityGuard").FindOne(ctx, guardFilter).Decode(&guard)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.BookingGuardResDto{
+			Status:  false,
+			Message: "Failed to fetch guard from MongoDB: " + err.Error(),
+		})
+	}
+
 	customerFilter := bson.M{
 		"_id": booking.CustomerId,
 	}
@@ -61,6 +74,17 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.BookingGuardResDto{
 			Status:  false,
 			Message: "Failed to fetch customer from MongoDB: " + err.Error(),
+		})
+	}
+
+	adminFilter := bson.M{}
+
+	var admin entity.AdminEntity
+	err = database.GetCollection("admin").FindOne(ctx, adminFilter).Decode(&admin)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.BookingGuardResDto{
+			Status:  false,
+			Message: "Failed to fetch admin from MongoDB: " + err.Error(),
 		})
 	}
 
@@ -148,6 +172,16 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		},
 		Polylines:        polylines,
 		StreamChannelIds: (*guardBookings.StreamChannelIds)(booking.StreamChannelIds),
+		GuardPhoneNumber: guardBookings.PhoneNumber{
+			DialCode:    guard.PhoneNumber.DialCode,
+			Number:      guard.PhoneNumber.Number,
+			CountryCode: guard.PhoneNumber.CountryCode,
+		},
+		AdminNumber: guardBookings.PhoneNumber{
+			DialCode:    admin.PhoneNumber.DialCode,
+			Number:      admin.PhoneNumber.Number,
+			CountryCode: admin.PhoneNumber.CountryCode,
+		},
 	}
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.BookingGuardResDto{

@@ -52,6 +52,18 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 		})
 	}
 
+	customerFilter := bson.M{
+		"_id": customerData.Id,
+	}
+	var customer entity.CustomerEntity
+	err = database.GetCollection("customer").FindOne(ctx, customerFilter).Decode(&customer)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.BookingCustomerResDto{
+			Status:  false,
+			Message: "Failed to fetch customer from MongoDB: " + err.Error(),
+		})
+	}
+
 	var guard entity.SecurityGuardEntity
 	if booking.GuardVechileInformation != nil {
 		guardFilter := bson.M{
@@ -78,6 +90,17 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 				Message: "Failed to fetch vehicle from MongoDB: " + err.Error(),
 			})
 		}
+	}
+
+	adminFilter := bson.M{}
+
+	var admin entity.AdminEntity
+	err = database.GetCollection("admin").FindOne(ctx, adminFilter).Decode(&admin)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.BookingCustomerResDto{
+			Status:  false,
+			Message: "Failed to fetch admin from MongoDB: " + err.Error(),
+		})
 	}
 
 	var securityRidePickupAddress string
@@ -178,6 +201,16 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 		GuardCurrentLocation:                   (*onsiteProtection.GuardCurrentLocation)(booking.GuardCurrentLocation),
 		GuardLocationToPickupLocationPolylines: ConvertEntityPolylinesToOnsiteProtectionPolylines(booking.GuardLocationToPickupLocationPolylines),
 		StreamChannelIds:                       (*onsiteProtection.StreamChannelIds)(booking.StreamChannelIds),
+		CustomerPhoneNumber: onsiteProtection.PhoneNumber{
+			DialCode:    customer.PhoneNumber.DialCode,
+			Number:      customer.PhoneNumber.Number,
+			CountryCode: customer.PhoneNumber.CountryCode,
+		},
+		AdminNumber: onsiteProtection.PhoneNumber{
+			DialCode:    admin.PhoneNumber.DialCode,
+			Number:      admin.PhoneNumber.Number,
+			CountryCode: admin.PhoneNumber.CountryCode,
+		},
 	}
 
 	return c.Status(fiber.StatusOK).JSON(onsiteProtection.BookingCustomerResDto{
