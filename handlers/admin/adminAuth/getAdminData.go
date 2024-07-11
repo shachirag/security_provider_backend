@@ -52,6 +52,10 @@ func FetchAdminById(c *fiber.Ctx) error {
 		Image:     admin.Image,
 		CreatedAt: admin.CreatedAt,
 		UpdatedAt: admin.UpdatedAt,
+		GetStreamInfo: adminAuth.GetStreamInfo{
+			StreamToken: admin.GetStreamInfo.StreamToken,
+			StreamId:    admin.GetStreamInfo.StreamId,
+		},
 	}
 
 	return c.Status(fiber.StatusOK).JSON(adminAuth.LoginAdminResDto{
