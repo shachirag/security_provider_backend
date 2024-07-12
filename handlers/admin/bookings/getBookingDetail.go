@@ -69,6 +69,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 
 	customerReviewFilter := bson.M{
 		"customerId": booking.CustomerId,
+		"bookingId":  bookingObjIdID,
 		"guardId":    guardId,
 	}
 
@@ -85,6 +86,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 
 	guardReviewFilter := bson.M{
 		"customerId": booking.CustomerId,
+		"bookingId":  bookingObjIdID,
 		"guardId":    guardId,
 	}
 
@@ -205,7 +207,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 			Description: guardReview.Description,
 		},
 		GuardFeedback: &bookings.Feedback{
-			Rating:     customerReview.Rating,
+			Rating:      customerReview.Rating,
 			Description: customerReview.Description,
 		},
 
