@@ -201,12 +201,12 @@ func FetchBookingById(c *fiber.Ctx) error {
 			CarNumber: vehicle.Car.CarNumber,
 		},
 		CustomerFeedback: &bookings.Feedback{
-			Rating:      customerReview.Rating,
-			Description: customerReview.Description,
-		},
-		GuardFeedback: &bookings.Feedback{
 			Rating:      guardReview.Rating,
 			Description: guardReview.Description,
+		},
+		GuardFeedback: &bookings.Feedback{
+			Rating:     customerReview.Rating,
+			Description: customerReview.Description,
 		},
 
 		SecurityRideShareLocation: &bookings.SecurityRideShareLocation{
