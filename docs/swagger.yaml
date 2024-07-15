@@ -1251,6 +1251,8 @@ definitions:
     type: object
   guardBookings.GetOnsiteBookingDetailResDto:
     properties:
+      adminNumber:
+        $ref: '#/definitions/guardBookings.PhoneNumber'
       bookingId:
         type: string
       cancelReason:
@@ -1261,6 +1263,8 @@ definitions:
         type: integer
       guardDetails:
         $ref: '#/definitions/guardBookings.GuardDetails'
+      guardPhoneNumber:
+        $ref: '#/definitions/guardBookings.PhoneNumber'
       guardType:
         type: string
       id:
@@ -1316,6 +1320,8 @@ definitions:
     type: object
   guardBookings.GetSecurityRideShareBookingDetailResDto:
     properties:
+      adminNumber:
+        $ref: '#/definitions/guardBookings.PhoneNumber'
       bookingId:
         type: string
       cancelReason:
@@ -1326,6 +1332,8 @@ definitions:
         type: integer
       guardDetails:
         $ref: '#/definitions/guardBookings.GuardDetails'
+      guardPhoneNumber:
+        $ref: '#/definitions/guardBookings.PhoneNumber'
       guardType:
         type: string
       id:
@@ -1760,8 +1768,12 @@ definitions:
     type: object
   onsiteProtection.GetBookingDetailResDto:
     properties:
+      adminNumber:
+        $ref: '#/definitions/onsiteProtection.PhoneNumber'
       cancelReason:
         type: string
+      customerPhoneNumber:
+        $ref: '#/definitions/onsiteProtection.PhoneNumber'
       guardType:
         type: string
       id:

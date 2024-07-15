@@ -4966,6 +4966,9 @@
         "guardBookings.GetOnsiteBookingDetailResDto": {
             "type": "object",
             "properties": {
+                "adminNumber": {
+                    "$ref": "#/definitions/guardBookings.PhoneNumber"
+                },
                 "bookingId": {
                     "type": "string"
                 },
@@ -4980,6 +4983,9 @@
                 },
                 "guardDetails": {
                     "$ref": "#/definitions/guardBookings.GuardDetails"
+                },
+                "guardPhoneNumber": {
+                    "$ref": "#/definitions/guardBookings.PhoneNumber"
                 },
                 "guardType": {
                     "type": "string"
@@ -5065,6 +5071,9 @@
         "guardBookings.GetSecurityRideShareBookingDetailResDto": {
             "type": "object",
             "properties": {
+                "adminNumber": {
+                    "$ref": "#/definitions/guardBookings.PhoneNumber"
+                },
                 "bookingId": {
                     "type": "string"
                 },
@@ -5079,6 +5088,9 @@
                 },
                 "guardDetails": {
                     "$ref": "#/definitions/guardBookings.GuardDetails"
+                },
+                "guardPhoneNumber": {
+                    "$ref": "#/definitions/guardBookings.PhoneNumber"
                 },
                 "guardType": {
                     "type": "string"
@@ -5752,8 +5764,14 @@
         "onsiteProtection.GetBookingDetailResDto": {
             "type": "object",
             "properties": {
+                "adminNumber": {
+                    "$ref": "#/definitions/onsiteProtection.PhoneNumber"
+                },
                 "cancelReason": {
                     "type": "string"
+                },
+                "customerPhoneNumber": {
+                    "$ref": "#/definitions/onsiteProtection.PhoneNumber"
                 },
                 "guardType": {
                     "type": "string"

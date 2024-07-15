@@ -24,6 +24,8 @@ type GetOnsiteBookingDetailResDto struct {
 	Review           *Review            `json:"review" bson:"review"`
 	CancelReason     *string            `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
 	StreamChannelIds *StreamChannelIds  `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
+	GuardPhoneNumber PhoneNumber        `json:"guardPhoneNumber" bson:"guardPhoneNumber"`
+	AdminNumber      PhoneNumber        `json:"adminNumber" bson:"adminNumber"`
 }
 
 type StreamChannelIds struct {

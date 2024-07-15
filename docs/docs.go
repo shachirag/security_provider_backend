@@ -4973,6 +4973,9 @@ const docTemplate = `{
         "guardBookings.GetOnsiteBookingDetailResDto": {
             "type": "object",
             "properties": {
+                "adminNumber": {
+                    "$ref": "#/definitions/guardBookings.PhoneNumber"
+                },
                 "bookingId": {
                     "type": "string"
                 },
@@ -4987,6 +4990,9 @@ const docTemplate = `{
                 },
                 "guardDetails": {
                     "$ref": "#/definitions/guardBookings.GuardDetails"
+                },
+                "guardPhoneNumber": {
+                    "$ref": "#/definitions/guardBookings.PhoneNumber"
                 },
                 "guardType": {
                     "type": "string"
@@ -5072,6 +5078,9 @@ const docTemplate = `{
         "guardBookings.GetSecurityRideShareBookingDetailResDto": {
             "type": "object",
             "properties": {
+                "adminNumber": {
+                    "$ref": "#/definitions/guardBookings.PhoneNumber"
+                },
                 "bookingId": {
                     "type": "string"
                 },
@@ -5086,6 +5095,9 @@ const docTemplate = `{
                 },
                 "guardDetails": {
                     "$ref": "#/definitions/guardBookings.GuardDetails"
+                },
+                "guardPhoneNumber": {
+                    "$ref": "#/definitions/guardBookings.PhoneNumber"
                 },
                 "guardType": {
                     "type": "string"
@@ -5759,8 +5771,14 @@ const docTemplate = `{
         "onsiteProtection.GetBookingDetailResDto": {
             "type": "object",
             "properties": {
+                "adminNumber": {
+                    "$ref": "#/definitions/onsiteProtection.PhoneNumber"
+                },
                 "cancelReason": {
                     "type": "string"
+                },
+                "customerPhoneNumber": {
+                    "$ref": "#/definitions/onsiteProtection.PhoneNumber"
                 },
                 "guardType": {
                     "type": "string"

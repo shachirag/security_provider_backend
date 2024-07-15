@@ -11,7 +11,8 @@ type OnsiteBookingResData struct {
 }
 
 type CustomerData struct {
-	Id    primitive.ObjectID `json:"id" bson:"id"`
-	Name  string             `json:"name" bson:"name"`
-	Image string             `json:"image" bson:"image"`
+	Id          primitive.ObjectID `json:"id" bson:"id"`
+	Name        string             `json:"name" bson:"name"`
+	Image       string             `json:"image" bson:"image"`
+	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
 }

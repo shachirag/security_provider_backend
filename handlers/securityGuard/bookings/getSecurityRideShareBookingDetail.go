@@ -2,6 +2,7 @@ package guardBookingHandler
 
 import (
 	"security_provider_backend/database"
+	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 
 	"security_provider_backend/entity"
@@ -27,6 +28,8 @@ func FetchSecurityRideShareById(c *fiber.Ctx) error {
 
 	var booking entity.BookingEntity
 
+	guardrData := middleware.GetMiddlewareData(c)
+
 	idParam := c.Params("id")
 
 	bookingObjIdID, err := primitive.ObjectIDFromHex(idParam)
@@ -48,6 +51,18 @@ func FetchSecurityRideShareById(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.SecurityRideShareBookingDetailResDto{
 			Status:  false,
 			Message: "Failed to fetch booking from MongoDB: " + err.Error(),
+		})
+	}
+
+	var guardData entity.SecurityGuardEntity
+	guardFilter := bson.M{
+		"_id": guardrData.Id,
+	}
+	err = database.GetCollection("securityGuard").FindOne(ctx, guardFilter).Decode(&guardData)
+	if err != nil {
+		return c.Status(500).JSON(guardBookings.SecurityRideShareBookingDetailResDto{
+			Status:  false,
+			Message: "Internal server error, while getting the guard: " + err.Error(),
 		})
 	}
 
@@ -83,6 +98,17 @@ func FetchSecurityRideShareById(c *fiber.Ctx) error {
 		return c.Status(500).JSON(guardBookings.SecurityRideShareBookingDetailResDto{
 			Status:  false,
 			Message: "Internal server error, while getting the customer: " + err.Error(),
+		})
+	}
+
+	adminFilter := bson.M{}
+
+	var admin entity.AdminEntity
+	err = database.GetCollection("admin").FindOne(ctx, adminFilter).Decode(&admin)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.SecurityRideShareBookingDetailResDto{
+			Status:  false,
+			Message: "Failed to fetch admin from MongoDB: " + err.Error(),
 		})
 	}
 
@@ -149,6 +175,11 @@ func FetchSecurityRideShareById(c *fiber.Ctx) error {
 			Id:    customer.Id,
 			Name:  customer.Name,
 			Image: customer.Image,
+			PhoneNumber: guardBookings.PhoneNumber{
+				DialCode:    customer.PhoneNumber.DialCode,
+				CountryCode: customer.PhoneNumber.CountryCode,
+				Number:      customer.PhoneNumber.Number,
+			},
 		},
 		VehicleDetails: guardBookings.VehicleDetails{
 			Id:        vehicle.Id,
@@ -174,9 +205,19 @@ func FetchSecurityRideShareById(c *fiber.Ctx) error {
 				Type:        "Point",
 			},
 		},
-		Review:       reviewRes,
-		CancelReason: &cancelReason,
+		Review:           reviewRes,
+		CancelReason:     &cancelReason,
 		StreamChannelIds: (*guardBookings.StreamChannelIds)(booking.StreamChannelIds),
+		GuardPhoneNumber: guardBookings.PhoneNumber{
+			DialCode:    guardData.PhoneNumber.DialCode,
+			Number:      guardData.PhoneNumber.Number,
+			CountryCode: guardData.PhoneNumber.CountryCode,
+		},
+		AdminNumber: guardBookings.PhoneNumber{
+			DialCode:    admin.PhoneNumber.DialCode,
+			Number:      admin.PhoneNumber.Number,
+			CountryCode: admin.PhoneNumber.CountryCode,
+		},
 	}
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.SecurityRideShareBookingDetailResDto{

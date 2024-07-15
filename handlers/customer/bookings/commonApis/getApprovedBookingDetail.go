@@ -3,6 +3,7 @@ package commonApis
 import (
 	"security_provider_backend/database"
 	onsiteProtection "security_provider_backend/dto/customer/bookings/onsiteProtection"
+	middleware "security_provider_backend/dto/middleware"
 
 	"security_provider_backend/entity"
 
@@ -29,6 +30,8 @@ func FetchBookingById(c *fiber.Ctx) error {
 
 	idParam := c.Params("id")
 
+	customerData := middleware.GetMiddlewareData(c)
+
 	bookingObjIdID, err := primitive.ObjectIDFromHex(idParam)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(onsiteProtection.BookingDetailResDto{
@@ -51,6 +54,18 @@ func FetchBookingById(c *fiber.Ctx) error {
 		})
 	}
 
+	customerFilter := bson.M{
+		"_id": customerData.Id,
+	}
+	var customer entity.CustomerEntity
+	err = database.GetCollection("customer").FindOne(ctx, customerFilter).Decode(&customer)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.BookingDetailResDto{
+			Status:  false,
+			Message: "Failed to fetch customer from MongoDB: " + err.Error(),
+		})
+	}
+
 	var guard entity.SecurityGuardEntity
 	var vehicle entity.VehicleEntity
 	if booking.GuardVechileInformation != nil {
@@ -69,6 +84,17 @@ func FetchBookingById(c *fiber.Ctx) error {
 				Message: "Internal server error, while getting the vehicle: " + err.Error(),
 			})
 		}
+	}
+
+	adminFilter := bson.M{}
+
+	var admin entity.AdminEntity
+	err = database.GetCollection("admin").FindOne(ctx, adminFilter).Decode(&admin)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.BookingDetailResDto{
+			Status:  false,
+			Message: "Failed to fetch admin from MongoDB: " + err.Error(),
+		})
 	}
 
 	guardObjId := primitive.ObjectID{}
@@ -187,6 +213,16 @@ func FetchBookingById(c *fiber.Ctx) error {
 		},
 		StreamChannelIds: (*onsiteProtection.StreamChannelIds)(booking.StreamChannelIds),
 		Review:           reviewRes,
+		CustomerPhoneNumber: onsiteProtection.PhoneNumber{
+			DialCode:    customer.PhoneNumber.DialCode,
+			Number:      customer.PhoneNumber.Number,
+			CountryCode: customer.PhoneNumber.CountryCode,
+		},
+		AdminNumber: onsiteProtection.PhoneNumber{
+			DialCode:    admin.PhoneNumber.DialCode,
+			Number:      admin.PhoneNumber.Number,
+			CountryCode: admin.PhoneNumber.CountryCode,
+		},
 	}
 
 	return c.Status(fiber.StatusOK).JSON(onsiteProtection.BookingDetailResDto{
