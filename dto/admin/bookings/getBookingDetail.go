@@ -57,8 +57,9 @@ type GuardCurrentLocation struct {
 }
 
 type SecurityRideShareLocation struct {
-	PickUp PickUp `json:"pickUp"`
-	Drop   Drop   `json:"drop"`
+	PickUp    PickUp      `json:"pickUp"`
+	Drop      Drop        `json:"drop"`
+	Polylines []PolyLines `json:"polylines"`
 }
 
 type PickUp struct {
