@@ -44,8 +44,8 @@ func SendWebsocketGuardCurrentLocationData(data websockets.SendGuardLocationClie
 		},
 	}
 
-	abc, _ := json.Marshal(filter)
-	fmt.Println(string(abc))
+	// abc, _ := json.Marshal(filter)
+	// fmt.Println(string(abc))
 
 	cur, err := database.GetCollection("websocketConnection").Find(ctx, filter)
 	if err == nil {

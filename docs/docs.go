@@ -3833,6 +3833,12 @@ const docTemplate = `{
                 },
                 "pickUp": {
                     "$ref": "#/definitions/bookings.PickUp"
+                },
+                "polylines": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.PolyLines"
+                    }
                 }
             }
         },
@@ -4855,6 +4861,9 @@ const docTemplate = `{
                 },
                 "name": {
                     "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/guardBookings.PhoneNumber"
                 }
             }
         },

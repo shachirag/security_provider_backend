@@ -42,9 +42,6 @@ func SendWebsocketPolylineData(bookingId primitive.ObjectID, customerId primitiv
 		},
 	}
 
-	// abc, _ := json.Marshal(filter)
-	// fmt.Println(string(abc))
-
 	cur, err := database.GetCollection("websocketConnection").Find(ctx, filter)
 	if err == nil {
 		defer cur.Close(ctx)

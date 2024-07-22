@@ -5,6 +5,7 @@ import (
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils"
 	"security_provider_backend/utils/websocket"
 	"time"
 
@@ -53,6 +54,16 @@ func GetPickUpPoint(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PickupDetailResDto{
 			Status:  false,
 			Message: "guard comes nil",
+		})
+	}
+
+	var customer entity.CustomerEntity
+	customerFilter := bson.M{"_id": booking.CustomerId}
+	err = database.GetCollection("customer").FindOne(ctx, customerFilter).Decode(&customer)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
+			Status:  false,
+			Message: "Error by finding customer " + err.Error(),
 		})
 	}
 
@@ -145,6 +156,25 @@ func GetPickUpPoint(c *fiber.Ctx) error {
 			Status:  false,
 			Message: "No documents were modified",
 		})
+	}
+
+	if customer.DeviceInfo.Token != "" && customer.DeviceInfo.Type != "" {
+		title := "Guard Enroute"
+		body := "The security guard has left their location and is on the way to your place."
+
+		notifData := map[string]string{
+			"type":        "guard-enroute",
+			"bookingId":   bookingId,
+			"bookingType": booking.Type,
+		}
+
+		err = utils.SendNotificationToUser(customer.DeviceInfo.Token, customer.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
+				Status:  false,
+				Message: "Error sending notification to customer: " + err.Error(),
+			})
+		}
 	}
 
 	websocket.SendWebsocketBookingData(bookingObjID, true, false, true)

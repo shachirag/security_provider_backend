@@ -3826,6 +3826,12 @@
                 },
                 "pickUp": {
                     "$ref": "#/definitions/bookings.PickUp"
+                },
+                "polylines": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.PolyLines"
+                    }
                 }
             }
         },
@@ -4848,6 +4854,9 @@
                 },
                 "name": {
                     "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/guardBookings.PhoneNumber"
                 }
             }
         },
