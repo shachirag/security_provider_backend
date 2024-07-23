@@ -168,13 +168,7 @@ func GetPickUpPoint(c *fiber.Ctx) error {
 			"bookingType": booking.Type,
 		}
 
-		err = utils.SendNotificationToUser(customer.DeviceInfo.Token, customer.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
-				Status:  false,
-				Message: "Error sending notification to customer: " + err.Error(),
-			})
-		}
+		utils.SendNotificationToUser(customer.DeviceInfo.Token, customer.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
 	}
 
 	websocket.SendWebsocketBookingData(bookingObjID, true, false, true)

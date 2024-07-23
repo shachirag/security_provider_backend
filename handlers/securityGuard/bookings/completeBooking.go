@@ -143,7 +143,7 @@ func CompleteBooking(c *fiber.Ctx) error {
 			"bookingType": booking.Type,
 		}
 
-		err = utils.SendNotificationToUser(user.DeviceInfo.Token, user.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
+		utils.SendNotificationToUser(user.DeviceInfo.Token, user.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupPointResData{
 				Status:  false,
@@ -171,7 +171,7 @@ func CompleteBooking(c *fiber.Ctx) error {
 				"bookingType": booking.Type,
 			}
 
-			err = utils.SendNotificationToUser(guard.DeviceInfo.Token, guard.DeviceInfo.Type, guardTitle, guardBody, guardNotifData, guard.Id)
+			utils.SendNotificationToUser(guard.DeviceInfo.Token, guard.DeviceInfo.Type, guardTitle, guardBody, guardNotifData, guard.Id)
 			if err != nil {
 				return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupPointResData{
 					Status:  false,

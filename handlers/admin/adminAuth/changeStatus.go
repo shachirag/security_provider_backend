@@ -218,13 +218,7 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 			notifData["type"] = "booking-confirmed"
 		}
 
-		err = utils.SendNotificationToUser(user.DeviceInfo.Token, user.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
-				Status:  false,
-				Message: "Error sending notification to customer: " + err.Error(),
-			})
-		}
+		utils.SendNotificationToUser(user.DeviceInfo.Token, user.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
 	}
 
 	if status == "approved" {
@@ -248,13 +242,7 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 				"bookingType": booking.Type,
 			}
 
-			err = utils.SendNotificationToUser(guard.DeviceInfo.Token, guard.DeviceInfo.Type, guardTitle, guardBody, guardNotifData, guard.Id)
-			if err != nil {
-				return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
-					Status:  false,
-					Message: "Error sending notification to guard: " + err.Error(),
-				})
-			}
+			utils.SendNotificationToUser(guard.DeviceInfo.Token, guard.DeviceInfo.Type, guardTitle, guardBody, guardNotifData, guard.Id)
 		}
 	}
 

@@ -116,13 +116,7 @@ func CancelBooking(c *fiber.Ctx) error {
 			"bookingType": booking.Type,
 		}
 
-		err = utils.SendNotificationToUser(user.DeviceInfo.Token, user.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.CancelBookingResDto{
-				Status:  false,
-				Message: "Error sending notification to customer: " + err.Error(),
-			})
-		}
+		utils.SendNotificationToUser(user.DeviceInfo.Token, user.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
 	}
 
 	err = FreezeRelatedChannels(&booking)

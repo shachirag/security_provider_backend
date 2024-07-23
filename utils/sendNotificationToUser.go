@@ -1,7 +1,8 @@
 package utils
 
 import (
-	"fmt"
+	"context"
+	"log"
 	"security_provider_backend/database"
 
 	"firebase.google.com/go/messaging"
@@ -15,7 +16,8 @@ func SendNotificationToUser(
 	body string,
 	data map[string]string,
 	userId primitive.ObjectID,
-) error {
+) {
+	var ctx = context.Background()
 
 	var message *messaging.Message = &messaging.Message{
 		Data: data,
@@ -23,24 +25,16 @@ func SendNotificationToUser(
 			Title: title,
 			Body:  body,
 		},
-		// Android: &messaging.AndroidConfig{
-		// 	CollapseKey: primitive.NewObjectID().Hex(),
-		// },
-		// APNS: &messaging.APNSConfig{
-		// 	Headers: map[string]string{"apns-collapse-id": primitive.NewObjectID().Hex()},
-		// },
 		Token: deviceToken,
 	}
 
 	_, err := database.GetFirebaseMessagingClient().Send(ctx, message)
 	if err != nil {
-		return fmt.Errorf("Error sending notification: %v\n", err)
+		log.Printf("Error sending notification: %v\n", err)
 	}
 
 	err = SaveNotification(userId, title, body, data)
 	if err != nil {
-		return fmt.Errorf("Error saving notification: %v\n", err)
+		log.Printf("Error saving notification: %v\n", err)
 	}
-
-	return nil
 }
