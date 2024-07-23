@@ -2,7 +2,6 @@ package utils
 
 import (
 	"context"
-	"log"
 	"security_provider_backend/database"
 
 	"firebase.google.com/go/messaging"
@@ -28,13 +27,7 @@ func SendNotificationToUser(
 		Token: deviceToken,
 	}
 
-	_, err := database.GetFirebaseMessagingClient().Send(ctx, message)
-	if err != nil {
-		log.Printf("Error sending notification: %v\n", err)
-	}
+	database.GetFirebaseMessagingClient().Send(ctx, message)
 
-	err = SaveNotification(userId, title, body, data)
-	if err != nil {
-		log.Printf("Error saving notification: %v\n", err)
-	}
+	SaveNotification(userId, title, body, data)
 }
