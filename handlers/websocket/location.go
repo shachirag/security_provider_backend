@@ -1,10 +1,11 @@
 package websocket
 
 import (
-	"fmt"
+	"math"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/websockets"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils"
 	"security_provider_backend/utils/websocket"
 
 	"github.com/gofiber/fiber/v2"
@@ -20,8 +21,6 @@ func WebsocketLocation(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusBadRequest).SendString("Failed to parse body")
 	}
 
-	fmt.Println(data)
-
 	filter := bson.M{"_id": data.Body.Payload.BookingId}
 
 	var booking entity.BookingEntity
@@ -31,6 +30,15 @@ func WebsocketLocation(c *fiber.Ctx) error {
 			return c.Status(fiber.StatusNotFound).SendString("Booking not found")
 		}
 		return c.Status(fiber.StatusInternalServerError).SendString("Failed to retrieve booking")
+	}
+
+	var customer entity.CustomerEntity
+	customerFilter := bson.M{
+		"_id": booking.CustomerId,
+	}
+	err = database.GetCollection("customer").FindOne(ctx, customerFilter).Decode(&customer)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).SendString("Failed to retrieve customer")
 	}
 
 	update := bson.M{
@@ -52,5 +60,64 @@ func WebsocketLocation(c *fiber.Ctx) error {
 
 	websocket.SendWebsocketGuardCurrentLocationData(data, booking.CustomerId)
 
+	var pickupLocation []float64
+	if booking.Type == "Onsite Protection" && booking.Location != nil {
+		pickupLocation = booking.Location.PickUp.Coordinates
+	} else if booking.Type == "Security Ride Share" && booking.Location != nil {
+		pickupLocation = booking.Location.PickUp.Coordinates
+	}
+
+	if pickupLocation != nil {
+		distance := CalculateDistance(
+			data.Body.Payload.Location.Latitude,
+			data.Body.Payload.Location.Longitude,
+			pickupLocation[1],
+			pickupLocation[0],
+		)
+
+		if distance <= 100 {
+			if !booking.GuardNearByNotificationSent {
+				title := "Guard Nearby"
+				body := "Guard is within 100 meters of the pickup location."
+				notifData := map[string]string{
+					"type":        "guard-nearby",
+					"bookingId":   data.Body.Payload.BookingId.Hex(),
+					"bookingType": booking.Type,
+				}
+
+				utils.SendNotificationToUser(
+					customer.DeviceInfo.Token,
+					customer.DeviceInfo.Type,
+					title,
+					body,
+					notifData,
+					booking.CustomerId,
+				)
+
+				_, err := database.GetCollection("booking").UpdateOne(ctx, filter, bson.M{
+					"$set": bson.M{"guardNearByNotificationSent": true},
+				})
+				if err != nil {
+					return c.Status(fiber.StatusInternalServerError).SendString("Failed to update notification flag")
+				}
+			}
+		}
+	}
+
 	return c.Status(fiber.StatusOK).SendString("Success")
+}
+
+func CalculateDistance(lat1, lon1, lat2, lon2 float64) float64 {
+	const R = 6371e3
+
+	phi1 := lat1 * math.Pi / 180
+	phi2 := lat2 * math.Pi / 180
+	deltaPhi := (lat2 - lat1) * math.Pi / 180
+	deltaLambda := (lon2 - lon1) * math.Pi / 180
+
+	a := math.Sin(deltaPhi/2)*math.Sin(deltaPhi/2) +
+		math.Cos(phi1)*math.Cos(phi2)*math.Sin(deltaLambda/2)*math.Sin(deltaLambda/2)
+	c := 2 * math.Atan2(math.Sqrt(a), math.Sqrt(1-a))
+
+	return R * c 
 }

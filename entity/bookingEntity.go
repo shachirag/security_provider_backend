@@ -33,6 +33,7 @@ type BookingEntity struct {
 	PaymentIntentId                        *string                                   `json:"paymentIntentId,omitempty" bson:"paymentIntentId,omitempty"`
 	GuardCurrentLocation                   *GuardCurrentLocation                     `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
 	StreamChannelIds                       *StreamChannelIds                         `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
+	GuardNearByNotificationSent            bool                                      `json:"guardNearByNotificationSent" bson:"guardNearByNotificationSent"`
 }
 
 type StreamChannelIds struct {

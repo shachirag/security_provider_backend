@@ -163,11 +163,12 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 				SiteAddress: data.Location.Site.SiteAddress,
 			},
 		},
-		PaymentStatus: "initiated",
-		Status:        "pending",
-		OngoingStatus: "pending",
-		CreatedAt:     time.Now().UTC(),
-		UpdatedAt:     time.Now().UTC(),
+		PaymentStatus:               "initiated",
+		Status:                      "pending",
+		OngoingStatus:               "pending",
+		GuardNearByNotificationSent: false,
+		CreatedAt:                   time.Now().UTC(),
+		UpdatedAt:                   time.Now().UTC(),
 	}
 
 	// paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user)
