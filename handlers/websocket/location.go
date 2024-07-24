@@ -41,7 +41,7 @@ func WebsocketLocation(c *fiber.Ctx) error {
 			},
 			"remainingDistanceInKm": data.Body.Payload.RemainingDistanceInKm,
 			"heading":               data.Body.Payload.Heading,
-			"destinationStatus":     data.Body.Payload.DestinationStatus,
+			"ongoingStatus":         data.Body.Payload.DestinationStatus,
 		},
 	}
 
