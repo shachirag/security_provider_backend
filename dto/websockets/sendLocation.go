@@ -17,6 +17,7 @@ type SendGuardLocationClientToServerPayload struct {
 	RemainingDistanceInKm float64              `json:"remainingDistanceInKm" bson:"remainingDistanceInKm"`
 	Heading               float64              `json:"heading" bson:"heading"`
 	Location              GuardCurrentLocation `json:"location" bson:"location"`
+	DestinationStatus     string               `json:"destinationStatus" bson:"destinationStatus"`
 }
 
 type GuardCurrentLocation struct {
@@ -29,4 +30,5 @@ type SendGuardLocationServerToClient struct {
 	Type                  string    `json:"type" bson:"type"`
 	RemainingDistanceInKm float64   `json:"remainingDistanceInKm" bson:"remainingDistanceInKm"`
 	Heading               float64   `json:"heading" bson:"heading"`
+	DestinationStatus     string    `json:"destinationStatus" bson:"destinationStatus"`
 }
