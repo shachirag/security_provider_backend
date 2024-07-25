@@ -183,12 +183,13 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 			},
 			TotalAmount: data.Price.TotalAmount,
 		},
-		Reason:        data.Purpose,
-		DateTime:      dateTime,
-		Status:        "pending",
-		OngoingStatus: "pending",
-		CreatedAt:     time.Now().UTC(),
-		UpdatedAt:     time.Now().UTC(),
+		GuardNearByNotificationSent: false,
+		Reason:                      data.Purpose,
+		DateTime:                    dateTime,
+		Status:                      "pending",
+		OngoingStatus:               "pending",
+		CreatedAt:                   time.Now().UTC(),
+		UpdatedAt:                   time.Now().UTC(),
 	}
 
 	// paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user)
