@@ -30,7 +30,7 @@ import (
 func FetchVehicleWithPagination(c *fiber.Ctx) error {
 
 	page, _ := strconv.Atoi(c.Query("page", "1"))
-	limit, _ := strconv.Atoi(c.Query("limit", "10"))
+	limit, _ := strconv.Atoi(c.Query("perPage", "10"))
 
 	searchTitle := c.Query("search", "")
 
