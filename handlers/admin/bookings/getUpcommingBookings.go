@@ -61,17 +61,18 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 		}
 
 		bookingData = append(bookingData, bookings.GetBookingRes{
-			Id:              booking.Id,
-			BookingId:       booking.BookingId,
-			Type:            booking.Type,
-			GuardType:       booking.GuardType,
-			SubType:         booking.SubType,
-			Status:          booking.Status,
-			BookingDateTime: &booking.DateTime,
-			TotalAmount:     &booking.Price.TotalAmount,
+			Id:                 booking.Id,
+			BookingId:          booking.BookingId,
+			Type:               booking.Type,
+			GuardType:          booking.GuardType,
+			SubType:            booking.SubType,
+			Status:             booking.Status,
+			BookingDateTime:    &booking.DateTime,
+			TotalAmount:        &booking.Price.TotalAmount,
 			Customer:           bookings.Customer{},
 			VehicleInformation: &bookings.VehicleInformation{},
 			GuardInformation:   &bookings.GuardInformation{},
+			StreamChannelIds:   (*bookings.StreamChannelIds)(booking.StreamChannelIds),
 		})
 	}
 
