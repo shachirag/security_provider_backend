@@ -54,7 +54,7 @@ func StreamWebHook(c *fiber.Ctx) error {
 			})
 		}
 	} else if event.Type == "message.read" && event.ChannelType == "messaging" {
-		if err := processMessageReadEvent(event.ChannelId, event.Channel.Name, event.User); err != nil {
+		if err := processMessageReadEvent(event.ChannelId, event.User); err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
 				"error": "Failed to process message read event",
 			})
@@ -156,7 +156,7 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 	return nil
 }
 
-func processMessageReadEvent(channelId string, channelName string, user User) error {
+func processMessageReadEvent(channelId string, user User) error {
 
 	filter := bson.M{"streamChannelIds": bson.M{
 		"$or": []bson.M{
@@ -192,7 +192,7 @@ func processMessageReadEvent(channelId string, channelName string, user User) er
 			update = bson.M{"$set": bson.M{"streamChannelIds.customerGuardChannel.customerUnreadCounts": 0}}
 		}
 	} else {
-		return fmt.Errorf("unknown channel name: %s", channelName)
+		return fmt.Errorf("unknown channel name")
 	}
 
 	session, err := database.GetMongoClient().StartSession()
