@@ -11,7 +11,7 @@
         },
         "version": "0.0.1"
     },
-    "host": "p99327unip.eu-west-1.awsapprunner.com",
+    "host": "127.0.0.1:5062",
     "paths": {
         "/admin/bookings/change-booking-status": {
             "put": {
@@ -444,6 +444,12 @@
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/adminAuth.LoginAdminResDto"
+                        },
+                        "headers": {
+                            "X-API-Tested": {
+                                "type": "string",
+                                "description": "true"
+                            }
                         }
                     }
                 }
@@ -1749,6 +1755,12 @@
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customerAuth.CustomerResponseDto"
+                        },
+                        "headers": {
+                            "X-API-Tested": {
+                                "type": "string",
+                                "description": "true"
+                            }
                         }
                     }
                 }
@@ -1822,7 +1834,7 @@
         },
         "/customer/profile/change-password": {
             "put": {
-                "description": "change customer Password",
+                "description": "change customer Password. **This API has been tested.**",
                 "consumes": [
                     "application/json"
                 ],
@@ -1856,6 +1868,12 @@
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customerAuth.ChangeCustomerPasswordResDto"
+                        },
+                        "headers": {
+                            "X-API-Tested": {
+                                "type": "string",
+                                "description": "true"
+                            }
                         }
                     }
                 }

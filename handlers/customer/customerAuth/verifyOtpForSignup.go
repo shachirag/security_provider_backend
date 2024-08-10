@@ -144,7 +144,7 @@ func VerifyOtpForSignup(c *fiber.Ctx) error {
 		})
 	}
 
-	getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(id, customer.Name, "", customer.GetStreamInfo.StreamId, customer.GetStreamInfo.StreamToken)
+	getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(id, customer.Name, "", customer.GetStreamInfo.StreamId, customer.GetStreamInfo.StreamToken, "user")
 	if err != nil {
 		return c.Status(500).JSON(customerAuth.SignupVerifyOtpResDto{
 			Status:  false,

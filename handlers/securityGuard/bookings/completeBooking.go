@@ -197,21 +197,21 @@ func CompleteBooking(c *fiber.Ctx) error {
 
 func FreezeRelatedChannels(booking *entity.BookingEntity) error {
 	if booking.StreamChannelIds != nil {
-		err := getStreamChatHandler.FrozeTheChannel(booking.StreamChannelIds.CustomerAdminChannelId)
+		err := getStreamChatHandler.FrozeTheChannel(booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId)
 		if err != nil {
 			return fmt.Errorf("failed to freeze Customer-Admin channel: %v", err)
 		}
 	}
 
 	if booking.StreamChannelIds != nil {
-		err := getStreamChatHandler.FrozeTheChannel(booking.StreamChannelIds.CustomerGuardChannelId)
+		err := getStreamChatHandler.FrozeTheChannel(booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId)
 		if err != nil {
 			return fmt.Errorf("failed to freeze Customer-Guard channel: %v", err)
 		}
 	}
 
 	if booking.StreamChannelIds != nil {
-		err := getStreamChatHandler.FrozeTheChannel(booking.StreamChannelIds.GuardAdminChannelId)
+		err := getStreamChatHandler.FrozeTheChannel(booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId)
 		if err != nil {
 			return fmt.Errorf("failed to freeze Guard-Admin channel: %v", err)
 		}

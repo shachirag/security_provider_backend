@@ -137,6 +137,15 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		})
 	}
 
+	customerAdminChannelId := ""
+	guardAdminChannelId := ""
+	customerGuardChannelId := ""
+	if booking.StreamChannelIds != nil {
+		customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
+		guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
+		customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
+	}
+
 	customerRes := guardBookings.GetCustomerDataByBookingIdRes{
 		Id:         booking.Id,
 		CustomerId: booking.CustomerId,
@@ -170,8 +179,12 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 				OtherLocations: &onsiteLocationLocations,
 			},
 		},
-		Polylines:        polylines,
-		StreamChannelIds: (*guardBookings.StreamChannelIds)(booking.StreamChannelIds),
+		Polylines: polylines,
+		StreamChannelIds: &guardBookings.StreamChannelIds{
+			CustomerAdminChannelId: customerAdminChannelId,
+			GuardAdminChannelId:    guardAdminChannelId,
+			CustomerGuardChannelId: customerGuardChannelId,
+		},
 		GuardPhoneNumber: guardBookings.PhoneNumber{
 			DialCode:    guard.PhoneNumber.DialCode,
 			Number:      guard.PhoneNumber.Number,

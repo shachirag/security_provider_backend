@@ -164,6 +164,15 @@ func FetchSecurityRideShareById(c *fiber.Ctx) error {
 		durationInHour = booking.Price.DurationPrice.DurationInHour
 	}
 
+	customerAdminChannelId := ""
+	guardAdminChannelId := ""
+	customerGuardChannelId := ""
+	if booking.StreamChannelIds != nil {
+		customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
+		guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
+		customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
+	}
+
 	bookingRes := guardBookings.GetSecurityRideShareBookingDetailResDto{
 		Id:             booking.Id,
 		Type:           booking.Type,
@@ -205,9 +214,13 @@ func FetchSecurityRideShareById(c *fiber.Ctx) error {
 				Type:        "Point",
 			},
 		},
-		Review:           reviewRes,
-		CancelReason:     &cancelReason,
-		StreamChannelIds: (*guardBookings.StreamChannelIds)(booking.StreamChannelIds),
+		Review:       reviewRes,
+		CancelReason: &cancelReason,
+		StreamChannelIds: &guardBookings.StreamChannelIds{
+			CustomerAdminChannelId: customerAdminChannelId,
+			GuardAdminChannelId:    guardAdminChannelId,
+			CustomerGuardChannelId: customerGuardChannelId,
+		},
 		GuardPhoneNumber: guardBookings.PhoneNumber{
 			DialCode:    guardData.PhoneNumber.DialCode,
 			Number:      guardData.PhoneNumber.Number,

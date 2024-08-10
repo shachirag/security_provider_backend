@@ -27,6 +27,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 	// provider authentication
 	admin := app.Group("/admin")
 	admin.Post("/login", adminAuthentication.LoginAdmin)
+	admin.Post("/stream-webhook", adminAuthentication.StreamWebHook)
 	admin.Post("/forgot-password", adminAuthentication.ForgotPassword)
 	admin.Post("/verify-otp", adminAuthentication.VerifyOtp)
 	admin.Put("/reset-password", adminAuthentication.ResetPasswordAfterOtp)

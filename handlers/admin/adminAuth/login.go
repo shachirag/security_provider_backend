@@ -21,7 +21,7 @@ import (
 var ctx = context.Background()
 
 // @Summary Login admin
-// @Description Login admin
+// @Description Login admin **this api has been tested**
 // @Tags admin authorization
 // @Accept application/json
 // @Param admin body adminAuth.LoginAdminReqDto true "login admin"
@@ -72,7 +72,7 @@ func LoginAdmin(c *fiber.Ctx) error {
 	}
 
 	if admin.GetStreamInfo.StreamId == "" && admin.GetStreamInfo.StreamToken == "" {
-		getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(admin.Id, admin.FirstName+" "+admin.LastName, admin.Image, admin.GetStreamInfo.StreamId, admin.GetStreamInfo.StreamToken)
+		getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(admin.Id, admin.FirstName+" "+admin.LastName, admin.Image, admin.GetStreamInfo.StreamId, admin.GetStreamInfo.StreamToken, "admin")
 		if err != nil {
 			return c.Status(500).JSON(adminAuth.LoginAdminResDto{
 				Status:  false,

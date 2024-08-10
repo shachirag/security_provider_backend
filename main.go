@@ -7,7 +7,7 @@ import "security_provider_backend/app"
 // @description Security Provider Backend (in GoLang)
 // @contact.name Chirag Sharma
 // @license.name MIT
-// @host p99327unip.eu-west-1.awsapprunner.com
+// @host 127.0.0.1:5062
 func main() {
 	err := app.SetupAndRunApp()
 	if err != nil {

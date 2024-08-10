@@ -175,6 +175,15 @@ func FetchBookingById(c *fiber.Ctx) error {
 		durationTime = booking.Price.DurationPrice.DurationInHour
 	}
 
+	customerAdminChannelId := ""
+	guardAdminChannelId := ""
+	customerGuardChannelId := ""
+	if booking.StreamChannelIds != nil {
+		customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
+		guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
+		customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
+	}
+
 	bookingRes := bookings.GetBookingDetailResDto{
 		Id:              booking.Id,
 		Type:            booking.Type,
@@ -252,9 +261,13 @@ func FetchBookingById(c *fiber.Ctx) error {
 		Heading:                                booking.Heading,
 		GuardCurrentLocation:                   (*bookings.GuardCurrentLocation)(booking.GuardCurrentLocation),
 		GuardLocationToPickupLocationPolylines: ConvertEntityPolylinesToOnsiteProtectionPolylines(booking.GuardLocationToPickupLocationPolylines),
-		StreamChannelIds:                       (*bookings.StreamChannelIds)(booking.StreamChannelIds),
-		OngoingStatus:                          booking.OngoingStatus,
-		Status:                                 booking.Status,
+		StreamChannelIds: &bookings.StreamChannelIds{
+			CustomerAdminChannelId: customerAdminChannelId,
+			GuardAdminChannelId:    guardAdminChannelId,
+			CustomerGuardChannelId: customerGuardChannelId,
+		},
+		OngoingStatus: booking.OngoingStatus,
+		Status:        booking.Status,
 	}
 
 	return c.Status(fiber.StatusOK).JSON(bookings.BookingDetailResDto{

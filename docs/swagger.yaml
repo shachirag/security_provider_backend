@@ -2521,7 +2521,7 @@ definitions:
       updatedAt:
         type: string
     type: object
-host: p99327unip.eu-west-1.awsapprunner.com
+host: 127.0.0.1:5062
 info:
   contact:
     name: Chirag Sharma
@@ -2813,6 +2813,10 @@ paths:
       responses:
         "200":
           description: OK
+          headers:
+            X-API-Tested:
+              description: "true"
+              type: string
           schema:
             $ref: '#/definitions/adminAuth.LoginAdminResDto'
       summary: Login admin
@@ -3673,6 +3677,10 @@ paths:
       responses:
         "200":
           description: OK
+          headers:
+            X-API-Tested:
+              description: "true"
+              type: string
           schema:
             $ref: '#/definitions/customerAuth.CustomerResponseDto'
       summary: Forgot Password
@@ -3725,7 +3733,7 @@ paths:
     put:
       consumes:
       - application/json
-      description: change customer Password
+      description: change customer Password. **This API has been tested.**
       parameters:
       - description: Authentication header
         in: header
@@ -3743,6 +3751,10 @@ paths:
       responses:
         "200":
           description: OK
+          headers:
+            X-API-Tested:
+              description: "true"
+              type: string
           schema:
             $ref: '#/definitions/customerAuth.ChangeCustomerPasswordResDto'
       summary: Change customer Password

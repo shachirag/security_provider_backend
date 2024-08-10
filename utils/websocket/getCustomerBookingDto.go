@@ -42,17 +42,30 @@ func GetCustomerBookingDto(bookingId primitive.ObjectID) *onsiteProtection.GetAp
 		distanceInKm = booking.Price.DistancePrice.DistanceInKm
 	}
 
+	customerAdminChannelId := ""
+	guardAdminChannelId := ""
+	customerGuardChannelId := ""
+	if booking.StreamChannelIds != nil {
+		customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
+		guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
+		customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
+	}
+
 	bookinObj := onsiteProtection.GetApprovedBookingsRes{
-		Id:               booking.Id,
-		Type:             booking.Type,
-		GuardType:        booking.GuardType,
-		SubType:          booking.SubType,
-		BookingDateTime:  booking.DateTime,
-		Status:           booking.Status,
-		TotalAmount:      booking.Price.TotalAmount,
-		DurationInHour:   &durationTime,
-		DistanceInKm:     distanceInKm,
-		StreamChannelIds: (*onsiteProtection.StreamChannelIds)(booking.StreamChannelIds),
+		Id:              booking.Id,
+		Type:            booking.Type,
+		GuardType:       booking.GuardType,
+		SubType:         booking.SubType,
+		BookingDateTime: booking.DateTime,
+		Status:          booking.Status,
+		TotalAmount:     booking.Price.TotalAmount,
+		DurationInHour:  &durationTime,
+		DistanceInKm:    distanceInKm,
+		StreamChannelIds: &onsiteProtection.StreamChannelIds{
+			CustomerAdminChannelId: customerAdminChannelId,
+			GuardAdminChannelId:    guardAdminChannelId,
+			CustomerGuardChannelId: customerGuardChannelId,
+		},
 	}
 
 	if booking.GuardVechileInformation != nil {

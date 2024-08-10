@@ -57,15 +57,28 @@ func GetSecurityRideShareBookings(c *fiber.Ctx) error {
 
 		customerIds = append(customerIds, booking.CustomerId)
 
+		customerAdminChannelId := ""
+		guardAdminChannelId := ""
+		customerGuardChannelId := ""
+		if booking.StreamChannelIds != nil {
+			customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
+			guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
+			customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
+		}
+
 		bookingData = append(bookingData, guardBookings.GetSecurityGuardBookingRes{
-			Id:               booking.Id,
-			Type:             booking.Type,
-			SubType:          booking.SubType,
-			GuardType:        booking.GuardType,
-			BookingDateTime:  booking.DateTime,
-			TotalAmount:      booking.Price.TotalAmount,
-			Status:           booking.Status,
-			StreamChannelIds: (*guardBookings.StreamChannelIds)(booking.StreamChannelIds),
+			Id:              booking.Id,
+			Type:            booking.Type,
+			SubType:         booking.SubType,
+			GuardType:       booking.GuardType,
+			BookingDateTime: booking.DateTime,
+			TotalAmount:     booking.Price.TotalAmount,
+			Status:          booking.Status,
+			StreamChannelIds: &guardBookings.StreamChannelIds{
+				CustomerAdminChannelId: customerAdminChannelId,
+				GuardAdminChannelId:    guardAdminChannelId,
+				CustomerGuardChannelId: customerGuardChannelId,
+			},
 		})
 	}
 

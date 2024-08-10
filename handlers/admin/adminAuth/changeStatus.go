@@ -181,9 +181,9 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 
 		channelUpdate := bson.M{
 			"$set": bson.M{
-				"streamChannelIds.customerAdminChannelId": customerAdminChannelId,
-				"streamChannelIds.customerGuardChannelId": customerGuardChannelId,
-				"streamChannelIds.guardAdminChannelId":    guardAdminChannelId,
+				"streamChannelIds.customerAdminChannel.customerAdminChannelId":      customerAdminChannelId,
+				"streamChannelIds.customerGuardChannel.customerGuardChannelId": customerGuardChannelId,
+				"streamChannelIds.guardAdminChannel.guardAdminChannelId":            guardAdminChannelId,
 			},
 		}
 

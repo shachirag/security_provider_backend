@@ -32,6 +32,15 @@ func GetGuardBookingDto(bookingId primitive.ObjectID) *guardBookings.GetSecurity
 		return nil
 	}
 
+	customerAdminChannelId := ""
+	guardAdminChannelId := ""
+	customerGuardChannelId := ""
+	if booking.StreamChannelIds != nil {
+		customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
+		guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
+		customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
+	}
+
 	bookinObj := guardBookings.GetSecurityGuardBookingRes{
 		Id:        booking.Id,
 		Type:      booking.Type,
@@ -41,11 +50,15 @@ func GetGuardBookingDto(bookingId primitive.ObjectID) *guardBookings.GetSecurity
 			Name:  customer.Name,
 			Image: customer.Image,
 		},
-		Status:           booking.Status,
-		TotalAmount:      booking.Price.TotalAmount,
-		BookingDateTime:  booking.DateTime,
-		SubType:          booking.SubType,
-		StreamChannelIds: (*guardBookings.StreamChannelIds)(booking.StreamChannelIds),
+		Status:          booking.Status,
+		TotalAmount:     booking.Price.TotalAmount,
+		BookingDateTime: booking.DateTime,
+		SubType:         booking.SubType,
+		StreamChannelIds: &guardBookings.StreamChannelIds{
+			CustomerAdminChannelId: customerAdminChannelId,
+			GuardAdminChannelId:    guardAdminChannelId,
+			CustomerGuardChannelId: customerGuardChannelId,
+		},
 	}
 
 	return &bookinObj

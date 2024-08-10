@@ -93,6 +93,15 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 			distanceInKm = booking.Price.DistancePrice.DistanceInKm
 		}
 
+		customerAdminChannelId := ""
+		guardAdminChannelId := ""
+		customerGuardChannelId := ""
+		if booking.StreamChannelIds != nil {
+			customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
+			guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
+			customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
+		}
+
 		appointmentRes := onsiteProtection.GetApprovedBookingsRes{
 			Id:              booking.Id,
 			Type:            booking.Type,
@@ -103,7 +112,11 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 			SubType:         booking.SubType,
 			DurationInHour:  &durationTime,
 			DistanceInKm:    distanceInKm,
-			StreamChannelIds: (*onsiteProtection.StreamChannelIds)(booking.StreamChannelIds),
+			StreamChannelIds: &onsiteProtection.StreamChannelIds{
+				CustomerAdminChannelId: customerAdminChannelId,
+				GuardAdminChannelId:    guardAdminChannelId,
+				CustomerGuardChannelId: customerGuardChannelId,
+			},
 		}
 
 		response.BookingsRes = append(response.BookingsRes, appointmentRes)

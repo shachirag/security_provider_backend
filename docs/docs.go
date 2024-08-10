@@ -451,6 +451,12 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/adminAuth.LoginAdminResDto"
+                        },
+                        "headers": {
+                            "X-API-Tested": {
+                                "type": "string",
+                                "description": "true"
+                            }
                         }
                     }
                 }
@@ -1756,6 +1762,12 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customerAuth.CustomerResponseDto"
+                        },
+                        "headers": {
+                            "X-API-Tested": {
+                                "type": "string",
+                                "description": "true"
+                            }
                         }
                     }
                 }
@@ -1829,7 +1841,7 @@ const docTemplate = `{
         },
         "/customer/profile/change-password": {
             "put": {
-                "description": "change customer Password",
+                "description": "change customer Password. **This API has been tested.**",
                 "consumes": [
                     "application/json"
                 ],
@@ -1863,6 +1875,12 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customerAuth.ChangeCustomerPasswordResDto"
+                        },
+                        "headers": {
+                            "X-API-Tested": {
+                                "type": "string",
+                                "description": "true"
+                            }
                         }
                     }
                 }
@@ -6940,7 +6958,7 @@ const docTemplate = `{
 // SwaggerInfo holds exported Swagger Info so clients can modify it
 var SwaggerInfo = &swag.Spec{
 	Version:          "0.0.1",
-	Host:             "p99327unip.eu-west-1.awsapprunner.com",
+	Host:             "127.0.0.1:5062",
 	BasePath:         "",
 	Schemes:          []string{},
 	Title:            "Security Provider",

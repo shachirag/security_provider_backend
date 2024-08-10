@@ -224,7 +224,7 @@ func socialSignup(data *customerAuth.SocialLoginCustomerReqDto) (*entity.Custome
 		return nil, err
 	}
 
-	getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(id, customer.Name, "", customer.GetStreamInfo.StreamId, customer.GetStreamInfo.StreamToken)
+	getStreamId, getStreamToken, err := getStreamChatHandler.CreateGetStreamUser(id, customer.Name, "", customer.GetStreamInfo.StreamId, customer.GetStreamInfo.StreamToken, "user")
 	if err != nil {
 		return nil, err
 	}

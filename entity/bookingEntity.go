@@ -37,9 +37,27 @@ type BookingEntity struct {
 }
 
 type StreamChannelIds struct {
+	CustomerAdminChannel CustomerAdminChannel `json:"customerAdminChannel" bson:"customerAdminChannel"`
+	GuardAdminChannel    GuardAdminChannel    `json:"guardAdminChannel" bson:"guardAdminChannel"`
+	CustomerGuardChannel CustomerGuardChannel `json:"customerGuardChannel" bson:"customerGuardChannel"`
+}
+
+type CustomerAdminChannel struct {
 	CustomerAdminChannelId string `json:"customerAdminChannelId" bson:"customerAdminChannelId"`
-	GuardAdminChannelId    string `json:"guardAdminChannelId" bson:"guardAdminChannelId"`
+	CustomerUnreadCounts   int64  `json:"customerUnreadCounts" bson:"customerUnreadCounts"`
+	AdminUnreadCounts      int64  `json:"adminUnreadCounts" bson:"adminUnreadCounts"`
+}
+
+type GuardAdminChannel struct {
+	GuardAdminChannelId string `json:"guardAdminChannelId" bson:"guardAdminChannelId"`
+	AdminUnreadCounts   int64  `json:"adminUnreadCounts" bson:"adminUnreadCounts"`
+	GuardUnreadCounts   int64  `json:"guardUnreadCounts" bson:"guardUnreadCounts"`
+}
+
+type CustomerGuardChannel struct {
 	CustomerGuardChannelId string `json:"customerGuardChannelId" bson:"customerGuardChannelId"`
+	CustomerUnreadCounts   int64  `json:"customerUnreadCounts" bson:"customerUnreadCounts"`
+	GuardUnreadCounts      int64  `json:"guardUnreadCounts" bson:"guardUnreadCounts"`
 }
 
 type CancelBy struct {
