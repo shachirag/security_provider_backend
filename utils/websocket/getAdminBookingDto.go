@@ -42,12 +42,21 @@ func GetAdminBookingDto(bookingId primitive.ObjectID) *bookings.GetBookingRes {
 	customerGuardChannelId := ""
 	var adminUnreadCountsInGuardAdminChannel int64
 	var adminUnreadCountsInCustomerAdminChannel int64
+	var customerUnreadCountsInCustomerAdminChannel int64
+	var customerUnreadCountsInCustomerGuardChannel int64
+	var guardUnreadCountsInGuardAdminChannel int64
+	var guardUnreadCountsInCustomerGuardChannel int64
 	if booking.StreamChannelIds != nil {
 		customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
 		guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
 		customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
 		adminUnreadCountsInGuardAdminChannel = booking.StreamChannelIds.GuardAdminChannel.AdminUnreadCounts
 		adminUnreadCountsInCustomerAdminChannel = booking.StreamChannelIds.CustomerAdminChannel.AdminUnreadCounts
+		adminUnreadCountsInCustomerAdminChannel = booking.StreamChannelIds.CustomerAdminChannel.AdminUnreadCounts
+		customerUnreadCountsInCustomerAdminChannel = booking.StreamChannelIds.CustomerAdminChannel.CustomerUnreadCounts
+		customerUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.CustomerUnreadCounts
+		guardUnreadCountsInGuardAdminChannel = booking.StreamChannelIds.GuardAdminChannel.GuardUnreadCounts
+		guardUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.CustomerUnreadCounts
 	}
 
 	bookinObj := bookings.GetBookingRes{
@@ -73,9 +82,15 @@ func GetAdminBookingDto(bookingId primitive.ObjectID) *bookings.GetBookingRes {
 		},
 		GuardAdminChannelUnreadCounts: bookings.GuardAdminChannelUnreadCounts{
 			AdminUnreadCounts: adminUnreadCountsInGuardAdminChannel,
+			GuardUnreadCounts: guardUnreadCountsInGuardAdminChannel,
 		},
 		CustomerAdminChannelUnreadCounts: bookings.CustomerAdminChannelUnreadCounts{
-			AdminUnreadCounts: adminUnreadCountsInCustomerAdminChannel,
+			AdminUnreadCounts:    adminUnreadCountsInCustomerAdminChannel,
+			CustomerUnreadCounts: customerUnreadCountsInCustomerAdminChannel,
+		},
+		CustomerGuardChannelUnreadCounts: bookings.CustomerGuardChannelUnreadCounts{
+			GuardUnreadCounts:    guardUnreadCountsInCustomerGuardChannel,
+			CustomerUnreadCounts: customerUnreadCountsInCustomerGuardChannel,
 		},
 	}
 

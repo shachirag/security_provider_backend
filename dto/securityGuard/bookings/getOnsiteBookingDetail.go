@@ -28,6 +28,7 @@ type GetOnsiteBookingDetailResDto struct {
 	AdminNumber                      PhoneNumber                      `json:"adminNumber" bson:"adminNumber"`
 	GuardAdminChannelUnreadCounts    GuardAdminChannelUnreadCounts    `json:"guardAdminChannelUnreadCounts" bson:"guardAdminChannelUnreadCounts"`
 	CustomerGuardChannelUnreadCounts CustomerGuardChannelUnreadCounts `json:"customerGuardChannelUnreadCounts" bson:"CustomerGuardChannelUnreadCounts"`
+	CustomerAdminChannelUnreadCounts CustomerAdminChannelUnreadCounts `json:"customerAdminChannelUnreadCounts" bson:"customerAdminChannelUnreadCounts"`
 }
 
 type StreamChannelIds struct {

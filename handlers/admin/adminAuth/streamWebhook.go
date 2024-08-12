@@ -8,6 +8,7 @@ import (
 	"security_provider_backend/dto/admin/adminAuth"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils/websocket"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -95,29 +96,28 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 		case "Guard-Admin Channel":
 			switch member.User.Role {
 			case "guard":
-				update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.guardUnreadCounts": member.User.ChannelUnreadCount}}
+				update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.guardUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 			case "admin":
-				update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.adminUnreadCounts": member.User.ChannelUnreadCount}}
+				update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.adminUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 			}
 		case "Customer-Guard Channel":
 			switch member.User.Role {
 			case "guard":
-				update = bson.M{"$set": bson.M{"streamChannelIds.customerGuardChannel.guardUnreadCounts": member.User.ChannelUnreadCount}}
+				update = bson.M{"$set": bson.M{"streamChannelIds.customerGuardChannel.guardUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 			case "user":
-				update = bson.M{"$set": bson.M{"streamChannelIds.customerGuardChannel.customerUnreadCounts": member.User.ChannelUnreadCount}}
+				update = bson.M{"$set": bson.M{"streamChannelIds.customerGuardChannel.customerUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 			}
 		case "Customer-Admin Channel":
 			switch member.User.Role {
 			case "admin":
-				update = bson.M{"$set": bson.M{"streamChannelIds.customerAdminChannel.adminUnreadCounts": member.User.ChannelUnreadCount}}
+				update = bson.M{"$set": bson.M{"streamChannelIds.customerAdminChannel.adminUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 			case "user":
-				update = bson.M{"$set": bson.M{"streamChannelIds.customerAdminChannel.customerUnreadCounts": member.User.ChannelUnreadCount}}
+				update = bson.M{"$set": bson.M{"streamChannelIds.customerAdminChannel.customerUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 			}
 		default:
 			return fmt.Errorf("unknown channel name: %s", channelName)
 		}
-		fmt.Println("userUnreadCounts", member.User.ChannelUnreadCount)
-		fmt.Println("role", member.User.Role)
+
 		session, err := database.GetMongoClient().StartSession()
 		if err != nil {
 			return fmt.Errorf("failed to create session")
@@ -161,14 +161,14 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 }
 
 func processMessageReadEvent(channelId string, user User) error {
-
-	filter := bson.M{"streamChannelIds": bson.M{
+	fmt.Println(channelId)
+	filter := bson.M{
 		"$or": []bson.M{
-			{"customerAdminChannel.customerAdminChannelId": channelId},
-			{"guardAdminChannel.guardAdminChannelId": channelId},
-			{"customerGuardChannel.customerGuardChannelId": channelId},
+			{"streamChannelIds.customerAdminChannel.customerAdminChannelId": channelId},
+			{"streamChannelIds.guardAdminChannel.guardAdminChannelId": channelId},
+			{"streamChannelIds.customerGuardChannel.customerGuardChannelId": channelId},
 		},
-	}}
+	}
 
 	var bookingData entity.BookingEntity
 	err := database.GetCollection("booking").FindOne(ctx, filter).Decode(&bookingData)
@@ -176,24 +176,27 @@ func processMessageReadEvent(channelId string, user User) error {
 		return fmt.Errorf("failed to find booking document: %w", err)
 	}
 
+	fmt.Println("bookingId", bookingData.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId)
+	fmt.Println("179")
+
 	update := bson.M{}
 	if bookingData.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId == channelId {
 		if user.Role == "user" {
-			update = bson.M{"$set": bson.M{"streamChannelIds.customerAdminChannel.customerUnreadCounts": user.ChannelUnreadCount}}
+			update = bson.M{"$set": bson.M{"streamChannelIds.customerAdminChannel.customerUnreadCounts": user.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 		} else if user.Role == "admin" {
-			update = bson.M{"$set": bson.M{"streamChannelIds.customerAdminChannel.adminUnreadCounts": user.ChannelUnreadCount}}
+			update = bson.M{"$set": bson.M{"streamChannelIds.customerAdminChannel.adminUnreadCounts": user.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 		}
 	} else if bookingData.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId == channelId {
 		if user.Role == "guard" {
-			update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.guardUnreadCounts": user.ChannelUnreadCount}}
+			update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.guardUnreadCounts": user.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 		} else if user.Role == "admin" {
-			update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.adminUnreadCounts": user.ChannelUnreadCount}}
+			update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.adminUnreadCounts": user.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 		}
 	} else if bookingData.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId == channelId {
 		if user.Role == "guard" {
-			update = bson.M{"$set": bson.M{"streamChannelIds.customerGuardChannel.guardUnreadCounts": user.ChannelUnreadCount}}
+			update = bson.M{"$set": bson.M{"streamChannelIds.customerGuardChannel.guardUnreadCounts": user.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 		} else if user.Role == "user" {
-			update = bson.M{"$set": bson.M{"streamChannelIds.customerGuardChannel.customerUnreadCounts": user.ChannelUnreadCount}}
+			update = bson.M{"$set": bson.M{"streamChannelIds.customerGuardChannel.customerUnreadCounts": user.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 		}
 	} else {
 		return fmt.Errorf("unknown channel name")

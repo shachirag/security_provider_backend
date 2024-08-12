@@ -24,14 +24,22 @@ type GetCustomerDataByBookingIdRes struct {
 	AdminNumber                      PhoneNumber                      `json:"adminNumber" bson:"adminNumber"`
 	GuardAdminChannelUnreadCounts    GuardAdminChannelUnreadCounts    `json:"guardAdminChannelUnreadCounts" bson:"guardAdminChannelUnreadCounts"`
 	CustomerGuardChannelUnreadCounts CustomerGuardChannelUnreadCounts `json:"customerGuardChannelUnreadCounts" bson:"CustomerGuardChannelUnreadCounts"`
+	CustomerAdminChannelUnreadCounts CustomerAdminChannelUnreadCounts `json:"customerAdminChannelUnreadCounts" bson:"customerAdminChannelUnreadCounts"`
 }
 
 type GuardAdminChannelUnreadCounts struct {
+	AdminUnreadCounts int64 `json:"adminUnreadCounts" bson:"adminUnreadCounts"`
 	GuardUnreadCounts int64 `json:"guardUnreadCounts" bson:"guardUnreadCounts"`
 }
 
 type CustomerGuardChannelUnreadCounts struct {
-	GuardUnreadCounts int64 `json:"guardUnreadCounts" bson:"guardUnreadCounts"`
+	GuardUnreadCounts    int64 `json:"guardUnreadCounts" bson:"guardUnreadCounts"`
+	CustomerUnreadCounts int64 `json:"customerUnreadCounts" bson:"customerUnreadCounts"`
+}
+
+type CustomerAdminChannelUnreadCounts struct {
+	AdminUnreadCounts    int64 `json:"adminUnreadCounts" bson:"adminUnreadCounts"`
+	CustomerUnreadCounts int64 `json:"customerUnreadCounts" bson:"customerUnreadCounts"`
 }
 
 type Polylines struct {

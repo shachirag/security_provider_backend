@@ -38,16 +38,24 @@ type GetBookingDetailResDto struct {
 	StreamChannelIds                       *StreamChannelIds                         `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 	GuardAdminChannelUnreadCounts          GuardAdminChannelUnreadCounts             `json:"guardAdminChannelUnreadCounts" bson:"guardAdminChannelUnreadCounts"`
 	CustomerAdminChannelUnreadCounts       CustomerAdminChannelUnreadCounts          `json:"customerAdminChannelUnreadCounts" bson:"customerAdminChannelUnreadCounts"`
+	CustomerGuardChannelUnreadCounts       CustomerGuardChannelUnreadCounts          `json:"customerGuardChannelUnreadCounts" bson:"customerGuardChannelUnreadCounts"`
 	OngoingStatus                          string                                    `json:"ongoingStatus" bson:"ongoingStatus"`
 	Status                                 string                                    `json:"status" bson:"status"`
 }
 
 type GuardAdminChannelUnreadCounts struct {
-	AdminUnreadCounts int64 `json:"adminUnreadCounts" bson:"adminUnreadCounts"`
+	AdminUnreadCounts    int64 `json:"adminUnreadCounts" bson:"adminUnreadCounts"`
+	GuardUnreadCounts    int64 `json:"guardUnreadCounts" bson:"guardUnreadCounts"`
+}
+
+type CustomerGuardChannelUnreadCounts struct {
+	GuardUnreadCounts    int64 `json:"guardUnreadCounts" bson:"guardUnreadCounts"`
+	CustomerUnreadCounts int64 `json:"customerUnreadCounts" bson:"customerUnreadCounts"`
 }
 
 type CustomerAdminChannelUnreadCounts struct {
-	AdminUnreadCounts int64 `json:"adminUnreadCounts" bson:"adminUnreadCounts"`
+	AdminUnreadCounts    int64 `json:"adminUnreadCounts" bson:"adminUnreadCounts"`
+	CustomerUnreadCounts int64 `json:"customerUnreadCounts" bson:"customerUnreadCounts"`
 }
 
 type StreamChannelIds struct {

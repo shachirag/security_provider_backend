@@ -140,14 +140,23 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 	customerAdminChannelId := ""
 	guardAdminChannelId := ""
 	customerGuardChannelId := ""
-	var guardUnreadCountsInGuardAdminCahnnel int64
-	var guardUnreadCountsInCustomerGuardCahnnel int64
+	var adminUnreadCountsInGuardAdminChannel int64
+	var adminUnreadCountsInCustomerAdminChannel int64
+	var customerUnreadCountsInCustomerAdminChannel int64
+	var customerUnreadCountsInCustomerGuardChannel int64
+	var guardUnreadCountsInGuardAdminChannel int64
+	var guardUnreadCountsInCustomerGuardChannel int64
 	if booking.StreamChannelIds != nil {
 		customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
 		guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
 		customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
-		guardUnreadCountsInGuardAdminCahnnel = booking.StreamChannelIds.GuardAdminChannel.GuardUnreadCounts
-		guardUnreadCountsInCustomerGuardCahnnel = booking.StreamChannelIds.CustomerGuardChannel.GuardUnreadCounts
+		adminUnreadCountsInGuardAdminChannel = booking.StreamChannelIds.GuardAdminChannel.AdminUnreadCounts
+		adminUnreadCountsInCustomerAdminChannel = booking.StreamChannelIds.CustomerAdminChannel.AdminUnreadCounts
+		adminUnreadCountsInCustomerAdminChannel = booking.StreamChannelIds.CustomerAdminChannel.AdminUnreadCounts
+		customerUnreadCountsInCustomerAdminChannel = booking.StreamChannelIds.CustomerAdminChannel.CustomerUnreadCounts
+		customerUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.CustomerUnreadCounts
+		guardUnreadCountsInGuardAdminChannel = booking.StreamChannelIds.GuardAdminChannel.GuardUnreadCounts
+		guardUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.CustomerUnreadCounts
 	}
 
 	customerRes := guardBookings.GetCustomerDataByBookingIdRes{
@@ -190,10 +199,16 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 			CustomerGuardChannelId: customerGuardChannelId,
 		},
 		GuardAdminChannelUnreadCounts: guardBookings.GuardAdminChannelUnreadCounts{
-			GuardUnreadCounts: guardUnreadCountsInGuardAdminCahnnel,
+			AdminUnreadCounts: adminUnreadCountsInGuardAdminChannel,
+			GuardUnreadCounts: guardUnreadCountsInGuardAdminChannel,
+		},
+		CustomerAdminChannelUnreadCounts: guardBookings.CustomerAdminChannelUnreadCounts{
+			AdminUnreadCounts:    adminUnreadCountsInCustomerAdminChannel,
+			CustomerUnreadCounts: customerUnreadCountsInCustomerAdminChannel,
 		},
 		CustomerGuardChannelUnreadCounts: guardBookings.CustomerGuardChannelUnreadCounts{
-			GuardUnreadCounts: guardUnreadCountsInCustomerGuardCahnnel,
+			GuardUnreadCounts:    guardUnreadCountsInCustomerGuardChannel,
+			CustomerUnreadCounts: customerUnreadCountsInCustomerGuardChannel,
 		},
 		GuardPhoneNumber: guardBookings.PhoneNumber{
 			DialCode:    guard.PhoneNumber.DialCode,
