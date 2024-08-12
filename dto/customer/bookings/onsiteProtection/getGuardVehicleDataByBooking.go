@@ -26,6 +26,8 @@ type GetGuardDataByBookingRes struct {
 	StreamChannelIds                       *StreamChannelIds                         `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 	CustomerPhoneNumber                    PhoneNumber                               `json:"customerPhoneNumber" bson:"customerPhoneNumber"`
 	AdminNumber                            PhoneNumber                               `json:"adminNumber" bson:"adminNumber"`
+	CustomerAdminChannelUnreadCounts       CustomerAdminChannelUnreadCounts          `json:"customerAdminChannelUnreadCounts" bson:"customerAdminChannelUnreadCounts"`
+	CustomerGuardChannelUnreadCounts       CustomerGuardChannelUnreadCounts          `json:"customerGuardChannelUnreadCounts" bson:"customerGuardChannelUnreadCounts"`
 }
 
 type GuardLocationToPickupLocationPolylines struct {

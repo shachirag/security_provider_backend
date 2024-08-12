@@ -11,26 +11,36 @@ type BookingDetailResDto struct {
 }
 
 type GetBookingDetailResDto struct {
-	Id                        primitive.ObjectID         `json:"id" bson:"_id"`
-	Type                      string                     `json:"type" bson:"type"`
-	GuardType                 string                     `json:"guardType" bson:"guardType"`
-	TotalAmount               float64                    `json:"totalAmount" bson:"totalAmount"`
-	SecurityRideShareLocation *SecurityRideShareLocation `json:"location,omitempty" bson:"location,omitempty"`
-	OnSiteLocation            *OnSiteLocation            `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
-	SecurityGuard             SecurityGuardDetails       `json:"securityGuard" bson:"securityGuard"`
-	Vehicle                   Vehicle                    `json:"vehicle" bson:"vehicle"`
-	SubType                   *string                    `json:"subType,omitempty" bson:"subType,omitempt"`
-	CancelReason              *string                    `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
-	Review                    *Review                    `json:"review" bson:"review"`
-	StreamChannelIds          *StreamChannelIds          `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
-	CustomerPhoneNumber       PhoneNumber                `json:"customerPhoneNumber" bson:"customerPhoneNumber"`
-	AdminNumber               PhoneNumber                `json:"adminNumber" bson:"adminNumber"`
+	Id                               primitive.ObjectID               `json:"id" bson:"_id"`
+	Type                             string                           `json:"type" bson:"type"`
+	GuardType                        string                           `json:"guardType" bson:"guardType"`
+	TotalAmount                      float64                          `json:"totalAmount" bson:"totalAmount"`
+	SecurityRideShareLocation        *SecurityRideShareLocation       `json:"location,omitempty" bson:"location,omitempty"`
+	OnSiteLocation                   *OnSiteLocation                  `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	SecurityGuard                    SecurityGuardDetails             `json:"securityGuard" bson:"securityGuard"`
+	Vehicle                          Vehicle                          `json:"vehicle" bson:"vehicle"`
+	SubType                          *string                          `json:"subType,omitempty" bson:"subType,omitempt"`
+	CancelReason                     *string                          `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
+	Review                           *Review                          `json:"review" bson:"review"`
+	StreamChannelIds                 *StreamChannelIds                `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
+	CustomerPhoneNumber              PhoneNumber                      `json:"customerPhoneNumber" bson:"customerPhoneNumber"`
+	AdminNumber                      PhoneNumber                      `json:"adminNumber" bson:"adminNumber"`
+	CustomerAdminChannelUnreadCounts CustomerAdminChannelUnreadCounts `json:"customerAdminChannelUnreadCounts" bson:"customerAdminChannelUnreadCounts"`
+	CustomerGuardChannelUnreadCounts CustomerGuardChannelUnreadCounts `json:"customerGuardChannelUnreadCounts" bson:"customerGuardChannelUnreadCounts"`
 }
 
 type StreamChannelIds struct {
 	CustomerAdminChannelId string `json:"customerAdminChannelId" bson:"customerAdminChannelId"`
 	GuardAdminChannelId    string `json:"guardAdminChannelId" bson:"guardAdminChannelId"`
 	CustomerGuardChannelId string `json:"customerGuardChannelId" bson:"customerGuardChannelId"`
+}
+
+type CustomerAdminChannelUnreadCounts struct {
+	CustomerUnreadCounts int64 `json:"customerUnreadCounts" bson:"customerUnreadCounts"`
+}
+
+type CustomerGuardChannelUnreadCounts struct {
+	CustomerUnreadCounts int64 `json:"customerUnreadCounts" bson:"customerUnreadCounts"`
 }
 
 type Review struct {

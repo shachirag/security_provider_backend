@@ -69,10 +69,14 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		customerAdminChannelId := ""
 		guardAdminChannelId := ""
 		customerGuardChannelId := ""
+		var adminUnreadCountsInGuardAdminChannel int64
+		var adminUnreadCountsInCustomerAdminChannel int64
 		if booking.StreamChannelIds != nil {
 			customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
 			guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
 			customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
+			adminUnreadCountsInGuardAdminChannel = booking.StreamChannelIds.GuardAdminChannel.AdminUnreadCounts
+			adminUnreadCountsInCustomerAdminChannel = booking.StreamChannelIds.CustomerAdminChannel.AdminUnreadCounts
 		}
 
 		bookingData = append(bookingData, bookings.GetBookingRes{
@@ -90,6 +94,12 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 				CustomerAdminChannelId: customerAdminChannelId,
 				GuardAdminChannelId:    guardAdminChannelId,
 				CustomerGuardChannelId: customerGuardChannelId,
+			},
+			GuardAdminChannelUnreadCounts: bookings.GuardAdminChannelUnreadCounts{
+				AdminUnreadCounts: adminUnreadCountsInGuardAdminChannel,
+			},
+			CustomerAdminChannelUnreadCounts: bookings.CustomerAdminChannelUnreadCounts{
+				AdminUnreadCounts: adminUnreadCountsInCustomerAdminChannel,
 			},
 		})
 	}

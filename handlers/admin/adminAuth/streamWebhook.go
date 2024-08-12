@@ -7,6 +7,7 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/adminAuth"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils/websocket"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -31,6 +32,7 @@ type User struct {
 	ID                 string `json:"id"`
 	Role               string `json:"role"`
 	ChannelUnreadCount int64  `json:"channel_unread_count"`
+	TotalUnreadCounts  int64  `json:"total_unread_count"`
 }
 
 type Members struct {
@@ -126,19 +128,19 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 		callback := func(sessCtx mongo.SessionContext) (interface{}, error) {
 			switch member.User.Role {
 			case "admin":
-				if err := updateUnreadCount(sessCtx, "admin", member.User.ID, member.User.ChannelUnreadCount); err != nil {
+				if err := updateUnreadCount(sessCtx, "admin", member.User.ID, member.User.Role, member.User.TotalUnreadCounts); err != nil {
 					return nil, err
 				}
 			case "guard":
-				if err := updateUnreadCount(sessCtx, "securityGuard", member.User.ID, member.User.ChannelUnreadCount); err != nil {
+				if err := updateUnreadCount(sessCtx, "securityGuard", member.User.ID, member.User.Role, member.User.TotalUnreadCounts); err != nil {
 					return nil, err
 				}
 			case "user":
-				if err := updateUnreadCount(sessCtx, "customer", member.User.ID, member.User.ChannelUnreadCount); err != nil {
+				if err := updateUnreadCount(sessCtx, "customer", member.User.ID, member.User.Role, member.User.TotalUnreadCounts); err != nil {
 					return nil, err
 				}
 			}
-			fmt.Println("144", update)
+
 			_, err := database.GetCollection("booking").UpdateOne(sessCtx, filter, update)
 			if err != nil {
 				return nil, fmt.Errorf("failed to update unread counts in booking document: %w", err)
@@ -152,6 +154,8 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 			return fmt.Errorf("failed to end session")
 		}
 	}
+
+	websocket.SendWebsocketBookingData(bookingData.Id, true, true, true)
 
 	return nil
 }
@@ -175,21 +179,21 @@ func processMessageReadEvent(channelId string, user User) error {
 	update := bson.M{}
 	if bookingData.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId == channelId {
 		if user.Role == "user" {
-			update = bson.M{"$set": bson.M{"streamChannelIds.customerAdminChannel.customerUnreadCounts": 0}}
+			update = bson.M{"$set": bson.M{"streamChannelIds.customerAdminChannel.customerUnreadCounts": user.ChannelUnreadCount}}
 		} else if user.Role == "admin" {
-			update = bson.M{"$set": bson.M{"streamChannelIds.customerAdminChannel.adminUnreadCounts": 0}}
+			update = bson.M{"$set": bson.M{"streamChannelIds.customerAdminChannel.adminUnreadCounts": user.ChannelUnreadCount}}
 		}
 	} else if bookingData.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId == channelId {
 		if user.Role == "guard" {
-			update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.guardUnreadCounts": 0}}
+			update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.guardUnreadCounts": user.ChannelUnreadCount}}
 		} else if user.Role == "admin" {
-			update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.adminUnreadCounts": 0}}
+			update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.adminUnreadCounts": user.ChannelUnreadCount}}
 		}
 	} else if bookingData.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId == channelId {
 		if user.Role == "guard" {
-			update = bson.M{"$set": bson.M{"streamChannelIds.customerGuardChannel.guardUnreadCounts": 0}}
+			update = bson.M{"$set": bson.M{"streamChannelIds.customerGuardChannel.guardUnreadCounts": user.ChannelUnreadCount}}
 		} else if user.Role == "user" {
-			update = bson.M{"$set": bson.M{"streamChannelIds.customerGuardChannel.customerUnreadCounts": 0}}
+			update = bson.M{"$set": bson.M{"streamChannelIds.customerGuardChannel.customerUnreadCounts": user.ChannelUnreadCount}}
 		}
 	} else {
 		return fmt.Errorf("unknown channel name")
@@ -211,15 +215,15 @@ func processMessageReadEvent(channelId string, user User) error {
 
 		switch user.Role {
 		case "admin":
-			if err := updateUnreadCount(sessCtx, "admin", user.ID, 0); err != nil {
+			if err := updateUnreadCount(sessCtx, "admin", user.ID, user.Role, user.TotalUnreadCounts); err != nil {
 				return nil, err
 			}
 		case "guard":
-			if err := updateUnreadCount(sessCtx, "securityGuard", user.ID, 0); err != nil {
+			if err := updateUnreadCount(sessCtx, "securityGuard", user.ID, user.Role, user.TotalUnreadCounts); err != nil {
 				return nil, err
 			}
 		case "user":
-			if err := updateUnreadCount(sessCtx, "customer", user.ID, 0); err != nil {
+			if err := updateUnreadCount(sessCtx, "customer", user.ID, user.Role, user.TotalUnreadCounts); err != nil {
 				return nil, err
 			}
 		}
@@ -232,10 +236,12 @@ func processMessageReadEvent(channelId string, user User) error {
 		return fmt.Errorf("failed to end session")
 	}
 
+	websocket.SendWebsocketBookingData(bookingData.Id, true, true, true)
+
 	return nil
 }
 
-func updateUnreadCount(sessCtx context.Context, collection string, userID string, unreadCount int64) error {
+func updateUnreadCount(sessCtx context.Context, collection string, userID string, role string, unreadCount int64) error {
 	objId, err := primitive.ObjectIDFromHex(userID)
 	if err != nil {
 		return fmt.Errorf("invalid user ID: %w", err)
@@ -244,9 +250,13 @@ func updateUnreadCount(sessCtx context.Context, collection string, userID string
 	filter := bson.M{"_id": objId}
 	update := bson.M{"$set": bson.M{"totalUnreadCounts": unreadCount}}
 
-	_, err = database.GetCollection(collection).UpdateOne(sessCtx, filter, update)
+	updateResult, err := database.GetCollection(collection).UpdateOne(sessCtx, filter, update)
 	if err != nil {
 		return fmt.Errorf("failed to update unread count: %w", err)
+	}
+
+	if updateResult.ModifiedCount > 0 && role == "admin" {
+		websocket.SendWebsocketAdminUnreadCountsData(objId, unreadCount)
 	}
 
 	return nil

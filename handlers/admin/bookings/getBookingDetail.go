@@ -178,10 +178,14 @@ func FetchBookingById(c *fiber.Ctx) error {
 	customerAdminChannelId := ""
 	guardAdminChannelId := ""
 	customerGuardChannelId := ""
+	var adminUnreadCountsInGuardAdminChannel int64
+	var adminUnreadCountsInCustomerAdminChannel int64
 	if booking.StreamChannelIds != nil {
 		customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
 		guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
 		customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
+		adminUnreadCountsInGuardAdminChannel = booking.StreamChannelIds.GuardAdminChannel.AdminUnreadCounts
+		adminUnreadCountsInCustomerAdminChannel = booking.StreamChannelIds.CustomerAdminChannel.AdminUnreadCounts
 	}
 
 	bookingRes := bookings.GetBookingDetailResDto{
@@ -227,7 +231,6 @@ func FetchBookingById(c *fiber.Ctx) error {
 			Rating:      customerReview.Rating,
 			Description: customerReview.Description,
 		},
-
 		SecurityRideShareLocation: &bookings.SecurityRideShareLocation{
 			PickUp: bookings.PickUp{
 				PickupAddress: securityRidePickupAddress,
@@ -265,6 +268,12 @@ func FetchBookingById(c *fiber.Ctx) error {
 			CustomerAdminChannelId: customerAdminChannelId,
 			GuardAdminChannelId:    guardAdminChannelId,
 			CustomerGuardChannelId: customerGuardChannelId,
+		},
+		GuardAdminChannelUnreadCounts: bookings.GuardAdminChannelUnreadCounts{
+			AdminUnreadCounts: adminUnreadCountsInGuardAdminChannel,
+		},
+		CustomerAdminChannelUnreadCounts: bookings.CustomerAdminChannelUnreadCounts{
+			AdminUnreadCounts: adminUnreadCountsInCustomerAdminChannel,
 		},
 		OngoingStatus: booking.OngoingStatus,
 		Status:        booking.Status,

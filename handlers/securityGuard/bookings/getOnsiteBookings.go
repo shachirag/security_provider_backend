@@ -61,23 +61,33 @@ func GetOnsiteBookings(c *fiber.Ctx) error {
 		customerAdminChannelId := ""
 		guardAdminChannelId := ""
 		customerGuardChannelId := ""
+		var guardUnreadCountsInGuardAdminCahnnel int64
+		var guardUnreadCountsInCustomerGuardCahnnel int64
 		if booking.StreamChannelIds != nil {
 			customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
 			guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
 			customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
+			guardUnreadCountsInGuardAdminCahnnel = booking.StreamChannelIds.GuardAdminChannel.GuardUnreadCounts
+			guardUnreadCountsInCustomerGuardCahnnel = booking.StreamChannelIds.CustomerGuardChannel.GuardUnreadCounts
 		}
 
 		bookingData = append(bookingData, guardBookings.GetSecurityGuardBookingRes{
-			Id:               booking.Id,
-			Type:             booking.Type,
-			GuardType:        booking.GuardType,
-			BookingDateTime:  booking.DateTime,
-			TotalAmount:      booking.Price.TotalAmount,
-			Status:           booking.Status,
+			Id:              booking.Id,
+			Type:            booking.Type,
+			GuardType:       booking.GuardType,
+			BookingDateTime: booking.DateTime,
+			TotalAmount:     booking.Price.TotalAmount,
+			Status:          booking.Status,
 			StreamChannelIds: &guardBookings.StreamChannelIds{
 				CustomerAdminChannelId: customerAdminChannelId,
 				GuardAdminChannelId:    guardAdminChannelId,
 				CustomerGuardChannelId: customerGuardChannelId,
+			},
+			GuardAdminChannelUnreadCounts: guardBookings.GuardAdminChannelUnreadCounts{
+				GuardUnreadCounts: guardUnreadCountsInGuardAdminCahnnel,
+			},
+			CustomerGuardChannelUnreadCounts: guardBookings.CustomerGuardChannelUnreadCounts{
+				GuardUnreadCounts: guardUnreadCountsInCustomerGuardCahnnel,
 			},
 		})
 	}

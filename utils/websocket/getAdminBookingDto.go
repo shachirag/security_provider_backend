@@ -37,6 +37,19 @@ func GetAdminBookingDto(bookingId primitive.ObjectID) *bookings.GetBookingRes {
 		cancelby = booking.CancelBy.Type
 	}
 
+	customerAdminChannelId := ""
+	guardAdminChannelId := ""
+	customerGuardChannelId := ""
+	var adminUnreadCountsInGuardAdminChannel int64
+	var adminUnreadCountsInCustomerAdminChannel int64
+	if booking.StreamChannelIds != nil {
+		customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
+		guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
+		customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
+		adminUnreadCountsInGuardAdminChannel = booking.StreamChannelIds.GuardAdminChannel.AdminUnreadCounts
+		adminUnreadCountsInCustomerAdminChannel = booking.StreamChannelIds.CustomerAdminChannel.AdminUnreadCounts
+	}
+
 	bookinObj := bookings.GetBookingRes{
 		Id:        booking.Id,
 		BookingId: booking.BookingId,
@@ -53,6 +66,17 @@ func GetAdminBookingDto(bookingId primitive.ObjectID) *bookings.GetBookingRes {
 		OngoingStatus:   &booking.OngoingStatus,
 		CompletedOn:     booking.CompletedBookingDateTime,
 		CancelBy:        &cancelby,
+		StreamChannelIds: &bookings.StreamChannelIds{
+			CustomerAdminChannelId: customerAdminChannelId,
+			GuardAdminChannelId:    guardAdminChannelId,
+			CustomerGuardChannelId: customerGuardChannelId,
+		},
+		GuardAdminChannelUnreadCounts: bookings.GuardAdminChannelUnreadCounts{
+			AdminUnreadCounts: adminUnreadCountsInGuardAdminChannel,
+		},
+		CustomerAdminChannelUnreadCounts: bookings.CustomerAdminChannelUnreadCounts{
+			AdminUnreadCounts: adminUnreadCountsInCustomerAdminChannel,
+		},
 	}
 
 	if booking.GuardVechileInformation != nil {

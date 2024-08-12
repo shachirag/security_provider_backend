@@ -20,6 +20,38 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
+        "/admin/bookings/admin-unread-counts": {
+            "get": {
+                "description": "Fetch admin unread counts",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Fetch admin unread counts",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.AdminUnreadCountsResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/admin/bookings/change-booking-status": {
             "put": {
                 "description": "change booking status",
@@ -424,7 +456,7 @@ const docTemplate = `{
         },
         "/admin/login": {
             "post": {
-                "description": "Login admin",
+                "description": "Login admin **this api has been tested**",
                 "consumes": [
                     "application/json"
                 ],
@@ -451,12 +483,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/adminAuth.LoginAdminResDto"
-                        },
-                        "headers": {
-                            "X-API-Tested": {
-                                "type": "string",
-                                "description": "true"
-                            }
                         }
                     }
                 }
@@ -1762,12 +1788,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customerAuth.CustomerResponseDto"
-                        },
-                        "headers": {
-                            "X-API-Tested": {
-                                "type": "string",
-                                "description": "true"
-                            }
                         }
                     }
                 }
@@ -1841,7 +1861,7 @@ const docTemplate = `{
         },
         "/customer/profile/change-password": {
             "put": {
-                "description": "change customer Password. **This API has been tested.**",
+                "description": "change customer Password",
                 "consumes": [
                     "application/json"
                 ],
@@ -1875,12 +1895,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customerAuth.ChangeCustomerPasswordResDto"
-                        },
-                        "headers": {
-                            "X-API-Tested": {
-                                "type": "string",
-                                "description": "true"
-                            }
                         }
                     }
                 }
@@ -3102,6 +3116,20 @@ const docTemplate = `{
                 }
             }
         },
+        "adminAuth.AdminUnreadCountsResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                },
+                "unreadCounts": {
+                    "type": "integer"
+                }
+            }
+        },
         "adminAuth.BookingStatusReqDto": {
             "type": "object",
             "properties": {
@@ -3411,6 +3439,14 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.CustomerAdminChannelUnreadCounts": {
+            "type": "object",
+            "properties": {
+                "adminUnreadCounts": {
+                    "type": "integer"
+                }
+            }
+        },
         "bookings.CustomerInfo": {
             "type": "object",
             "properties": {
@@ -3522,8 +3558,14 @@ const docTemplate = `{
                 "customer": {
                     "$ref": "#/definitions/bookings.CustomerInfo"
                 },
+                "customerAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/bookings.CustomerAdminChannelUnreadCounts"
+                },
                 "customerFeedback": {
                     "$ref": "#/definitions/bookings.Feedback"
+                },
+                "guardAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/bookings.GuardAdminChannelUnreadCounts"
                 },
                 "guardCurrentLocation": {
                     "$ref": "#/definitions/bookings.GuardCurrentLocation"
@@ -3605,6 +3647,12 @@ const docTemplate = `{
                 "customer": {
                     "$ref": "#/definitions/bookings.Customer"
                 },
+                "customerAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/bookings.CustomerAdminChannelUnreadCounts"
+                },
+                "guardAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/bookings.GuardAdminChannelUnreadCounts"
+                },
                 "guardInformation": {
                     "$ref": "#/definitions/bookings.GuardInformation"
                 },
@@ -3662,6 +3710,14 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "bookings.GuardAdminChannelUnreadCounts": {
+            "type": "object",
+            "properties": {
+                "adminUnreadCounts": {
+                    "type": "integer"
                 }
             }
         },
@@ -4885,6 +4941,14 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.CustomerGuardChannelUnreadCounts": {
+            "type": "object",
+            "properties": {
+                "guardUnreadCounts": {
+                    "type": "integer"
+                }
+            }
+        },
         "guardBookings.Drop": {
             "type": "object",
             "properties": {
@@ -4908,8 +4972,14 @@ const docTemplate = `{
                 "adminNumber": {
                     "$ref": "#/definitions/guardBookings.PhoneNumber"
                 },
+                "customerGuardChannelUnreadCounts": {
+                    "$ref": "#/definitions/guardBookings.CustomerGuardChannelUnreadCounts"
+                },
                 "customerId": {
                     "type": "string"
+                },
+                "guardAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/guardBookings.GuardAdminChannelUnreadCounts"
                 },
                 "guardPhoneNumber": {
                     "$ref": "#/definitions/guardBookings.PhoneNumber"
@@ -5012,8 +5082,14 @@ const docTemplate = `{
                 "customer": {
                     "$ref": "#/definitions/guardBookings.CustomerData"
                 },
+                "customerGuardChannelUnreadCounts": {
+                    "$ref": "#/definitions/guardBookings.CustomerGuardChannelUnreadCounts"
+                },
                 "durationInHour": {
                     "type": "integer"
+                },
+                "guardAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/guardBookings.GuardAdminChannelUnreadCounts"
                 },
                 "guardDetails": {
                     "$ref": "#/definitions/guardBookings.GuardDetails"
@@ -5079,6 +5155,12 @@ const docTemplate = `{
                 "customer": {
                     "$ref": "#/definitions/guardBookings.CustomerData"
                 },
+                "customerGuardChannelUnreadCounts": {
+                    "$ref": "#/definitions/guardBookings.CustomerGuardChannelUnreadCounts"
+                },
+                "guardAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/guardBookings.GuardAdminChannelUnreadCounts"
+                },
                 "guardType": {
                     "type": "string"
                 },
@@ -5117,8 +5199,14 @@ const docTemplate = `{
                 "customer": {
                     "$ref": "#/definitions/guardBookings.CustomerData"
                 },
+                "customerGuardChannelUnreadCounts": {
+                    "$ref": "#/definitions/guardBookings.CustomerGuardChannelUnreadCounts"
+                },
                 "durationInHour": {
                     "type": "integer"
+                },
+                "guardAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/guardBookings.GuardAdminChannelUnreadCounts"
                 },
                 "guardDetails": {
                     "$ref": "#/definitions/guardBookings.GuardDetails"
@@ -5163,6 +5251,14 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "guardBookings.GuardAdminChannelUnreadCounts": {
+            "type": "object",
+            "properties": {
+                "guardUnreadCounts": {
+                    "type": "integer"
                 }
             }
         },
@@ -5704,6 +5800,22 @@ const docTemplate = `{
                 }
             }
         },
+        "onsiteProtection.CustomerAdminChannelUnreadCounts": {
+            "type": "object",
+            "properties": {
+                "customerUnreadCounts": {
+                    "type": "integer"
+                }
+            }
+        },
+        "onsiteProtection.CustomerGuardChannelUnreadCounts": {
+            "type": "object",
+            "properties": {
+                "customerUnreadCounts": {
+                    "type": "integer"
+                }
+            }
+        },
         "onsiteProtection.DistancePrice": {
             "type": "object",
             "properties": {
@@ -5763,6 +5875,12 @@ const docTemplate = `{
                 "bookingDateTime": {
                     "type": "string"
                 },
+                "customerAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/onsiteProtection.CustomerAdminChannelUnreadCounts"
+                },
+                "customerGuardChannelUnreadCounts": {
+                    "$ref": "#/definitions/onsiteProtection.CustomerGuardChannelUnreadCounts"
+                },
                 "distanceInKm": {
                     "type": "number"
                 },
@@ -5803,6 +5921,12 @@ const docTemplate = `{
                 },
                 "cancelReason": {
                     "type": "string"
+                },
+                "customerAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/onsiteProtection.CustomerAdminChannelUnreadCounts"
+                },
+                "customerGuardChannelUnreadCounts": {
+                    "$ref": "#/definitions/onsiteProtection.CustomerGuardChannelUnreadCounts"
                 },
                 "customerPhoneNumber": {
                     "$ref": "#/definitions/onsiteProtection.PhoneNumber"
@@ -5896,6 +6020,12 @@ const docTemplate = `{
             "properties": {
                 "adminNumber": {
                     "$ref": "#/definitions/onsiteProtection.PhoneNumber"
+                },
+                "customerAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/onsiteProtection.CustomerAdminChannelUnreadCounts"
+                },
+                "customerGuardChannelUnreadCounts": {
+                    "$ref": "#/definitions/onsiteProtection.CustomerGuardChannelUnreadCounts"
                 },
                 "customerPhoneNumber": {
                     "$ref": "#/definitions/onsiteProtection.PhoneNumber"

@@ -68,6 +68,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 	bookings.Get("/get-completed-bookings", bookingsHandler.FetchCompletedBookingsWithPagination)
 	bookings.Get("/get-cancelled-bookings", bookingsHandler.FetchCancelledBookingsWithPagination)
 	bookings.Get("/get-booking-detail/:id", bookingsHandler.FetchBookingById)
+	bookings.Get("/admin-unread-counts", bookingsHandler.FetchAdminUnreadCounts)
 	bookings.Get("/get-available-guardsVehicles", bookingsHandler.GetAvailableGuardsVehicles)
 	bookings.Put("/change-booking-status", adminAuthentication.ChangeBookingStatus)
 	bookings.Get("/get-guard-customer", bookingsHandler.GetGuardCustomerByBookingOd)

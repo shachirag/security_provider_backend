@@ -11,17 +11,27 @@ type BookingGuardResDto struct {
 }
 
 type GetCustomerDataByBookingIdRes struct {
-	Id                        primitive.ObjectID         `json:"id" bson:"_id"`
-	CustomerId                primitive.ObjectID         `json:"customerId" bson:"customerId"`
-	Name                      string                     `json:"name" bson:"name"`
-	Image                     string                     `json:"image" bson:"image"`
-	PhoneNumber               PhoneNumber                `json:"phoneNumber" bson:"phoneNumber"`
-	SecurityRideShareLocation *SecurityRideShareLocation `json:"location,omitempty" bson:"location,omitempty"`
-	OnSiteLocation            *OnSiteLocation            `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
-	Polylines                 []Polylines                `json:"polylines" bson:"polylines"`
-	StreamChannelIds          *StreamChannelIds          `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
-	GuardPhoneNumber          PhoneNumber                `json:"guardPhoneNumber" bson:"guardPhoneNumber"`
-	AdminNumber               PhoneNumber                `json:"adminNumber" bson:"adminNumber"`
+	Id                               primitive.ObjectID               `json:"id" bson:"_id"`
+	CustomerId                       primitive.ObjectID               `json:"customerId" bson:"customerId"`
+	Name                             string                           `json:"name" bson:"name"`
+	Image                            string                           `json:"image" bson:"image"`
+	PhoneNumber                      PhoneNumber                      `json:"phoneNumber" bson:"phoneNumber"`
+	SecurityRideShareLocation        *SecurityRideShareLocation       `json:"location,omitempty" bson:"location,omitempty"`
+	OnSiteLocation                   *OnSiteLocation                  `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	Polylines                        []Polylines                      `json:"polylines" bson:"polylines"`
+	StreamChannelIds                 *StreamChannelIds                `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
+	GuardPhoneNumber                 PhoneNumber                      `json:"guardPhoneNumber" bson:"guardPhoneNumber"`
+	AdminNumber                      PhoneNumber                      `json:"adminNumber" bson:"adminNumber"`
+	GuardAdminChannelUnreadCounts    GuardAdminChannelUnreadCounts    `json:"guardAdminChannelUnreadCounts" bson:"guardAdminChannelUnreadCounts"`
+	CustomerGuardChannelUnreadCounts CustomerGuardChannelUnreadCounts `json:"customerGuardChannelUnreadCounts" bson:"CustomerGuardChannelUnreadCounts"`
+}
+
+type GuardAdminChannelUnreadCounts struct {
+	GuardUnreadCounts int64 `json:"guardUnreadCounts" bson:"guardUnreadCounts"`
+}
+
+type CustomerGuardChannelUnreadCounts struct {
+	GuardUnreadCounts int64 `json:"guardUnreadCounts" bson:"guardUnreadCounts"`
 }
 
 type Polylines struct {

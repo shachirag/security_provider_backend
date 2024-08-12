@@ -13,21 +13,23 @@ type BookingRes struct {
 }
 
 type GetBookingRes struct {
-	Id                 primitive.ObjectID  `json:"id" bson:"id"`
-	BookingId          string              `json:"bookingId" bson:"bookingId"`
-	Type               string              `json:"type" bson:"type"`
-	GuardType          string              `json:"guardType" bson:"guardType"`
-	GuardInformation   *GuardInformation   `json:"guardInformation,omitempty" bson:"guardInformation,omitempty"`
-	VehicleInformation *VehicleInformation `json:"vehicleInformation,omitempty" bson:"vehicleInformation,omitempty"`
-	BookingDateTime    *time.Time          `json:"bookingDateTime,omitempty" bson:"bookingDateTime,omitempty"`
-	TotalAmount        *float64            `json:"totalAmount,omitempty" bson:"totalAmount,omitempty"`
-	Customer           Customer            `json:"customer" bson:"customer"`
-	SubType            *string             `json:"subType,omitempty" bson:"subType,omitempty"`
-	OngoingStatus      *string             `json:"ongoingStatus,omitempty" bson:"ongoingStatus,omitempty"`
-	CompletedOn        *time.Time          `json:"completedOn,omitempty" bson:"completedOn,omitempty"`
-	Status             string              `json:"status" bson:"status"`
-	CancelBy           *string             `json:"cancelBy,omitempty" bson:"cancelBy,omitempty"`
-	StreamChannelIds          *StreamChannelIds          `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
+	Id                               primitive.ObjectID               `json:"id" bson:"id"`
+	BookingId                        string                           `json:"bookingId" bson:"bookingId"`
+	Type                             string                           `json:"type" bson:"type"`
+	GuardType                        string                           `json:"guardType" bson:"guardType"`
+	GuardInformation                 *GuardInformation                `json:"guardInformation,omitempty" bson:"guardInformation,omitempty"`
+	VehicleInformation               *VehicleInformation              `json:"vehicleInformation,omitempty" bson:"vehicleInformation,omitempty"`
+	BookingDateTime                  *time.Time                       `json:"bookingDateTime,omitempty" bson:"bookingDateTime,omitempty"`
+	TotalAmount                      *float64                         `json:"totalAmount,omitempty" bson:"totalAmount,omitempty"`
+	Customer                         Customer                         `json:"customer" bson:"customer"`
+	SubType                          *string                          `json:"subType,omitempty" bson:"subType,omitempty"`
+	OngoingStatus                    *string                          `json:"ongoingStatus,omitempty" bson:"ongoingStatus,omitempty"`
+	CompletedOn                      *time.Time                       `json:"completedOn,omitempty" bson:"completedOn,omitempty"`
+	Status                           string                           `json:"status" bson:"status"`
+	CancelBy                         *string                          `json:"cancelBy,omitempty" bson:"cancelBy,omitempty"`
+	StreamChannelIds                 *StreamChannelIds                `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
+	GuardAdminChannelUnreadCounts    GuardAdminChannelUnreadCounts    `json:"guardAdminChannelUnreadCounts" bson:"guardAdminChannelUnreadCounts"`
+	CustomerAdminChannelUnreadCounts CustomerAdminChannelUnreadCounts `json:"customerAdminChannelUnreadCounts" bson:"customerAdminChannelUnreadCounts"`
 }
 
 type Feedback struct {

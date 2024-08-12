@@ -18,6 +18,12 @@ type LoginAdminResDto struct {
 	Token    string       `json:"token"`
 }
 
+type AdminUnreadCountsResDto struct {
+	Status       bool   `json:"status"`
+	Message      string `json:"message"`
+	UnreadCounts int64  `json:"unreadCounts"`
+}
+
 type GetStreamInfo struct {
 	StreamToken string `json:"streamToken" bson:"streamToken"`
 	StreamId    string `json:"streamId" bson:"streamId"`

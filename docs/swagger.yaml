@@ -30,6 +30,15 @@ definitions:
       status:
         type: boolean
     type: object
+  adminAuth.AdminUnreadCountsResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+      unreadCounts:
+        type: integer
+    type: object
   adminAuth.BookingStatusReqDto:
     properties:
       cancelReason:
@@ -229,6 +238,11 @@ definitions:
       name:
         type: string
     type: object
+  bookings.CustomerAdminChannelUnreadCounts:
+    properties:
+      adminUnreadCounts:
+        type: integer
+    type: object
   bookings.CustomerInfo:
     properties:
       email:
@@ -301,8 +315,12 @@ definitions:
         type: string
       customer:
         $ref: '#/definitions/bookings.CustomerInfo'
+      customerAdminChannelUnreadCounts:
+        $ref: '#/definitions/bookings.CustomerAdminChannelUnreadCounts'
       customerFeedback:
         $ref: '#/definitions/bookings.Feedback'
+      guardAdminChannelUnreadCounts:
+        $ref: '#/definitions/bookings.GuardAdminChannelUnreadCounts'
       guardCurrentLocation:
         $ref: '#/definitions/bookings.GuardCurrentLocation'
       guardFeedback:
@@ -356,6 +374,10 @@ definitions:
         type: string
       customer:
         $ref: '#/definitions/bookings.Customer'
+      customerAdminChannelUnreadCounts:
+        $ref: '#/definitions/bookings.CustomerAdminChannelUnreadCounts'
+      guardAdminChannelUnreadCounts:
+        $ref: '#/definitions/bookings.GuardAdminChannelUnreadCounts'
       guardInformation:
         $ref: '#/definitions/bookings.GuardInformation'
       guardType:
@@ -394,6 +416,11 @@ definitions:
         type: string
       status:
         type: boolean
+    type: object
+  bookings.GuardAdminChannelUnreadCounts:
+    properties:
+      adminUnreadCounts:
+        type: integer
     type: object
   bookings.GuardCurrentLocation:
     properties:
@@ -1182,6 +1209,11 @@ definitions:
       phoneNumber:
         $ref: '#/definitions/guardBookings.PhoneNumber'
     type: object
+  guardBookings.CustomerGuardChannelUnreadCounts:
+    properties:
+      guardUnreadCounts:
+        type: integer
+    type: object
   guardBookings.Drop:
     properties:
       coordinates:
@@ -1197,8 +1229,12 @@ definitions:
     properties:
       adminNumber:
         $ref: '#/definitions/guardBookings.PhoneNumber'
+      customerGuardChannelUnreadCounts:
+        $ref: '#/definitions/guardBookings.CustomerGuardChannelUnreadCounts'
       customerId:
         type: string
+      guardAdminChannelUnreadCounts:
+        $ref: '#/definitions/guardBookings.GuardAdminChannelUnreadCounts'
       guardPhoneNumber:
         $ref: '#/definitions/guardBookings.PhoneNumber'
       id:
@@ -1265,8 +1301,12 @@ definitions:
         type: string
       customer:
         $ref: '#/definitions/guardBookings.CustomerData'
+      customerGuardChannelUnreadCounts:
+        $ref: '#/definitions/guardBookings.CustomerGuardChannelUnreadCounts'
       durationInHour:
         type: integer
+      guardAdminChannelUnreadCounts:
+        $ref: '#/definitions/guardBookings.GuardAdminChannelUnreadCounts'
       guardDetails:
         $ref: '#/definitions/guardBookings.GuardDetails'
       guardPhoneNumber:
@@ -1309,6 +1349,10 @@ definitions:
         type: string
       customer:
         $ref: '#/definitions/guardBookings.CustomerData'
+      customerGuardChannelUnreadCounts:
+        $ref: '#/definitions/guardBookings.CustomerGuardChannelUnreadCounts'
+      guardAdminChannelUnreadCounts:
+        $ref: '#/definitions/guardBookings.GuardAdminChannelUnreadCounts'
       guardType:
         type: string
       id:
@@ -1334,8 +1378,12 @@ definitions:
         type: string
       customer:
         $ref: '#/definitions/guardBookings.CustomerData'
+      customerGuardChannelUnreadCounts:
+        $ref: '#/definitions/guardBookings.CustomerGuardChannelUnreadCounts'
       durationInHour:
         type: integer
+      guardAdminChannelUnreadCounts:
+        $ref: '#/definitions/guardBookings.GuardAdminChannelUnreadCounts'
       guardDetails:
         $ref: '#/definitions/guardBookings.GuardDetails'
       guardPhoneNumber:
@@ -1365,6 +1413,11 @@ definitions:
         type: string
       status:
         type: boolean
+    type: object
+  guardBookings.GuardAdminChannelUnreadCounts:
+    properties:
+      guardUnreadCounts:
+        type: integer
     type: object
   guardBookings.GuardDetails:
     properties:
@@ -1713,6 +1766,16 @@ definitions:
       totalPages:
         type: integer
     type: object
+  onsiteProtection.CustomerAdminChannelUnreadCounts:
+    properties:
+      customerUnreadCounts:
+        type: integer
+    type: object
+  onsiteProtection.CustomerGuardChannelUnreadCounts:
+    properties:
+      customerUnreadCounts:
+        type: integer
+    type: object
   onsiteProtection.DistancePrice:
     properties:
       distanceInKm:
@@ -1751,6 +1814,10 @@ definitions:
     properties:
       bookingDateTime:
         type: string
+      customerAdminChannelUnreadCounts:
+        $ref: '#/definitions/onsiteProtection.CustomerAdminChannelUnreadCounts'
+      customerGuardChannelUnreadCounts:
+        $ref: '#/definitions/onsiteProtection.CustomerGuardChannelUnreadCounts'
       distanceInKm:
         type: number
       durationInHour:
@@ -1778,6 +1845,10 @@ definitions:
         $ref: '#/definitions/onsiteProtection.PhoneNumber'
       cancelReason:
         type: string
+      customerAdminChannelUnreadCounts:
+        $ref: '#/definitions/onsiteProtection.CustomerAdminChannelUnreadCounts'
+      customerGuardChannelUnreadCounts:
+        $ref: '#/definitions/onsiteProtection.CustomerGuardChannelUnreadCounts'
       customerPhoneNumber:
         $ref: '#/definitions/onsiteProtection.PhoneNumber'
       guardType:
@@ -1839,6 +1910,10 @@ definitions:
     properties:
       adminNumber:
         $ref: '#/definitions/onsiteProtection.PhoneNumber'
+      customerAdminChannelUnreadCounts:
+        $ref: '#/definitions/onsiteProtection.CustomerAdminChannelUnreadCounts'
+      customerGuardChannelUnreadCounts:
+        $ref: '#/definitions/onsiteProtection.CustomerGuardChannelUnreadCounts'
       customerPhoneNumber:
         $ref: '#/definitions/onsiteProtection.PhoneNumber'
       guardCurrentLocation:
@@ -2531,6 +2606,27 @@ info:
   title: Security Provider
   version: 0.0.1
 paths:
+  /admin/bookings/admin-unread-counts:
+    get:
+      consumes:
+      - application/json
+      description: Fetch admin unread counts
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.AdminUnreadCountsResDto'
+      summary: Fetch admin unread counts
+      tags:
+      - admin authorization
   /admin/bookings/change-booking-status:
     put:
       consumes:
@@ -2800,7 +2896,7 @@ paths:
     post:
       consumes:
       - application/json
-      description: Login admin
+      description: Login admin **this api has been tested**
       parameters:
       - description: login admin
         in: body
@@ -2813,10 +2909,6 @@ paths:
       responses:
         "200":
           description: OK
-          headers:
-            X-API-Tested:
-              description: "true"
-              type: string
           schema:
             $ref: '#/definitions/adminAuth.LoginAdminResDto'
       summary: Login admin
@@ -3677,10 +3769,6 @@ paths:
       responses:
         "200":
           description: OK
-          headers:
-            X-API-Tested:
-              description: "true"
-              type: string
           schema:
             $ref: '#/definitions/customerAuth.CustomerResponseDto'
       summary: Forgot Password
@@ -3733,7 +3821,7 @@ paths:
     put:
       consumes:
       - application/json
-      description: change customer Password. **This API has been tested.**
+      description: change customer Password
       parameters:
       - description: Authentication header
         in: header
@@ -3751,10 +3839,6 @@ paths:
       responses:
         "200":
           description: OK
-          headers:
-            X-API-Tested:
-              description: "true"
-              type: string
           schema:
             $ref: '#/definitions/customerAuth.ChangeCustomerPasswordResDto'
       summary: Change customer Password

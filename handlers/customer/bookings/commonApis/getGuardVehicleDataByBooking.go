@@ -155,10 +155,14 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 	customerAdminChannelId := ""
 	guardAdminChannelId := ""
 	customerGuardChannelId := ""
+	var customerUnreadCountsInCustomerAdminCahnnel int64
+	var customerUnreadCountsInCustomerGuardCahnnel int64
 	if booking.StreamChannelIds != nil {
 		customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
 		guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
 		customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
+		customerUnreadCountsInCustomerAdminCahnnel = booking.StreamChannelIds.CustomerAdminChannel.CustomerUnreadCounts
+		customerUnreadCountsInCustomerGuardCahnnel = booking.StreamChannelIds.CustomerGuardChannel.CustomerUnreadCounts
 	}
 
 	guardVehicleRes := onsiteProtection.GetGuardDataByBookingRes{
@@ -213,6 +217,12 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 			CustomerAdminChannelId: customerAdminChannelId,
 			GuardAdminChannelId:    guardAdminChannelId,
 			CustomerGuardChannelId: customerGuardChannelId,
+		},
+		CustomerAdminChannelUnreadCounts: onsiteProtection.CustomerAdminChannelUnreadCounts{
+			CustomerUnreadCounts: customerUnreadCountsInCustomerAdminCahnnel,
+		},
+		CustomerGuardChannelUnreadCounts: onsiteProtection.CustomerGuardChannelUnreadCounts{
+			CustomerUnreadCounts: customerUnreadCountsInCustomerGuardCahnnel,
 		},
 		CustomerPhoneNumber: onsiteProtection.PhoneNumber{
 			DialCode:    customer.PhoneNumber.DialCode,

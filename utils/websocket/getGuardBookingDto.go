@@ -35,12 +35,15 @@ func GetGuardBookingDto(bookingId primitive.ObjectID) *guardBookings.GetSecurity
 	customerAdminChannelId := ""
 	guardAdminChannelId := ""
 	customerGuardChannelId := ""
+	var guardUnreadCountsInGuardAdminCahnnel int64
+	var guardUnreadCountsInCustomerGuardCahnnel int64
 	if booking.StreamChannelIds != nil {
 		customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
 		guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
 		customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
+		guardUnreadCountsInGuardAdminCahnnel = booking.StreamChannelIds.GuardAdminChannel.GuardUnreadCounts
+		guardUnreadCountsInCustomerGuardCahnnel = booking.StreamChannelIds.CustomerGuardChannel.GuardUnreadCounts
 	}
-
 	bookinObj := guardBookings.GetSecurityGuardBookingRes{
 		Id:        booking.Id,
 		Type:      booking.Type,
@@ -58,6 +61,12 @@ func GetGuardBookingDto(bookingId primitive.ObjectID) *guardBookings.GetSecurity
 			CustomerAdminChannelId: customerAdminChannelId,
 			GuardAdminChannelId:    guardAdminChannelId,
 			CustomerGuardChannelId: customerGuardChannelId,
+		},
+		GuardAdminChannelUnreadCounts: guardBookings.GuardAdminChannelUnreadCounts{
+			GuardUnreadCounts: guardUnreadCountsInGuardAdminCahnnel,
+		},
+		CustomerGuardChannelUnreadCounts: guardBookings.CustomerGuardChannelUnreadCounts{
+			GuardUnreadCounts: guardUnreadCountsInCustomerGuardCahnnel,
 		},
 	}
 
