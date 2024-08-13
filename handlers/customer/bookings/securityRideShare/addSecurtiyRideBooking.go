@@ -170,7 +170,13 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 			},
 			DistanceInKm:   data.Locations.DistanceInKm,
 			DurationInMint: data.Locations.DurationInMint,
-			PolyLine:       polylines,
+			PolyLines: []entity.PolyLines{
+				{
+					Id:       primitive.NewObjectID(),
+					Status:   true,
+					PolyLine: polylines,
+				},
+			},
 		},
 		Price: entity.Price{
 			DurationPrice: &entity.DurationPrice{

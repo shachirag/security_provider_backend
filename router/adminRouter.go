@@ -4,6 +4,7 @@ import (
 	"os"
 	"security_provider_backend/handlers"
 	adminAuthentication "security_provider_backend/handlers/admin/adminAuth"
+	streamWebhook "security_provider_backend/handlers/streamWebhook"
 	bookingsHandler "security_provider_backend/handlers/admin/bookings"
 	dashboardHandler "security_provider_backend/handlers/admin/dashboard"
 	securityGuardHandler "security_provider_backend/handlers/admin/securityGuard"
@@ -19,6 +20,8 @@ func AdminSetupsRoutes(app *fiber.App) {
 
 	/* ---------- HEALTH ---------- */
 	app.Get("/health", handlers.HealthCheck)
+	app.Post("/stream-webhook", streamWebhook.StreamWebHook)
+
 
 	/* ---------- Protected Routes ----- */
 	secret := os.Getenv("JWT_SECRET_KEY")
@@ -27,7 +30,6 @@ func AdminSetupsRoutes(app *fiber.App) {
 	// provider authentication
 	admin := app.Group("/admin")
 	admin.Post("/login", adminAuthentication.LoginAdmin)
-	admin.Post("/stream-webhook", adminAuthentication.StreamWebHook)
 	admin.Post("/forgot-password", adminAuthentication.ForgotPassword)
 	admin.Post("/verify-otp", adminAuthentication.VerifyOtp)
 	admin.Put("/reset-password", adminAuthentication.ResetPasswordAfterOtp)

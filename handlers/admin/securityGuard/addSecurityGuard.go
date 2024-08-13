@@ -19,8 +19,8 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
-// const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-const charset = "11111111"
+const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+// const charset = "11111111"
 
 var ctx = context.Background()
 
@@ -173,13 +173,13 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 		})
 	}
 
-	// _, err = utils.SendEmailToGuardForPassword(data.Email, data.FirstName+" "+data.LastName, string(password))
-	// if err != nil {
-	// 	return c.Status(500).JSON(securityGuard.AddSecurityGuardResDto{
-	// 		Status:  false,
-	// 		Message: "Internal server error, sending email: " + err.Error(),
-	// 	})
-	// }
+	_, err = utils.SendEmailToGuardForPassword(data.Email, data.FirstName+" "+data.LastName, string(password))
+	if err != nil {
+		return c.Status(500).JSON(securityGuard.AddSecurityGuardResDto{
+			Status:  false,
+			Message: "Internal server error, sending email: " + err.Error(),
+		})
+	}
 
 	guardId := primitive.NewObjectID()
 	securityGuardData = entity.SecurityGuardEntity{

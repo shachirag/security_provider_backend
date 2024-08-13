@@ -82,7 +82,7 @@ type OnSiteLocation struct {
 	WillGuardLeaveProperty WillGuardLeaveProperty `json:"willGuardLeaveProperty" bson:"willGuardLeaveProperty"`
 	DistanceInKm           float64                `json:"distanceInKm" bson:"distanceInKm"`
 	DurationInMint         float64                `json:"durationInMint" bson:"durationInMint"`
-	PolyLine               []PolyLine             `json:"polyLine" bson:"polyLine"`
+	PolyLines              []PolyLines            `json:"polyLines"`
 }
 
 type WillGuardLeaveProperty struct {
@@ -103,11 +103,17 @@ type Site struct {
 }
 
 type Locations struct {
-	PickUp         PickUp     `json:"pickUp"`
-	Drop           Drop       `json:"drop"`
-	DistanceInKm   float64    `json:"distanceInKm"`
-	DurationInMint int64      `json:"durationInMint"`
-	PolyLine       []PolyLine `json:"polyLine"`
+	PickUp         PickUp      `json:"pickUp"`
+	Drop           Drop        `json:"drop"`
+	DistanceInKm   float64     `json:"distanceInKm"`
+	DurationInMint int64       `json:"durationInMint"`
+	PolyLines      []PolyLines `json:"polyLines"`
+}
+
+type PolyLines struct {
+	Id       primitive.ObjectID `json:"id" bson:"id"`
+	Status   bool               `json:"status" bson:"status"`
+	PolyLine []PolyLine         `json:"polyLine" bson:"polyLine"`
 }
 
 type PickUp struct {

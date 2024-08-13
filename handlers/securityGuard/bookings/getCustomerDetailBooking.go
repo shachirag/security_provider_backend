@@ -104,12 +104,16 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 	switch booking.Type {
 	case "Onsite Protection":
 		if booking.OnSiteLocation != nil {
-			for _, line := range booking.OnSiteLocation.PolyLine {
-				polyline := guardBookings.Polylines{
-					Lng: line.Lng,
-					Lat: line.Lat,
+			for _, polyLine := range booking.OnSiteLocation.PolyLines {
+				if polyLine.Status {
+					for _, line := range polyLine.PolyLine {
+						polyline := guardBookings.Polylines{
+							Lat: line.Lat,
+							Lng: line.Lng,
+						}
+						polylines = append(polylines, polyline)
+					}
 				}
-				polylines = append(polylines, polyline)
 			}
 		}
 		onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
@@ -118,12 +122,16 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		onsiteLocationLocations = onsiteSiteWillGuardOtherLocation
 	case "Security Ride Share":
 		if booking.Location != nil {
-			for _, line := range booking.Location.PolyLine {
-				polyline := guardBookings.Polylines{
-					Lng: line.Lng,
-					Lat: line.Lat,
+			for _, polyLine := range booking.Location.PolyLines {
+				if polyLine.Status {
+					for _, line := range polyLine.PolyLine {
+						polyline := guardBookings.Polylines{
+							Lat: line.Lat,
+							Lng: line.Lng,
+						}
+						polylines = append(polylines, polyline)
+					}
 				}
-				polylines = append(polylines, polyline)
 			}
 		}
 		securityRidePickupAddress = booking.Location.PickUp.PickupAddress

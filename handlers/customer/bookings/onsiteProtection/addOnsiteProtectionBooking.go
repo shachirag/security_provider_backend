@@ -152,7 +152,13 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		OnSiteLocation: &entity.OnSiteLocation{
 			DistanceInKm:   data.Location.DistanceInKm,
 			DurationInMint: data.Location.DurationInMint,
-			PolyLine:       polylines,
+			PolyLines: []entity.PolyLines{
+				{
+					Id:       primitive.NewObjectID(),
+					Status:   true,
+					PolyLine: polylines,
+				},
+			},
 			WillGuardLeaveProperty: entity.WillGuardLeaveProperty{
 				Status:         data.Location.WillGuardLeaveProperty.Status,
 				OtherLocations: &otherLocationAddress,

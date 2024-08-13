@@ -137,13 +137,11 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var onsiteSiteCoordinates []float64
 	var onsiteSiteWillGuardLeavePropertyStatus bool
 	var onsiteSiteWillGuardOtherLocation []bookings.OtherLocationsRes
-	var onsiteSitepolylines []bookings.PolyLines
 	if booking.OnSiteLocation != nil && booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations != nil {
 		onsiteSiteWillGuardOtherLocation = ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(*booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations)
-		onsiteSitepolylines = convertEntityPolylinesToBookingsPolylines(booking.OnSiteLocation.PolyLine)
 	}
 	var onsiteLocationLocations []bookings.OtherLocationsRes
-	var onsitePolylines []bookings.PolyLines
+	var polylines []bookings.PolyLines
 	switch booking.Type {
 	case "Onsite Protection":
 		if booking.OnSiteLocation != nil {
@@ -151,7 +149,19 @@ func FetchBookingById(c *fiber.Ctx) error {
 			onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
 			onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
 			onsiteLocationLocations = onsiteSiteWillGuardOtherLocation
-			onsitePolylines = onsiteSitepolylines
+			if booking.OnSiteLocation != nil {
+				for _, polyLine := range booking.OnSiteLocation.PolyLines {
+					if polyLine.Status {
+						for _, line := range polyLine.PolyLine {
+							polyline := bookings.PolyLines{
+								Lat: line.Lat,
+								Lng: line.Lng,
+							}
+							polylines = append(polylines, polyline)
+						}
+					}
+				}
+			}
 		}
 	case "Security Ride Share":
 		if booking.Location != nil {
@@ -160,7 +170,17 @@ func FetchBookingById(c *fiber.Ctx) error {
 			securityRideDropAddress = booking.Location.Drop.DropAddress
 			securityRideDropCoordinates = booking.Location.Drop.Coordinates
 			if booking.Location != nil {
-				securityRidePolylines = convertEntityPolylinesToBookingsPolylines(booking.Location.PolyLine)
+				for _, polyLine := range booking.Location.PolyLines {
+					if polyLine.Status {
+						for _, line := range polyLine.PolyLine {
+							polyline := bookings.PolyLines{
+								Lat: line.Lat,
+								Lng: line.Lng,
+							}
+							polylines = append(polylines, polyline)
+						}
+					}
+				}
 			}
 		}
 	default:
@@ -262,7 +282,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 				Status:         onsiteSiteWillGuardLeavePropertyStatus,
 				OtherLocations: &onsiteLocationLocations,
 			},
-			Polylines: onsitePolylines,
+			Polylines: polylines,
 		},
 		CancelBy:                               &cancelBy,
 		CancelReason:                           &cancelReason,
@@ -327,18 +347,4 @@ func ConvertEntityPolylinesToOnsiteProtectionPolylines(entityPolylines *[]entity
 		})
 	}
 	return &polylines
-}
-
-func convertEntityPolylinesToBookingsPolylines(entityPolylines []entity.PolyLine) []bookings.PolyLines {
-	if len(entityPolylines) == 0 {
-		return nil
-	}
-	polylines := make([]bookings.PolyLines, len(entityPolylines))
-	for i, polyline := range entityPolylines {
-		polylines[i] = bookings.PolyLines{
-			Lat: polyline.Lat,
-			Lng: polyline.Lng,
-		}
-	}
-	return polylines
 }
