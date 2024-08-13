@@ -14,7 +14,7 @@ import (
 
 // @Summary Fetch admin unread counts
 // @Description Fetch admin unread counts
-// @Tags admin authorization
+// @Tags admin bookings
 // @Accept application/json
 //
 //	@Param Authorization header	string true	"Authentication header"

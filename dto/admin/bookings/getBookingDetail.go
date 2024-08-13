@@ -44,8 +44,8 @@ type GetBookingDetailResDto struct {
 }
 
 type GuardAdminChannelUnreadCounts struct {
-	AdminUnreadCounts    int64 `json:"adminUnreadCounts" bson:"adminUnreadCounts"`
-	GuardUnreadCounts    int64 `json:"guardUnreadCounts" bson:"guardUnreadCounts"`
+	AdminUnreadCounts int64 `json:"adminUnreadCounts" bson:"adminUnreadCounts"`
+	GuardUnreadCounts int64 `json:"guardUnreadCounts" bson:"guardUnreadCounts"`
 }
 
 type CustomerGuardChannelUnreadCounts struct {
@@ -146,4 +146,14 @@ type PhoneNumber struct {
 	DialCode    string `json:"dialCode" bson:"dialCode"`
 	Number      string `json:"number" bson:"number"`
 	CountryCode string `json:"countryCode" bson:"countryCode"`
+}
+
+type AddnewRouteReqDto struct {
+	BookingId primitive.ObjectID `json:"bookingId" bson:"bookingId"`
+	PolyLines []PolyLines        `json:"polyLines" bson:"polyLines"`
+}
+
+type AddnewRouteResDto struct {
+	Status  bool   `json:"status"`
+	Message string `json:"message"`
 }

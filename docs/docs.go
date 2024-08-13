@@ -20,6 +20,47 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
+        "/admin/bookings/add-new-route": {
+            "post": {
+                "description": "Add New Route",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin bookings"
+                ],
+                "summary": "Add New Route",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "add fitnessCenter",
+                        "name": "admin",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/bookings.AddnewRouteReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/bookings.AddnewRouteResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/admin/bookings/admin-unread-counts": {
             "get": {
                 "description": "Fetch admin unread counts",
@@ -30,7 +71,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "admin authorization"
+                    "admin bookings"
                 ],
                 "summary": "Fetch admin unread counts",
                 "parameters": [
@@ -3297,6 +3338,31 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.AddnewRouteReqDto": {
+            "type": "object",
+            "properties": {
+                "bookingId": {
+                    "type": "string"
+                },
+                "polyLines": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.PolyLines"
+                    }
+                }
+            }
+        },
+        "bookings.AddnewRouteResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "bookings.AvailableGuards": {
             "type": "object",
             "properties": {
@@ -3444,6 +3510,20 @@ const docTemplate = `{
             "properties": {
                 "adminUnreadCounts": {
                     "type": "integer"
+                },
+                "customerUnreadCounts": {
+                    "type": "integer"
+                }
+            }
+        },
+        "bookings.CustomerGuardChannelUnreadCounts": {
+            "type": "object",
+            "properties": {
+                "customerUnreadCounts": {
+                    "type": "integer"
+                },
+                "guardUnreadCounts": {
+                    "type": "integer"
                 }
             }
         },
@@ -3564,6 +3644,9 @@ const docTemplate = `{
                 "customerFeedback": {
                     "$ref": "#/definitions/bookings.Feedback"
                 },
+                "customerGuardChannelUnreadCounts": {
+                    "$ref": "#/definitions/bookings.CustomerGuardChannelUnreadCounts"
+                },
                 "guardAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/bookings.GuardAdminChannelUnreadCounts"
                 },
@@ -3650,6 +3733,9 @@ const docTemplate = `{
                 "customerAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/bookings.CustomerAdminChannelUnreadCounts"
                 },
+                "customerGuardChannelUnreadCounts": {
+                    "$ref": "#/definitions/bookings.CustomerGuardChannelUnreadCounts"
+                },
                 "guardAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/bookings.GuardAdminChannelUnreadCounts"
                 },
@@ -3717,6 +3803,9 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "adminUnreadCounts": {
+                    "type": "integer"
+                },
+                "guardUnreadCounts": {
                     "type": "integer"
                 }
             }
@@ -4924,6 +5013,17 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.CustomerAdminChannelUnreadCounts": {
+            "type": "object",
+            "properties": {
+                "adminUnreadCounts": {
+                    "type": "integer"
+                },
+                "customerUnreadCounts": {
+                    "type": "integer"
+                }
+            }
+        },
         "guardBookings.CustomerData": {
             "type": "object",
             "properties": {
@@ -4944,6 +5044,9 @@ const docTemplate = `{
         "guardBookings.CustomerGuardChannelUnreadCounts": {
             "type": "object",
             "properties": {
+                "customerUnreadCounts": {
+                    "type": "integer"
+                },
                 "guardUnreadCounts": {
                     "type": "integer"
                 }
@@ -4971,6 +5074,9 @@ const docTemplate = `{
             "properties": {
                 "adminNumber": {
                     "$ref": "#/definitions/guardBookings.PhoneNumber"
+                },
+                "customerAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/guardBookings.CustomerAdminChannelUnreadCounts"
                 },
                 "customerGuardChannelUnreadCounts": {
                     "$ref": "#/definitions/guardBookings.CustomerGuardChannelUnreadCounts"
@@ -5082,6 +5188,9 @@ const docTemplate = `{
                 "customer": {
                     "$ref": "#/definitions/guardBookings.CustomerData"
                 },
+                "customerAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/guardBookings.CustomerAdminChannelUnreadCounts"
+                },
                 "customerGuardChannelUnreadCounts": {
                     "$ref": "#/definitions/guardBookings.CustomerGuardChannelUnreadCounts"
                 },
@@ -5155,6 +5264,9 @@ const docTemplate = `{
                 "customer": {
                     "$ref": "#/definitions/guardBookings.CustomerData"
                 },
+                "customerAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/guardBookings.CustomerAdminChannelUnreadCounts"
+                },
                 "customerGuardChannelUnreadCounts": {
                     "$ref": "#/definitions/guardBookings.CustomerGuardChannelUnreadCounts"
                 },
@@ -5198,6 +5310,9 @@ const docTemplate = `{
                 },
                 "customer": {
                     "$ref": "#/definitions/guardBookings.CustomerData"
+                },
+                "customerAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/guardBookings.CustomerAdminChannelUnreadCounts"
                 },
                 "customerGuardChannelUnreadCounts": {
                     "$ref": "#/definitions/guardBookings.CustomerGuardChannelUnreadCounts"
@@ -5257,6 +5372,9 @@ const docTemplate = `{
         "guardBookings.GuardAdminChannelUnreadCounts": {
             "type": "object",
             "properties": {
+                "adminUnreadCounts": {
+                    "type": "integer"
+                },
                 "guardUnreadCounts": {
                     "type": "integer"
                 }
@@ -5803,6 +5921,9 @@ const docTemplate = `{
         "onsiteProtection.CustomerAdminChannelUnreadCounts": {
             "type": "object",
             "properties": {
+                "adminUnreadCounts": {
+                    "type": "integer"
+                },
                 "customerUnreadCounts": {
                     "type": "integer"
                 }
@@ -5812,6 +5933,9 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "customerUnreadCounts": {
+                    "type": "integer"
+                },
+                "guardUnreadCounts": {
                     "type": "integer"
                 }
             }
@@ -5887,6 +6011,9 @@ const docTemplate = `{
                 "durationInHour": {
                     "type": "integer"
                 },
+                "guardAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/onsiteProtection.GuardAdminChannelUnreadCounts"
+                },
                 "guardType": {
                     "type": "string"
                 },
@@ -5930,6 +6057,9 @@ const docTemplate = `{
                 },
                 "customerPhoneNumber": {
                     "$ref": "#/definitions/onsiteProtection.PhoneNumber"
+                },
+                "guardAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/onsiteProtection.GuardAdminChannelUnreadCounts"
                 },
                 "guardType": {
                     "type": "string"
@@ -6074,6 +6204,17 @@ const docTemplate = `{
                 },
                 "vehicleInformation": {
                     "$ref": "#/definitions/onsiteProtection.VehicleInformation"
+                }
+            }
+        },
+        "onsiteProtection.GuardAdminChannelUnreadCounts": {
+            "type": "object",
+            "properties": {
+                "adminUnreadCounts": {
+                    "type": "integer"
+                },
+                "guardUnreadCounts": {
+                    "type": "integer"
                 }
             }
         },

@@ -13,6 +13,47 @@
     },
     "host": "127.0.0.1:5062",
     "paths": {
+        "/admin/bookings/add-new-route": {
+            "post": {
+                "description": "Add New Route",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin bookings"
+                ],
+                "summary": "Add New Route",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "add fitnessCenter",
+                        "name": "admin",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/bookings.AddnewRouteReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/bookings.AddnewRouteResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/admin/bookings/admin-unread-counts": {
             "get": {
                 "description": "Fetch admin unread counts",
@@ -23,7 +64,7 @@
                     "application/json"
                 ],
                 "tags": [
-                    "admin authorization"
+                    "admin bookings"
                 ],
                 "summary": "Fetch admin unread counts",
                 "parameters": [
@@ -3290,6 +3331,31 @@
                 }
             }
         },
+        "bookings.AddnewRouteReqDto": {
+            "type": "object",
+            "properties": {
+                "bookingId": {
+                    "type": "string"
+                },
+                "polyLines": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.PolyLines"
+                    }
+                }
+            }
+        },
+        "bookings.AddnewRouteResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "bookings.AvailableGuards": {
             "type": "object",
             "properties": {
@@ -3437,6 +3503,20 @@
             "properties": {
                 "adminUnreadCounts": {
                     "type": "integer"
+                },
+                "customerUnreadCounts": {
+                    "type": "integer"
+                }
+            }
+        },
+        "bookings.CustomerGuardChannelUnreadCounts": {
+            "type": "object",
+            "properties": {
+                "customerUnreadCounts": {
+                    "type": "integer"
+                },
+                "guardUnreadCounts": {
+                    "type": "integer"
                 }
             }
         },
@@ -3557,6 +3637,9 @@
                 "customerFeedback": {
                     "$ref": "#/definitions/bookings.Feedback"
                 },
+                "customerGuardChannelUnreadCounts": {
+                    "$ref": "#/definitions/bookings.CustomerGuardChannelUnreadCounts"
+                },
                 "guardAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/bookings.GuardAdminChannelUnreadCounts"
                 },
@@ -3643,6 +3726,9 @@
                 "customerAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/bookings.CustomerAdminChannelUnreadCounts"
                 },
+                "customerGuardChannelUnreadCounts": {
+                    "$ref": "#/definitions/bookings.CustomerGuardChannelUnreadCounts"
+                },
                 "guardAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/bookings.GuardAdminChannelUnreadCounts"
                 },
@@ -3710,6 +3796,9 @@
             "type": "object",
             "properties": {
                 "adminUnreadCounts": {
+                    "type": "integer"
+                },
+                "guardUnreadCounts": {
                     "type": "integer"
                 }
             }
@@ -4917,6 +5006,17 @@
                 }
             }
         },
+        "guardBookings.CustomerAdminChannelUnreadCounts": {
+            "type": "object",
+            "properties": {
+                "adminUnreadCounts": {
+                    "type": "integer"
+                },
+                "customerUnreadCounts": {
+                    "type": "integer"
+                }
+            }
+        },
         "guardBookings.CustomerData": {
             "type": "object",
             "properties": {
@@ -4937,6 +5037,9 @@
         "guardBookings.CustomerGuardChannelUnreadCounts": {
             "type": "object",
             "properties": {
+                "customerUnreadCounts": {
+                    "type": "integer"
+                },
                 "guardUnreadCounts": {
                     "type": "integer"
                 }
@@ -4964,6 +5067,9 @@
             "properties": {
                 "adminNumber": {
                     "$ref": "#/definitions/guardBookings.PhoneNumber"
+                },
+                "customerAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/guardBookings.CustomerAdminChannelUnreadCounts"
                 },
                 "customerGuardChannelUnreadCounts": {
                     "$ref": "#/definitions/guardBookings.CustomerGuardChannelUnreadCounts"
@@ -5075,6 +5181,9 @@
                 "customer": {
                     "$ref": "#/definitions/guardBookings.CustomerData"
                 },
+                "customerAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/guardBookings.CustomerAdminChannelUnreadCounts"
+                },
                 "customerGuardChannelUnreadCounts": {
                     "$ref": "#/definitions/guardBookings.CustomerGuardChannelUnreadCounts"
                 },
@@ -5148,6 +5257,9 @@
                 "customer": {
                     "$ref": "#/definitions/guardBookings.CustomerData"
                 },
+                "customerAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/guardBookings.CustomerAdminChannelUnreadCounts"
+                },
                 "customerGuardChannelUnreadCounts": {
                     "$ref": "#/definitions/guardBookings.CustomerGuardChannelUnreadCounts"
                 },
@@ -5191,6 +5303,9 @@
                 },
                 "customer": {
                     "$ref": "#/definitions/guardBookings.CustomerData"
+                },
+                "customerAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/guardBookings.CustomerAdminChannelUnreadCounts"
                 },
                 "customerGuardChannelUnreadCounts": {
                     "$ref": "#/definitions/guardBookings.CustomerGuardChannelUnreadCounts"
@@ -5250,6 +5365,9 @@
         "guardBookings.GuardAdminChannelUnreadCounts": {
             "type": "object",
             "properties": {
+                "adminUnreadCounts": {
+                    "type": "integer"
+                },
                 "guardUnreadCounts": {
                     "type": "integer"
                 }
@@ -5796,6 +5914,9 @@
         "onsiteProtection.CustomerAdminChannelUnreadCounts": {
             "type": "object",
             "properties": {
+                "adminUnreadCounts": {
+                    "type": "integer"
+                },
                 "customerUnreadCounts": {
                     "type": "integer"
                 }
@@ -5805,6 +5926,9 @@
             "type": "object",
             "properties": {
                 "customerUnreadCounts": {
+                    "type": "integer"
+                },
+                "guardUnreadCounts": {
                     "type": "integer"
                 }
             }
@@ -5880,6 +6004,9 @@
                 "durationInHour": {
                     "type": "integer"
                 },
+                "guardAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/onsiteProtection.GuardAdminChannelUnreadCounts"
+                },
                 "guardType": {
                     "type": "string"
                 },
@@ -5923,6 +6050,9 @@
                 },
                 "customerPhoneNumber": {
                     "$ref": "#/definitions/onsiteProtection.PhoneNumber"
+                },
+                "guardAdminChannelUnreadCounts": {
+                    "$ref": "#/definitions/onsiteProtection.GuardAdminChannelUnreadCounts"
                 },
                 "guardType": {
                     "type": "string"
@@ -6067,6 +6197,17 @@
                 },
                 "vehicleInformation": {
                     "$ref": "#/definitions/onsiteProtection.VehicleInformation"
+                }
+            }
+        },
+        "onsiteProtection.GuardAdminChannelUnreadCounts": {
+            "type": "object",
+            "properties": {
+                "adminUnreadCounts": {
+                    "type": "integer"
+                },
+                "guardUnreadCounts": {
+                    "type": "integer"
                 }
             }
         },

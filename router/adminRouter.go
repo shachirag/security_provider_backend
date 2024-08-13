@@ -74,4 +74,5 @@ func AdminSetupsRoutes(app *fiber.App) {
 	bookings.Get("/get-available-guardsVehicles", bookingsHandler.GetAvailableGuardsVehicles)
 	bookings.Put("/change-booking-status", adminAuthentication.ChangeBookingStatus)
 	bookings.Get("/get-guard-customer", bookingsHandler.GetGuardCustomerByBookingOd)
+	bookings.Post("/add-new-route", bookingsHandler.AddNewRoute)
 }
