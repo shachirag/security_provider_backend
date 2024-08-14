@@ -82,7 +82,7 @@ type OnSiteLocation struct {
 	WillGuardLeaveProperty WillGuardLeaveProperty `json:"willGuardLeaveProperty" bson:"willGuardLeaveProperty"`
 	DistanceInKm           float64                `json:"distanceInKm" bson:"distanceInKm"`
 	DurationInMint         float64                `json:"durationInMint" bson:"durationInMint"`
-	PolyLines              []PolyLines            `json:"polyLines"`
+	PolyLines              []PolyLines            `json:"polyLines" bson:"polyLines"`
 }
 
 type WillGuardLeaveProperty struct {
@@ -98,16 +98,16 @@ type OtherLocations struct {
 
 type Site struct {
 	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
-	Type        string    `json:"type" vson:"type"`
-	SiteAddress string    `json:"siteAddress" vson:"siteAddress"`
+	Type        string    `json:"type" bson:"type"`
+	SiteAddress string    `json:"siteAddress" bson:"siteAddress"`
 }
 
 type Locations struct {
-	PickUp         PickUp      `json:"pickUp"`
-	Drop           Drop        `json:"drop"`
-	DistanceInKm   float64     `json:"distanceInKm"`
-	DurationInMint int64       `json:"durationInMint"`
-	PolyLines      []PolyLines `json:"polyLines"`
+	PickUp         PickUp      `json:"pickUp" bson:"pickUp"`
+	Drop           Drop        `json:"drop" bson:"drop"`
+	DistanceInKm   float64     `json:"distanceInKm" bson:"distanceInKm"`
+	DurationInMint int64       `json:"durationInMint" bson:"durationInMint"`
+	PolyLines      []PolyLines `json:"polyLines" bson:"polyLines"`
 }
 
 type PolyLines struct {

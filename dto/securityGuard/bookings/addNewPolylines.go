@@ -11,3 +11,12 @@ type PolylinesResDto struct {
 	Status  bool   `json:"status"`
 	Message string `json:"message"`
 }
+
+type AcceptRouteReqDto struct {
+	PolyLineId primitive.ObjectID `json:"polyLineId" bson:"polyLineId"`
+}
+
+type AcceptRouteResDto struct {
+	Status  bool   `json:"status"`
+	Message string `json:"message"`
+}

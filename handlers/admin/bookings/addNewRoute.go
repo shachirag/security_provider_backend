@@ -83,23 +83,18 @@ func AddNewRoute(c *fiber.Ctx) error {
 
 	update := bson.M{}
 
+	polyLineId := primitive.NewObjectID()
+
 	switch booking.Type {
 	case "Onsite Protection":
 		if booking.OnSiteLocation != nil {
-			_, err := bookingColl.UpdateMany(ctx, filter, bson.M{"$set": bson.M{"onSiteLocation.polyLines.$[].status": false}})
-			if err != nil {
-				return c.Status(fiber.StatusInternalServerError).JSON(bookings.AddnewRouteResDto{
-					Status:  false,
-					Message: "Failed to update existing polylines status: " + err.Error(),
-				})
-			}
 			update = bson.M{
 				"$addToSet": bson.M{
 					"onSiteLocation.polyLines": bson.M{
 						"$each": []entity.PolyLines{
 							{
-								Id:       primitive.NewObjectID(),
-								Status:   true,
+								Id:       polyLineId,
+								Status:   false,
 								PolyLine: newPolyLines,
 							},
 						},
@@ -110,20 +105,13 @@ func AddNewRoute(c *fiber.Ctx) error {
 
 	case "Security Ride Share":
 		if booking.Location != nil {
-			_, err := bookingColl.UpdateMany(ctx, filter, bson.M{"$set": bson.M{"location.polyLines.$[].status": false}})
-			if err != nil {
-				return c.Status(fiber.StatusInternalServerError).JSON(bookings.AddnewRouteResDto{
-					Status:  false,
-					Message: "Failed to update existing polylines status: " + err.Error(),
-				})
-			}
 			update = bson.M{
 				"$addToSet": bson.M{
 					"location.polyLines": bson.M{
 						"$each": []entity.PolyLines{
 							{
-								Id:       primitive.NewObjectID(),
-								Status:   true,
+								Id:       polyLineId,
+								Status:   false,
 								PolyLine: newPolyLines,
 							},
 						},
@@ -151,5 +139,6 @@ func AddNewRoute(c *fiber.Ctx) error {
 	return c.Status(fiber.StatusOK).JSON(bookings.AddnewRouteResDto{
 		Status:  true,
 		Message: "New Route Updated Successfully",
+		Id:      polyLineId,
 	})
 }

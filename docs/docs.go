@@ -2203,6 +2203,47 @@ const docTemplate = `{
                 }
             }
         },
+        "/guard/bookings/accept-route": {
+            "put": {
+                "description": "accept route",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "accept route",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "accept route",
+                        "name": "guard",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.AcceptRouteReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.AcceptRouteResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/bookings/add-new-polylines": {
             "post": {
                 "description": "Add new polylines",
@@ -3355,6 +3396,9 @@ const docTemplate = `{
         "bookings.AddnewRouteResDto": {
             "type": "object",
             "properties": {
+                "id": {
+                    "type": "string"
+                },
                 "message": {
                     "type": "string"
                 },
@@ -4900,6 +4944,25 @@ const docTemplate = `{
                 },
                 "otp": {
                     "type": "string"
+                }
+            }
+        },
+        "guardBookings.AcceptRouteReqDto": {
+            "type": "object",
+            "properties": {
+                "polyLineId": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.AcceptRouteResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },
