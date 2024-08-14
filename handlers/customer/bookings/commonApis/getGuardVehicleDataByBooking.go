@@ -137,7 +137,7 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 		onsiteLocationLocations = onsiteSiteWillGuardOtherLocation
 	case "Security Ride Share":
 		if booking.Location != nil {
-			for _, polyLine := range booking.OnSiteLocation.PolyLines {
+			for _, polyLine := range booking.Location.PolyLines {
 				if polyLine.Status {
 					for _, line := range polyLine.PolyLine {
 						polyline := onsiteProtection.Polylines{

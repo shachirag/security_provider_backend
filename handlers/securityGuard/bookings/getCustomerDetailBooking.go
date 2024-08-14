@@ -176,6 +176,7 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 			CountryCode: customer.PhoneNumber.CountryCode,
 			Number:      customer.PhoneNumber.Number,
 		},
+		Type: booking.Type,
 		SecurityRideShareLocation: &guardBookings.SecurityRideShareLocation{
 			PickUp: guardBookings.PickUp{
 				PickupAddress: securityRidePickupAddress,

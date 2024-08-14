@@ -1,6 +1,7 @@
 package bookingsHandler
 
 import (
+	"fmt"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
@@ -34,22 +35,23 @@ func AddNewRoute(c *fiber.Ctx) error {
 		})
 	}
 
-	if data.BookingId.IsZero() {
-		return c.Status(fiber.StatusBadRequest).JSON(bookings.AddnewRouteResDto{
+	fmt.Println(data)
+
+	if len(data.PolyLines) == 0 {
+		return c.Status(fiber.StatusInternalServerError).JSON(bookings.AddnewRouteResDto{
 			Status:  false,
-			Message: "booking Id is mandatory",
+			Message: "polylines is mandatory",
 		})
 	}
 
-	bookingId, err := primitive.ObjectIDFromHex(data.BookingId.Hex())
-	if err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(bookings.AddnewRouteResDto{
-			Status:  false,
-			Message: "Invalid booking ID format",
-		})
+	filter := bson.M{
+		"$or": []bson.M{
+			{"streamChannelIds.customerAdminChannel.customerAdminChannelId": data.ChannelId},
+			{"streamChannelIds.guardAdminChannel.guardAdminChannelId": data.ChannelId},
+			{"streamChannelIds.customerGuardChannel.customerGuardChannelId": data.ChannelId},
+		},
 	}
 
-	filter := bson.M{"_id": bookingId}
 	var booking entity.BookingEntity
 	result := bookingColl.FindOne(ctx, filter)
 	if result.Err() != nil {

@@ -149,8 +149,8 @@ type PhoneNumber struct {
 }
 
 type AddnewRouteReqDto struct {
-	BookingId primitive.ObjectID `json:"bookingId" bson:"bookingId"`
-	PolyLines []PolyLines        `json:"polyLines" bson:"polyLines"`
+	ChannelId string      `json:"channelId" bson:"channelId"`
+	PolyLines []PolyLines `json:"polyLines" bson:"polyLines"`
 }
 
 type AddnewRouteResDto struct {

@@ -132,7 +132,6 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var securityRidePickupCoordinates []float64
 	var securityRideDropAddress string
 	var securityRideDropCoordinates []float64
-	var securityRidePolylines []bookings.PolyLines
 	var onsiteSiteAddress string
 	var onsiteSiteCoordinates []float64
 	var onsiteSiteWillGuardLeavePropertyStatus bool
@@ -141,7 +140,8 @@ func FetchBookingById(c *fiber.Ctx) error {
 		onsiteSiteWillGuardOtherLocation = ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(*booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations)
 	}
 	var onsiteLocationLocations []bookings.OtherLocationsRes
-	var polylines []bookings.PolyLines
+	var onsitePolylines []bookings.PolyLines
+	var securityRidePolylines []bookings.PolyLines
 	switch booking.Type {
 	case "Onsite Protection":
 		if booking.OnSiteLocation != nil {
@@ -157,7 +157,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 								Lat: line.Lat,
 								Lng: line.Lng,
 							}
-							polylines = append(polylines, polyline)
+							onsitePolylines = append(onsitePolylines, polyline)
 						}
 					}
 				}
@@ -177,7 +177,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 								Lat: line.Lat,
 								Lng: line.Lng,
 							}
-							polylines = append(polylines, polyline)
+							securityRidePolylines = append(securityRidePolylines, polyline)
 						}
 					}
 				}
@@ -282,7 +282,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 				Status:         onsiteSiteWillGuardLeavePropertyStatus,
 				OtherLocations: &onsiteLocationLocations,
 			},
-			Polylines: polylines,
+			Polylines: onsitePolylines,
 		},
 		CancelBy:                               &cancelBy,
 		CancelReason:                           &cancelReason,

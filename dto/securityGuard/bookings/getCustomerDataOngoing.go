@@ -15,6 +15,7 @@ type GetCustomerDataByBookingIdRes struct {
 	CustomerId                       primitive.ObjectID               `json:"customerId" bson:"customerId"`
 	Name                             string                           `json:"name" bson:"name"`
 	Image                            string                           `json:"image" bson:"image"`
+	Type                             string                           `json:"type" bson:"type"`
 	PhoneNumber                      PhoneNumber                      `json:"phoneNumber" bson:"phoneNumber"`
 	SecurityRideShareLocation        *SecurityRideShareLocation       `json:"location,omitempty" bson:"location,omitempty"`
 	OnSiteLocation                   *OnSiteLocation                  `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
