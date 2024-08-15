@@ -2493,17 +2493,6 @@ const docTemplate = `{
                     "guard bookings"
                 ],
                 "summary": "Verify timer OTP",
-                "parameters": [
-                    {
-                        "description": "Verify 4 digit OTP",
-                        "name": "guard",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/guardBookings.EndTimeForBookingReqDto"
-                        }
-                    }
-                ],
                 "responses": {
                     "200": {
                         "description": "OK",
@@ -5282,14 +5271,6 @@ const docTemplate = `{
                 }
             }
         },
-        "guardBookings.EndTimeForBookingReqDto": {
-            "type": "object",
-            "properties": {
-                "endTime": {
-                    "type": "string"
-                }
-            }
-        },
         "guardBookings.EndTimeForBookingResDto": {
             "type": "object",
             "properties": {
@@ -6053,9 +6034,6 @@ const docTemplate = `{
             "properties": {
                 "otp": {
                     "type": "string"
-                },
-                "startTime": {
-                    "type": "string"
                 }
             }
         },
@@ -6155,6 +6133,9 @@ const docTemplate = `{
         "onsiteProtection.AssistData": {
             "type": "object",
             "properties": {
+                "paymentStatus": {
+                    "type": "string"
+                },
                 "status": {
                     "type": "string"
                 },
@@ -6312,6 +6293,9 @@ const docTemplate = `{
                 "bookingDateTime": {
                     "type": "string"
                 },
+                "bookingId": {
+                    "type": "string"
+                },
                 "customerAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/onsiteProtection.CustomerAdminChannelUnreadCounts"
                 },
@@ -6331,6 +6315,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "id": {
+                    "type": "string"
+                },
+                "ongoingStatus": {
                     "type": "string"
                 },
                 "securityGuard": {

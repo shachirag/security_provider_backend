@@ -65,6 +65,7 @@ func GetCustomerBookingDto(bookingId primitive.ObjectID) *onsiteProtection.GetAp
 
 	bookinObj := onsiteProtection.GetApprovedBookingsRes{
 		Id:              booking.Id,
+		BookingId:       booking.BookingId,
 		Type:            booking.Type,
 		GuardType:       booking.GuardType,
 		SubType:         booking.SubType,
@@ -73,6 +74,7 @@ func GetCustomerBookingDto(bookingId primitive.ObjectID) *onsiteProtection.GetAp
 		TotalAmount:     booking.Price.TotalAmount,
 		DurationInHour:  &durationTime,
 		DistanceInKm:    distanceInKm,
+		OngoingStatus:   booking.OngoingStatus,
 		StreamChannelIds: &onsiteProtection.StreamChannelIds{
 			CustomerAdminChannelId: customerAdminChannelId,
 			GuardAdminChannelId:    guardAdminChannelId,

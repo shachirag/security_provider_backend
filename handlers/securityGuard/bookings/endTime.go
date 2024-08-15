@@ -17,7 +17,6 @@ import (
 // @Description Verify timer OTP
 // @Tags guard bookings
 // @Accept application/json
-// @Param guard body guardBookings.EndTimeForBookingReqDto true "Verify 4 digit OTP"
 // @Produce json
 // @Success 200 {object} guardBookings.EndTimeForBookingResDto
 // @Router /guard/bookings/end-timer [put]

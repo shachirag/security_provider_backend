@@ -1286,11 +1286,6 @@ definitions:
       type:
         type: string
     type: object
-  guardBookings.EndTimeForBookingReqDto:
-    properties:
-      endTime:
-        type: string
-    type: object
   guardBookings.EndTimeForBookingResDto:
     properties:
       message:
@@ -1787,8 +1782,6 @@ definitions:
     properties:
       otp:
         type: string
-      startTime:
-        type: string
     type: object
   guardBookings.VerifyTimerOtpForBookingResDto:
     properties:
@@ -1852,6 +1845,8 @@ definitions:
     type: object
   onsiteProtection.AssistData:
     properties:
+      paymentStatus:
+        type: string
       status:
         type: string
       totalMinutes:
@@ -1953,6 +1948,8 @@ definitions:
         $ref: '#/definitions/onsiteProtection.Assist'
       bookingDateTime:
         type: string
+      bookingId:
+        type: string
       customerAdminChannelUnreadCounts:
         $ref: '#/definitions/onsiteProtection.CustomerAdminChannelUnreadCounts'
       customerGuardChannelUnreadCounts:
@@ -1966,6 +1963,8 @@ definitions:
       guardType:
         type: string
       id:
+        type: string
+      ongoingStatus:
         type: string
       securityGuard:
         $ref: '#/definitions/onsiteProtection.SecurityGuard'
@@ -4413,13 +4412,6 @@ paths:
       consumes:
       - application/json
       description: Verify timer OTP
-      parameters:
-      - description: Verify 4 digit OTP
-        in: body
-        name: guard
-        required: true
-        schema:
-          $ref: '#/definitions/guardBookings.EndTimeForBookingReqDto'
       produces:
       - application/json
       responses:

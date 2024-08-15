@@ -167,14 +167,22 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		guardUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.GuardUnreadCounts
 	}
 
-	var totalMinutes int64 = booking.Assist.TotalMinutes
-	if len(booking.Assist.Timer) > 0 {
-		lastTimer := booking.Assist.Timer[len(booking.Assist.Timer)-1]
-		if lastTimer.EndTime == nil {
-			currentTime := time.Now().UTC()
-			duration := currentTime.Sub(lastTimer.StartTime)
-			totalMinutes += int64(duration.Minutes())
+	var totalMinutes int64
+	if booking.Assist != nil {
+		totalMinutes = booking.Assist.TotalMinutes
+		if len(booking.Assist.Timer) > 0 {
+			lastTimer := booking.Assist.Timer[len(booking.Assist.Timer)-1]
+			if lastTimer.EndTime == nil {
+				currentTime := time.Now().UTC()
+				duration := currentTime.Sub(lastTimer.StartTime)
+				totalMinutes += int64(duration.Minutes())
+			}
 		}
+	}
+
+	var assitStatus string
+	if booking.Assist != nil {
+		assitStatus = booking.Assist.Status
 	}
 
 	customerRes := guardBookings.GetCustomerDataByBookingIdRes{
@@ -240,7 +248,7 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 			CountryCode: admin.PhoneNumber.CountryCode,
 		},
 		Assist: &guardBookings.AssistData{
-			Status:       booking.Assist.Status,
+			Status:       assitStatus,
 			TotalMinutes: totalMinutes,
 		},
 	}

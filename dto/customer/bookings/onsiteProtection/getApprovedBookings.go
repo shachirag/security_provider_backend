@@ -23,12 +23,14 @@ type ApprovedPaginationResponse struct {
 type GetApprovedBookingsRes struct {
 	Id                               primitive.ObjectID               `json:"id" bson:"id"`
 	Type                             string                           `json:"type" bson:"type"`
+	BookingId                        string                           `json:"bookingId" bson:"bookingId"`
 	GuardType                        string                           `json:"guardType" bson:"guardType"`
 	BookingDateTime                  time.Time                        `json:"bookingDateTime" bson:"bookingDateTime"`
 	DurationInHour                   *int64                           `json:"durationInHour,omitempty" bson:"durationInHour,omitempty"`
 	DistanceInKm                     float64                          `json:"distanceInKm" bson:"distanceInKm"`
 	TotalAmount                      float64                          `json:"totalAmount" bson:"totalAmount"`
 	Status                           string                           `json:"status" bson:"status"`
+	OngoingStatus                    string                           `json:"ongoingStatus" bson:"ongoingStatus"`
 	SecurityGuard                    SecurityGuard                    `json:"securityGuard" bson:"securityGuard"`
 	SubType                          *string                          `json:"subType,omitempty" bson:"subType,omitempty"`
 	StreamChannelIds                 *StreamChannelIds                `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`

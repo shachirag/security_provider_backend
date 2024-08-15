@@ -103,6 +103,13 @@ func FetchTimerPriceBookingById(c *fiber.Ctx) error {
 		})
 	}
 
+	var totalCost float64
+	var totalMinutes int64
+	if booking.Assist != nil {
+		totalCost = booking.Assist.TotalCost
+		totalMinutes = booking.Assist.TotalMinutes
+	}
+
 	bookingRes := onsiteProtection.GetTimerPriceBookingDetailResDto{
 		Id:          booking.Id,
 		Type:        booking.Type,
@@ -135,8 +142,8 @@ func FetchTimerPriceBookingById(c *fiber.Ctx) error {
 		DistanceInKm:   distanceInKm,
 		TotalPrice:     booking.Price.TotalAmount,
 		Assist: &onsiteProtection.AssistDetail{
-			TotalPrice:     booking.Assist.TotalCost,
-			TotalMinutes:   booking.Assist.TotalMinutes,
+			TotalPrice:     totalCost,
+			TotalMinutes:   totalMinutes,
 			PricePerMinute: timerPricePerMinute,
 		},
 	}

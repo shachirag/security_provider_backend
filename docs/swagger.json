@@ -2486,17 +2486,6 @@
                     "guard bookings"
                 ],
                 "summary": "Verify timer OTP",
-                "parameters": [
-                    {
-                        "description": "Verify 4 digit OTP",
-                        "name": "guard",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/guardBookings.EndTimeForBookingReqDto"
-                        }
-                    }
-                ],
                 "responses": {
                     "200": {
                         "description": "OK",
@@ -5275,14 +5264,6 @@
                 }
             }
         },
-        "guardBookings.EndTimeForBookingReqDto": {
-            "type": "object",
-            "properties": {
-                "endTime": {
-                    "type": "string"
-                }
-            }
-        },
         "guardBookings.EndTimeForBookingResDto": {
             "type": "object",
             "properties": {
@@ -6046,9 +6027,6 @@
             "properties": {
                 "otp": {
                     "type": "string"
-                },
-                "startTime": {
-                    "type": "string"
                 }
             }
         },
@@ -6148,6 +6126,9 @@
         "onsiteProtection.AssistData": {
             "type": "object",
             "properties": {
+                "paymentStatus": {
+                    "type": "string"
+                },
                 "status": {
                     "type": "string"
                 },
@@ -6305,6 +6286,9 @@
                 "bookingDateTime": {
                     "type": "string"
                 },
+                "bookingId": {
+                    "type": "string"
+                },
                 "customerAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/onsiteProtection.CustomerAdminChannelUnreadCounts"
                 },
@@ -6324,6 +6308,9 @@
                     "type": "string"
                 },
                 "id": {
+                    "type": "string"
+                },
+                "ongoingStatus": {
                     "type": "string"
                 },
                 "securityGuard": {

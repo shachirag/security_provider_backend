@@ -1,7 +1,6 @@
 package websocket
 
 import (
-	"fmt"
 	"math"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/websockets"
@@ -53,8 +52,6 @@ func WebsocketLocation(c *fiber.Ctx) error {
 			"ongoingStatus":         data.Body.Payload.DestinationStatus,
 		},
 	}
-
-	fmt.Println(data.Body.Payload.DestinationStatus)
 
 	_, err = database.GetCollection("booking").UpdateOne(ctx, filter, update)
 	if err != nil {

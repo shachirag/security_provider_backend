@@ -44,7 +44,6 @@ func GenerateTimerOtp(c *fiber.Ctx) error {
 	update := bson.M{
 		"$set": bson.M{
 			"assist.timerOtp": otp,
-			"assist.timer":    []entity.Timer{},
 		},
 	}
 
