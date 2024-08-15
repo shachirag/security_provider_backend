@@ -34,6 +34,22 @@ type BookingEntity struct {
 	GuardCurrentLocation                   *GuardCurrentLocation                     `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
 	StreamChannelIds                       *StreamChannelIds                         `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 	GuardNearByNotificationSent            bool                                      `json:"guardNearByNotificationSent" bson:"guardNearByNotificationSent"`
+	Assist                                 *Assist                                   `json:"assist,omitempty" bson:"assist,omitempty"`
+}
+
+type Assist struct {
+	TimerOtp      string  `json:"timerOtp" bson:"timerOtp"`
+	Status        string  `json:"status" bson:"status"`
+	PaymentStatus string  `json:"paymentStatus" bson:"paymentStatus"`
+	TotalMinutes  int64   `json:"totalMinutes" bson:"totalMinutes"`
+	TotalCost     float64 `json:"totalCost" bson:"totalCost"`
+	Timer         []Timer `json:"timer" bson:"timer"`
+}
+
+type Timer struct {
+	StartTime time.Time  `json:"startTime" bson:"startTime"`
+	EndTime   *time.Time `json:"endTime,omitempty" bson:"endTime,omitempty"`
+	Minutes   int64      `json:"minutes" bson:"minutes"`
 }
 
 type StreamChannelIds struct {

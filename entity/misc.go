@@ -35,3 +35,8 @@ type SecurityRideShare struct {
 	Info   Info        `json:"info" bson:"info"`
 	Guards []GuardInfo `json:"guards" bson:"guards"`
 }
+
+type MiscTimerPricePerMinuteEntity struct {
+	Id    string  `json:"id" bson:"_id"`
+	Price float64 `json:"price" bson:"price"`
+}

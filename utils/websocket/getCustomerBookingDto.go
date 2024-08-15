@@ -90,6 +90,10 @@ func GetCustomerBookingDto(bookingId primitive.ObjectID) *onsiteProtection.GetAp
 			GuardUnreadCounts:    guardUnreadCountsInCustomerGuardChannel,
 			CustomerUnreadCounts: customerUnreadCountsInCustomerGuardChannel,
 		},
+		Assist: &onsiteProtection.Assist{
+			Status:       booking.Assist.Status,
+			TotalMinutes: booking.Assist.TotalMinutes,
+		},
 	}
 
 	if booking.GuardVechileInformation != nil {

@@ -28,6 +28,12 @@ type GetGuardDataByBookingRes struct {
 	AdminNumber                            PhoneNumber                               `json:"adminNumber" bson:"adminNumber"`
 	CustomerAdminChannelUnreadCounts       CustomerAdminChannelUnreadCounts          `json:"customerAdminChannelUnreadCounts" bson:"customerAdminChannelUnreadCounts"`
 	CustomerGuardChannelUnreadCounts       CustomerGuardChannelUnreadCounts          `json:"customerGuardChannelUnreadCounts" bson:"customerGuardChannelUnreadCounts"`
+	Assist                                 *AssistData                               `json:"assist,omitempty" bson:"assist,omitempty"`
+}
+
+type AssistData struct {
+	Status       string `json:"status" bson:"status"`
+	TotalMinutes int64  `json:"totalMinutes" bson:"totalMinutes"`
 }
 
 type GuardLocationToPickupLocationPolylines struct {

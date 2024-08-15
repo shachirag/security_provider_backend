@@ -35,6 +35,12 @@ type GetApprovedBookingsRes struct {
 	CustomerAdminChannelUnreadCounts CustomerAdminChannelUnreadCounts `json:"customerAdminChannelUnreadCounts" bson:"customerAdminChannelUnreadCounts"`
 	CustomerGuardChannelUnreadCounts CustomerGuardChannelUnreadCounts `json:"customerGuardChannelUnreadCounts" bson:"customerGuardChannelUnreadCounts"`
 	GuardAdminChannelUnreadCounts    GuardAdminChannelUnreadCounts    `json:"guardAdminChannelUnreadCounts" bson:"guardAdminChannelUnreadCounts"`
+	Assist                           *Assist                          `json:"assist,omitempty" bson:"assist,omitempty"`
+}
+
+type Assist struct {
+	Status       string `json:"status" bson:"status"`
+	TotalMinutes int64  `json:"totalMinutes" bson:"totalMinutes"`
 }
 
 type SecurityGuard struct {

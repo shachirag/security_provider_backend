@@ -1560,6 +1560,38 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/bookings/generate-timer-otp": {
+            "get": {
+                "description": "Genrate Timer Otp",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "Genrate Timer Otp",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.GenrateOtpResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/bookings/get-approved-booking-detail/{id}": {
             "get": {
                 "description": "Fetch appointments detatl",
@@ -1795,6 +1827,45 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/onsiteProtection.GetBookingsPaginationRes"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/bookings/get-time-price-detail/{id}": {
+            "get": {
+                "description": "Fetch appointments detatl",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "Fetch appointments detatl",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "booking ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/onsiteProtection.TimerPriceBookingDetailResDto"
                         }
                     }
                 }
@@ -2409,6 +2480,40 @@ const docTemplate = `{
                 }
             }
         },
+        "/guard/bookings/end-timer": {
+            "put": {
+                "description": "Verify timer OTP",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Verify timer OTP",
+                "parameters": [
+                    {
+                        "description": "Verify 4 digit OTP",
+                        "name": "guard",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.EndTimeForBookingReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.EndTimeForBookingResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/bookings/get-booking-status": {
             "get": {
                 "description": "Fetch booking status",
@@ -2760,6 +2865,40 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/guardBookings.VerifyOtpForBookingResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/guard/bookings/verify-timer-otp": {
+            "post": {
+                "description": "Verify timer OTP",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Verify timer OTP",
+                "parameters": [
+                    {
+                        "description": "Verify 4 digit OTP",
+                        "name": "guard",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.VerifyTimerOtpForBookingReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.VerifyTimerOtpForBookingResDto"
                         }
                     }
                 }
@@ -3382,7 +3521,7 @@ const docTemplate = `{
         "bookings.AddnewRouteReqDto": {
             "type": "object",
             "properties": {
-                "bookingId": {
+                "channelId": {
                     "type": "string"
                 },
                 "polyLines": {
@@ -4966,6 +5105,17 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.AssistData": {
+            "type": "object",
+            "properties": {
+                "status": {
+                    "type": "string"
+                },
+                "totalMinutes": {
+                    "type": "integer"
+                }
+            }
+        },
         "guardBookings.BokkingStatusResDto": {
             "type": "object",
             "properties": {
@@ -5132,11 +5282,47 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.EndTimeForBookingReqDto": {
+            "type": "object",
+            "properties": {
+                "endTime": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.EndTimeForBookingResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "guardBookings.GenrateOtpResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "otp": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "guardBookings.GetCustomerDataByBookingIdRes": {
             "type": "object",
             "properties": {
                 "adminNumber": {
                     "$ref": "#/definitions/guardBookings.PhoneNumber"
+                },
+                "assist": {
+                    "$ref": "#/definitions/guardBookings.AssistData"
                 },
                 "customerAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/guardBookings.CustomerAdminChannelUnreadCounts"
@@ -5179,6 +5365,9 @@ const docTemplate = `{
                 },
                 "streamChannelIds": {
                     "$ref": "#/definitions/guardBookings.StreamChannelIds"
+                },
+                "type": {
+                    "type": "string"
                 }
             }
         },
@@ -5859,6 +6048,28 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.VerifyTimerOtpForBookingReqDto": {
+            "type": "object",
+            "properties": {
+                "otp": {
+                    "type": "string"
+                },
+                "startTime": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.VerifyTimerOtpForBookingResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "guardBookings.WillGuardLeavePropertyRes": {
             "type": "object",
             "properties": {
@@ -5927,6 +6138,42 @@ const docTemplate = `{
                 },
                 "totalPages": {
                     "type": "integer"
+                }
+            }
+        },
+        "onsiteProtection.Assist": {
+            "type": "object",
+            "properties": {
+                "status": {
+                    "type": "string"
+                },
+                "totalMinutes": {
+                    "type": "integer"
+                }
+            }
+        },
+        "onsiteProtection.AssistData": {
+            "type": "object",
+            "properties": {
+                "status": {
+                    "type": "string"
+                },
+                "totalMinutes": {
+                    "type": "integer"
+                }
+            }
+        },
+        "onsiteProtection.AssistDetail": {
+            "type": "object",
+            "properties": {
+                "pricePerMinute": {
+                    "type": "number"
+                },
+                "totalMinutes": {
+                    "type": "integer"
+                },
+                "totalPrice": {
+                    "type": "number"
                 }
             }
         },
@@ -6059,6 +6306,9 @@ const docTemplate = `{
         "onsiteProtection.GetApprovedBookingsRes": {
             "type": "object",
             "properties": {
+                "assist": {
+                    "$ref": "#/definitions/onsiteProtection.Assist"
+                },
                 "bookingDateTime": {
                     "type": "string"
                 },
@@ -6214,6 +6464,9 @@ const docTemplate = `{
                 "adminNumber": {
                     "$ref": "#/definitions/onsiteProtection.PhoneNumber"
                 },
+                "assist": {
+                    "$ref": "#/definitions/onsiteProtection.AssistData"
+                },
                 "customerAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/onsiteProtection.CustomerAdminChannelUnreadCounts"
                 },
@@ -6267,6 +6520,41 @@ const docTemplate = `{
                 },
                 "vehicleInformation": {
                     "$ref": "#/definitions/onsiteProtection.VehicleInformation"
+                }
+            }
+        },
+        "onsiteProtection.GetTimerPriceBookingDetailResDto": {
+            "type": "object",
+            "properties": {
+                "assistDetail": {
+                    "$ref": "#/definitions/onsiteProtection.AssistDetail"
+                },
+                "distanceInKm": {
+                    "type": "number"
+                },
+                "durationInHour": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "location": {
+                    "$ref": "#/definitions/onsiteProtection.SecurityRideShareLocation"
+                },
+                "onSiteLocation": {
+                    "$ref": "#/definitions/onsiteProtection.OnSiteLocation"
+                },
+                "subType": {
+                    "type": "string"
+                },
+                "totalAmount": {
+                    "type": "number"
+                },
+                "totalPrice": {
+                    "type": "number"
+                },
+                "type": {
+                    "type": "string"
                 }
             }
         },
@@ -6621,6 +6909,20 @@ const docTemplate = `{
                 },
                 "guardAdminChannelId": {
                     "type": "string"
+                }
+            }
+        },
+        "onsiteProtection.TimerPriceBookingDetailResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/onsiteProtection.GetTimerPriceBookingDetailResDto"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },

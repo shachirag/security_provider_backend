@@ -36,9 +36,6 @@ func SendWebsocketAdminUnreadCountsData(adminId primitive.ObjectID, unreadCounts
 		"roleId": adminId,
 	}
 
-	abc, _ := json.Marshal(filter)
-	fmt.Println(string(abc))
-
 	cur, err := database.GetCollection("websocketConnection").Find(ctx, filter)
 	if err == nil {
 		defer cur.Close(ctx)

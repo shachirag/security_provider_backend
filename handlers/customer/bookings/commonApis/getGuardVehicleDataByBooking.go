@@ -4,6 +4,7 @@ import (
 	"security_provider_backend/database"
 	onsiteProtection "security_provider_backend/dto/customer/bookings/onsiteProtection"
 	middleware "security_provider_backend/dto/middleware"
+	"time"
 
 	"security_provider_backend/entity"
 
@@ -173,6 +174,16 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 		customerUnreadCountsInCustomerGuardCahnnel = booking.StreamChannelIds.CustomerGuardChannel.CustomerUnreadCounts
 	}
 
+	var totalMinutes int64 = booking.Assist.TotalMinutes
+	if len(booking.Assist.Timer) > 0 {
+		lastTimer := booking.Assist.Timer[len(booking.Assist.Timer)-1]
+		if lastTimer.EndTime == nil {
+			currentTime := time.Now().UTC()
+			duration := currentTime.Sub(lastTimer.StartTime)
+			totalMinutes += int64(duration.Minutes())
+		}
+	}
+
 	guardVehicleRes := onsiteProtection.GetGuardDataByBookingRes{
 		Id: booking.Id,
 		GuardInformation: onsiteProtection.GuardInformation{
@@ -241,6 +252,10 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 			DialCode:    admin.PhoneNumber.DialCode,
 			Number:      admin.PhoneNumber.Number,
 			CountryCode: admin.PhoneNumber.CountryCode,
+		},
+		Assist: &onsiteProtection.AssistData{
+			Status:       booking.Assist.Status,
+			TotalMinutes: totalMinutes,
 		},
 	}
 

@@ -148,7 +148,7 @@ definitions:
     type: object
   bookings.AddnewRouteReqDto:
     properties:
-      bookingId:
+      channelId:
         type: string
       polyLines:
         items:
@@ -1172,6 +1172,13 @@ definitions:
       status:
         type: boolean
     type: object
+  guardBookings.AssistData:
+    properties:
+      status:
+        type: string
+      totalMinutes:
+        type: integer
+    type: object
   guardBookings.BokkingStatusResDto:
     properties:
       message:
@@ -1279,10 +1286,33 @@ definitions:
       type:
         type: string
     type: object
+  guardBookings.EndTimeForBookingReqDto:
+    properties:
+      endTime:
+        type: string
+    type: object
+  guardBookings.EndTimeForBookingResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  guardBookings.GenrateOtpResDto:
+    properties:
+      message:
+        type: string
+      otp:
+        type: string
+      status:
+        type: boolean
+    type: object
   guardBookings.GetCustomerDataByBookingIdRes:
     properties:
       adminNumber:
         $ref: '#/definitions/guardBookings.PhoneNumber'
+      assist:
+        $ref: '#/definitions/guardBookings.AssistData'
       customerAdminChannelUnreadCounts:
         $ref: '#/definitions/guardBookings.CustomerAdminChannelUnreadCounts'
       customerGuardChannelUnreadCounts:
@@ -1311,6 +1341,8 @@ definitions:
         type: array
       streamChannelIds:
         $ref: '#/definitions/guardBookings.StreamChannelIds'
+      type:
+        type: string
     type: object
   guardBookings.GetEarningsDetailResDto:
     properties:
@@ -1751,6 +1783,20 @@ definitions:
       status:
         type: boolean
     type: object
+  guardBookings.VerifyTimerOtpForBookingReqDto:
+    properties:
+      otp:
+        type: string
+      startTime:
+        type: string
+    type: object
+  guardBookings.VerifyTimerOtpForBookingResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   guardBookings.WillGuardLeavePropertyRes:
     properties:
       otherLocations:
@@ -1796,6 +1842,29 @@ definitions:
         type: integer
       totalPages:
         type: integer
+    type: object
+  onsiteProtection.Assist:
+    properties:
+      status:
+        type: string
+      totalMinutes:
+        type: integer
+    type: object
+  onsiteProtection.AssistData:
+    properties:
+      status:
+        type: string
+      totalMinutes:
+        type: integer
+    type: object
+  onsiteProtection.AssistDetail:
+    properties:
+      pricePerMinute:
+        type: number
+      totalMinutes:
+        type: integer
+      totalPrice:
+        type: number
     type: object
   onsiteProtection.BookingCustomerResDto:
     properties:
@@ -1880,6 +1949,8 @@ definitions:
     type: object
   onsiteProtection.GetApprovedBookingsRes:
     properties:
+      assist:
+        $ref: '#/definitions/onsiteProtection.Assist'
       bookingDateTime:
         type: string
       customerAdminChannelUnreadCounts:
@@ -1982,6 +2053,8 @@ definitions:
     properties:
       adminNumber:
         $ref: '#/definitions/onsiteProtection.PhoneNumber'
+      assist:
+        $ref: '#/definitions/onsiteProtection.AssistData'
       customerAdminChannelUnreadCounts:
         $ref: '#/definitions/onsiteProtection.CustomerAdminChannelUnreadCounts'
       customerGuardChannelUnreadCounts:
@@ -2018,6 +2091,29 @@ definitions:
         type: string
       vehicleInformation:
         $ref: '#/definitions/onsiteProtection.VehicleInformation'
+    type: object
+  onsiteProtection.GetTimerPriceBookingDetailResDto:
+    properties:
+      assistDetail:
+        $ref: '#/definitions/onsiteProtection.AssistDetail'
+      distanceInKm:
+        type: number
+      durationInHour:
+        type: integer
+      id:
+        type: string
+      location:
+        $ref: '#/definitions/onsiteProtection.SecurityRideShareLocation'
+      onSiteLocation:
+        $ref: '#/definitions/onsiteProtection.OnSiteLocation'
+      subType:
+        type: string
+      totalAmount:
+        type: number
+      totalPrice:
+        type: number
+      type:
+        type: string
     type: object
   onsiteProtection.GuardAdminChannelUnreadCounts:
     properties:
@@ -2246,6 +2342,15 @@ definitions:
         type: string
       guardAdminChannelId:
         type: string
+    type: object
+  onsiteProtection.TimerPriceBookingDetailResDto:
+    properties:
+      data:
+        $ref: '#/definitions/onsiteProtection.GetTimerPriceBookingDetailResDto'
+      message:
+        type: string
+      status:
+        type: boolean
     type: object
   onsiteProtection.Vehicle:
     properties:
@@ -3700,6 +3805,27 @@ paths:
       summary: change booking status
       tags:
       - stripe apis
+  /customer/bookings/generate-timer-otp:
+    get:
+      consumes:
+      - application/json
+      description: Genrate Timer Otp
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardBookings.GenrateOtpResDto'
+      summary: Genrate Timer Otp
+      tags:
+      - customer booking
   /customer/bookings/get-approved-booking-detail/{id}:
     get:
       consumes:
@@ -3856,6 +3982,32 @@ paths:
           schema:
             $ref: '#/definitions/onsiteProtection.GetBookingsPaginationRes'
       summary: Fetch appointments
+      tags:
+      - customer booking
+  /customer/bookings/get-time-price-detail/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Fetch appointments detatl
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: booking ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/onsiteProtection.TimerPriceBookingDetailResDto'
+      summary: Fetch appointments detatl
       tags:
       - customer booking
   /customer/forgot-password:
@@ -4256,6 +4408,28 @@ paths:
       summary: Complete booking
       tags:
       - guard bookings
+  /guard/bookings/end-timer:
+    put:
+      consumes:
+      - application/json
+      description: Verify timer OTP
+      parameters:
+      - description: Verify 4 digit OTP
+        in: body
+        name: guard
+        required: true
+        schema:
+          $ref: '#/definitions/guardBookings.EndTimeForBookingReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardBookings.EndTimeForBookingResDto'
+      summary: Verify timer OTP
+      tags:
+      - guard bookings
   /guard/bookings/get-booking-status:
     get:
       consumes:
@@ -4488,6 +4662,28 @@ paths:
           schema:
             $ref: '#/definitions/guardBookings.VerifyOtpForBookingResDto'
       summary: Verify customer OTP
+      tags:
+      - guard bookings
+  /guard/bookings/verify-timer-otp:
+    post:
+      consumes:
+      - application/json
+      description: Verify timer OTP
+      parameters:
+      - description: Verify 4 digit OTP
+        in: body
+        name: guard
+        required: true
+        schema:
+          $ref: '#/definitions/guardBookings.VerifyTimerOtpForBookingReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardBookings.VerifyTimerOtpForBookingResDto'
+      summary: Verify timer OTP
       tags:
       - guard bookings
   /guard/forgot-password:

@@ -21,3 +21,9 @@ type (
 		Rating      float64            `json:"rating" bson:"rating"`
 	}
 )
+
+type GenrateOtpResDto struct {
+	Status  bool   `json:"status"`
+	Message string `json:"message"`
+	Otp     string `json:"otp"`
+}

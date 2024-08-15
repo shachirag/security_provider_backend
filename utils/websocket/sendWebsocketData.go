@@ -98,9 +98,6 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, isSendToAdmin bool, 
 		filter = bson.M{"roleId": bson.M{"$in": customerOrGuardIds}}
 	}
 
-	abc, _ := json.Marshal(filter)
-	fmt.Println(string(abc))
-
 	cur, err := database.GetCollection("websocketConnection").Find(ctx, filter)
 	if err == nil {
 		defer cur.Close(ctx)

@@ -1,7 +1,6 @@
 package bookingsHandler
 
 import (
-	"fmt"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
@@ -34,8 +33,6 @@ func AddNewRoute(c *fiber.Ctx) error {
 			Message: err.Error(),
 		})
 	}
-
-	fmt.Println(data)
 
 	if len(data.PolyLines) == 0 {
 		return c.Status(fiber.StatusInternalServerError).JSON(bookings.AddnewRouteResDto{

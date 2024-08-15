@@ -26,6 +26,12 @@ type GetCustomerDataByBookingIdRes struct {
 	GuardAdminChannelUnreadCounts    GuardAdminChannelUnreadCounts    `json:"guardAdminChannelUnreadCounts" bson:"guardAdminChannelUnreadCounts"`
 	CustomerGuardChannelUnreadCounts CustomerGuardChannelUnreadCounts `json:"customerGuardChannelUnreadCounts" bson:"CustomerGuardChannelUnreadCounts"`
 	CustomerAdminChannelUnreadCounts CustomerAdminChannelUnreadCounts `json:"customerAdminChannelUnreadCounts" bson:"customerAdminChannelUnreadCounts"`
+	Assist                           *AssistData                      `json:"assist,omitempty" bson:"assist,omitempty"`
+}
+
+type AssistData struct {
+	Status       string `json:"status" bson:"status"`
+	TotalMinutes int64  `json:"totalMinutes" bson:"totalMinutes"`
 }
 
 type GuardAdminChannelUnreadCounts struct {

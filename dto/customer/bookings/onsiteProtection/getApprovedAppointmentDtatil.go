@@ -115,3 +115,28 @@ type PhoneNumber struct {
 	Number      string `json:"number" bson:"number"`
 	CountryCode string `json:"countryCode" bson:"countryCode"`
 }
+
+type TimerPriceBookingDetailResDto struct {
+	Status  bool                             `json:"status"`
+	Message string                           `json:"message"`
+	Data    GetTimerPriceBookingDetailResDto `json:"data"`
+}
+
+type GetTimerPriceBookingDetailResDto struct {
+	Id                        primitive.ObjectID         `json:"id" bson:"_id"`
+	Type                      string                     `json:"type" bson:"type"`
+	TotalAmount               float64                    `json:"totalAmount" bson:"totalAmount"`
+	SecurityRideShareLocation *SecurityRideShareLocation `json:"location,omitempty" bson:"location,omitempty"`
+	OnSiteLocation            *OnSiteLocation            `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	SubType                   *string                    `json:"subType,omitempty" bson:"subType,omitempt"`
+	DurationInHour            *int64                     `json:"durationInHour,omitempty" bson:"durationInHour,omitempty"`
+	DistanceInKm              float64                    `json:"distanceInKm" bson:"distanceInKm"`
+	TotalPrice                float64                    `json:"totalPrice" bson:"totalPrice"`
+	Assist                    *AssistDetail              `json:"assistDetail,omitempty" bson:"assistDetail,omitempty"`
+}
+
+type AssistDetail struct {
+	TotalPrice     float64 `json:"totalPrice" bson:"totalPrice"`
+	PricePerMinute float64 `json:"pricePerMinute" bson:"pricePerMinute"`
+	TotalMinutes   int64   `json:"totalMinutes" bson:"totalMinutes"`
+}
