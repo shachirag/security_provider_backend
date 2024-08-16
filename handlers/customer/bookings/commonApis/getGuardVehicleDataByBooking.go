@@ -182,7 +182,16 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 			if lastTimer.EndTime == nil {
 				currentTime := time.Now().UTC()
 				duration := currentTime.Sub(lastTimer.StartTime)
-				totalMinutes += int64(duration.Minutes())
+				minutes := duration.Minutes()
+				if minutes < 1 {
+					if duration.Seconds() < 30 {
+						totalMinutes += int64(minutes)
+					} else {
+						totalMinutes += int64(minutes) + 1
+					}
+				} else {
+					totalMinutes += int64(minutes)
+				}
 			}
 		}
 	}

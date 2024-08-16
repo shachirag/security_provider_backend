@@ -21,7 +21,6 @@ import (
 // @Success 200 {object} guardBookings.EndTimeForBookingResDto
 // @Router /guard/bookings/end-timer [put]
 func EndTimeForBooking(c *fiber.Ctx) error {
-
 	var (
 		bookingColl = database.GetCollection("booking")
 		booking     entity.BookingEntity
@@ -64,12 +63,22 @@ func EndTimeForBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	time := time.Now().UTC()
+	endTime := time.Now().UTC()
 
 	lastIndex := len(booking.Assist.Timer) - 1
-	booking.Assist.Timer[lastIndex].EndTime = &time
-	duration := time.Sub(booking.Assist.Timer[lastIndex].StartTime)
-	booking.Assist.Timer[lastIndex].Minutes = int64(duration.Minutes())
+	booking.Assist.Timer[lastIndex].EndTime = &endTime
+	duration := endTime.Sub(booking.Assist.Timer[lastIndex].StartTime)
+
+	var minutes int64
+	if duration < time.Minute {
+		minutes = 1
+	} else if duration.Seconds() > 30 {
+		minutes = int64(duration.Minutes()) + 1
+	} else {
+		minutes = int64(duration.Minutes())
+	}
+
+	booking.Assist.Timer[lastIndex].Minutes = minutes
 
 	totalMinutes := int64(0)
 	for _, timer := range booking.Assist.Timer {
@@ -103,7 +112,6 @@ func EndTimeForBooking(c *fiber.Ctx) error {
 }
 
 func GetPricePerMinute() (float64, error) {
-
 	var pricePerMinute entity.MiscTimerPricePerMinuteEntity
 
 	miscColl := database.GetCollection("misc")
