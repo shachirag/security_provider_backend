@@ -4,7 +4,6 @@ import (
 	"security_provider_backend/database"
 	commonApis "security_provider_backend/dto/customer/bookings/commonApis"
 	middleware "security_provider_backend/dto/middleware"
-
 	"security_provider_backend/entity"
 
 	"github.com/gofiber/fiber/v2"
@@ -15,14 +14,11 @@ import (
 // @Description Fetch booking status
 // @Tags customer booking
 // @Accept application/json
-//
-//	@Param Authorization header	string true	"Authentication header"
-//
+// @Param Authorization header string true "Authentication header"
 // @Produce json
 // @Success 200 {object} commonApis.CheckBookinStatusRes
 // @Router /customer/bookings/get-booking-status [get]
 func CheckBookingStatus(c *fiber.Ctx) error {
-
 	customerData := middleware.GetMiddlewareData(c)
 
 	var bookings []entity.BookingEntity
@@ -31,7 +27,41 @@ func CheckBookingStatus(c *fiber.Ctx) error {
 		"status":     "ongoing",
 	}
 
-	cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
+	paymenstStatusFilter := bson.M{
+		"customerId":           customerData.Id,
+		"assist.paymentStatus": "pending",
+	}
+
+	cursor, err := database.GetCollection("booking").Find(ctx, paymenstStatusFilter)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(commonApis.CheckBookinStatusRes{
+			Status:  false,
+			Message: "failed to fetch bookings",
+		})
+	}
+	defer cursor.Close(ctx)
+	if err := cursor.All(ctx, &bookings); err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(commonApis.CheckBookinStatusRes{
+			Status:  false,
+			Message: "failed to decode bookings",
+		})
+	}
+
+	if len(bookings) > 0 {
+		paymentStatus := ""
+		if bookings[0].Assist != nil {
+			paymentStatus = bookings[0].Assist.PaymentStatus
+		}
+
+		return c.Status(fiber.StatusOK).JSON(commonApis.CheckBookinStatusRes{
+			Status:        true,
+			Message:       "Your previous payment is still pending. Please clear it before proceeding.",
+			PaymentStatus: &paymentStatus,
+			BookingId:     &bookings[0].Id,
+		})
+	}
+
+	cursor, err = database.GetCollection("booking").Find(ctx, bookingFilter)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(commonApis.CheckBookinStatusRes{
 			Status:  false,

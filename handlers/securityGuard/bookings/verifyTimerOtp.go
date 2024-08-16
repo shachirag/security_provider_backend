@@ -82,6 +82,7 @@ func VerifyTimerOtpForBooking(c *fiber.Ctx) error {
 		"$set": bson.M{
 			"assist.status":        "active",
 			"assist.paymentStatus": "pending",
+			"assist.timerOtp":      "",
 		},
 		"$push": bson.M{
 			"assist.timer": bson.M{
