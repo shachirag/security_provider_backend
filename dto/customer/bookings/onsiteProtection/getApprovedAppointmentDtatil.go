@@ -122,6 +122,11 @@ type TimerPriceBookingDetailResDto struct {
 	Data    GetTimerPriceBookingDetailResDto `json:"data"`
 }
 
+type UpdateTimerPaymentResDto struct {
+	Status  bool   `json:"status"`
+	Message string `json:"message"`
+}
+
 type GetTimerPriceBookingDetailResDto struct {
 	Id                        primitive.ObjectID         `json:"id" bson:"_id"`
 	Type                      string                     `json:"type" bson:"type"`

@@ -628,11 +628,15 @@ definitions:
     type: object
   commonApis.CheckBookinStatusRes:
     properties:
+      bookingId:
+        type: string
       isOngoingBooking:
         type: boolean
       message:
         type: string
       ongoingStatus:
+        type: string
+      paymentStatus:
         type: string
       status:
         type: boolean
@@ -2351,6 +2355,13 @@ definitions:
       status:
         type: boolean
     type: object
+  onsiteProtection.UpdateTimerPaymentResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   onsiteProtection.Vehicle:
     properties:
       carNumber:
@@ -4007,6 +4018,32 @@ paths:
           schema:
             $ref: '#/definitions/onsiteProtection.TimerPriceBookingDetailResDto'
       summary: Fetch appointments detatl
+      tags:
+      - customer booking
+  /customer/bookings/update-timer-payment/{id}:
+    get:
+      consumes:
+      - application/json
+      description: complete payment success
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: booking ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/onsiteProtection.UpdateTimerPaymentResDto'
+      summary: complete payment success
       tags:
       - customer booking
   /customer/forgot-password:

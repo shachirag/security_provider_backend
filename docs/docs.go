@@ -1871,6 +1871,45 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/bookings/update-timer-payment/{id}": {
+            "get": {
+                "description": "complete payment success",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "complete payment success",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "booking ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/onsiteProtection.UpdateTimerPaymentResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/forgot-password": {
             "post": {
                 "description": "Forgot Password",
@@ -4250,6 +4289,9 @@ const docTemplate = `{
         "commonApis.CheckBookinStatusRes": {
             "type": "object",
             "properties": {
+                "bookingId": {
+                    "type": "string"
+                },
                 "isOngoingBooking": {
                     "type": "boolean"
                 },
@@ -4257,6 +4299,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "ongoingStatus": {
+                    "type": "string"
+                },
+                "paymentStatus": {
                     "type": "string"
                 },
                 "status": {
@@ -6905,6 +6950,17 @@ const docTemplate = `{
                 "data": {
                     "$ref": "#/definitions/onsiteProtection.GetTimerPriceBookingDetailResDto"
                 },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "onsiteProtection.UpdateTimerPaymentResDto": {
+            "type": "object",
+            "properties": {
                 "message": {
                     "type": "string"
                 },
