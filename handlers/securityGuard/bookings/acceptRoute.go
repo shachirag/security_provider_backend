@@ -5,6 +5,7 @@ import (
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils/websocket"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -92,7 +93,7 @@ func AcceptRoute(c *fiber.Ctx) error {
 					},
 				},
 			}
-			
+
 			update = bson.M{
 				"$set": bson.M{
 					"onSiteLocation.polyLines.$.status": true,
@@ -117,7 +118,7 @@ func AcceptRoute(c *fiber.Ctx) error {
 						"id": data.PolyLineId,
 					},
 				},
-			}			
+			}
 
 			update = bson.M{
 				"$set": bson.M{
@@ -141,6 +142,8 @@ func AcceptRoute(c *fiber.Ctx) error {
 			Message: "booking not found",
 		})
 	}
+
+	websocket.SendWebsocketBookingData(booking.Id, true, false, true)
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.AcceptRouteResDto{
 		Status:  true,
