@@ -29,6 +29,7 @@ type GetApprovedBookingsRes struct {
 	DurationInHour                   *int64                           `json:"durationInHour,omitempty" bson:"durationInHour,omitempty"`
 	DistanceInKm                     float64                          `json:"distanceInKm" bson:"distanceInKm"`
 	TotalAmount                      float64                          `json:"totalAmount" bson:"totalAmount"`
+	IsAcceptRoute                    bool                             `json:"isAcceptRoute" bson:"isAcceptRoute"`
 	Status                           string                           `json:"status" bson:"status"`
 	OngoingStatus                    string                           `json:"ongoingStatus" bson:"ongoingStatus"`
 	SecurityGuard                    SecurityGuard                    `json:"securityGuard" bson:"securityGuard"`

@@ -21,6 +21,7 @@ type GetSecurityGuardBookingRes struct {
 	TotalAmount                      float64                          `json:"totalAmount" bson:"totalAmount"`
 	Status                           string                           `json:"status" bson:"status"`
 	Customer                         CustomerData                     `json:"customer" bson:"customer"`
+	IsAcceptRoute                    bool                             `json:"isAcceptRoute" bson:"isAcceptRoute"`
 	StreamChannelIds                 *StreamChannelIds                `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 	GuardAdminChannelUnreadCounts    GuardAdminChannelUnreadCounts    `json:"guardAdminChannelUnreadCounts" bson:"guardAdminChannelUnreadCounts"`
 	CustomerGuardChannelUnreadCounts CustomerGuardChannelUnreadCounts `json:"customerGuardChannelUnreadCounts" bson:"CustomerGuardChannelUnreadCounts"`

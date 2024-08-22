@@ -143,7 +143,7 @@ func AcceptRoute(c *fiber.Ctx) error {
 		})
 	}
 
-	websocket.SendWebsocketBookingData(booking.Id, true, false, true)
+	websocket.SendWebsocketBookingData(booking.Id, true, false, true, true)
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.AcceptRouteResDto{
 		Status:  true,

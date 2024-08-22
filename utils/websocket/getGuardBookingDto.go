@@ -9,7 +9,7 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
-func GetGuardBookingDto(bookingId primitive.ObjectID) *guardBookings.GetSecurityGuardBookingRes {
+func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *guardBookings.GetSecurityGuardBookingRes {
 
 	var booking entity.BookingEntity
 
@@ -53,9 +53,10 @@ func GetGuardBookingDto(bookingId primitive.ObjectID) *guardBookings.GetSecurity
 		guardUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.GuardUnreadCounts
 	}
 	bookinObj := guardBookings.GetSecurityGuardBookingRes{
-		Id:        booking.Id,
-		Type:      booking.Type,
-		GuardType: booking.GuardType,
+		Id:            booking.Id,
+		Type:          booking.Type,
+		GuardType:     booking.GuardType,
+		IsAcceptRoute: isAcceptRoute,
 		Customer: guardBookings.CustomerData{
 			Id:    customer.Id,
 			Name:  customer.Name,

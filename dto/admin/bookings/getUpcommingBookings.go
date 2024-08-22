@@ -21,6 +21,7 @@ type GetBookingRes struct {
 	VehicleInformation               *VehicleInformation              `json:"vehicleInformation,omitempty" bson:"vehicleInformation,omitempty"`
 	BookingDateTime                  *time.Time                       `json:"bookingDateTime,omitempty" bson:"bookingDateTime,omitempty"`
 	TotalAmount                      *float64                         `json:"totalAmount,omitempty" bson:"totalAmount,omitempty"`
+	IsAcceptRoute                    bool                             `json:"isAcceptRoute" bson:"isAcceptRoute"`
 	Customer                         Customer                         `json:"customer" bson:"customer"`
 	SubType                          *string                          `json:"subType,omitempty" bson:"subType,omitempty"`
 	OngoingStatus                    *string                          `json:"ongoingStatus,omitempty" bson:"ongoingStatus,omitempty"`

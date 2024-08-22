@@ -9,7 +9,7 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
-func GetAdminBookingDto(bookingId primitive.ObjectID) *bookings.GetBookingRes {
+func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *bookings.GetBookingRes {
 
 	var booking entity.BookingEntity
 
@@ -59,10 +59,11 @@ func GetAdminBookingDto(bookingId primitive.ObjectID) *bookings.GetBookingRes {
 	}
 
 	bookinObj := bookings.GetBookingRes{
-		Id:        booking.Id,
-		BookingId: booking.BookingId,
-		Type:      booking.Type,
-		GuardType: booking.GuardType,
+		Id:            booking.Id,
+		BookingId:     booking.BookingId,
+		Type:          booking.Type,
+		GuardType:     booking.GuardType,
+		IsAcceptRoute: isAcceptRoute,
 		Customer: bookings.Customer{
 			Id:   customer.Id,
 			Name: customer.Name,

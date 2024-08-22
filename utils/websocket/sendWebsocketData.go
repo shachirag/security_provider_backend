@@ -19,7 +19,26 @@ import (
 
 var ctx = context.Background()
 
-func SendWebsocketBookingData(bookingId primitive.ObjectID, isSendToAdmin bool, isSendToGuard bool, isSendToCustomer bool) {
+func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
+
+	isSendToAdmin := false
+	isSendToGuard := false
+	isSendToCustomer := false
+	isAcceptRoute := false
+
+	if len(params) > 0 {
+		isSendToAdmin = params[0]
+	}
+	if len(params) > 1 {
+		isSendToGuard = params[1]
+	}
+	if len(params) > 2 {
+		isSendToCustomer = params[2]
+	}
+	if len(params) > 3 {
+		isAcceptRoute = params[3]
+	}
+
 	if bookingId.IsZero() || (!isSendToAdmin && !isSendToGuard && !isSendToCustomer) {
 		return
 	}
@@ -28,11 +47,11 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, isSendToAdmin bool, 
 
 	switch {
 	case isSendToAdmin:
-		bookingDto = GetAdminBookingDto(bookingId)
+		bookingDto = GetAdminBookingDto(bookingId, isAcceptRoute)
 	case isSendToGuard:
-		bookingDto = GetGuardBookingDto(bookingId)
+		bookingDto = GetGuardBookingDto(bookingId, isAcceptRoute)
 	case isSendToCustomer:
-		bookingDto = GetCustomerBookingDto(bookingId)
+		bookingDto = GetCustomerBookingDto(bookingId, isAcceptRoute)
 	}
 
 	if bookingDto == nil {

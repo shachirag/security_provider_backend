@@ -9,7 +9,7 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
-func GetCustomerBookingDto(bookingId primitive.ObjectID) *onsiteProtection.GetApprovedBookingsRes {
+func GetCustomerBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *onsiteProtection.GetApprovedBookingsRes {
 
 	var booking entity.BookingEntity
 
@@ -68,6 +68,7 @@ func GetCustomerBookingDto(bookingId primitive.ObjectID) *onsiteProtection.GetAp
 		BookingId:       booking.BookingId,
 		Type:            booking.Type,
 		GuardType:       booking.GuardType,
+		IsAcceptRoute:   isAcceptRoute,
 		SubType:         booking.SubType,
 		BookingDateTime: booking.DateTime,
 		Status:          booking.Status,
