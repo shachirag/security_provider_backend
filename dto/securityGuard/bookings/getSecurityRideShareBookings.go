@@ -26,4 +26,9 @@ type GetSecurityGuardBookingRes struct {
 	GuardAdminChannelUnreadCounts    GuardAdminChannelUnreadCounts    `json:"guardAdminChannelUnreadCounts" bson:"guardAdminChannelUnreadCounts"`
 	CustomerGuardChannelUnreadCounts CustomerGuardChannelUnreadCounts `json:"customerGuardChannelUnreadCounts" bson:"CustomerGuardChannelUnreadCounts"`
 	CustomerAdminChannelUnreadCounts CustomerAdminChannelUnreadCounts `json:"customerAdminChannelUnreadCounts" bson:"customerAdminChannelUnreadCounts"`
+	Assist                           *Assist                          `json:"assist" bson:"assist"`
+}
+
+type Assist struct {
+	TimerOtp string `json:"timerOtp" bson:"timerOtp"`
 }

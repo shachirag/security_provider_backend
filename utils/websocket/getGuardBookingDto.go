@@ -52,6 +52,12 @@ func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *guard
 		guardUnreadCountsInGuardAdminChannel = booking.StreamChannelIds.GuardAdminChannel.GuardUnreadCounts
 		guardUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.GuardUnreadCounts
 	}
+
+	var timerOtp string
+	if booking.Assist != nil {
+		timerOtp = booking.Assist.TimerOtp
+	}
+
 	bookinObj := guardBookings.GetSecurityGuardBookingRes{
 		Id:            booking.Id,
 		Type:          booking.Type,
@@ -82,6 +88,9 @@ func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *guard
 		CustomerGuardChannelUnreadCounts: guardBookings.CustomerGuardChannelUnreadCounts{
 			GuardUnreadCounts:    guardUnreadCountsInCustomerGuardChannel,
 			CustomerUnreadCounts: customerUnreadCountsInCustomerGuardChannel,
+		},
+		Assist: &guardBookings.Assist{
+			TimerOtp:       timerOtp,
 		},
 	}
 

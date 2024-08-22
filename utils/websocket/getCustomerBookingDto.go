@@ -63,6 +63,13 @@ func GetCustomerBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *on
 		guardUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.GuardUnreadCounts
 	}
 
+	var status string
+	var totalMinutes int64
+	if booking.Assist != nil {
+		status = booking.Assist.Status
+		totalMinutes = booking.Assist.TotalMinutes
+	}
+
 	bookinObj := onsiteProtection.GetApprovedBookingsRes{
 		Id:              booking.Id,
 		BookingId:       booking.BookingId,
@@ -94,8 +101,8 @@ func GetCustomerBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *on
 			CustomerUnreadCounts: customerUnreadCountsInCustomerGuardChannel,
 		},
 		Assist: &onsiteProtection.Assist{
-			Status:       booking.Assist.Status,
-			TotalMinutes: booking.Assist.TotalMinutes,
+			Status:       status,
+			TotalMinutes: totalMinutes,
 		},
 	}
 
