@@ -73,7 +73,7 @@ func VerifyTimerOtpForBooking(c *fiber.Ctx) error {
 
 	if data.EnteredOTP != timerOtp {
 		return c.Status(200).JSON(guardBookings.VerifyTimerOtpForBookingResDto{
-			Status:  true,
+			Status:  false,
 			Message: "Invalid OTP",
 		})
 	}
