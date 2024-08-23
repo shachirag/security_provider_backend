@@ -69,13 +69,11 @@ func EndTimeForBooking(c *fiber.Ctx) error {
 	booking.Assist.Timer[lastIndex].EndTime = &endTime
 	duration := endTime.Sub(booking.Assist.Timer[lastIndex].StartTime)
 
-	var minutes int64
-	if duration < time.Minute {
+	minutes := int64(duration.Minutes())
+	if duration.Seconds() < 60 {
 		minutes = 1
 	} else if duration.Seconds() > 30 {
-		minutes = int64(duration.Minutes()) + 1
-	} else {
-		minutes = int64(duration.Minutes())
+		minutes = minutes + 1
 	}
 
 	booking.Assist.Timer[lastIndex].Minutes = minutes
