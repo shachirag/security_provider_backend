@@ -11,6 +11,16 @@ import (
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
+// @Summary Update admin
+// @Description Update admin
+// @Tags admin authorization
+// @Accept multipart/form-data
+//
+//	@Param Authorization header	string true	"Authentication header"
+//
+// @Produce json
+// @Success 200 {object} bookings.GetUpdateEmergencyToastResDto
+// @Router /admin/bookings/get-emergency-toasts [put]
 func GetAllActiveEmergencyToasts(c *fiber.Ctx) error {
 	var (
 		bookingColl = database.GetCollection("booking")

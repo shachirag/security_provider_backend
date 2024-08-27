@@ -295,20 +295,32 @@ const docTemplate = `{
             }
         },
         "/admin/bookings/get-emergency-toasts": {
-            "get": {
-                "description": "Get Active Emergency Toasts",
+            "put": {
+                "description": "Update admin",
+                "consumes": [
+                    "multipart/form-data"
+                ],
                 "produces": [
                     "application/json"
                 ],
                 "tags": [
-                    "admin bookings"
+                    "admin authorization"
                 ],
-                "summary": "Get Active Emergency Toasts",
+                "summary": "Update admin",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
                 "responses": {
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/bookings.GetAllActiveEmergencyToastsResDto"
+                            "$ref": "#/definitions/bookings.GetUpdateEmergencyToastResDto"
                         }
                     }
                 }
@@ -444,6 +456,45 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/bookings.BookingRes"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/bookings/update-emergency-status": {
+            "put": {
+                "description": "Update admin",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Update admin",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "emergency ID",
+                        "name": "emergencyId",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/bookings.GetUpdateEmergencyToastResDto"
                         }
                     }
                 }
@@ -3921,23 +3972,6 @@ const docTemplate = `{
                 }
             }
         },
-        "bookings.GetAllActiveEmergencyToastsResDto": {
-            "type": "object",
-            "properties": {
-                "data": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/bookings.AllActiveEmergencyToastsRes"
-                    }
-                },
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
-                }
-            }
-        },
         "bookings.GetAvailableGuardsVehiclesResDto": {
             "type": "object",
             "properties": {
@@ -4047,6 +4081,12 @@ const docTemplate = `{
         "bookings.GetBookingRes": {
             "type": "object",
             "properties": {
+                "allActiveEmergencyToastsRes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.AllActiveEmergencyToastsRes"
+                    }
+                },
                 "bookingDateTime": {
                     "type": "string"
                 },
@@ -4126,6 +4166,17 @@ const docTemplate = `{
                 "data": {
                     "$ref": "#/definitions/bookings.CompletedBookingsPaginationResponse"
                 },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "bookings.GetUpdateEmergencyToastResDto": {
+            "type": "object",
+            "properties": {
                 "message": {
                     "type": "string"
                 },

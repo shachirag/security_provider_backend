@@ -92,6 +92,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			GuardUnreadCounts:    guardUnreadCountsInCustomerGuardChannel,
 			CustomerUnreadCounts: customerUnreadCountsInCustomerGuardChannel,
 		},
+		AllActiveEmergencyToastsRes: []bookings.AllActiveEmergencyToastsRes{},
 	}
 
 	if booking.GuardVechileInformation != nil {
@@ -124,6 +125,25 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			Id:        vehicle.Id,
 			CarNumber: vehicle.Car.CarNumber,
 			Image:     vehicle.Car.Image,
+		}
+	}
+
+	if booking.Emergency != nil && len(*booking.Emergency) > 0 {
+		for _, emergency := range *booking.Emergency {
+			if !emergency.IsAdminClickOk {
+				bookinObj.AllActiveEmergencyToastsRes = append(bookinObj.AllActiveEmergencyToastsRes, bookings.AllActiveEmergencyToastsRes{
+					Id:             emergency.Id,
+					BookingId:      booking.Id,
+					Status:         emergency.Status,
+					EmergencyName:  emergency.EmergencyName,
+					IsAdminClickOk: emergency.IsAdminClickOk,
+					CurrentLocation: bookings.CurrentLocation{
+						Coordinates: emergency.CurrentLocation.Coordinates,
+						Type:        emergency.CurrentLocation.Type,
+						Address:     emergency.CurrentLocation.Address,
+					},
+				})
+			}
 		}
 	}
 

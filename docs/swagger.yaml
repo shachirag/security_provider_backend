@@ -349,17 +349,6 @@ definitions:
       rating:
         type: number
     type: object
-  bookings.GetAllActiveEmergencyToastsResDto:
-    properties:
-      data:
-        items:
-          $ref: '#/definitions/bookings.AllActiveEmergencyToastsRes'
-        type: array
-      message:
-        type: string
-      status:
-        type: boolean
-    type: object
   bookings.GetAvailableGuardsVehiclesResDto:
     properties:
       data:
@@ -432,6 +421,10 @@ definitions:
     type: object
   bookings.GetBookingRes:
     properties:
+      allActiveEmergencyToastsRes:
+        items:
+          $ref: '#/definitions/bookings.AllActiveEmergencyToastsRes'
+        type: array
       bookingDateTime:
         type: string
       bookingId:
@@ -484,6 +477,13 @@ definitions:
     properties:
       data:
         $ref: '#/definitions/bookings.CompletedBookingsPaginationResponse'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  bookings.GetUpdateEmergencyToastResDto:
+    properties:
       message:
         type: string
       status:
@@ -3054,18 +3054,26 @@ paths:
       tags:
       - admin bookings
   /admin/bookings/get-emergency-toasts:
-    get:
-      description: Get Active Emergency Toasts
+    put:
+      consumes:
+      - multipart/form-data
+      description: Update admin
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/bookings.GetAllActiveEmergencyToastsResDto'
-      summary: Get Active Emergency Toasts
+            $ref: '#/definitions/bookings.GetUpdateEmergencyToastResDto'
+      summary: Update admin
       tags:
-      - admin bookings
+      - admin authorization
   /admin/bookings/get-guard-customer:
     get:
       consumes:
@@ -3155,6 +3163,32 @@ paths:
       summary: Fetch appointments
       tags:
       - admin bookings
+  /admin/bookings/update-emergency-status:
+    put:
+      consumes:
+      - multipart/form-data
+      description: Update admin
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: emergency ID
+        in: query
+        name: emergencyId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/bookings.GetUpdateEmergencyToastResDto'
+      summary: Update admin
+      tags:
+      - admin authorization
   /admin/dashboard/get-counts:
     get:
       consumes:

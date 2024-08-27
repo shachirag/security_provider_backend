@@ -19,9 +19,7 @@ import (
 //
 //	@Param Authorization header	string true	"Authentication header"
 //
-// @Param id query string true "emergency ID"
-// @Param admin formData bookings.UpdateAdminReqDto true "Update data of admin"
-// @Param newAdminImage formData file false "admin profile image"
+// @Param emergencyId query string true "emergency ID"
 // @Produce json
 // @Success 200 {object} bookings.GetUpdateEmergencyToastResDto
 // @Router /admin/bookings/update-emergency-status [put]
