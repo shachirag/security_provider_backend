@@ -4,6 +4,7 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
+	dataAccess "security_provider_backend/utils/dataAccess"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -24,7 +25,6 @@ import (
 func GetAllActiveEmergencyToasts(c *fiber.Ctx) error {
 	var (
 		bookingColl = database.GetCollection("booking")
-		guardColl   = database.GetCollection("securityGuard")
 		bookingData []bookings.AllActiveEmergencyToastsRes
 	)
 
@@ -46,7 +46,7 @@ func GetAllActiveEmergencyToasts(c *fiber.Ctx) error {
 	}
 	defer cursor.Close(ctx)
 
-	guardIds := []primitive.ObjectID{}
+	guardIdMap := make(map[primitive.ObjectID]struct{})
 	for cursor.Next(ctx) {
 		var booking entity.BookingEntity
 		if err := cursor.Decode(&booking); err != nil {
@@ -56,8 +56,8 @@ func GetAllActiveEmergencyToasts(c *fiber.Ctx) error {
 			})
 		}
 
-		if booking.GuardVechileInformation != nil {
-			guardIds = append(guardIds, booking.GuardVechileInformation.GuardId)
+		if booking.GuardVechileInformation != nil && !booking.GuardVechileInformation.GuardId.IsZero() {
+			guardIdMap[booking.GuardVechileInformation.GuardId] = struct{}{}
 		}
 
 		if booking.Emergency != nil && len(*booking.Emergency) > 0 {
@@ -74,48 +74,48 @@ func GetAllActiveEmergencyToasts(c *fiber.Ctx) error {
 							Type:        emergency.CurrentLocation.Type,
 							Address:     emergency.CurrentLocation.Address,
 						},
+						GuardInformation: bookings.GuardInformation{
+							Id: booking.GuardVechileInformation.GuardId,
+						},
 					})
 				}
 			}
 		}
 	}
 
-	guardFilter := bson.M{
-		"_id": bson.M{
-			"$in": guardIds,
-		},
+	var guardIds []primitive.ObjectID
+	for id := range guardIdMap {
+		guardIds = append(guardIds, id)
 	}
 
-	guardCursor, err := guardColl.Find(ctx, guardFilter)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetAllActiveEmergencyToastsResDto{
-			Status:  false,
-			Message: "Failed to fetch guard data: " + err.Error(),
-		})
-	}
-	defer guardCursor.Close(ctx)
-
-	guardMap := make(map[primitive.ObjectID]bookings.GuardInformation)
-	for guardCursor.Next(ctx) {
-		var guard entity.SecurityGuardEntity
-		if err := guardCursor.Decode(&guard); err != nil {
+	var guardDetails map[primitive.ObjectID]entity.SecurityGuardEntity
+	if len(guardIds) > 0 {
+		guardDetails, err = dataAccess.FetchGuardDetails(ctx, guardIds)
+		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetAllActiveEmergencyToastsResDto{
 				Status:  false,
-				Message: "Failed to decode guard data: " + err.Error(),
+				Message: "Failed to fetch guard details: " + err.Error(),
 			})
 		}
-		guardMap[guard.Id] = bookings.GuardInformation{
-			Id:        guard.Id,
-			FirstName: guard.FirstName,
-			LastName:  guard.LastName,
-			Image:     guard.Image,
+
+		for i := range bookingData {
+			guard, exists := guardDetails[bookingData[i].GuardInformation.Id]
+			if exists {
+				bookingData[i].GuardInformation = bookings.GuardInformation{
+					Id:        guard.Id,
+					FirstName: guard.FirstName,
+					LastName:  guard.LastName,
+					Image:     guard.Image,
+				}
+			}
 		}
 	}
 
-	for i := range bookingData {
-		if guardInfo, exists := guardMap[bookingData[i].BookingId]; exists {
-			bookingData[i].GuardInformation = guardInfo
-		}
+	if len(bookingData) == 0 {
+		return c.Status(fiber.StatusOK).JSON(bookings.GetAllActiveEmergencyToastsResDto{
+			Status:  true,
+			Message: "No Past Bookings data found.",
+		})
 	}
 
 	response := bookings.GetAllActiveEmergencyToastsResDto{
