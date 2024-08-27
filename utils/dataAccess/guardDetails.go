@@ -1,6 +1,7 @@
 package dataAccess
 
 import (
+	"context"
 	"security_provider_backend/database"
 	"security_provider_backend/entity"
 
@@ -8,7 +9,7 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
-func FetchGuardDetails(guardIDs []primitive.ObjectID) (map[primitive.ObjectID]entity.SecurityGuardEntity, error) {
+func FetchGuardDetails(ctx context.Context, guardIDs []primitive.ObjectID) (map[primitive.ObjectID]entity.SecurityGuardEntity, error) {
 	guardDetails := make(map[primitive.ObjectID]entity.SecurityGuardEntity)
 	if len(guardIDs) > 0 {
 		guardFilter := bson.M{"_id": bson.M{"$in": guardIDs}}

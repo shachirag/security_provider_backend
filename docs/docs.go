@@ -294,6 +294,26 @@ const docTemplate = `{
                 }
             }
         },
+        "/admin/bookings/get-emergency-toasts": {
+            "get": {
+                "description": "Get Active Emergency Toasts",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin bookings"
+                ],
+                "summary": "Get Active Emergency Toasts",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/bookings.GetAllActiveEmergencyToastsResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/admin/bookings/get-guard-customer": {
             "get": {
                 "description": "Fetch guard-customer",
@@ -2354,6 +2374,47 @@ const docTemplate = `{
                 }
             }
         },
+        "/guard/bookings/add-emergency": {
+            "put": {
+                "description": "accept route",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "accept route",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "accept route",
+                        "name": "guard",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.AddEmergencyReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.AddEmergencyResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/bookings/add-new-polylines": {
             "post": {
                 "description": "Add new polylines",
@@ -3574,6 +3635,32 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.AllActiveEmergencyToastsRes": {
+            "type": "object",
+            "properties": {
+                "bookingId": {
+                    "type": "string"
+                },
+                "currentLocation": {
+                    "$ref": "#/definitions/bookings.CurrentLocation"
+                },
+                "emergencyName": {
+                    "type": "string"
+                },
+                "guardInformation": {
+                    "$ref": "#/definitions/bookings.GuardInformation"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "isAdminClickOk": {
+                    "type": "boolean"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
         "bookings.AvailableGuards": {
             "type": "object",
             "properties": {
@@ -3705,6 +3792,23 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.CurrentLocation": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string"
+                },
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
         "bookings.Customer": {
             "type": "object",
             "properties": {
@@ -3814,6 +3918,23 @@ const docTemplate = `{
                 },
                 "rating": {
                     "type": "number"
+                }
+            }
+        },
+        "bookings.GetAllActiveEmergencyToastsResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.AllActiveEmergencyToastsRes"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },
@@ -3958,6 +4079,9 @@ const docTemplate = `{
                 },
                 "id": {
                     "type": "string"
+                },
+                "isAcceptRoute": {
+                    "type": "boolean"
                 },
                 "ongoingStatus": {
                     "type": "string"
@@ -5139,6 +5263,45 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.AddEmergencyReqDto": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string"
+                },
+                "emergencyName": {
+                    "type": "string"
+                },
+                "latitude": {
+                    "type": "number"
+                },
+                "longitude": {
+                    "type": "number"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
+        "guardBookings.AddEmergencyResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "guardBookings.Assist": {
+            "type": "object",
+            "properties": {
+                "timerOtp": {
+                    "type": "string"
+                }
+            }
+        },
         "guardBookings.AssistData": {
             "type": "object",
             "properties": {
@@ -5536,6 +5699,9 @@ const docTemplate = `{
         "guardBookings.GetSecurityGuardBookingRes": {
             "type": "object",
             "properties": {
+                "assist": {
+                    "$ref": "#/definitions/guardBookings.Assist"
+                },
                 "bookingDateTime": {
                     "type": "string"
                 },
@@ -5556,6 +5722,9 @@ const docTemplate = `{
                 },
                 "id": {
                     "type": "string"
+                },
+                "isAcceptRoute": {
+                    "type": "boolean"
                 },
                 "status": {
                     "type": "string"
@@ -6361,6 +6530,9 @@ const docTemplate = `{
                 },
                 "id": {
                     "type": "string"
+                },
+                "isAcceptRoute": {
+                    "type": "boolean"
                 },
                 "ongoingStatus": {
                     "type": "string"

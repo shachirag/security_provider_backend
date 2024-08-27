@@ -134,7 +134,7 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 
 	var guardDetails map[primitive.ObjectID]entity.SecurityGuardEntity
 	if len(guardIds) > 0 {
-		guardDetails, err = dataAccess.FetchGuardDetails(guardIds)
+		guardDetails, err = dataAccess.FetchGuardDetails(ctx, guardIds)
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
 				Status:  false,

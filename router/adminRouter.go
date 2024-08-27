@@ -4,11 +4,11 @@ import (
 	"os"
 	"security_provider_backend/handlers"
 	adminAuthentication "security_provider_backend/handlers/admin/adminAuth"
-	streamWebhook "security_provider_backend/handlers/streamWebhook"
 	bookingsHandler "security_provider_backend/handlers/admin/bookings"
 	dashboardHandler "security_provider_backend/handlers/admin/dashboard"
 	securityGuardHandler "security_provider_backend/handlers/admin/securityGuard"
 	vechileHandler "security_provider_backend/handlers/admin/vechiles"
+	streamWebhook "security_provider_backend/handlers/streamWebhook"
 	"security_provider_backend/middlewares"
 
 	"github.com/gofiber/fiber/v2"
@@ -21,7 +21,6 @@ func AdminSetupsRoutes(app *fiber.App) {
 	/* ---------- HEALTH ---------- */
 	app.Get("/health", handlers.HealthCheck)
 	app.Post("/stream-webhook", streamWebhook.StreamWebHook)
-
 
 	/* ---------- Protected Routes ----- */
 	secret := os.Getenv("JWT_SECRET_KEY")
@@ -63,14 +62,16 @@ func AdminSetupsRoutes(app *fiber.App) {
 	vehicle.Delete("/delete-vehicle/:id", vechileHandler.DeleteVehicle)
 
 	bookings := admin.Group("/bookings")
-	bookings.Use(jwt, middlewares.Data)
+	// bookings.Use(jwt, middlewares.Data)
 	bookings.Get("/get-pending-bookings", bookingsHandler.FetchPendingBookingsWithPagination)
 	bookings.Get("/get-upcoming-bookings", bookingsHandler.FetchUpcomingBookingsWithPagination)
+	bookings.Put("/update-emergency-status", bookingsHandler.UpdateEmergencyStatus)
 	bookings.Get("/get-ongoing-bookings", bookingsHandler.FetchOngoingBookingsWithPagination)
 	bookings.Get("/get-completed-bookings", bookingsHandler.FetchCompletedBookingsWithPagination)
 	bookings.Get("/get-cancelled-bookings", bookingsHandler.FetchCancelledBookingsWithPagination)
 	bookings.Get("/get-booking-detail/:id", bookingsHandler.FetchBookingById)
 	bookings.Get("/admin-unread-counts", bookingsHandler.FetchAdminUnreadCounts)
+	bookings.Get("/get-emergency-toasts", bookingsHandler.GetAllActiveEmergencyToasts)
 	bookings.Get("/get-available-guardsVehicles", bookingsHandler.GetAvailableGuardsVehicles)
 	bookings.Put("/change-booking-status", adminAuthentication.ChangeBookingStatus)
 	bookings.Get("/get-guard-customer", bookingsHandler.GetGuardCustomerByBookingOd)

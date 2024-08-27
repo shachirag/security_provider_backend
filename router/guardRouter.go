@@ -60,5 +60,6 @@ func GuardSetupsRoutes(app *fiber.App) {
 	bookings.Get("/get-vehicle/:id", guardBookingHandler.GetVehicleByID)
 	bookings.Post("/add-new-polylines", guardBookingHandler.AddNewPolylines)
 	bookings.Put("/accept-route", guardBookingHandler.AcceptRoute)
+	bookings.Put("/add-emergency", guardBookingHandler.AddEmergency)
 	bookings.Get("/get-notifications", guardBookingHandler.GetAllNotifications)
 }

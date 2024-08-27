@@ -164,6 +164,23 @@ definitions:
       status:
         type: boolean
     type: object
+  bookings.AllActiveEmergencyToastsRes:
+    properties:
+      bookingId:
+        type: string
+      currentLocation:
+        $ref: '#/definitions/bookings.CurrentLocation'
+      emergencyName:
+        type: string
+      guardInformation:
+        $ref: '#/definitions/bookings.GuardInformation'
+      id:
+        type: string
+      isAdminClickOk:
+        type: boolean
+      status:
+        type: string
+    type: object
   bookings.AvailableGuards:
     properties:
       avgRating:
@@ -249,6 +266,17 @@ definitions:
       totalPages:
         type: integer
     type: object
+  bookings.CurrentLocation:
+    properties:
+      address:
+        type: string
+      coordinates:
+        items:
+          type: number
+        type: array
+      type:
+        type: string
+    type: object
   bookings.Customer:
     properties:
       id:
@@ -320,6 +348,17 @@ definitions:
         type: string
       rating:
         type: number
+    type: object
+  bookings.GetAllActiveEmergencyToastsResDto:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/bookings.AllActiveEmergencyToastsRes'
+        type: array
+      message:
+        type: string
+      status:
+        type: boolean
     type: object
   bookings.GetAvailableGuardsVehiclesResDto:
     properties:
@@ -415,6 +454,8 @@ definitions:
         type: string
       id:
         type: string
+      isAcceptRoute:
+        type: boolean
       ongoingStatus:
         type: string
       status:
@@ -1176,6 +1217,31 @@ definitions:
       status:
         type: boolean
     type: object
+  guardBookings.AddEmergencyReqDto:
+    properties:
+      address:
+        type: string
+      emergencyName:
+        type: string
+      latitude:
+        type: number
+      longitude:
+        type: number
+      status:
+        type: string
+    type: object
+  guardBookings.AddEmergencyResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  guardBookings.Assist:
+    properties:
+      timerOtp:
+        type: string
+    type: object
   guardBookings.AssistData:
     properties:
       status:
@@ -1434,6 +1500,8 @@ definitions:
     type: object
   guardBookings.GetSecurityGuardBookingRes:
     properties:
+      assist:
+        $ref: '#/definitions/guardBookings.Assist'
       bookingDateTime:
         type: string
       customer:
@@ -1448,6 +1516,8 @@ definitions:
         type: string
       id:
         type: string
+      isAcceptRoute:
+        type: boolean
       status:
         type: string
       streamChannelIds:
@@ -1968,6 +2038,8 @@ definitions:
         type: string
       id:
         type: string
+      isAcceptRoute:
+        type: boolean
       ongoingStatus:
         type: string
       securityGuard:
@@ -2979,6 +3051,19 @@ paths:
           schema:
             $ref: '#/definitions/bookings.GetCompletedBookingsPaginationRes'
       summary: Fetch appointments
+      tags:
+      - admin bookings
+  /admin/bookings/get-emergency-toasts:
+    get:
+      description: Get Active Emergency Toasts
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/bookings.GetAllActiveEmergencyToastsResDto'
+      summary: Get Active Emergency Toasts
       tags:
       - admin bookings
   /admin/bookings/get-guard-customer:
@@ -4332,6 +4417,33 @@ paths:
           description: OK
           schema:
             $ref: '#/definitions/guardBookings.AcceptRouteResDto'
+      summary: accept route
+      tags:
+      - guard bookings
+  /guard/bookings/add-emergency:
+    put:
+      consumes:
+      - multipart/form-data
+      description: accept route
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: accept route
+        in: body
+        name: guard
+        required: true
+        schema:
+          $ref: '#/definitions/guardBookings.AddEmergencyReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardBookings.AddEmergencyResDto'
       summary: accept route
       tags:
       - guard bookings

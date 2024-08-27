@@ -6,7 +6,6 @@ import (
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils"
-	"security_provider_backend/utils/websocket"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -55,8 +54,6 @@ func GenerateTimerOtp(c *fiber.Ctx) error {
 			Message: "Failed to update booking",
 		})
 	}
-
-	websocket.SendWebsocketBookingData(booking.Id, false, true, false)
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.GenrateOtpResDto{
 		Status:  true,

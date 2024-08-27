@@ -35,6 +35,21 @@ type BookingEntity struct {
 	StreamChannelIds                       *StreamChannelIds                         `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 	GuardNearByNotificationSent            bool                                      `json:"guardNearByNotificationSent" bson:"guardNearByNotificationSent"`
 	Assist                                 *Assist                                   `json:"assist,omitempty" bson:"assist,omitempty"`
+	Emergency                              *[]Emergency                              `json:"emergency,omitempty" bson:"emergency,omitempty"`
+}
+
+type Emergency struct {
+	Id              primitive.ObjectID `json:"id" bson:"id"`
+	Status          string             `json:"status" bson:"status"`
+	EmergencyName   string             `json:"emergencyName" bson:"emergencyName"`
+	IsAdminClickOk  bool               `json:"isAdminClickOk" bson:"isAdminClickOk"`
+	CurrentLocation CurrentLocation    `json:"currentLocation" bson:"currentLocation"`
+}
+
+type CurrentLocation struct {
+	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
+	Type        string    `json:"type" bson:"type"`
+	Address     string    `json:"address" bson:"address"`
 }
 
 type Assist struct {
@@ -90,7 +105,7 @@ type GuardLocationToPickupLocationPolylines struct {
 
 type GuardCurrentLocation struct {
 	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
-	Type        string    `json:"type" vson:"type"`
+	Type        string    `json:"type" bson:"type"`
 }
 
 type OnSiteLocation struct {
@@ -108,8 +123,8 @@ type WillGuardLeaveProperty struct {
 
 type OtherLocations struct {
 	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
-	Type        string    `json:"type" vson:"type"`
-	Address     string    `json:"address" vson:"siteAddress"`
+	Type        string    `json:"type" bson:"type"`
+	Address     string    `json:"address" bson:"siteAddress"`
 }
 
 type Site struct {
@@ -134,13 +149,13 @@ type PolyLines struct {
 
 type PickUp struct {
 	Coordinates   []float64 `json:"coordinates" bson:"coordinates"`
-	Type          string    `json:"type" vson:"type"`
-	PickupAddress string    `json:"pickupAddress" vson:"pickupAddress"`
+	Type          string    `json:"type" bson:"type"`
+	PickupAddress string    `json:"pickupAddress" bson:"pickupAddress"`
 }
 
 type Drop struct {
 	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
-	Type        string    `json:"type" vson:"type"`
+	Type        string    `json:"type" bson:"type"`
 	DropAddress string    `json:"dropAddress"`
 }
 

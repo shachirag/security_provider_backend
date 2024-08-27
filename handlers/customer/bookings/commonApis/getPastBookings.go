@@ -21,116 +21,116 @@ import (
 // @Success 200 {object} commonApis.PastBookingResData
 // @Router /customer/bookings/get-past-bookings [get]
 func GetPastBookings(c *fiber.Ctx) error {
-    var (
-        bookingColl = database.GetCollection("booking")
-    )
+	var (
+		bookingColl = database.GetCollection("booking")
+	)
 
-    customerData := middleware.GetMiddlewareData(c)
-    if customerData.Id.IsZero() {
-        return c.Status(fiber.StatusBadRequest).JSON(commonApis.PastBookingResData{
-            Status:  false,
-            Message: "Invalid customer ID",
-        })
-    }
+	customerData := middleware.GetMiddlewareData(c)
+	if customerData.Id.IsZero() {
+		return c.Status(fiber.StatusBadRequest).JSON(commonApis.PastBookingResData{
+			Status:  false,
+			Message: "Invalid customer ID",
+		})
+	}
 
-    filter := bson.M{
-        "status": bson.M{
-            "$in": []string{"completed", "rejected"},
-        },
-        "customerId": customerData.Id,
-    }
+	filter := bson.M{
+		"status": bson.M{
+			"$in": []string{"completed", "rejected"},
+		},
+		"customerId": customerData.Id,
+	}
 
-    sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
+	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
 
-    cursor, err := bookingColl.Find(c.Context(), filter, sortOptions)
-    if err != nil {
-        return c.Status(fiber.StatusInternalServerError).JSON(commonApis.PastBookingResData{
-            Status:  false,
-            Message: "Failed to fetch past booking data: " + err.Error(),
-        })
-    }
-    defer cursor.Close(c.Context())
+	cursor, err := bookingColl.Find(c.Context(), filter, sortOptions)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(commonApis.PastBookingResData{
+			Status:  false,
+			Message: "Failed to fetch past booking data: " + err.Error(),
+		})
+	}
+	defer cursor.Close(c.Context())
 
-    var bookingData []commonApis.GetPastBookingRes
-    guardIdMap := make(map[primitive.ObjectID]struct{})
+	var bookingData []commonApis.GetPastBookingRes
+	guardIdMap := make(map[primitive.ObjectID]struct{})
 
-    for cursor.Next(c.Context()) {
-        var booking entity.BookingEntity
-        if err := cursor.Decode(&booking); err != nil {
-            return c.Status(fiber.StatusInternalServerError).JSON(commonApis.PastBookingResData{
-                Status:  false,
-                Message: "Failed to decode past bookings data: " + err.Error(),
-            })
-        }
+	for cursor.Next(c.Context()) {
+		var booking entity.BookingEntity
+		if err := cursor.Decode(&booking); err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(commonApis.PastBookingResData{
+				Status:  false,
+				Message: "Failed to decode past bookings data: " + err.Error(),
+			})
+		}
 
-        var durationTime int64
-        if booking.Price.DurationPrice != nil {
-            durationTime = booking.Price.DurationPrice.DurationInHour
-        }
+		var durationTime int64
+		if booking.Price.DurationPrice != nil {
+			durationTime = booking.Price.DurationPrice.DurationInHour
+		}
 
-        var distanceInKm float64
-        if booking.Price.DistancePrice != nil {
-            distanceInKm = booking.Price.DistancePrice.DistanceInKm
-        }
+		var distanceInKm float64
+		if booking.Price.DistancePrice != nil {
+			distanceInKm = booking.Price.DistancePrice.DistanceInKm
+		}
 
-        res := commonApis.GetPastBookingRes{
-            Id:              booking.Id,
-            Type:            booking.Type,
-            SubType:         booking.SubType,
-            BookingDateTime: booking.DateTime,
-            TotalAmount:     booking.Price.TotalAmount,
-            Status:          booking.Status,
-            GuardType:       &booking.GuardType,
-            DurationInHour:  &durationTime,
-            DistanceInKm:    &distanceInKm,
-        }
+		res := commonApis.GetPastBookingRes{
+			Id:              booking.Id,
+			Type:            booking.Type,
+			SubType:         booking.SubType,
+			BookingDateTime: booking.DateTime,
+			TotalAmount:     booking.Price.TotalAmount,
+			Status:          booking.Status,
+			GuardType:       &booking.GuardType,
+			DurationInHour:  &durationTime,
+			DistanceInKm:    &distanceInKm,
+		}
 
-        if booking.GuardVechileInformation != nil && !booking.GuardVechileInformation.GuardId.IsZero() {
-            res.Guard.Id = booking.GuardVechileInformation.GuardId 
-            guardIdMap[booking.GuardVechileInformation.GuardId] = struct{}{}
-        }
+		if booking.GuardVechileInformation != nil && !booking.GuardVechileInformation.GuardId.IsZero() {
+			res.Guard.Id = booking.GuardVechileInformation.GuardId
+			guardIdMap[booking.GuardVechileInformation.GuardId] = struct{}{}
+		}
 
-        bookingData = append(bookingData, res)
-    }
+		bookingData = append(bookingData, res)
+	}
 
-    var guardIds []primitive.ObjectID
-    for id := range guardIdMap {
-        guardIds = append(guardIds, id)
-    }
+	var guardIds []primitive.ObjectID
+	for id := range guardIdMap {
+		guardIds = append(guardIds, id)
+	}
 
-    var guardDetails map[primitive.ObjectID]entity.SecurityGuardEntity
-    if len(guardIds) > 0 {
-        guardDetails, err = dataAccess.FetchGuardDetails(guardIds)
-        if err != nil {
-            return c.Status(fiber.StatusInternalServerError).JSON(commonApis.PastBookingResData{
-                Status:  false,
-                Message: "Failed to fetch guard details: " + err.Error(),
-            })
-        }
+	var guardDetails map[primitive.ObjectID]entity.SecurityGuardEntity
+	if len(guardIds) > 0 {
+		guardDetails, err = dataAccess.FetchGuardDetails(ctx, guardIds)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(commonApis.PastBookingResData{
+				Status:  false,
+				Message: "Failed to fetch guard details: " + err.Error(),
+			})
+		}
 
-        for i := range bookingData {
-            guard, exists := guardDetails[bookingData[i].Guard.Id]
-            if exists {
-                bookingData[i].Guard = commonApis.GuardData{
-                    Id:        guard.Id,
-                    FirstName: guard.FirstName,
-                    LastName:  guard.LastName,
-                    Image:     guard.Image,
-                }
-            }
-        }
-    }
+		for i := range bookingData {
+			guard, exists := guardDetails[bookingData[i].Guard.Id]
+			if exists {
+				bookingData[i].Guard = commonApis.GuardData{
+					Id:        guard.Id,
+					FirstName: guard.FirstName,
+					LastName:  guard.LastName,
+					Image:     guard.Image,
+				}
+			}
+		}
+	}
 
-    if len(bookingData) == 0 {
-        return c.Status(fiber.StatusOK).JSON(commonApis.PastBookingResData{
-            Status:  true,
-            Message: "No Past Bookings data found.",
-        })
-    }
+	if len(bookingData) == 0 {
+		return c.Status(fiber.StatusOK).JSON(commonApis.PastBookingResData{
+			Status:  true,
+			Message: "No Past Bookings data found.",
+		})
+	}
 
-    return c.Status(fiber.StatusOK).JSON(commonApis.PastBookingResData{
-        Status:  true,
-        Message: "Successfully fetched Past Bookings",
-        Data:    bookingData,
-    })
+	return c.Status(fiber.StatusOK).JSON(commonApis.PastBookingResData{
+		Status:  true,
+		Message: "Successfully fetched Past Bookings",
+		Data:    bookingData,
+	})
 }
