@@ -42,8 +42,9 @@ type GetApprovedBookingsRes struct {
 }
 
 type Assist struct {
-	Status       string `json:"status" bson:"status"`
-	TotalMinutes int64  `json:"totalMinutes" bson:"totalMinutes"`
+	Status             string `json:"status" bson:"status"`
+	TotalMinutes       int64  `json:"totalMinutes" bson:"totalMinutes"`
+	LastTimerStartTime string `json:"lastTimerStartTime" bson:"lastTimerStartTime"`
 }
 
 type SecurityGuard struct {

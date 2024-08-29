@@ -3054,7 +3054,7 @@ paths:
       tags:
       - admin bookings
   /admin/bookings/get-emergency-toasts:
-    put:
+    get:
       consumes:
       - multipart/form-data
       description: Update admin

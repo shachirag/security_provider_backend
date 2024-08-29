@@ -30,8 +30,9 @@ type GetCustomerDataByBookingIdRes struct {
 }
 
 type AssistData struct {
-	Status       string `json:"status" bson:"status"`
-	TotalMinutes int64  `json:"totalMinutes" bson:"totalMinutes"`
+	Status             string `json:"status" bson:"status"`
+	TotalMinutes       int64  `json:"totalMinutes" bson:"totalMinutes"`
+	LastTimerStartTime string `json:"lastTimerStartTime" bson:"lastTimerStartTime"`
 }
 
 type GuardAdminChannelUnreadCounts struct {

@@ -21,7 +21,7 @@ import (
 //
 // @Produce json
 // @Success 200 {object} bookings.GetUpdateEmergencyToastResDto
-// @Router /admin/bookings/get-emergency-toasts [put]
+// @Router /admin/bookings/get-emergency-toasts [get]
 func GetAllActiveEmergencyToasts(c *fiber.Ctx) error {
 	var (
 		bookingColl = database.GetCollection("booking")

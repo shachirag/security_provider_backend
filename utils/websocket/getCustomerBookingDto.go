@@ -70,6 +70,11 @@ func GetCustomerBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *on
 		totalMinutes = booking.Assist.TotalMinutes
 	}
 
+	var lastTimerStartTime string
+	if booking.Assist != nil && len(booking.Assist.Timer) > 0 {
+		lastTimerStartTime = booking.Assist.Timer[len(booking.Assist.Timer)-1].StartTime.String()
+	}
+
 	bookinObj := onsiteProtection.GetApprovedBookingsRes{
 		Id:              booking.Id,
 		BookingId:       booking.BookingId,
@@ -101,8 +106,9 @@ func GetCustomerBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *on
 			CustomerUnreadCounts: customerUnreadCountsInCustomerGuardChannel,
 		},
 		Assist: &onsiteProtection.Assist{
-			Status:       status,
-			TotalMinutes: totalMinutes,
+			Status:             status,
+			TotalMinutes:       totalMinutes,
+			LastTimerStartTime: lastTimerStartTime,
 		},
 	}
 

@@ -295,7 +295,7 @@ const docTemplate = `{
             }
         },
         "/admin/bookings/get-emergency-toasts": {
-            "put": {
+            "get": {
                 "description": "Update admin",
                 "consumes": [
                     "multipart/form-data"

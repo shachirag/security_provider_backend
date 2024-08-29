@@ -32,9 +32,10 @@ type GetGuardDataByBookingRes struct {
 }
 
 type AssistData struct {
-	Status        string `json:"status" bson:"status"`
-	TotalMinutes  int64  `json:"totalMinutes" bson:"totalMinutes"`
-	PaymentStatus string `json:"paymentStatus" bson:"paymentStatus"`
+	Status             string `json:"status" bson:"status"`
+	TotalMinutes       int64  `json:"totalMinutes" bson:"totalMinutes"`
+	PaymentStatus      string `json:"paymentStatus" bson:"paymentStatus"`
+	LastTimerStartTime string `json:"lastTimerStartTime" bson:"lastTimerStartTime"`
 }
 
 type GuardLocationToPickupLocationPolylines struct {
