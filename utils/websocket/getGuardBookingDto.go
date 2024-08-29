@@ -54,8 +54,17 @@ func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *guard
 	}
 
 	var timerOtp string
+	var status string
+	var totalMinutes int64
 	if booking.Assist != nil {
+		status = booking.Assist.Status
+		totalMinutes = booking.Assist.TotalMinutes
 		timerOtp = booking.Assist.TimerOtp
+	}
+
+	var lastTimerStartTime string
+	if booking.Assist != nil && len(booking.Assist.Timer) > 0 {
+		lastTimerStartTime = booking.Assist.Timer[len(booking.Assist.Timer)-1].StartTime.String()
 	}
 
 	bookinObj := guardBookings.GetSecurityGuardBookingRes{
@@ -90,7 +99,10 @@ func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *guard
 			CustomerUnreadCounts: customerUnreadCountsInCustomerGuardChannel,
 		},
 		Assist: &guardBookings.Assist{
-			TimerOtp:       timerOtp,
+			TimerOtp:           timerOtp,
+			Status:             status,
+			TotalMinutes:       totalMinutes,
+			LastTimerStartTime: lastTimerStartTime,
 		},
 	}
 

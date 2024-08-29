@@ -28,7 +28,9 @@ type GetSecurityGuardBookingRes struct {
 	CustomerAdminChannelUnreadCounts CustomerAdminChannelUnreadCounts `json:"customerAdminChannelUnreadCounts" bson:"customerAdminChannelUnreadCounts"`
 	Assist                           *Assist                          `json:"assist" bson:"assist"`
 }
-
 type Assist struct {
-	TimerOtp string `json:"timerOtp" bson:"timerOtp"`
+	Status             string `json:"status" bson:"status"`
+	TotalMinutes       int64  `json:"totalMinutes" bson:"totalMinutes"`
+	LastTimerStartTime string `json:"lastTimerStartTime" bson:"lastTimerStartTime"`
+	TimerOtp           string `json:"timerOtp" bson:"timerOtp"`
 }
