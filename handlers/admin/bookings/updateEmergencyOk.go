@@ -4,6 +4,7 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils/websocket"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -91,6 +92,8 @@ func UpdateEmergencyStatus(c *fiber.Ctx) error {
 			Message: "booking not found",
 		})
 	}
+
+	websocket.SendWebsocketBookingData(booking.Id, false, true, false)
 
 	return c.Status(fiber.StatusOK).JSON(bookings.GetUpdateEmergencyToastResDto{
 		Status:  true,

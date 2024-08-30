@@ -27,10 +27,16 @@ type GetSecurityGuardBookingRes struct {
 	CustomerGuardChannelUnreadCounts CustomerGuardChannelUnreadCounts `json:"customerGuardChannelUnreadCounts" bson:"CustomerGuardChannelUnreadCounts"`
 	CustomerAdminChannelUnreadCounts CustomerAdminChannelUnreadCounts `json:"customerAdminChannelUnreadCounts" bson:"customerAdminChannelUnreadCounts"`
 	Assist                           *Assist                          `json:"assist" bson:"assist"`
+	Emergency                        *Emergency                       `json:"emergency" bson:"emergency"`
 }
+
 type Assist struct {
 	Status             string `json:"status" bson:"status"`
 	TotalMinutes       int64  `json:"totalMinutes" bson:"totalMinutes"`
 	LastTimerStartTime string `json:"lastTimerStartTime" bson:"lastTimerStartTime"`
 	TimerOtp           string `json:"timerOtp" bson:"timerOtp"`
+}
+
+type Emergency struct {
+	IsAdminClickOk bool `json:"isAdminClickOk" bson:"isAdminClickOk"`
 }

@@ -5348,14 +5348,26 @@ const docTemplate = `{
         "guardBookings.Assist": {
             "type": "object",
             "properties": {
+                "lastTimerStartTime": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
                 "timerOtp": {
                     "type": "string"
+                },
+                "totalMinutes": {
+                    "type": "integer"
                 }
             }
         },
         "guardBookings.AssistData": {
             "type": "object",
             "properties": {
+                "lastTimerStartTime": {
+                    "type": "string"
+                },
                 "status": {
                     "type": "string"
                 },
@@ -5527,6 +5539,14 @@ const docTemplate = `{
                 },
                 "type": {
                     "type": "string"
+                }
+            }
+        },
+        "guardBookings.Emergency": {
+            "type": "object",
+            "properties": {
+                "isAdminClickOk": {
+                    "type": "boolean"
                 }
             }
         },
@@ -5764,6 +5784,9 @@ const docTemplate = `{
                 },
                 "customerGuardChannelUnreadCounts": {
                     "$ref": "#/definitions/guardBookings.CustomerGuardChannelUnreadCounts"
+                },
+                "emergency": {
+                    "$ref": "#/definitions/guardBookings.Emergency"
                 },
                 "guardAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/guardBookings.GuardAdminChannelUnreadCounts"
@@ -6387,6 +6410,9 @@ const docTemplate = `{
         "onsiteProtection.Assist": {
             "type": "object",
             "properties": {
+                "lastTimerStartTime": {
+                    "type": "string"
+                },
                 "status": {
                     "type": "string"
                 },
@@ -6398,6 +6424,9 @@ const docTemplate = `{
         "onsiteProtection.AssistData": {
             "type": "object",
             "properties": {
+                "lastTimerStartTime": {
+                    "type": "string"
+                },
                 "paymentStatus": {
                     "type": "string"
                 },

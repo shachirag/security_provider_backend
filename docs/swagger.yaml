@@ -1239,11 +1239,19 @@ definitions:
     type: object
   guardBookings.Assist:
     properties:
+      lastTimerStartTime:
+        type: string
+      status:
+        type: string
       timerOtp:
         type: string
+      totalMinutes:
+        type: integer
     type: object
   guardBookings.AssistData:
     properties:
+      lastTimerStartTime:
+        type: string
       status:
         type: string
       totalMinutes:
@@ -1355,6 +1363,11 @@ definitions:
         type: string
       type:
         type: string
+    type: object
+  guardBookings.Emergency:
+    properties:
+      isAdminClickOk:
+        type: boolean
     type: object
   guardBookings.EndTimeForBookingResDto:
     properties:
@@ -1510,6 +1523,8 @@ definitions:
         $ref: '#/definitions/guardBookings.CustomerAdminChannelUnreadCounts'
       customerGuardChannelUnreadCounts:
         $ref: '#/definitions/guardBookings.CustomerGuardChannelUnreadCounts'
+      emergency:
+        $ref: '#/definitions/guardBookings.Emergency'
       guardAdminChannelUnreadCounts:
         $ref: '#/definitions/guardBookings.GuardAdminChannelUnreadCounts'
       guardType:
@@ -1912,6 +1927,8 @@ definitions:
     type: object
   onsiteProtection.Assist:
     properties:
+      lastTimerStartTime:
+        type: string
       status:
         type: string
       totalMinutes:
@@ -1919,6 +1936,8 @@ definitions:
     type: object
   onsiteProtection.AssistData:
     properties:
+      lastTimerStartTime:
+        type: string
       paymentStatus:
         type: string
       status:
