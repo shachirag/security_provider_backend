@@ -178,6 +178,23 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		lastTimerStartTime = booking.Assist.Timer[len(booking.Assist.Timer)-1].StartTime.String()
 	}
 
+	var activeEmergency *guardBookings.EmergencyData
+	if booking.Emergency != nil && len(*booking.Emergency) > 0 {
+		for _, emergency := range *booking.Emergency {
+			if emergency.IsAlertActive {
+				activeEmergency = &guardBookings.EmergencyData{
+					Id:              emergency.Id,
+					IsAlertActive:   emergency.IsAlertActive,
+					IsAdminClickOk:  emergency.IsAdminClickOk,
+					Status:          emergency.Status,
+					EmergencyName:   emergency.EmergencyName,
+					CurrentLocation: guardBookings.CurrentLocation(emergency.CurrentLocation),
+				}
+				break
+			}
+		}
+	}
+
 	customerRes := guardBookings.GetCustomerDataByBookingIdRes{
 		Id:         booking.Id,
 		CustomerId: booking.CustomerId,
@@ -245,6 +262,7 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 			TotalMinutes:       totalMinutes,
 			LastTimerStartTime: lastTimerStartTime,
 		},
+		Emergency: activeEmergency,
 	}
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.BookingGuardResDto{

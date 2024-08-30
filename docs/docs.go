@@ -2631,6 +2631,38 @@ const docTemplate = `{
                 }
             }
         },
+        "/guard/bookings/end-emergency": {
+            "put": {
+                "description": "Update admin",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Update admin",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/bookings.GetUpdateEmergencyToastResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/bookings/end-timer": {
             "put": {
                 "description": "Verify timer OTP",
@@ -3705,6 +3737,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "isAdminClickOk": {
+                    "type": "boolean"
+                },
+                "isAlertActive": {
                     "type": "boolean"
                 },
                 "status": {
@@ -5486,6 +5521,23 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.CurrentLocation": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string"
+                },
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
         "guardBookings.CustomerAdminChannelUnreadCounts": {
             "type": "object",
             "properties": {
@@ -5550,6 +5602,29 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.EmergencyData": {
+            "type": "object",
+            "properties": {
+                "currentLocation": {
+                    "$ref": "#/definitions/guardBookings.CurrentLocation"
+                },
+                "emergencyName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "isAdminClickOk": {
+                    "type": "boolean"
+                },
+                "isAlertActive": {
+                    "type": "boolean"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
         "guardBookings.EndTimeForBookingResDto": {
             "type": "object",
             "properties": {
@@ -5592,6 +5667,9 @@ const docTemplate = `{
                 },
                 "customerId": {
                     "type": "string"
+                },
+                "emergency": {
+                    "$ref": "#/definitions/guardBookings.EmergencyData"
                 },
                 "guardAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/guardBookings.GuardAdminChannelUnreadCounts"

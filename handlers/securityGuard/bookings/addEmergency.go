@@ -67,14 +67,17 @@ func AddEmergency(c *fiber.Ctx) error {
 		})
 	}
 
+	id := primitive.NewObjectID()
+
 	update := bson.M{
 		"$addToSet": bson.M{
 			"emergency": bson.M{
 				"$each": []entity.Emergency{
 					{
-						Id:             primitive.NewObjectID(),
+						Id:             id,
 						Status:         data.Status,
 						EmergencyName:  data.EmergencyName,
+						IsAlertActive:  true,
 						IsAdminClickOk: false,
 						CurrentLocation: entity.CurrentLocation{
 							Coordinates: []float64{data.Longitude, data.Latitude},
@@ -108,7 +111,7 @@ func AddEmergency(c *fiber.Ctx) error {
 	websocket.SendWebsocketBookingData(booking.Id, true, false, false, false)
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.AddEmergencyResDto{
-		Status:  true,
-		Message: "Success",
+		Status:      true,
+		Message:     "Success",
 	})
 }

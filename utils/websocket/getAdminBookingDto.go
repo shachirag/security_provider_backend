@@ -137,6 +137,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 					Status:         emergency.Status,
 					EmergencyName:  emergency.EmergencyName,
 					IsAdminClickOk: emergency.IsAdminClickOk,
+					IsAlertActive:  emergency.IsAlertActive,
 					CurrentLocation: bookings.CurrentLocation{
 						Coordinates: emergency.CurrentLocation.Coordinates,
 						Type:        emergency.CurrentLocation.Type,

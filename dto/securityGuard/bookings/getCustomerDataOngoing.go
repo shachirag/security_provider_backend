@@ -27,6 +27,22 @@ type GetCustomerDataByBookingIdRes struct {
 	CustomerGuardChannelUnreadCounts CustomerGuardChannelUnreadCounts `json:"customerGuardChannelUnreadCounts" bson:"CustomerGuardChannelUnreadCounts"`
 	CustomerAdminChannelUnreadCounts CustomerAdminChannelUnreadCounts `json:"customerAdminChannelUnreadCounts" bson:"customerAdminChannelUnreadCounts"`
 	Assist                           *AssistData                      `json:"assist,omitempty" bson:"assist,omitempty"`
+	Emergency                        *EmergencyData                   `json:"emergency,omitempty" bson:"emergency,omitempty"`
+}
+
+type EmergencyData struct {
+	Id              primitive.ObjectID `json:"id" bson:"id"`
+	IsAlertActive   bool               `json:"isAlertActive" bson:"isAlertActive"`
+	Status          string             `json:"status" bson:"status"`
+	EmergencyName   string             `json:"emergencyName" bson:"emergencyName"`
+	IsAdminClickOk  bool               `json:"isAdminClickOk" bson:"isAdminClickOk"`
+	CurrentLocation CurrentLocation    `json:"currentLocation" bson:"currentLocation"`
+}
+
+type CurrentLocation struct {
+	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
+	Type        string    `json:"type" vson:"type"`
+	Address     string    `json:"address" vson:"siteAddress"`
 }
 
 type AssistData struct {

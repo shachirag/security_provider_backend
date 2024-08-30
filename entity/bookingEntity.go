@@ -40,6 +40,7 @@ type BookingEntity struct {
 
 type Emergency struct {
 	Id              primitive.ObjectID `json:"id" bson:"id"`
+	IsAlertActive   bool               `json:"isAlertActive" bson:"isAlertActive"`
 	Status          string             `json:"status" bson:"status"`
 	EmergencyName   string             `json:"emergencyName" bson:"emergencyName"`
 	IsAdminClickOk  bool               `json:"isAdminClickOk" bson:"isAdminClickOk"`

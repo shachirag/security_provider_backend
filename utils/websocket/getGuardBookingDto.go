@@ -67,10 +67,15 @@ func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *guard
 		lastTimerStartTime = booking.Assist.Timer[len(booking.Assist.Timer)-1].StartTime.String()
 	}
 
-	var isAdminClickOk bool
+	var emergencyData *guardBookings.Emergency
 	if booking.Emergency != nil && len(*booking.Emergency) > 0 {
-		lastEmergency := (*booking.Emergency)[len(*booking.Emergency)-1]
-		isAdminClickOk = lastEmergency.IsAdminClickOk
+		for _, emergency := range *booking.Emergency {
+			if emergency.IsAlertActive {
+				emergencyData = &guardBookings.Emergency{
+					IsAdminClickOk: emergency.IsAdminClickOk,
+				}
+			}
+		}
 	}
 
 	bookinObj := guardBookings.GetSecurityGuardBookingRes{
@@ -110,9 +115,7 @@ func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *guard
 			TotalMinutes:       totalMinutes,
 			LastTimerStartTime: lastTimerStartTime,
 		},
-		Emergency: &guardBookings.Emergency{
-			IsAdminClickOk: isAdminClickOk,
-		},
+		Emergency: emergencyData,
 	}
 
 	return &bookinObj

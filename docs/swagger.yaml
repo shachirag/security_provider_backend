@@ -178,6 +178,8 @@ definitions:
         type: string
       isAdminClickOk:
         type: boolean
+      isAlertActive:
+        type: boolean
       status:
         type: string
     type: object
@@ -1328,6 +1330,17 @@ definitions:
       year:
         type: string
     type: object
+  guardBookings.CurrentLocation:
+    properties:
+      address:
+        type: string
+      coordinates:
+        items:
+          type: number
+        type: array
+      type:
+        type: string
+    type: object
   guardBookings.CustomerAdminChannelUnreadCounts:
     properties:
       adminUnreadCounts:
@@ -1369,6 +1382,21 @@ definitions:
       isAdminClickOk:
         type: boolean
     type: object
+  guardBookings.EmergencyData:
+    properties:
+      currentLocation:
+        $ref: '#/definitions/guardBookings.CurrentLocation'
+      emergencyName:
+        type: string
+      id:
+        type: string
+      isAdminClickOk:
+        type: boolean
+      isAlertActive:
+        type: boolean
+      status:
+        type: string
+    type: object
   guardBookings.EndTimeForBookingResDto:
     properties:
       message:
@@ -1397,6 +1425,8 @@ definitions:
         $ref: '#/definitions/guardBookings.CustomerGuardChannelUnreadCounts'
       customerId:
         type: string
+      emergency:
+        $ref: '#/definitions/guardBookings.EmergencyData'
       guardAdminChannelUnreadCounts:
         $ref: '#/definitions/guardBookings.GuardAdminChannelUnreadCounts'
       guardPhoneNumber:
@@ -4607,6 +4637,27 @@ paths:
           schema:
             $ref: '#/definitions/guardBookings.PickupDetailResDto'
       summary: Complete booking
+      tags:
+      - guard bookings
+  /guard/bookings/end-emergency:
+    put:
+      consumes:
+      - multipart/form-data
+      description: Update admin
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/bookings.GetUpdateEmergencyToastResDto'
+      summary: Update admin
       tags:
       - guard bookings
   /guard/bookings/end-timer:

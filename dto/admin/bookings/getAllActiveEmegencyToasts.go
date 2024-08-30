@@ -14,6 +14,7 @@ type AllActiveEmergencyToastsRes struct {
 	Status           string             `json:"status"`
 	EmergencyName    string             `json:"emergencyName"`
 	IsAdminClickOk   bool               `json:"isAdminClickOk"`
+	IsAlertActive    bool               `json:"isAlertActive"`
 	CurrentLocation  CurrentLocation    `json:"currentLocation"`
 	GuardInformation GuardInformation   `json:"guardInformation"`
 }
