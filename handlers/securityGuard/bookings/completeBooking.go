@@ -144,12 +144,6 @@ func CompleteBooking(c *fiber.Ctx) error {
 		}
 
 		utils.SendNotificationToUser(user.DeviceInfo.Token, user.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupPointResData{
-				Status:  false,
-				Message: "Error sending notification to customer: " + err.Error(),
-			})
-		}
 	}
 
 	if booking.GuardVechileInformation != nil {
@@ -172,12 +166,6 @@ func CompleteBooking(c *fiber.Ctx) error {
 			}
 
 			utils.SendNotificationToUser(guard.DeviceInfo.Token, guard.DeviceInfo.Type, guardTitle, guardBody, guardNotifData, guard.Id)
-			if err != nil {
-				return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupPointResData{
-					Status:  false,
-					Message: "Error sending notification to guard: " + err.Error(),
-				})
-			}
 		}
 	}
 
