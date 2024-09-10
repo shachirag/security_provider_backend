@@ -134,7 +134,7 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 			})
 		}
 
-		customerGuardChannelId, err := getStreamChatHandler.CreateStreamGroup(guardId.Hex(), booking.CustomerId.Hex(), "Customer-Guard Channel")
+		customerGuardChannelId, err := getStreamChatHandler.CreateStreamGroup(bookingId, guardId.Hex(), booking.CustomerId.Hex(), "Customer-Guard Channel")
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
 				Status:  false,
@@ -149,7 +149,7 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 			})
 		}
 
-		guardAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(guardId.Hex(), adminData.Id.Hex(), "Guard-Admin Channel")
+		guardAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(bookingId, guardId.Hex(), adminData.Id.Hex(), "Guard-Admin Channel")
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
 				Status:  false,
@@ -164,7 +164,7 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 			})
 		}
 
-		customerAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(booking.CustomerId.Hex(), adminData.Id.Hex(), "Customer-Admin Channel")
+		customerAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(bookingId, booking.CustomerId.Hex(), adminData.Id.Hex(), "Customer-Admin Channel")
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
 				Status:  false,
@@ -181,9 +181,9 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 
 		channelUpdate := bson.M{
 			"$set": bson.M{
-				"streamChannelIds.customerAdminChannel.customerAdminChannelId":      customerAdminChannelId,
+				"streamChannelIds.customerAdminChannel.customerAdminChannelId": customerAdminChannelId,
 				"streamChannelIds.customerGuardChannel.customerGuardChannelId": customerGuardChannelId,
-				"streamChannelIds.guardAdminChannel.guardAdminChannelId":            guardAdminChannelId,
+				"streamChannelIds.guardAdminChannel.guardAdminChannelId":       guardAdminChannelId,
 			},
 		}
 
