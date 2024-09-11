@@ -36,6 +36,7 @@ type GetBookingDetailResDto struct {
 	Heading                                *float64                                  `json:"heading,omitempty" bson:"heading,omitempty"`
 	GuardLocationToPickupLocationPolylines *[]GuardLocationToPickupLocationPolylines `json:"guardLocationToPickupLocationPolylines,omitempty" bson:"guardLocationToPickupLocationPolylines,omitempty"`
 	StreamChannelIds                       *StreamChannelIds                         `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
+	GuardLastLocationUpdatedTime           *time.Time                                `json:"guardLastLocationUpdatedTime,omitempty" bson:"guardLastLocationUpdatedTime,omitempty"`
 	GuardAdminChannelUnreadCounts          GuardAdminChannelUnreadCounts             `json:"guardAdminChannelUnreadCounts" bson:"guardAdminChannelUnreadCounts"`
 	CustomerAdminChannelUnreadCounts       CustomerAdminChannelUnreadCounts          `json:"customerAdminChannelUnreadCounts" bson:"customerAdminChannelUnreadCounts"`
 	CustomerGuardChannelUnreadCounts       CustomerGuardChannelUnreadCounts          `json:"customerGuardChannelUnreadCounts" bson:"customerGuardChannelUnreadCounts"`

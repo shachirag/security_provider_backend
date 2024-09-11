@@ -7,6 +7,7 @@ import (
 	"security_provider_backend/entity"
 	"security_provider_backend/utils"
 	"security_provider_backend/utils/websocket"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -47,9 +48,10 @@ func WebsocketLocation(c *fiber.Ctx) error {
 				Coordinates: []float64{data.Body.Payload.Location.Longitude, data.Body.Payload.Location.Latitude},
 				Type:        "Point",
 			},
-			"remainingDistanceInKm": data.Body.Payload.RemainingDistanceInKm,
-			"heading":               data.Body.Payload.Heading,
-			"ongoingStatus":         data.Body.Payload.DestinationStatus,
+			"remainingDistanceInKm":        data.Body.Payload.RemainingDistanceInKm,
+			"heading":                      data.Body.Payload.Heading,
+			"ongoingStatus":                data.Body.Payload.DestinationStatus,
+			"guardLastLocationUpdatedTime": time.Now().UTC(),
 		},
 	}
 

@@ -384,6 +384,8 @@ definitions:
         $ref: '#/definitions/bookings.GuardCurrentLocation'
       guardFeedback:
         $ref: '#/definitions/bookings.Feedback'
+      guardLastLocationUpdatedTime:
+        type: string
       guardLocationToPickupLocationPolylines:
         items:
           $ref: '#/definitions/bookings.GuardLocationToPickupLocationPolylines'

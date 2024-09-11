@@ -236,6 +236,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 				Number:      guard.PhoneNumber.Number,
 			},
 		},
+		GuardLastLocationUpdatedTime: booking.GuardLastLocationUpdatedTime,
 		Customer: bookings.CustomerInfo{
 			Id:    customer.Id,
 			Name:  customer.Name,

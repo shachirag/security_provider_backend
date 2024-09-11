@@ -4057,6 +4057,9 @@ const docTemplate = `{
                 "guardFeedback": {
                     "$ref": "#/definitions/bookings.Feedback"
                 },
+                "guardLastLocationUpdatedTime": {
+                    "type": "string"
+                },
                 "guardLocationToPickupLocationPolylines": {
                     "type": "array",
                     "items": {

@@ -34,6 +34,7 @@ type BookingEntity struct {
 	GuardCurrentLocation                   *GuardCurrentLocation                     `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
 	StreamChannelIds                       *StreamChannelIds                         `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 	GuardNearByNotificationSent            bool                                      `json:"guardNearByNotificationSent" bson:"guardNearByNotificationSent"`
+	GuardLastLocationUpdatedTime           *time.Time                                `json:"guardLastLocationUpdatedTime,omitempty" bson:"guardLastLocationUpdatedTime,omitempty"`
 	Assist                                 *Assist                                   `json:"assist,omitempty" bson:"assist,omitempty"`
 	Emergency                              *[]Emergency                              `json:"emergency,omitempty" bson:"emergency,omitempty"`
 }
