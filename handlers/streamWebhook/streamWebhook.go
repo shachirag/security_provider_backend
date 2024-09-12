@@ -60,6 +60,7 @@ func StreamWebHook(c *fiber.Ctx) error {
 	}
 
 	fmt.Println(string(c.Body()))
+	fmt.Println("63")
 
 	if event.Type == "message.new" && event.ChannelType == "messaging" {
 		if err := updateUserUnreadCounts(event.ChannelId, event.Channel.Name, event.Members, event.Message); err != nil {
@@ -154,15 +155,15 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 		callback := func(sessCtx mongo.SessionContext) (interface{}, error) {
 			switch member.User.Role {
 			case "admin":
-				if err := updateUnreadCount(sessCtx, "admin", member.User.ID, member.User.Role, member.User.TotalUnreadCounts); err != nil {
+				if err := updateUnreadCount(sessCtx, "admin", member.User.ID, member.User.Role, member.User.TotalUnreadCounts, isLocationAttachment); err != nil {
 					return nil, err
 				}
 			case "guard":
-				if err := updateUnreadCount(sessCtx, "securityGuard", member.User.ID, member.User.Role, member.User.TotalUnreadCounts); err != nil {
+				if err := updateUnreadCount(sessCtx, "securityGuard", member.User.ID, member.User.Role, member.User.TotalUnreadCounts, false); err != nil {
 					return nil, err
 				}
 			case "user":
-				if err := updateUnreadCount(sessCtx, "customer", member.User.ID, member.User.Role, member.User.TotalUnreadCounts); err != nil {
+				if err := updateUnreadCount(sessCtx, "customer", member.User.ID, member.User.Role, member.User.TotalUnreadCounts, false); err != nil {
 					return nil, err
 				}
 			}
@@ -246,15 +247,16 @@ func processMessageReadEvent(channelId string, user User) error {
 
 		switch user.Role {
 		case "admin":
-			if err := updateUnreadCount(sessCtx, "admin", user.ID, user.Role, user.TotalUnreadCounts); err != nil {
+			fmt.Println("sbeuhfbjdfjvnjdsksdk", bookingData.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts)
+			if err := updateUnreadCount(sessCtx, "admin", user.ID, user.Role, user.TotalUnreadCounts, false); err != nil {
 				return nil, err
 			}
 		case "guard":
-			if err := updateUnreadCount(sessCtx, "securityGuard", user.ID, user.Role, user.TotalUnreadCounts); err != nil {
+			if err := updateUnreadCount(sessCtx, "securityGuard", user.ID, user.Role, user.TotalUnreadCounts, false); err != nil {
 				return nil, err
 			}
 		case "user":
-			if err := updateUnreadCount(sessCtx, "customer", user.ID, user.Role, user.TotalUnreadCounts); err != nil {
+			if err := updateUnreadCount(sessCtx, "customer", user.ID, user.Role, user.TotalUnreadCounts, false); err != nil {
 				return nil, err
 			}
 		}
@@ -272,14 +274,28 @@ func processMessageReadEvent(channelId string, user User) error {
 	return nil
 }
 
-func updateUnreadCount(sessCtx context.Context, collection string, userID string, role string, unreadCount int64) error {
+func updateUnreadCount(sessCtx context.Context, collection string, userID string, role string, unreadCount int64, isLocationAttachment bool) error {
 	objId, err := primitive.ObjectIDFromHex(userID)
 	if err != nil {
 		return fmt.Errorf("invalid user ID: %w", err)
 	}
 
 	filter := bson.M{"_id": objId}
-	update := bson.M{"$set": bson.M{"totalUnreadCounts": unreadCount}}
+	update := bson.M{}
+
+	if role == "admin" {
+		// if isMessageReadEvent {
+		// 	update["$inc"] = bson.M{"totalLocationUnreadCounts": -locationUnreadCounts}
+		// } else {
+		if isLocationAttachment {
+			update["$inc"] = bson.M{"totalLocationUnreadCounts": 1}
+		} else {
+			update["$set"] = bson.M{"totalUnreadCounts": unreadCount}
+		}
+		// }
+	} else {
+		update["$set"] = bson.M{"totalUnreadCounts": unreadCount}
+	}
 
 	updateResult, err := database.GetCollection(collection).UpdateOne(sessCtx, filter, update)
 	if err != nil {

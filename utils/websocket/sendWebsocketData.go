@@ -38,7 +38,7 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 	if len(params) > 3 {
 		isAcceptRoute = params[3]
 	}
-
+	
 	if bookingId.IsZero() || (!isSendToAdmin && !isSendToGuard && !isSendToCustomer) {
 		return
 	}
