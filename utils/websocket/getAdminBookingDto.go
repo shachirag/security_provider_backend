@@ -101,6 +101,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 	customerGuardChannelId := ""
 	var adminUnreadCountsInGuardAdminChannel int64
 	var adminUnreadCountsInCustomerAdminChannel int64
+	var adminLocationUnreadCountsInCustomerAdminChannel int64
 	var customerUnreadCountsInCustomerAdminChannel int64
 	var customerUnreadCountsInCustomerGuardChannel int64
 	var guardUnreadCountsInGuardAdminChannel int64
@@ -109,6 +110,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
 		guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
 		customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
+		adminLocationUnreadCountsInCustomerAdminChannel = int64(booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts)
 		adminUnreadCountsInGuardAdminChannel = booking.StreamChannelIds.GuardAdminChannel.AdminUnreadCounts
 		adminUnreadCountsInCustomerAdminChannel = booking.StreamChannelIds.CustomerAdminChannel.AdminUnreadCounts
 		customerUnreadCountsInCustomerAdminChannel = booking.StreamChannelIds.CustomerAdminChannel.CustomerUnreadCounts
@@ -140,8 +142,9 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			CustomerGuardChannelId: customerGuardChannelId,
 		},
 		GuardAdminChannelUnreadCounts: bookings.GuardAdminChannelUnreadCounts{
-			AdminUnreadCounts: adminUnreadCountsInGuardAdminChannel,
-			GuardUnreadCounts: guardUnreadCountsInGuardAdminChannel,
+			AdminUnreadCounts:         adminUnreadCountsInGuardAdminChannel,
+			GuardUnreadCounts:         guardUnreadCountsInGuardAdminChannel,
+			AdminLocationUnreadCounts: adminLocationUnreadCountsInCustomerAdminChannel,
 		},
 		CustomerAdminChannelUnreadCounts: bookings.CustomerAdminChannelUnreadCounts{
 			AdminUnreadCounts:    adminUnreadCountsInCustomerAdminChannel,
@@ -268,4 +271,3 @@ func ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(entityLoc []ent
 	}
 	return onsiteLocs
 }
-

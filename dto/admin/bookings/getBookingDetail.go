@@ -45,8 +45,9 @@ type GetBookingDetailResDto struct {
 }
 
 type GuardAdminChannelUnreadCounts struct {
-	AdminUnreadCounts int64 `json:"adminUnreadCounts" bson:"adminUnreadCounts"`
-	GuardUnreadCounts int64 `json:"guardUnreadCounts" bson:"guardUnreadCounts"`
+	AdminUnreadCounts         int64 `json:"adminUnreadCounts" bson:"adminUnreadCounts"`
+	GuardUnreadCounts         int64 `json:"guardUnreadCounts" bson:"guardUnreadCounts"`
+	AdminLocationUnreadCounts int64 `json:"adminLocationUnreadCounts" bson:"adminLocationUnreadCounts"`
 }
 
 type CustomerGuardChannelUnreadCounts struct {

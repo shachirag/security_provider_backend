@@ -82,9 +82,10 @@ type CustomerAdminChannel struct {
 }
 
 type GuardAdminChannel struct {
-	GuardAdminChannelId string `json:"guardAdminChannelId" bson:"guardAdminChannelId"`
-	AdminUnreadCounts   int64  `json:"adminUnreadCounts" bson:"adminUnreadCounts"`
-	GuardUnreadCounts   int64  `json:"guardUnreadCounts" bson:"guardUnreadCounts"`
+	GuardAdminChannelId            string `json:"guardAdminChannelId" bson:"guardAdminChannelId"`
+	AdminUnreadCounts              int64  `json:"adminUnreadCounts" bson:"adminUnreadCounts"`
+	GuardUnreadCounts              int64  `json:"guardUnreadCounts" bson:"guardUnreadCounts"`
+	AdminTotalUnreadLocationCounts int32  `json:"adminTotalUnreadLocationCounts" bson:"adminTotalUnreadLocationCounts"`
 }
 
 type CustomerGuardChannel struct {

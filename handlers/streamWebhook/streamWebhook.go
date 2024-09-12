@@ -62,7 +62,7 @@ func StreamWebHook(c *fiber.Ctx) error {
 	fmt.Println(string(c.Body()))
 
 	if event.Type == "message.new" && event.ChannelType == "messaging" {
-		if err := updateUserUnreadCounts(event.ChannelId, event.Channel.Name, event.Members); err != nil {
+		if err := updateUserUnreadCounts(event.ChannelId, event.Channel.Name, event.Members, event.Message); err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
 				"error": "Failed to update unread counts",
 			})
@@ -81,7 +81,7 @@ func StreamWebHook(c *fiber.Ctx) error {
 	})
 }
 
-func updateUserUnreadCounts(channelId string, channelName string, members []Members) error {
+func updateUserUnreadCounts(channelId string, channelName string, members []Members, message Message) error {
 
 	filter := bson.M{}
 	switch channelName {
@@ -101,15 +101,23 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 		return fmt.Errorf("failed to find booking document: %w", err)
 	}
 
+	isLocationAttachment := false
+	if len(message.Attachments) > 0 && message.Attachments[0].Type == "location" {
+		isLocationAttachment = true
+	}
+
 	for _, member := range members {
 		update := bson.M{}
 		switch channelName {
 		case "Guard-Admin Channel":
-			switch member.User.Role {
-			case "guard":
+			if member.User.Role == "guard" {
 				update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.guardUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
-			case "admin":
-				update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.adminUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
+			} else if member.User.Role == "admin" {
+				if isLocationAttachment {
+					update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.adminLocationUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
+				} else {
+					update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.adminUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
+				}
 			}
 		case "Customer-Guard Channel":
 			switch member.User.Role {

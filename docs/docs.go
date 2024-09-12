@@ -4250,6 +4250,9 @@ const docTemplate = `{
         "bookings.GuardAdminChannelUnreadCounts": {
             "type": "object",
             "properties": {
+                "adminLocationUnreadCounts": {
+                    "type": "integer"
+                },
                 "adminUnreadCounts": {
                     "type": "integer"
                 },

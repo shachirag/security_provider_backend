@@ -511,6 +511,8 @@ definitions:
     type: object
   bookings.GuardAdminChannelUnreadCounts:
     properties:
+      adminLocationUnreadCounts:
+        type: integer
       adminUnreadCounts:
         type: integer
       guardUnreadCounts:

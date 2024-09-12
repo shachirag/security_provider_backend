@@ -132,6 +132,7 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		guardAdminChannelId := ""
 		customerGuardChannelId := ""
 		var adminUnreadCountsInGuardAdminChannel int64
+		var adminLocationUnreadCountsInGuardAdminChannel int64
 		var adminUnreadCountsInCustomerAdminChannel int64
 		var customerUnreadCountsInCustomerAdminChannel int64
 		var customerUnreadCountsInCustomerGuardChannel int64
@@ -141,6 +142,7 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 			customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
 			guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
 			customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
+			adminLocationUnreadCountsInGuardAdminChannel = int64(booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts)
 			adminUnreadCountsInGuardAdminChannel = booking.StreamChannelIds.GuardAdminChannel.AdminUnreadCounts
 			adminUnreadCountsInCustomerAdminChannel = booking.StreamChannelIds.CustomerAdminChannel.AdminUnreadCounts
 			customerUnreadCountsInCustomerAdminChannel = booking.StreamChannelIds.CustomerAdminChannel.CustomerUnreadCounts
@@ -191,8 +193,9 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 				Polylines: onsitePolylines,
 			},
 			GuardAdminChannelUnreadCounts: bookings.GuardAdminChannelUnreadCounts{
-				AdminUnreadCounts: adminUnreadCountsInGuardAdminChannel,
-				GuardUnreadCounts: guardUnreadCountsInGuardAdminChannel,
+				AdminUnreadCounts:         adminUnreadCountsInGuardAdminChannel,
+				GuardUnreadCounts:         guardUnreadCountsInGuardAdminChannel,
+				AdminLocationUnreadCounts: adminLocationUnreadCountsInGuardAdminChannel,
 			},
 			CustomerAdminChannelUnreadCounts: bookings.CustomerAdminChannelUnreadCounts{
 				AdminUnreadCounts:    adminUnreadCountsInCustomerAdminChannel,
