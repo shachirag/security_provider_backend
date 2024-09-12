@@ -22,9 +22,18 @@ type Event struct {
 	Type        string    `json:"type"`
 	ChannelType string    `json:"channel_type"`
 	ChannelId   string    `json:"channel_id"`
+	Message     Message   `json:"message"`
 	Channel     Channel   `json:"channel"`
 	Members     []Members `json:"members"`
 	User        User      `json:"user"`
+}
+
+type Message struct {
+	Attachments []Attachments `json:"attachments"`
+}
+
+type Attachments struct {
+	Type string `json:"type"`
 }
 
 type Channel struct {
