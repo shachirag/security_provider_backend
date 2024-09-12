@@ -37,6 +37,65 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		cancelby = booking.CancelBy.Type
 	}
 
+	var securityRidePickupAddress string
+	var securityRidePickupCoordinates []float64
+	var securityRideDropAddress string
+	var securityRideDropCoordinates []float64
+	var onsiteSiteAddress string
+	var onsiteSiteCoordinates []float64
+	var onsiteSiteWillGuardLeavePropertyStatus bool
+	var onsiteSiteWillGuardOtherLocation []bookings.OtherLocationsRes
+	if booking.OnSiteLocation != nil && booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations != nil {
+		onsiteSiteWillGuardOtherLocation = ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(*booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations)
+	}
+	var onsiteLocationLocations []bookings.OtherLocationsRes
+	var onsitePolylines []bookings.PolyLines
+	var securityRidePolylines []bookings.PolyLines
+	switch booking.Type {
+	case "Onsite Protection":
+		if booking.OnSiteLocation != nil {
+			onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
+			onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
+			onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
+			onsiteLocationLocations = onsiteSiteWillGuardOtherLocation
+			if booking.OnSiteLocation != nil {
+				for _, polyLine := range booking.OnSiteLocation.PolyLines {
+					if polyLine.Status {
+						for _, line := range polyLine.PolyLine {
+							polyline := bookings.PolyLines{
+								Lat: line.Lat,
+								Lng: line.Lng,
+							}
+							onsitePolylines = append(onsitePolylines, polyline)
+						}
+					}
+				}
+			}
+		}
+	case "Security Ride Share":
+		if booking.Location != nil {
+			securityRidePickupAddress = booking.Location.PickUp.PickupAddress
+			securityRidePickupCoordinates = booking.Location.PickUp.Coordinates
+			securityRideDropAddress = booking.Location.Drop.DropAddress
+			securityRideDropCoordinates = booking.Location.Drop.Coordinates
+			if booking.Location != nil {
+				for _, polyLine := range booking.Location.PolyLines {
+					if polyLine.Status {
+						for _, line := range polyLine.PolyLine {
+							polyline := bookings.PolyLines{
+								Lat: line.Lat,
+								Lng: line.Lng,
+							}
+							securityRidePolylines = append(securityRidePolylines, polyline)
+						}
+					}
+				}
+			}
+		}
+	default:
+		return nil
+	}
+
 	customerAdminChannelId := ""
 	guardAdminChannelId := ""
 	customerGuardChannelId := ""
@@ -91,6 +150,31 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		CustomerGuardChannelUnreadCounts: bookings.CustomerGuardChannelUnreadCounts{
 			GuardUnreadCounts:    guardUnreadCountsInCustomerGuardChannel,
 			CustomerUnreadCounts: customerUnreadCountsInCustomerGuardChannel,
+		},
+		SecurityRideShareLocation: &bookings.SecurityRideShareLocation{
+			PickUp: bookings.PickUp{
+				PickupAddress: securityRidePickupAddress,
+				Type:          "Point",
+				Coordinates:   securityRidePickupCoordinates,
+			},
+			Drop: bookings.Drop{
+				DropAddress: securityRideDropAddress,
+				Type:        "Point",
+				Coordinates: securityRideDropCoordinates,
+			},
+			Polylines: securityRidePolylines,
+		},
+		OnSiteLocation: &bookings.OnSiteLocation{
+			Site: bookings.SiteAddress{
+				SiteAddress: onsiteSiteAddress,
+				Type:        "Point",
+				Coordinates: onsiteSiteCoordinates,
+			},
+			WillGuardLeaveProperty: bookings.WillGuardLeavePropertyRes{
+				Status:         onsiteSiteWillGuardLeavePropertyStatus,
+				OtherLocations: &onsiteLocationLocations,
+			},
+			Polylines: onsitePolylines,
 		},
 		AllActiveEmergencyToastsRes:            []bookings.AllActiveEmergencyToastsRes{},
 		Heading:                                booking.Heading,
@@ -169,3 +253,19 @@ func ConvertEntityPolylinesToOnsiteProtectionPolylines(entityPolylines *[]entity
 	}
 	return &polylines
 }
+
+func ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(entityLoc []entity.OtherLocations) []bookings.OtherLocationsRes {
+	if entityLoc == nil {
+		return nil
+	}
+	onsiteLocs := make([]bookings.OtherLocationsRes, len(entityLoc))
+	for i, loc := range entityLoc {
+		onsiteLocs[i] = bookings.OtherLocationsRes{
+			Type:        "Point",
+			Coordinates: loc.Coordinates,
+			Address:     loc.Address,
+		}
+	}
+	return onsiteLocs
+}
+

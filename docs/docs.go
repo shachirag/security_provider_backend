@@ -4176,6 +4176,12 @@ const docTemplate = `{
                 "isAcceptRoute": {
                     "type": "boolean"
                 },
+                "location": {
+                    "$ref": "#/definitions/bookings.SecurityRideShareLocation"
+                },
+                "onSiteLocation": {
+                    "$ref": "#/definitions/bookings.OnSiteLocation"
+                },
                 "ongoingStatus": {
                     "type": "string"
                 },
