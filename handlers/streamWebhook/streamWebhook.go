@@ -114,7 +114,14 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 				update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.guardUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 			} else if member.User.Role == "admin" {
 				if isLocationAttachment {
-					update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.adminLocationUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
+					update = bson.M{
+						"$inc": bson.M{
+							"streamChannelIds.guardAdminChannel.adminLocationUnreadCounts": 1,
+						},
+						"$set": bson.M{
+							"updatedAt": time.Now().UTC(),
+						},
+					}
 				} else {
 					update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.adminUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 				}
@@ -206,7 +213,12 @@ func processMessageReadEvent(channelId string, user User) error {
 		if user.Role == "guard" {
 			update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.guardUnreadCounts": user.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 		} else if user.Role == "admin" {
-			update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.adminUnreadCounts": user.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
+			update = bson.M{"$set": bson.M{
+				"streamChannelIds.guardAdminChannel.adminUnreadCounts":         user.ChannelUnreadCount,
+				"streamChannelIds.guardAdminChannel.adminLocationUnreadCounts": user.ChannelUnreadCount,
+				"updatedAt": time.Now().UTC(),
+			},
+			}
 		}
 	} else if bookingData.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId == channelId {
 		if user.Role == "guard" {
