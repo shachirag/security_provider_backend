@@ -425,7 +425,7 @@ definitions:
     type: object
   bookings.GetBookingRes:
     properties:
-      allActiveEmergencyToastsRes:
+      alAllActiveEmergencyToastsReslActiveEmergencyToastsRes:
         items:
           $ref: '#/definitions/bookings.AllActiveEmergencyToastsRes'
         type: array
@@ -445,16 +445,28 @@ definitions:
         $ref: '#/definitions/bookings.CustomerGuardChannelUnreadCounts'
       guardAdminChannelUnreadCounts:
         $ref: '#/definitions/bookings.GuardAdminChannelUnreadCounts'
+      guardCurrentLocation:
+        $ref: '#/definitions/bookings.GuardCurrentLocation'
       guardInformation:
         $ref: '#/definitions/bookings.GuardInformation'
+      guardLastLocationUpdatedTime:
+        type: string
+      guardLocationToPickupLocationPolylines:
+        items:
+          $ref: '#/definitions/bookings.GuardLocationToPickupLocationPolylines'
+        type: array
       guardType:
         type: string
+      heading:
+        type: number
       id:
         type: string
       isAcceptRoute:
         type: boolean
       ongoingStatus:
         type: string
+      remainingDistanceInKm:
+        type: number
       status:
         type: string
       streamChannelIds:

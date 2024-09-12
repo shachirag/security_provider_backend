@@ -92,7 +92,12 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			GuardUnreadCounts:    guardUnreadCountsInCustomerGuardChannel,
 			CustomerUnreadCounts: customerUnreadCountsInCustomerGuardChannel,
 		},
-		AllActiveEmergencyToastsRes: []bookings.AllActiveEmergencyToastsRes{},
+		AllActiveEmergencyToastsRes:            []bookings.AllActiveEmergencyToastsRes{},
+		Heading:                                booking.Heading,
+		RemainingDistanceInKm:                  booking.RemainingDistanceInKm,
+		GuardLastLocationUpdatedTime:           booking.GuardLastLocationUpdatedTime,
+		GuardCurrentLocation:                   (*bookings.GuardCurrentLocation)(booking.GuardCurrentLocation),
+		GuardLocationToPickupLocationPolylines: ConvertEntityPolylinesToOnsiteProtectionPolylines(booking.GuardLocationToPickupLocationPolylines),
 	}
 
 	if booking.GuardVechileInformation != nil {
@@ -149,4 +154,18 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 	}
 
 	return &bookinObj
+}
+
+func ConvertEntityPolylinesToOnsiteProtectionPolylines(entityPolylines *[]entity.GuardLocationToPickupLocationPolylines) *[]bookings.GuardLocationToPickupLocationPolylines {
+	if entityPolylines == nil {
+		return nil
+	}
+	var polylines []bookings.GuardLocationToPickupLocationPolylines
+	for _, polyline := range *entityPolylines {
+		polylines = append(polylines, bookings.GuardLocationToPickupLocationPolylines{
+			Lat: polyline.Lat,
+			Lng: polyline.Lng,
+		})
+	}
+	return &polylines
 }
