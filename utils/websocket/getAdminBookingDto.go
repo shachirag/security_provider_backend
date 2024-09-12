@@ -187,37 +187,42 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		GuardLocationToPickupLocationPolylines: ConvertEntityPolylinesToOnsiteProtectionPolylines(booking.GuardLocationToPickupLocationPolylines),
 	}
 
+	var guard entity.SecurityGuardEntity
+	var guardId primitive.ObjectID
+	var vehcileId primitive.ObjectID
 	if booking.GuardVechileInformation != nil {
-		var guard entity.SecurityGuardEntity
-		guardFilter := bson.M{
-			"_id": booking.GuardVechileInformation.GuardId,
-		}
+		guardId = booking.GuardVechileInformation.GuardId
+		vehcileId = booking.GuardVechileInformation.VehicleId
+	}
 
-		err = database.GetCollection("securityGuard").FindOne(ctx, guardFilter).Decode(&guard)
-		if err != nil {
-			return nil
-		}
+	guardFilter := bson.M{
+		"_id": guardId,
+	}
 
-		var vehicle entity.VehicleEntity
-		vehicleFilter := bson.M{
-			"_id": booking.GuardVechileInformation.VehicleId,
-		}
+	err = database.GetCollection("securityGuard").FindOne(ctx, guardFilter).Decode(&guard)
+	if err != nil {
+		return nil
+	}
 
-		err = database.GetCollection("vehicle").FindOne(ctx, vehicleFilter).Decode(&vehicle)
-		if err != nil {
-			return nil
-		}
-		bookinObj.GuardInformation = &bookings.GuardInformation{
-			Id:        guard.Id,
-			FirstName: guard.FirstName,
-			LastName:  guard.LastName,
-			Image:     guard.Image,
-		}
-		bookinObj.VehicleInformation = &bookings.VehicleInformation{
-			Id:        vehicle.Id,
-			CarNumber: vehicle.Car.CarNumber,
-			Image:     vehicle.Car.Image,
-		}
+	var vehicle entity.VehicleEntity
+	vehicleFilter := bson.M{
+		"_id": vehcileId,
+	}
+
+	err = database.GetCollection("vehicle").FindOne(ctx, vehicleFilter).Decode(&vehicle)
+	if err != nil {
+		return nil
+	}
+	bookinObj.GuardInformation = &bookings.GuardInformation{
+		Id:        guard.Id,
+		FirstName: guard.FirstName,
+		LastName:  guard.LastName,
+		Image:     guard.Image,
+	}
+	bookinObj.VehicleInformation = &bookings.VehicleInformation{
+		Id:        vehicle.Id,
+		CarNumber: vehicle.Car.CarNumber,
+		Image:     vehicle.Car.Image,
 	}
 
 	if booking.Emergency != nil && len(*booking.Emergency) > 0 {
@@ -234,6 +239,12 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 						Coordinates: emergency.CurrentLocation.Coordinates,
 						Type:        emergency.CurrentLocation.Type,
 						Address:     emergency.CurrentLocation.Address,
+					},
+					GuardInformation: bookings.GuardInformation{
+						Id:        guard.Id,
+						FirstName: guard.FirstName,
+						LastName:  guard.LastName,
+						Image:     guard.Image,
 					},
 				})
 			}
