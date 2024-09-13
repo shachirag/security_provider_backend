@@ -32,6 +32,8 @@ definitions:
     type: object
   adminAuth.AdminUnreadCountsResDto:
     properties:
+      locationUnreadCounts:
+        type: integer
       message:
         type: string
       status:

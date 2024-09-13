@@ -19,9 +19,10 @@ type LoginAdminResDto struct {
 }
 
 type AdminUnreadCountsResDto struct {
-	Status       bool   `json:"status"`
-	Message      string `json:"message"`
-	UnreadCounts int64  `json:"unreadCounts"`
+	Status               bool   `json:"status"`
+	Message              string `json:"message"`
+	UnreadCounts         int64  `json:"unreadCounts"`
+	LocationUnreadCounts int64  `json:"locationUnreadCounts"`
 }
 
 type GetStreamInfo struct {

@@ -3512,6 +3512,9 @@ const docTemplate = `{
         "adminAuth.AdminUnreadCountsResDto": {
             "type": "object",
             "properties": {
+                "locationUnreadCounts": {
+                    "type": "integer"
+                },
                 "message": {
                     "type": "string"
                 },

@@ -17,7 +17,7 @@ import (
 func AdminSetupsRoutes(app *fiber.App) {
 
 	app.Static("/", ".puplic")
-
+	
 	/* ---------- HEALTH ---------- */
 	app.Get("/health", handlers.HealthCheck)
 	app.Post("/stream-webhook", streamWebhook.StreamWebHook)

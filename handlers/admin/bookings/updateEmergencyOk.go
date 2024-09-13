@@ -4,6 +4,7 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils"
 	"security_provider_backend/utils/websocket"
 	"time"
 
@@ -63,6 +64,32 @@ func UpdateEmergencyStatus(c *fiber.Ctx) error {
 		})
 	}
 
+	var guard entity.SecurityGuardEntity
+	if booking.GuardVechileInformation != nil {
+		guardFilter := bson.M{
+			"_id": booking.GuardVechileInformation.GuardId,
+		}
+		err = database.GetCollection("securityGuard").FindOne(ctx, guardFilter).Decode(&guard)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetUpdateEmergencyToastResDto{
+				Status:  false,
+				Message: "failed to fetch guard",
+			})
+		}
+	}
+
+	var customer entity.CustomerEntity
+	customerFilter := bson.M{
+		"_id": booking.CustomerId,
+	}
+	err = database.GetCollection("customer").FindOne(ctx, customerFilter).Decode(&customer)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetUpdateEmergencyToastResDto{
+			Status:  false,
+			Message: "failed to fetch customer",
+		})
+	}
+
 	err = result.Decode(&booking)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetUpdateEmergencyToastResDto{
@@ -94,6 +121,33 @@ func UpdateEmergencyStatus(c *fiber.Ctx) error {
 	}
 
 	websocket.SendWebsocketBookingData(booking.Id, false, true, false)
+
+	if booking.GuardVechileInformation != nil {
+		if guard.DeviceInfo.Token != "" && guard.DeviceInfo.Type != "" {
+			title := "Admin Action Taken"
+			body := "The admin has taken action on the emergency you reported."
+
+			notifData := map[string]string{
+				"type":        "admin-action",
+				"bookingId":   booking.Id.Hex(),
+				"bookingType": booking.Type,
+			}
+
+			utils.SendNotificationToUser(guard.DeviceInfo.Token, guard.DeviceInfo.Type, title, body, notifData, booking.GuardVechileInformation.GuardId)
+		}
+	}
+
+	if customer.DeviceInfo.Token != "" && customer.DeviceInfo.Type != "" {
+		title := "Admin Action Taken"
+		body := "The admin has responded to your emergency reported"
+
+		notifData := map[string]string{
+			"type":        "admin-action",
+			"bookingId":   booking.Id.Hex(),
+			"bookingType": booking.Type,
+		}
+		utils.SendNotificationToUser(customer.DeviceInfo.Token, customer.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
+	}
 
 	return c.Status(fiber.StatusOK).JSON(bookings.GetUpdateEmergencyToastResDto{
 		Status:  true,

@@ -45,8 +45,9 @@ func FetchAdminUnreadCounts(c *fiber.Ctx) error {
 	}
 
 	return c.Status(fiber.StatusOK).JSON(adminAuth.AdminUnreadCountsResDto{
-		Status:       true,
-		Message:      "Admin data retrieved successfully",
-		UnreadCounts: admin.TotalUnreadCounts,
+		Status:               true,
+		Message:              "Admin data retrieved successfully",
+		UnreadCounts:         admin.TotalUnreadCounts,
+		LocationUnreadCounts: admin.TotalLocationUnreadCounts,
 	})
 }

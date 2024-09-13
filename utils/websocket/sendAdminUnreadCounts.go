@@ -10,9 +10,9 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
-func SendWebsocketAdminUnreadCountsData(adminId primitive.ObjectID, unreadCounts int64) {
+func SendWebsocketAdminUnreadCountsData(adminId primitive.ObjectID, unreadCounts int64, locationUnreadCounts int64) {
 
-	adminUnreadCountsDto := GetAdminUnreadCountsDto(unreadCounts)
+	adminUnreadCountsDto := GetAdminUnreadCountsDto(unreadCounts, locationUnreadCounts)
 
 	if adminUnreadCountsDto == nil {
 		return

@@ -303,7 +303,7 @@ func updateUnreadCount(sessCtx context.Context, collection string, userID string
 	}
 
 	if updateResult.ModifiedCount > 0 && role == "admin" {
-		websocket.SendWebsocketAdminUnreadCountsData(objId, unreadCount)
+		websocket.SendWebsocketAdminUnreadCountsData(objId, unreadCount, 0)
 	}
 
 	return nil

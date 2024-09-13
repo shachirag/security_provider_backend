@@ -66,9 +66,8 @@ func EndEmergency(c *fiber.Ctx) error {
 
 	update := bson.M{
 		"$set": bson.M{
-			"emergency.$.isAdminClickOk": true,
-			"emergency.$.isAlertActive":  false,
-			"updatedAt":                  time.Now().UTC(),
+			"emergency.$.isAlertActive": false,
+			"updatedAt":                 time.Now().UTC(),
 		},
 	}
 

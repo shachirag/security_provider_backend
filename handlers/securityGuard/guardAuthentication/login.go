@@ -4,6 +4,7 @@ import (
 	"security_provider_backend/database"
 	guardAuthorization "security_provider_backend/dto/securityGuard/guardAuth"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils"
 	"strings"
 	"time"
 
@@ -63,8 +64,8 @@ func LoginGuard(c *fiber.Ctx) error {
 		})
 	}
 
-	// otp := utils.Generate4DigitOtp()
-	otp := "1111"
+	otp := utils.Generate4DigitOtp()
+	// otp := "1111"
 	otpData := entity.OtpEntity{
 		Id:        primitive.NewObjectID(),
 		Otp:       otp,
@@ -80,13 +81,13 @@ func LoginGuard(c *fiber.Ctx) error {
 		})
 	}
 
-	// _, err = utils.SendEmailForGuardLogin(email, guard.FirstName+" "+guard.LastName, otp)
-	// if err != nil {
-	// 	return c.Status(500).JSON(guardAuthorization.LoginGuardResDto{
-	// 		Status:  false,
-	// 		Message: "Internal server error, while sending email: " + err.Error(),
-	// 	})
-	// }
+	_, err = utils.SendEmailForGuardLogin(email, guard.FirstName+" "+guard.LastName, otp)
+	if err != nil {
+		return c.Status(500).JSON(guardAuthorization.LoginGuardResDto{
+			Status:  false,
+			Message: "Internal server error, while sending email: " + err.Error(),
+		})
+	}
 
 	return c.Status(200).JSON(guardAuthorization.LoginGuardResDto{
 		Status:  true,
