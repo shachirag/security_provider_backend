@@ -1,6 +1,8 @@
 package bookingsHandler
 
 import (
+	"encoding/json"
+	"fmt"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
@@ -64,6 +66,14 @@ func UpdateEmergencyStatus(c *fiber.Ctx) error {
 		})
 	}
 
+	err = result.Decode(&booking)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetUpdateEmergencyToastResDto{
+			Status:  false,
+			Message: "Failed to decode booking data: " + err.Error(),
+		})
+	}
+
 	var guard entity.SecurityGuardEntity
 	if booking.GuardVechileInformation != nil {
 		guardFilter := bson.M{
@@ -82,19 +92,15 @@ func UpdateEmergencyStatus(c *fiber.Ctx) error {
 	customerFilter := bson.M{
 		"_id": booking.CustomerId,
 	}
+
+	abc, _ := json.Marshal(customerFilter)
+	fmt.Println(string(abc))
+
 	err = database.GetCollection("customer").FindOne(ctx, customerFilter).Decode(&customer)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetUpdateEmergencyToastResDto{
 			Status:  false,
-			Message: "failed to fetch customer",
-		})
-	}
-
-	err = result.Decode(&booking)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetUpdateEmergencyToastResDto{
-			Status:  false,
-			Message: "Failed to decode booking data: " + err.Error(),
+			Message: "failed to fetch customer" + err.Error(),
 		})
 	}
 
