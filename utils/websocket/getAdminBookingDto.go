@@ -193,36 +193,36 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 	if booking.GuardVechileInformation != nil {
 		guardId = booking.GuardVechileInformation.GuardId
 		vehcileId = booking.GuardVechileInformation.VehicleId
-	}
 
-	guardFilter := bson.M{
-		"_id": guardId,
-	}
+		guardFilter := bson.M{
+			"_id": guardId,
+		}
 
-	err = database.GetCollection("securityGuard").FindOne(ctx, guardFilter).Decode(&guard)
-	if err != nil {
-		return nil
-	}
+		err = database.GetCollection("securityGuard").FindOne(ctx, guardFilter).Decode(&guard)
+		if err != nil {
+			return nil
+		}
 
-	var vehicle entity.VehicleEntity
-	vehicleFilter := bson.M{
-		"_id": vehcileId,
-	}
+		var vehicle entity.VehicleEntity
+		vehicleFilter := bson.M{
+			"_id": vehcileId,
+		}
 
-	err = database.GetCollection("vehicle").FindOne(ctx, vehicleFilter).Decode(&vehicle)
-	if err != nil {
-		return nil
-	}
-	bookinObj.GuardInformation = &bookings.GuardInformation{
-		Id:        guard.Id,
-		FirstName: guard.FirstName,
-		LastName:  guard.LastName,
-		Image:     guard.Image,
-	}
-	bookinObj.VehicleInformation = &bookings.VehicleInformation{
-		Id:        vehicle.Id,
-		CarNumber: vehicle.Car.CarNumber,
-		Image:     vehicle.Car.Image,
+		err = database.GetCollection("vehicle").FindOne(ctx, vehicleFilter).Decode(&vehicle)
+		if err != nil {
+			return nil
+		}
+		bookinObj.GuardInformation = &bookings.GuardInformation{
+			Id:        guard.Id,
+			FirstName: guard.FirstName,
+			LastName:  guard.LastName,
+			Image:     guard.Image,
+		}
+		bookinObj.VehicleInformation = &bookings.VehicleInformation{
+			Id:        vehicle.Id,
+			CarNumber: vehicle.Car.CarNumber,
+			Image:     vehicle.Car.Image,
+		}
 	}
 
 	if booking.Emergency != nil && len(*booking.Emergency) > 0 {
