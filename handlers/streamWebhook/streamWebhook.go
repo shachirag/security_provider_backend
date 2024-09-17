@@ -110,13 +110,10 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 		update := bson.M{}
 		switch channelName {
 		case "Guard-Admin Channel":
-			fmt.Println("113")
 			if member.User.Role == "guard" {
 				update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.guardUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 			} else if member.User.Role == "admin" {
-				fmt.Println("117")
 				if isLocationAttachment {
-					fmt.Println("119")
 					update = bson.M{
 						"$inc": bson.M{
 							"streamChannelIds.guardAdminChannel.adminLocationUnreadCounts": 1,
@@ -126,7 +123,6 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 						},
 					}
 				} else {
-					fmt.Println("120")
 					update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.adminUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 				}
 			}
@@ -158,7 +154,6 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 		callback := func(sessCtx mongo.SessionContext) (interface{}, error) {
 			switch member.User.Role {
 			case "admin":
-				fmt.Println("161")
 				if err := updateUnreadCount(sessCtx, "admin", member.User.ID, member.User.Role, member.User.TotalUnreadCounts, isLocationAttachment, false, 0); err != nil {
 					return nil, err
 				}
@@ -206,10 +201,6 @@ func processMessageReadEvent(channelId string, user User) error {
 	if err != nil {
 		return fmt.Errorf("failed to find booking document: %w", err)
 	}
-
-	abc, _ := json.Marshal(bookingData)
-	fmt.Println("booking data=----------", string(abc))
-	// return nil
 
 	update := bson.M{}
 	if bookingData.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId == channelId {
@@ -289,10 +280,15 @@ func updateUnreadCount(sessCtx context.Context, collection string, userID string
 
 	filter := bson.M{"_id": objId}
 	update := bson.M{}
-	fmt.Println("2313213456543", locationUnreadCounts)
+
 	if role == "admin" {
+		var admin entity.AdminEntity
+		err = database.GetCollection("admin").FindOne(ctx, bson.M{"_id": objId}).Decode(&admin)
+		if err != nil {
+			return fmt.Errorf("failed to get admin: %w", err)
+		}
 		if isLocationMesaagesRead {
-			update["$inc"] = bson.M{"totalLocationUnreadCounts": -locationUnreadCounts}
+			update["$set"] = bson.M{"totalLocationUnreadCounts": (int32(admin.TotalLocationUnreadCounts) - locationUnreadCounts)}
 		} else if isLocationAttachment {
 			update["$inc"] = bson.M{"totalLocationUnreadCounts": 1}
 		} else {
