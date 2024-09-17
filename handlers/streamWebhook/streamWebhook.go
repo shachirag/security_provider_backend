@@ -60,7 +60,6 @@ func StreamWebHook(c *fiber.Ctx) error {
 	}
 
 	fmt.Println(string(c.Body()))
-	fmt.Println("63")
 
 	if event.Type == "message.new" && event.ChannelType == "messaging" {
 		if err := updateUserUnreadCounts(event.ChannelId, event.Channel.Name, event.Members, event.Message); err != nil {
@@ -111,10 +110,13 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 		update := bson.M{}
 		switch channelName {
 		case "Guard-Admin Channel":
+			fmt.Println("113")
 			if member.User.Role == "guard" {
 				update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.guardUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 			} else if member.User.Role == "admin" {
+				fmt.Println("117")
 				if isLocationAttachment {
+					fmt.Println("119")
 					update = bson.M{
 						"$inc": bson.M{
 							"streamChannelIds.guardAdminChannel.adminLocationUnreadCounts": 1,
@@ -124,6 +126,7 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 						},
 					}
 				} else {
+					fmt.Println("120")
 					update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.adminUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 				}
 			}
@@ -155,15 +158,16 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 		callback := func(sessCtx mongo.SessionContext) (interface{}, error) {
 			switch member.User.Role {
 			case "admin":
-				if err := updateUnreadCount(sessCtx, "admin", member.User.ID, member.User.Role, member.User.TotalUnreadCounts, isLocationAttachment); err != nil {
+				fmt.Println("161")
+				if err := updateUnreadCount(sessCtx, "admin", member.User.ID, member.User.Role, member.User.TotalUnreadCounts, isLocationAttachment, false, 0); err != nil {
 					return nil, err
 				}
 			case "guard":
-				if err := updateUnreadCount(sessCtx, "securityGuard", member.User.ID, member.User.Role, member.User.TotalUnreadCounts, false); err != nil {
+				if err := updateUnreadCount(sessCtx, "securityGuard", member.User.ID, member.User.Role, member.User.TotalUnreadCounts, false, false, 0); err != nil {
 					return nil, err
 				}
 			case "user":
-				if err := updateUnreadCount(sessCtx, "customer", member.User.ID, member.User.Role, member.User.TotalUnreadCounts, false); err != nil {
+				if err := updateUnreadCount(sessCtx, "customer", member.User.ID, member.User.Role, member.User.TotalUnreadCounts, false, false, 0); err != nil {
 					return nil, err
 				}
 			}
@@ -202,6 +206,10 @@ func processMessageReadEvent(channelId string, user User) error {
 	if err != nil {
 		return fmt.Errorf("failed to find booking document: %w", err)
 	}
+
+	abc, _ := json.Marshal(bookingData)
+	fmt.Println("booking data=----------", string(abc))
+	// return nil
 
 	update := bson.M{}
 	if bookingData.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId == channelId {
@@ -244,18 +252,18 @@ func processMessageReadEvent(channelId string, user User) error {
 		if err != nil {
 			return nil, fmt.Errorf("failed to update unread counts in booking document: %w", err)
 		}
-
+		locationUnreadCount := bookingData.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts
 		switch user.Role {
 		case "admin":
-			if err := updateUnreadCount(sessCtx, "admin", user.ID, user.Role, user.TotalUnreadCounts, false); err != nil {
+			if err := updateUnreadCount(sessCtx, "admin", user.ID, user.Role, user.TotalUnreadCounts, false, true, locationUnreadCount); err != nil {
 				return nil, err
 			}
 		case "guard":
-			if err := updateUnreadCount(sessCtx, "securityGuard", user.ID, user.Role, user.TotalUnreadCounts, false); err != nil {
+			if err := updateUnreadCount(sessCtx, "securityGuard", user.ID, user.Role, user.TotalUnreadCounts, false, false, 0); err != nil {
 				return nil, err
 			}
 		case "user":
-			if err := updateUnreadCount(sessCtx, "customer", user.ID, user.Role, user.TotalUnreadCounts, false); err != nil {
+			if err := updateUnreadCount(sessCtx, "customer", user.ID, user.Role, user.TotalUnreadCounts, false, false, 0); err != nil {
 				return nil, err
 			}
 		}
@@ -273,7 +281,7 @@ func processMessageReadEvent(channelId string, user User) error {
 	return nil
 }
 
-func updateUnreadCount(sessCtx context.Context, collection string, userID string, role string, unreadCount int64, isLocationAttachment bool) error {
+func updateUnreadCount(sessCtx context.Context, collection string, userID string, role string, unreadCount int64, isLocationAttachment bool, isLocationMesaagesRead bool, locationUnreadCounts int32) error {
 	objId, err := primitive.ObjectIDFromHex(userID)
 	if err != nil {
 		return fmt.Errorf("invalid user ID: %w", err)
@@ -281,9 +289,11 @@ func updateUnreadCount(sessCtx context.Context, collection string, userID string
 
 	filter := bson.M{"_id": objId}
 	update := bson.M{}
-
+	fmt.Println("2313213456543", locationUnreadCounts)
 	if role == "admin" {
-		if isLocationAttachment {
+		if isLocationMesaagesRead {
+			update["$inc"] = bson.M{"totalLocationUnreadCounts": -locationUnreadCounts}
+		} else if isLocationAttachment {
 			update["$inc"] = bson.M{"totalLocationUnreadCounts": 1}
 		} else {
 			update["$set"] = bson.M{"totalUnreadCounts": unreadCount}
@@ -298,7 +308,12 @@ func updateUnreadCount(sessCtx context.Context, collection string, userID string
 	}
 
 	if updateResult.ModifiedCount > 0 && role == "admin" {
-		websocket.SendWebsocketAdminUnreadCountsData(objId, unreadCount, 0)
+		var admin entity.AdminEntity
+		err = database.GetCollection("admin").FindOne(ctx, bson.M{"_id": objId}).Decode(&admin)
+		if err != nil {
+			return fmt.Errorf("failed to get admin: %w", err)
+		}
+		websocket.SendWebsocketAdminUnreadCountsData(objId, unreadCount, admin.TotalLocationUnreadCounts)
 	}
 
 	return nil

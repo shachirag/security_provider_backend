@@ -20,6 +20,7 @@ import (
 )
 
 const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+
 // const charset = "11111111"
 
 var ctx = context.Background()
