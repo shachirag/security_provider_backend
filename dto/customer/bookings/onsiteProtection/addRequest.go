@@ -44,6 +44,9 @@ type DistancePrice struct {
 type Price struct {
 	DurationPrice *DurationPrice `json:"durationPrice"`
 	DistancePrice *DistancePrice `json:"distancePrice"`
+	SubTotal      float64        `json:"subTotal"`
+	MichTax       float64        `json:"michTax"`
+	FedTax        float64        `json:"fedTax"`
 	TotalAmount   float64        `json:"totalAmount"`
 }
 

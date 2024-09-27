@@ -2379,6 +2379,12 @@ definitions:
         $ref: '#/definitions/onsiteProtection.DistancePrice'
       durationPrice:
         $ref: '#/definitions/onsiteProtection.DurationPrice'
+      fedTax:
+        type: number
+      michTax:
+        type: number
+      subTotal:
+        type: number
       totalAmount:
         type: number
     type: object
@@ -2816,6 +2822,12 @@ definitions:
         $ref: '#/definitions/securityRideShare.DistancePrice'
       durationPrice:
         $ref: '#/definitions/securityRideShare.DurationPrice'
+      fedTax:
+        type: number
+      michTax:
+        type: number
+      subTotal:
+        type: number
       totalAmount:
         type: number
     type: object

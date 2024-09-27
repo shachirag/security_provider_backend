@@ -176,6 +176,9 @@ type GuardVechileInformation struct {
 type Price struct {
 	DurationPrice *DurationPrice `json:"durationPrice,omitempty" bson:"durationPrice,omitempty"`
 	DistancePrice *DistancePrice `json:"distancePrice,omitempty" bson:"distancePrice,omitempty"`
+	SubTotal      float64        `json:"subTotal" bson:"subTotal"`
+	MichTax       float64        `json:"michTax" bson:"michTax"`
+	FedTax        float64        `json:"fedTax" bson:"fedTax"`
 	TotalAmount   float64        `json:"totalAmount" bson:"totalAmount"`
 }
 

@@ -7136,6 +7136,15 @@ const docTemplate = `{
                 "durationPrice": {
                     "$ref": "#/definitions/onsiteProtection.DurationPrice"
                 },
+                "fedTax": {
+                    "type": "number"
+                },
+                "michTax": {
+                    "type": "number"
+                },
+                "subTotal": {
+                    "type": "number"
+                },
                 "totalAmount": {
                     "type": "number"
                 }
@@ -7812,6 +7821,15 @@ const docTemplate = `{
                 },
                 "durationPrice": {
                     "$ref": "#/definitions/securityRideShare.DurationPrice"
+                },
+                "fedTax": {
+                    "type": "number"
+                },
+                "michTax": {
+                    "type": "number"
+                },
+                "subTotal": {
+                    "type": "number"
                 },
                 "totalAmount": {
                     "type": "number"

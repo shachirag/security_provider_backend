@@ -7129,6 +7129,15 @@
                 "durationPrice": {
                     "$ref": "#/definitions/onsiteProtection.DurationPrice"
                 },
+                "fedTax": {
+                    "type": "number"
+                },
+                "michTax": {
+                    "type": "number"
+                },
+                "subTotal": {
+                    "type": "number"
+                },
                 "totalAmount": {
                     "type": "number"
                 }
@@ -7805,6 +7814,15 @@
                 },
                 "durationPrice": {
                     "$ref": "#/definitions/securityRideShare.DurationPrice"
+                },
+                "fedTax": {
+                    "type": "number"
+                },
+                "michTax": {
+                    "type": "number"
+                },
+                "subTotal": {
+                    "type": "number"
                 },
                 "totalAmount": {
                     "type": "number"
