@@ -243,7 +243,12 @@ func processMessageReadEvent(channelId string, user User) error {
 		if err != nil {
 			return nil, fmt.Errorf("failed to update unread counts in booking document: %w", err)
 		}
-		locationUnreadCount := bookingData.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts
+
+		var locationUnreadCount int32
+		if bookingData.StreamChannelIds != nil && bookingData.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts != nil {
+			locationUnreadCount = *bookingData.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts
+		}
+
 		switch user.Role {
 		case "admin":
 			if err := updateUnreadCount(sessCtx, "admin", user.ID, user.Role, user.TotalUnreadCounts, false, true, locationUnreadCount); err != nil {

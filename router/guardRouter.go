@@ -14,7 +14,9 @@ import (
 func GuardSetupsRoutes(app *fiber.App) {
 
 	app.Static("/", ".puplic")
-
+	// app.Get("/get-channels", guardBookingHandler.GetUnreadChannels)
+	// app.Get("/delete-channels", guardBookingHandler.DeleteChannels)
+	
 	/* ---------- HEALTH ---------- */
 	app.Get("/health", handlers.HealthCheck)
 	websocket := app.Group("/websocket")
