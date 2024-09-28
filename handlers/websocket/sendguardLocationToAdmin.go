@@ -1,7 +1,6 @@
 package websocket
 
 import (
-	"fmt"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/bookings"
 
@@ -15,7 +14,7 @@ func GuardRealTimeData(c *fiber.Ctx) error {
 	if err := c.BodyParser(&data); err != nil {
 		return c.Status(fiber.StatusBadRequest).SendString("Failed to parse body")
 	}
-	fmt.Println(data)
+	// fmt.Println(data)
 
 	filter := bson.M{
 		"connectionId": data.ConnectionID,
