@@ -38,21 +38,22 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 	if len(params) > 3 {
 		isAcceptRoute = params[3]
 	}
-	
+
 	if bookingId.IsZero() || (!isSendToAdmin && !isSendToGuard && !isSendToCustomer) {
 		return
 	}
 
 	var bookingDto interface{}
 
-	switch {
-	case isSendToAdmin:
+	if isSendToAdmin {
 		bookingDto = GetAdminBookingDto(bookingId, isAcceptRoute)
-	case isSendToGuard:
+	} 
+	if isSendToGuard {
 		bookingDto = GetGuardBookingDto(bookingId, isAcceptRoute)
-	case isSendToCustomer:
+	} 
+	if isSendToCustomer {
 		bookingDto = GetCustomerBookingDto(bookingId, isAcceptRoute)
-	}
+	} 
 
 	if bookingDto == nil {
 		return
@@ -85,8 +86,8 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 		}
 
 	case *guardBookings.GetSecurityGuardBookingRes:
-		// if isSendToGuard && dto.GuardInformation != nil && !adminBooking.GuardInformation.Id.IsZero() {
-		// 	customerOrGuardIds = append(customerOrGuardIds, adminBooking.GuardInformation.Id)
+		// if isSendToGuard && !dto.GuardInformation.Id.IsZero() {
+		// 	customerOrGuardIds = append(customerOrGuardIds, dto.GuardInformation.Id)
 		// }
 
 		if isSendToCustomer && !dto.Customer.Id.IsZero() {
@@ -99,31 +100,26 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 			customerOrGuardIds = append(customerOrGuardIds, dto.SecurityGuard.Id)
 		}
 
-		// if isSendToCustomer && !customerBooking.Customer.Id.IsZero() {
-		// 	customerOrGuardIds = append(customerOrGuardIds, customerBooking.Customer.Id)
+		// if isSendToCustomer && !dto.Customer.Id.IsZero() {
+		// 	customerOrGuardIds = append(customerOrGuardIds, dto.Customer.Id)
 		// }
 
 	}
 
 	filter := bson.M{}
+	if isSendToAdmin && len(customerOrGuardIds) > 0 {
+		filter = bson.M{"$or": []bson.M{
+			{"role": "admin"},
+			{"roleId": bson.M{"$in": customerOrGuardIds}},
+		}}
+	} else if isSendToAdmin {
+		filter = bson.M{"role": "admin"}
+	} else if len(customerOrGuardIds) > 0 {
+		filter = bson.M{"roleId": bson.M{"$in": customerOrGuardIds}}
+	}
 
-	// Create a list of conditions to handle multiple roles and IDs dynamically
-	orConditions := []bson.M{}
-	
-	// If isSendToAdmin is true, send to all admins
-	if isSendToAdmin {
-		orConditions = append(orConditions, bson.M{"role": "admin"})
-	}
-	
-	// If isSendToGuard or isSendToCustomer is true, send to specific guards/customers
-	if len(customerOrGuardIds) > 0 {
-		orConditions = append(orConditions, bson.M{"roleId": bson.M{"$in": customerOrGuardIds}})
-	}
-	
-	// Apply the filter only if there are any conditions to apply
-	if len(orConditions) > 0 {
-		filter = bson.M{"$or": orConditions}
-	}
+	abc, _ := json.Marshal(filter)
+	fmt.Println(string(abc))
 
 	cur, err := database.GetCollection("websocketConnection").Find(ctx, filter)
 	if err == nil {
