@@ -106,15 +106,23 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 	}
 
 	filter := bson.M{}
-	if isSendToAdmin && len(customerOrGuardIds) > 0 {
-		filter = bson.M{"$or": []bson.M{
-			{"role": "admin"},
-			{"roleId": bson.M{"$in": customerOrGuardIds}},
-		}}
-	} else if isSendToAdmin {
-		filter = bson.M{"role": "admin"}
-	} else if len(customerOrGuardIds) > 0 {
-		filter = bson.M{"roleId": bson.M{"$in": customerOrGuardIds}}
+
+	// Create a list of conditions to handle multiple roles and IDs dynamically
+	orConditions := []bson.M{}
+	
+	// If isSendToAdmin is true, send to all admins
+	if isSendToAdmin {
+		orConditions = append(orConditions, bson.M{"role": "admin"})
+	}
+	
+	// If isSendToGuard or isSendToCustomer is true, send to specific guards/customers
+	if len(customerOrGuardIds) > 0 {
+		orConditions = append(orConditions, bson.M{"roleId": bson.M{"$in": customerOrGuardIds}})
+	}
+	
+	// Apply the filter only if there are any conditions to apply
+	if len(orConditions) > 0 {
+		filter = bson.M{"$or": orConditions}
 	}
 
 	cur, err := database.GetCollection("websocketConnection").Find(ctx, filter)
