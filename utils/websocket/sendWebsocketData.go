@@ -5,9 +5,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"security_provider_backend/database"
-	"security_provider_backend/dto/admin/bookings"
-	"security_provider_backend/dto/customer/bookings/onsiteProtection"
-	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 	"security_provider_backend/entity"
 	"strings"
 
@@ -43,67 +40,90 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 		return
 	}
 
-	var bookingDto interface{}
-
-	if isSendToAdmin {
-		bookingDto = GetAdminBookingDto(bookingId, isAcceptRoute)
-	} 
-	if isSendToGuard {
-		bookingDto = GetGuardBookingDto(bookingId, isAcceptRoute)
-	} 
-	if isSendToCustomer {
-		bookingDto = GetCustomerBookingDto(bookingId, isAcceptRoute)
-	} 
-
-	if bookingDto == nil {
-		return
-	}
-
-	dataMap := map[string]interface{}{
-		"action":  "booking-event",
-		"payload": bookingDto,
-	}
-
-	dataBytes, err := json.Marshal(dataMap)
-	if err != nil {
-		return
-	}
-
-	if dataBytes == nil {
-		return
-	}
-
+	// var bookingDto interface{}
+	adminByteArray := []byte{}
+	guardByteArray := []byte{}
+	customerByteArray := []byte{}
 	customerOrGuardIds := []primitive.ObjectID{}
-	switch dto := bookingDto.(type) {
-	case *bookings.GetBookingRes:
-
-		if isSendToGuard && dto.GuardInformation != nil && !dto.GuardInformation.Id.IsZero() {
-			customerOrGuardIds = append(customerOrGuardIds, dto.GuardInformation.Id)
+	if isSendToAdmin {
+		bookingDto := GetAdminBookingDto(bookingId, isAcceptRoute)
+		if bookingDto == nil {
+			return
+		}
+		dataMap := map[string]interface{}{
+			"action":  "booking-event",
+			"payload": bookingDto,
+		}
+		adminByteArray, err := json.Marshal(dataMap)
+		if err != nil {
+			return
 		}
 
-		if isSendToCustomer && !dto.Customer.Id.IsZero() {
-			customerOrGuardIds = append(customerOrGuardIds, dto.Customer.Id)
+		if adminByteArray == nil {
+			return
 		}
 
-	case *guardBookings.GetSecurityGuardBookingRes:
-		// if isSendToGuard && !dto.GuardInformation.Id.IsZero() {
-		// 	customerOrGuardIds = append(customerOrGuardIds, dto.GuardInformation.Id)
+		// need to check
+		if isSendToGuard && bookingDto.GuardInformation != nil && !bookingDto.GuardInformation.Id.IsZero() {
+			customerOrGuardIds = append(customerOrGuardIds, bookingDto.GuardInformation.Id)
+		}
+
+		if isSendToCustomer && !bookingDto.Customer.Id.IsZero() {
+			customerOrGuardIds = append(customerOrGuardIds, bookingDto.Customer.Id)
+		}
+
+	}
+	if isSendToGuard {
+		bookingDto := GetGuardBookingDto(bookingId, isAcceptRoute)
+		if bookingDto == nil {
+			return
+		}
+		dataMap := map[string]interface{}{
+			"action":  "booking-event",
+			"payload": bookingDto,
+		}
+		guardByteArray, err := json.Marshal(dataMap)
+		if err != nil {
+			return
+		}
+
+		if guardByteArray == nil {
+			return
+		}
+
+		// need to check
+		// if isSendToGuard && !bookingDto.GuardInformation.Id.IsZero() {
+		// 	customerOrGuardIds = append(customerOrGuardIds, bookingDto.GuardInformation.Id)
 		// }
 
-		if isSendToCustomer && !dto.Customer.Id.IsZero() {
-			customerOrGuardIds = append(customerOrGuardIds, dto.Customer.Id)
+		if isSendToCustomer && !bookingDto.Customer.Id.IsZero() {
+			customerOrGuardIds = append(customerOrGuardIds, bookingDto.Customer.Id)
+		}
+	}
+	if isSendToCustomer {
+		bookingDto := GetCustomerBookingDto(bookingId, isAcceptRoute)
+		if bookingDto == nil {
+			return
+		}
+		dataMap := map[string]interface{}{
+			"action":  "booking-event",
+			"payload": bookingDto,
+		}
+		customerByteArray, err := json.Marshal(dataMap)
+		if err != nil {
+			return
 		}
 
-	case *onsiteProtection.GetApprovedBookingsRes:
-
-		if isSendToGuard && !dto.SecurityGuard.Id.IsZero() {
-			customerOrGuardIds = append(customerOrGuardIds, dto.SecurityGuard.Id)
+		if customerByteArray == nil {
+			return
+		}
+		if isSendToGuard && !bookingDto.SecurityGuard.Id.IsZero() {
+			customerOrGuardIds = append(customerOrGuardIds, bookingDto.SecurityGuard.Id)
 		}
 
-		// if isSendToCustomer && !dto.Customer.Id.IsZero() {
-		// 	customerOrGuardIds = append(customerOrGuardIds, dto.Customer.Id)
+		// if isSendToCustomer && !bookingDto.Customer.Id.IsZero() {
+		// 	customerOrGuardIds = append(customerOrGuardIds, bookingDto.Customer.Id)
 		// }
-
 	}
 
 	filter := bson.M{}
@@ -128,6 +148,14 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 		err = cur.All(ctx, &websocketConnectionEntities)
 		if err == nil && len(websocketConnectionEntities) > 0 {
 			for _, ws := range websocketConnectionEntities {
+				dataBytes := []byte{}
+				if ws.Role == "admin" {
+					dataBytes = adminByteArray
+				} else if ws.Role == "customer" {
+					dataBytes = guardByteArray
+				} else if ws.Role == "guard" {
+					dataBytes = customerByteArray
+				}
 				err := sendConnectionIDToAPIGateway(ws.ConnectionId, &dataBytes)
 				if err != nil {
 					fmt.Println(err)
