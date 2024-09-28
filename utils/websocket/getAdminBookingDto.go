@@ -96,6 +96,11 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		return nil
 	}
 
+	var adminLocationUnreadCounts int32
+	if booking.StreamChannelIds != nil && booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts != nil {
+		adminLocationUnreadCounts=*booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts
+	}
+
 	customerAdminChannelId := ""
 	guardAdminChannelId := ""
 	customerGuardChannelId := ""
@@ -110,7 +115,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
 		guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
 		customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
-		adminLocationUnreadCountsInCustomerAdminChannel = int64(booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts)
+		adminLocationUnreadCountsInCustomerAdminChannel = int64(adminLocationUnreadCounts)
 		adminUnreadCountsInGuardAdminChannel = booking.StreamChannelIds.GuardAdminChannel.AdminUnreadCounts
 		adminUnreadCountsInCustomerAdminChannel = booking.StreamChannelIds.CustomerAdminChannel.AdminUnreadCounts
 		customerUnreadCountsInCustomerAdminChannel = booking.StreamChannelIds.CustomerAdminChannel.CustomerUnreadCounts
