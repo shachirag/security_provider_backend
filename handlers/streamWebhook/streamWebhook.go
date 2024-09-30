@@ -251,7 +251,8 @@ func processMessageReadEvent(channelId string, user User) error {
 
 		switch user.Role {
 		case "admin":
-			if err := updateUnreadCount(sessCtx, "admin", user.ID, user.Role, user.TotalUnreadCounts, false, true, locationUnreadCount); err != nil {
+			isLocationMessagesRead := locationUnreadCount > 0
+			if err := updateUnreadCount(sessCtx, "admin", user.ID, user.Role, user.TotalUnreadCounts, false, isLocationMessagesRead, locationUnreadCount); err != nil {
 				return nil, err
 			}
 		case "guard":
@@ -285,7 +286,7 @@ func updateUnreadCount(sessCtx context.Context, collection string, userID string
 
 	filter := bson.M{"_id": objId}
 	update := bson.M{}
-
+	fmt.Println("unreadCount", unreadCount)
 	if role == "admin" {
 		var admin entity.AdminEntity
 		err = database.GetCollection("admin").FindOne(ctx, bson.M{"_id": objId}).Decode(&admin)
@@ -303,12 +304,20 @@ func updateUnreadCount(sessCtx context.Context, collection string, userID string
 		update["$set"] = bson.M{"totalUnreadCounts": unreadCount}
 	}
 
+	abc, _ := json.Marshal(filter)
+	fmt.Println("filter", string(abc))
+
+	abd, _ := json.Marshal(update)
+	fmt.Println("update", string(abd))
+
 	updateResult, err := database.GetCollection(collection).UpdateOne(sessCtx, filter, update)
 	if err != nil {
 		return fmt.Errorf("failed to update unread count: %w", err)
 	}
 
 	if updateResult.ModifiedCount > 0 && role == "admin" {
+		fmt.Println("modifiedCounts", updateResult.ModifiedCount)
+
 		var admin entity.AdminEntity
 		err = database.GetCollection("admin").FindOne(ctx, bson.M{"_id": objId}).Decode(&admin)
 		if err != nil {

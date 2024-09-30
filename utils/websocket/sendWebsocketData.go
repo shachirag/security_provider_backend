@@ -50,8 +50,6 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 		if bookingDto == nil {
 			return
 		}
-		abc, _ := json.Marshal(bookingDto)
-		fmt.Println("adminDto----", string(abc))
 		dataMap := map[string]interface{}{
 			"action":  "booking-event",
 			"payload": bookingDto,
@@ -82,8 +80,6 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 		if bookingDto == nil {
 			return
 		}
-		abc, _ := json.Marshal(bookingDto)
-		fmt.Println("guardDto----", string(abc))
 		dataMap := map[string]interface{}{
 			"action":  "booking-event",
 			"payload": bookingDto,
@@ -113,8 +109,6 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 		if bookingDto == nil {
 			return
 		}
-		abc, _ := json.Marshal(bookingDto)
-		fmt.Println("customerDto----", string(abc))
 		dataMap := map[string]interface{}{
 			"action":  "booking-event",
 			"payload": bookingDto,
@@ -149,8 +143,8 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 		filter = bson.M{"roleId": bson.M{"$in": customerOrGuardIds}}
 	}
 
-	abc, _ := json.Marshal(filter)
-	fmt.Println(string(abc))
+	// abc, _ := json.Marshal(filter)
+	// fmt.Println(string(abc))
 
 	cur, err := database.GetCollection("websocketConnection").Find(ctx, filter)
 	if err == nil {
@@ -167,10 +161,10 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 				} else if ws.Role == "guard" {
 					dataBytes = guardByteArray
 				}
-				fmt.Println("databytpe", string(dataBytes))
-				fmt.Println("customer bytes", string(customerByteArray))
-				fmt.Println("guard bytes", string(guardByteArray))
-				fmt.Println("admin bytes", string(adminByteArray))
+
+				// fmt.Println("customer bytes", string(customerByteArray))
+				// fmt.Println("guard bytes", string(guardByteArray))
+				// fmt.Println("admin bytes", string(adminByteArray))
 				err := sendConnectionIDToAPIGateway(ws.ConnectionId, &dataBytes)
 				if err != nil {
 					fmt.Println(err)
