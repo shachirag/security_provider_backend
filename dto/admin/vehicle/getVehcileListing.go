@@ -19,8 +19,7 @@ type VehcilePaginationResponse struct {
 type VehcileRes struct {
 	Id                primitive.ObjectID `json:"id" bson:"_id"`
 	CarNumber         string             `json:"carNumber" bson:"carNumber"`
-	InsuranceNumber   string             `json:"insuranceNumber" bson:"insuranceNumber"`
-	RcNumber          string             `json:"rcNumber" bson:"rcNumber"`
+	PolicyNumber      string             `json:"policyNumber" bson:"policyNumber"`
 	Image             string             `json:"image" bson:"image"`
 	BookingsCompleted int64              `json:"bookingsCompleted" bson:"bookingsCompleted"`
 }

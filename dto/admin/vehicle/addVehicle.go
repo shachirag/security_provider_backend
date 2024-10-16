@@ -1,16 +1,13 @@
 package vehicle
 
 type AddVehicleReqDto struct {
-	Brand                       string `json:"brand" form:"brand" bson:"brand"`
-	CarNumber                   string `json:"carNumber" form:"carNumber" bson:"carNumber"`
-	InsuranceNumber             string `json:"insuranceNumber" form:"insuranceNumber" bson:"insuranceNumber"`
-	RcNumber                    string `json:"rcNumber" form:"rcNumber" bson:"rcNumber"`
-	Year                        string `json:"year" bson:"year"`
-	Make                        string `json:"make" bson:"make"`
-	Model                       string `json:"model" bson:"model"`
-	Number                      string `json:"number" bson:"number"`
-	VehicleIdentificationNumber string `json:"vehicleIdentificationNumber" bson:"vehicleIdentificationNumber"`
-	LicensePlate                string `json:"licensePlate" bson:"licensePlate"`
+	AssetNumber                 string `json:"assetNumber" form:"assetNumber" bson:"assetNumber"`
+	Year                        string `json:"year" form:"year" bson:"year"`
+	Make                        string `json:"make" form:"make" bson:"make"`
+	Model                       string `json:"model" form:"model" bson:"model"`
+	PolicyNumber                string `json:"policyNumber" form:"policyNumber" bson:"policyNumber"`
+	VehicleIdentificationNumber string `json:"vehicleIdentificationNumber" form:"vehicleIdentificationNumber" bson:"vehicleIdentificationNumber"`
+	LicensePlate                string `json:"licensePlate" form:"licensePlate" bson:"licensePlate"`
 }
 
 type AddVehicleResDto struct {

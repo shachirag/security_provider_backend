@@ -204,7 +204,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 		},
 		Vehicle: onsiteProtection.Vehicle{
 			Id:        vehicle.Id,
-			CarNumber: vehicle.Car.CarNumber,
+			CarNumber: vehicle.Car.AssetNumber,
 			Image:     vehicle.Car.Image,
 		},
 		SubType: booking.SubType,

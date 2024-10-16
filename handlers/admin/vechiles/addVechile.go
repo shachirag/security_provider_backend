@@ -46,30 +46,21 @@ func AddVehicle(c *fiber.Ctx) error {
 		})
 	}
 
-	rcExistQuery := bson.M{"rc.rcNumber": data.RcNumber}
-	rcExist := vehicleColl.FindOne(ctx, rcExistQuery)
-	if rcExist.Err() == nil {
-		return c.Status(fiber.StatusBadRequest).JSON(vehicle.AddVehicleResDto{
-			Status:  false,
-			Message: fmt.Sprintf("RC number '%s' already exists in the database", data.RcNumber),
-		})
-	}
-
-	insuranceExistQuery := bson.M{"insurance.insuranceNumber": data.InsuranceNumber}
-	insuranceExist := vehicleColl.FindOne(ctx, insuranceExistQuery)
+	policyExistQuery := bson.M{"insurance.policyNumber": data.PolicyNumber}
+	insuranceExist := vehicleColl.FindOne(ctx, policyExistQuery)
 	if insuranceExist.Err() == nil {
 		return c.Status(fiber.StatusBadRequest).JSON(vehicle.AddVehicleResDto{
 			Status:  false,
-			Message: fmt.Sprintf("Insurance number '%s' already exists", data.InsuranceNumber),
+			Message: fmt.Sprintf("Ploicy number '%s' already exists", data.PolicyNumber),
 		})
 	}
 
-	carExistQuery := bson.M{"car.carNumber": data.CarNumber}
-	carExist := vehicleColl.FindOne(ctx, carExistQuery)
+	assetNumberExistQuery := bson.M{"car.assetNumber": data.AssetNumber}
+	carExist := vehicleColl.FindOne(ctx, assetNumberExistQuery)
 	if carExist.Err() == nil {
 		return c.Status(fiber.StatusBadRequest).JSON(vehicle.AddVehicleResDto{
 			Status:  false,
-			Message: fmt.Sprintf("Car number '%s' already exists", data.CarNumber),
+			Message: fmt.Sprintf("Asset number '%s' already exists", data.AssetNumber),
 		})
 	}
 
@@ -177,24 +168,21 @@ func AddVehicle(c *fiber.Ctx) error {
 	vehicleData = entity.VehicleEntity{
 		Id: primitive.NewObjectID(),
 		Car: entity.Car{
-			CarNumber:                   data.CarNumber,
 			Image:                       vehicleImageUrl,
-			Brand:                       data.Brand,
 			Year:                        data.Year,
 			Make:                        data.Make,
 			VehicleIdentificationNumber: data.VehicleIdentificationNumber,
-			Number:                      data.Number,
+			AssetNumber:                 data.AssetNumber,
 			Model:                       data.Model,
 			LicensePlate:                data.LicensePlate,
 		},
 		IsAvailable: true,
 		Insurance: entity.Insurance{
-			InsuranceNumber: data.InsuranceNumber,
-			InsuranceDoc:    insuranceImageUrl,
+			PolicyNumber: data.PolicyNumber,
+			InsuranceDoc: insuranceImageUrl,
 		},
 		Rc: entity.Rc{
-			RcNumber: data.RcNumber,
-			RcDoc:    rcImageUrl,
+			RcDoc: rcImageUrl,
 		},
 		IsDeleted: false,
 		UpdatedAt: time.Now().UTC(),

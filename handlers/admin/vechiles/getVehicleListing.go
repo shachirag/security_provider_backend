@@ -81,11 +81,10 @@ func FetchVehicleWithPagination(c *fiber.Ctx) error {
 		}
 		vehicleIds = append(vehicleIds, vehicleData.Id)
 		itemDataRes := vehicle.VehcileRes{
-			Id:              vehicleData.Id,
-			CarNumber:       vehicleData.Car.CarNumber,
-			Image:           vehicleData.Car.Image,
-			InsuranceNumber: vehicleData.Insurance.InsuranceNumber,
-			RcNumber:        vehicleData.Rc.RcNumber,
+			Id:           vehicleData.Id,
+			CarNumber:    vehicleData.Car.AssetNumber,
+			Image:        vehicleData.Car.Image,
+			PolicyNumber: vehicleData.Insurance.PolicyNumber,
 		}
 
 		response.VehcileRes = append(response.VehcileRes, itemDataRes)

@@ -149,6 +149,7 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 			SubTotal:    data.Price.SubTotal,
 			MichTax:     data.Price.MichTax,
 			FedTax:      data.Price.FedTax,
+			TotalTaxes:  data.Price.TotalTaxes,
 			TotalAmount: data.Price.TotalAmount,
 		},
 		DateTime: dateTime,

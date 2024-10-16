@@ -179,6 +179,7 @@ type Price struct {
 	SubTotal      float64        `json:"subTotal" bson:"subTotal"`
 	MichTax       float64        `json:"michTax" bson:"michTax"`
 	FedTax        float64        `json:"fedTax" bson:"fedTax"`
+	TotalTaxes    float64        `json:"totalTaxes" bson:"totalTaxes"`
 	TotalAmount   float64        `json:"totalAmount" bson:"totalAmount"`
 }
 

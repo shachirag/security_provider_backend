@@ -1227,17 +1227,7 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "name": "brand",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "carNumber",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "insuranceNumber",
+                        "name": "assetNumber",
                         "in": "formData"
                     },
                     {
@@ -1257,12 +1247,7 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "name": "number",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "rcNumber",
+                        "name": "policyNumber",
                         "in": "formData"
                     },
                     {
@@ -5525,10 +5510,7 @@ const docTemplate = `{
         "guardBookings.Car": {
             "type": "object",
             "properties": {
-                "brand": {
-                    "type": "string"
-                },
-                "carNumber": {
+                "assetNumber": {
                     "type": "string"
                 },
                 "image": {
@@ -5541,9 +5523,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "model": {
-                    "type": "string"
-                },
-                "number": {
                     "type": "string"
                 },
                 "vehicleIdentificationNumber": {
@@ -6035,7 +6014,7 @@ const docTemplate = `{
                 "insuranceDoc": {
                     "type": "string"
                 },
-                "insuranceNumber": {
+                "policyNumber": {
                     "type": "string"
                 }
             }
@@ -6201,9 +6180,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "rcDoc": {
-                    "type": "string"
-                },
-                "rcNumber": {
                     "type": "string"
                 }
             }
@@ -7147,6 +7123,9 @@ const docTemplate = `{
                 },
                 "totalAmount": {
                     "type": "number"
+                },
+                "totalTaxes": {
+                    "type": "number"
                 }
             }
         },
@@ -7833,6 +7812,9 @@ const docTemplate = `{
                 },
                 "totalAmount": {
                     "type": "number"
+                },
+                "totalTaxes": {
+                    "type": "number"
                 }
             }
         },
@@ -7850,10 +7832,7 @@ const docTemplate = `{
         "vehicle.Car": {
             "type": "object",
             "properties": {
-                "brand": {
-                    "type": "string"
-                },
-                "carNumber": {
+                "assetNumber": {
                     "type": "string"
                 },
                 "image": {
@@ -7866,9 +7845,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "model": {
-                    "type": "string"
-                },
-                "number": {
                     "type": "string"
                 },
                 "vehicleIdentificationNumber": {
@@ -7924,7 +7900,7 @@ const docTemplate = `{
                 "insuranceDoc": {
                     "type": "string"
                 },
-                "insuranceNumber": {
+                "policyNumber": {
                     "type": "string"
                 }
             }
@@ -7933,9 +7909,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "rcDoc": {
-                    "type": "string"
-                },
-                "rcNumber": {
                     "type": "string"
                 }
             }
@@ -7978,10 +7951,7 @@ const docTemplate = `{
                 "image": {
                     "type": "string"
                 },
-                "insuranceNumber": {
-                    "type": "string"
-                },
-                "rcNumber": {
+                "policyNumber": {
                     "type": "string"
                 }
             }

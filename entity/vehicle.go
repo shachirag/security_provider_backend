@@ -18,23 +18,23 @@ type VehicleEntity struct {
 }
 
 type Car struct {
-	Brand                       string `json:"brand" bson:"brand"`
-	CarNumber                   string `json:"carNumber" bson:"carNumber"`
+	// Brand                       string `json:"brand" bson:"brand"`
+	// CarNumber                   string `json:"carNumber" bson:"carNumber"`
 	Image                       string `json:"image" bson:"image"`
 	Year                        string `json:"year" bson:"year"`
 	Make                        string `json:"make" bson:"make"`
 	Model                       string `json:"model" bson:"model"`
-	Number                      string `json:"number" bson:"number"`
+	AssetNumber                 string `json:"assetNumber" bson:"assetNumber"`
 	VehicleIdentificationNumber string `json:"vehicleIdentificationNumber" bson:"vehicleIdentificationNumber"`
 	LicensePlate                string `json:"licensePlate" bson:"licensePlate"`
 }
 
 type Insurance struct {
-	InsuranceNumber string `json:"insuranceNumber" bson:"insuranceNumber"`
-	InsuranceDoc    string `json:"insuranceDoc" bson:"insuranceDoc"`
+	PolicyNumber string `json:"policyNumber" bson:"policyNumber"`
+	InsuranceDoc string `json:"insuranceDoc" bson:"insuranceDoc"`
 }
 
 type Rc struct {
-	RcNumber string `json:"rcNumber" bson:"rcNumber"`
-	RcDoc    string `json:"rcDoc" bson:"rcDoc"`
+	// RcNumber string `json:"rcNumber" bson:"rcNumber"`
+	RcDoc string `json:"rcDoc" bson:"rcDoc"`
 }

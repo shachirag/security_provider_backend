@@ -23,6 +23,7 @@ type Price struct {
 	SubTotal      float64        `json:"subTotal"`
 	MichTax       float64        `json:"michTax"`
 	FedTax        float64        `json:"fedTax"`
+	TotalTaxes    float64        `json:"totalTaxes"`
 	TotalAmount   float64        `json:"totalAmount"`
 }
 type PickUp struct {

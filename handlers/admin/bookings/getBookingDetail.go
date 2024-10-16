@@ -257,7 +257,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 		},
 		VehicleInformation: &bookings.VehicleInfo{
 			Id:        vehicle.Id,
-			CarNumber: vehicle.Car.CarNumber,
+			CarNumber: vehicle.Car.AssetNumber,
 		},
 		CustomerFeedback: &bookings.Feedback{
 			Rating:      guardReview.Rating,

@@ -279,7 +279,7 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 			if exists {
 				if bookingData[i].VehicleInformation != nil {
 					bookingData[i].VehicleInformation.Id = vehicle.Id
-					bookingData[i].VehicleInformation.CarNumber = vehicle.Car.CarNumber
+					bookingData[i].VehicleInformation.CarNumber = vehicle.Car.AssetNumber
 					bookingData[i].VehicleInformation.Image = vehicle.Car.Image
 				}
 			}

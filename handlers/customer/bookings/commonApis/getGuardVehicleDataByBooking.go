@@ -227,7 +227,7 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 		VehicleInformation: onsiteProtection.VehicleInformation{
 			Id:        vehicle.Id,
 			Image:     vehicle.Car.Image,
-			CarNumber: vehicle.Car.CarNumber,
+			CarNumber: vehicle.Car.AssetNumber,
 		},
 		Polylines:                              polylines,
 		Otp:                                    booking.Otp,

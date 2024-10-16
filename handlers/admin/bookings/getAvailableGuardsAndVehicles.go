@@ -71,8 +71,8 @@ func GetAvailableGuardsVehicles(c *fiber.Ctx) error {
 		}
 		vehicleData = append(vehicleData, bookings.AvailableVehicles{
 			Id:        vehicle.Id,
-			CarName:   vehicle.Car.Brand,
-			CarNumber: vehicle.Car.CarNumber,
+			CarName:   vehicle.Car.Model,
+			CarNumber: vehicle.Car.AssetNumber,
 			Image:     vehicle.Car.Image,
 		})
 	}

@@ -105,7 +105,7 @@ func FetchCancelledBookingsWithPagination(c *fiber.Ctx) error {
 			Customer:  bookings.Customer{},
 			VehicleInformation: &bookings.VehicleInformation{
 				Id:        vehicle.Id,
-				CarNumber: vehicle.Car.CarNumber,
+				CarNumber: vehicle.Car.AssetNumber,
 				Image:     vehicle.Car.Image,
 			},
 			GuardInformation: &bookings.GuardInformation{

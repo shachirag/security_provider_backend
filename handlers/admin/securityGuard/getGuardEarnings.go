@@ -171,7 +171,7 @@ func FetchGuardCompletedBookings(c *fiber.Ctx) error {
 			vehicle, exists := vehicleDetails[vehicleIDs[i]]
 			if exists {
 				bookingData[i].VehicleInformation.Id = vehicle.Id
-				bookingData[i].VehicleInformation.CarNumber = vehicle.Car.CarNumber
+				bookingData[i].VehicleInformation.CarNumber = vehicle.Car.AssetNumber
 				bookingData[i].VehicleInformation.Image = vehicle.Car.Image
 			}
 		}

@@ -204,8 +204,8 @@ func FetchSecurityRideShareById(c *fiber.Ctx) error {
 		},
 		VehicleDetails: guardBookings.VehicleDetails{
 			Id:        vehicle.Id,
-			Name:      vehicle.Car.Brand,
-			CarNumber: vehicle.Car.CarNumber,
+			Name:      vehicle.Car.Model,
+			CarNumber: vehicle.Car.AssetNumber,
 			Image:     vehicle.Car.Image,
 		},
 		GuardDetails: guardBookings.GuardDetails{

@@ -225,7 +225,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		}
 		bookinObj.VehicleInformation = &bookings.VehicleInformation{
 			Id:        vehicle.Id,
-			CarNumber: vehicle.Car.CarNumber,
+			CarNumber: vehicle.Car.AssetNumber,
 			Image:     vehicle.Car.Image,
 		}
 	}

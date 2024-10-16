@@ -1220,17 +1220,7 @@
                     },
                     {
                         "type": "string",
-                        "name": "brand",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "carNumber",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "insuranceNumber",
+                        "name": "assetNumber",
                         "in": "formData"
                     },
                     {
@@ -1250,12 +1240,7 @@
                     },
                     {
                         "type": "string",
-                        "name": "number",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "rcNumber",
+                        "name": "policyNumber",
                         "in": "formData"
                     },
                     {
@@ -5518,10 +5503,7 @@
         "guardBookings.Car": {
             "type": "object",
             "properties": {
-                "brand": {
-                    "type": "string"
-                },
-                "carNumber": {
+                "assetNumber": {
                     "type": "string"
                 },
                 "image": {
@@ -5534,9 +5516,6 @@
                     "type": "string"
                 },
                 "model": {
-                    "type": "string"
-                },
-                "number": {
                     "type": "string"
                 },
                 "vehicleIdentificationNumber": {
@@ -6028,7 +6007,7 @@
                 "insuranceDoc": {
                     "type": "string"
                 },
-                "insuranceNumber": {
+                "policyNumber": {
                     "type": "string"
                 }
             }
@@ -6194,9 +6173,6 @@
             "type": "object",
             "properties": {
                 "rcDoc": {
-                    "type": "string"
-                },
-                "rcNumber": {
                     "type": "string"
                 }
             }
@@ -7140,6 +7116,9 @@
                 },
                 "totalAmount": {
                     "type": "number"
+                },
+                "totalTaxes": {
+                    "type": "number"
                 }
             }
         },
@@ -7826,6 +7805,9 @@
                 },
                 "totalAmount": {
                     "type": "number"
+                },
+                "totalTaxes": {
+                    "type": "number"
                 }
             }
         },
@@ -7843,10 +7825,7 @@
         "vehicle.Car": {
             "type": "object",
             "properties": {
-                "brand": {
-                    "type": "string"
-                },
-                "carNumber": {
+                "assetNumber": {
                     "type": "string"
                 },
                 "image": {
@@ -7859,9 +7838,6 @@
                     "type": "string"
                 },
                 "model": {
-                    "type": "string"
-                },
-                "number": {
                     "type": "string"
                 },
                 "vehicleIdentificationNumber": {
@@ -7917,7 +7893,7 @@
                 "insuranceDoc": {
                     "type": "string"
                 },
-                "insuranceNumber": {
+                "policyNumber": {
                     "type": "string"
                 }
             }
@@ -7926,9 +7902,6 @@
             "type": "object",
             "properties": {
                 "rcDoc": {
-                    "type": "string"
-                },
-                "rcNumber": {
                     "type": "string"
                 }
             }
@@ -7971,10 +7944,7 @@
                 "image": {
                     "type": "string"
                 },
-                "insuranceNumber": {
-                    "type": "string"
-                },
-                "rcNumber": {
+                "policyNumber": {
                     "type": "string"
                 }
             }

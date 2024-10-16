@@ -163,7 +163,7 @@ func FetchCompletedBookingsWithPagination(c *fiber.Ctx) error {
 			if exists {
 				if response.BookingsRes[i].VehicleInformation != nil {
 					response.BookingsRes[i].VehicleInformation.Id = vehicle.Id
-					response.BookingsRes[i].VehicleInformation.CarNumber = vehicle.Car.CarNumber
+					response.BookingsRes[i].VehicleInformation.CarNumber = vehicle.Car.AssetNumber
 					response.BookingsRes[i].VehicleInformation.Image = vehicle.Car.Image
 				}
 			}

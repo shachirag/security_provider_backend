@@ -1333,9 +1333,7 @@ definitions:
     type: object
   guardBookings.Car:
     properties:
-      brand:
-        type: string
-      carNumber:
+      assetNumber:
         type: string
       image:
         type: string
@@ -1344,8 +1342,6 @@ definitions:
       make:
         type: string
       model:
-        type: string
-      number:
         type: string
       vehicleIdentificationNumber:
         type: string
@@ -1666,7 +1662,7 @@ definitions:
     properties:
       insuranceDoc:
         type: string
-      insuranceNumber:
+      policyNumber:
         type: string
     type: object
   guardBookings.NotificationResData:
@@ -1773,8 +1769,6 @@ definitions:
   guardBookings.Rc:
     properties:
       rcDoc:
-        type: string
-      rcNumber:
         type: string
     type: object
   guardBookings.Review:
@@ -2387,6 +2381,8 @@ definitions:
         type: number
       totalAmount:
         type: number
+      totalTaxes:
+        type: number
     type: object
   onsiteProtection.Review:
     properties:
@@ -2830,6 +2826,8 @@ definitions:
         type: number
       totalAmount:
         type: number
+      totalTaxes:
+        type: number
     type: object
   vehicle.AddVehicleResDto:
     properties:
@@ -2840,9 +2838,7 @@ definitions:
     type: object
   vehicle.Car:
     properties:
-      brand:
-        type: string
-      carNumber:
+      assetNumber:
         type: string
       image:
         type: string
@@ -2851,8 +2847,6 @@ definitions:
       make:
         type: string
       model:
-        type: string
-      number:
         type: string
       vehicleIdentificationNumber:
         type: string
@@ -2888,14 +2882,12 @@ definitions:
     properties:
       insuranceDoc:
         type: string
-      insuranceNumber:
+      policyNumber:
         type: string
     type: object
   vehicle.Rc:
     properties:
       rcDoc:
-        type: string
-      rcNumber:
         type: string
     type: object
   vehicle.VehcilePaginationResponse:
@@ -2923,9 +2915,7 @@ definitions:
         type: string
       image:
         type: string
-      insuranceNumber:
-        type: string
-      rcNumber:
+      policyNumber:
         type: string
     type: object
   vehicle.VehicleResponse:
@@ -3750,13 +3740,7 @@ paths:
         required: true
         type: string
       - in: formData
-        name: brand
-        type: string
-      - in: formData
-        name: carNumber
-        type: string
-      - in: formData
-        name: insuranceNumber
+        name: assetNumber
         type: string
       - in: formData
         name: licensePlate
@@ -3768,10 +3752,7 @@ paths:
         name: model
         type: string
       - in: formData
-        name: number
-        type: string
-      - in: formData
-        name: rcNumber
+        name: policyNumber
         type: string
       - in: formData
         name: vehicleIdentificationNumber
