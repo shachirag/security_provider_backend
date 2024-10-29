@@ -23,6 +23,8 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	app.Get("/health", handlers.HealthCheck)
 
 	app.Post("/payment-intent-status", stripedetailsHandler.PaymentIntentStatusWebhookNew)
+	app.Get("/get-businesses", commonApis.FetchBusiness)
+	app.Get("/get-dress-codes", commonApis.FetchDressCodes)
 
 	/* ---------- Protected Routes ----- */
 	secret := os.Getenv("JWT_SECRET_KEY")

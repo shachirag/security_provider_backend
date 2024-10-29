@@ -39,6 +39,23 @@ type BookingEntity struct {
 	Emergency                              *[]Emergency                              `json:"emergency,omitempty" bson:"emergency,omitempty"`
 }
 
+type DressCode struct {
+	Name  string `json:"name" bson:"name"`
+	Image string `json:"image" bson:"image"`
+}
+
+type BusinessInformation struct {
+	Name        string                `json:"name" bson:"name"`
+	Email       string                `json:"email" bson:"email"`
+	PhoneNumber PhoneNumber           `json:"phoneNumber" bson:"phoneNumber"`
+	Business    BusinessBookingEntity `json:"business" bson:"business"`
+}
+
+type BusinessBookingEntity struct {
+	Name  string  `json:"name" bson:"name"`
+	Price float64 `json:"price" bson:"price"`
+}
+
 type Emergency struct {
 	Id              primitive.ObjectID `json:"id" bson:"id"`
 	IsAlertActive   bool               `json:"isAlertActive" bson:"isAlertActive"`
@@ -112,11 +129,25 @@ type GuardCurrentLocation struct {
 }
 
 type OnSiteLocation struct {
-	Site                   Site                   `json:"site" bson:"site"`
-	WillGuardLeaveProperty WillGuardLeaveProperty `json:"willGuardLeaveProperty" bson:"willGuardLeaveProperty"`
-	DistanceInKm           float64                `json:"distanceInKm" bson:"distanceInKm"`
-	DurationInMint         float64                `json:"durationInMint" bson:"durationInMint"`
-	PolyLines              []PolyLines            `json:"polyLines" bson:"polyLines"`
+	DressCode                    DressCode              `json:"dressCode" bson:"dressCode"`
+	NoOfGuards                   int64                  `json:"noOfGuards" bson:"noOfGuards"`
+	NoOfVehicles                 int64                  `json:"noOfVehicles" bson:"noOfVehicles"`
+	BusinessInformation          BusinessInformation    `json:"businessInformation" bson:"businessInformation"`
+	GuardsRoleAndResponsiblities string                 `json:"guardsRoleAndResponsiblities" bson:"guardsRoleAndResponsiblities"`
+	NeededHours                  int64                  `json:"neededHours" bson:"neededHours"`
+	IsMulitpleDays               IsMulitpleDays         `json:"isMulitpleDays" bson:"isMulitpleDays"`
+	WillNeedPatrolServices       bool                   `json:"willNeedPatrolServices" bson:"willNeedPatrolServices"`
+	Site                         Site                   `json:"site" bson:"site"`
+	WillGuardLeaveProperty       WillGuardLeaveProperty `json:"willGuardLeaveProperty" bson:"willGuardLeaveProperty"`
+	PolyLines                    []PolyLines            `json:"polyLines" bson:"polyLines"`
+	// DistanceInKm                 float64                `json:"distanceInKm" bson:"distanceInKm"`
+	// DurationInMint               float64                `json:"durationInMint" bson:"durationInMint"`
+}
+
+type IsMulitpleDays struct {
+	Status   bool       `json:"status" bson:"status"`
+	FromDate *time.Time `json:"fromDate,omitempty" bson:"fromDate,omitempty"`
+	ToDate   *time.Time `json:"toDate,omitempty" bson:"toDate,omitempty"`
 }
 
 type WillGuardLeaveProperty struct {

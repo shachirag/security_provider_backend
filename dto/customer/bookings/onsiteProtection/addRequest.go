@@ -1,5 +1,7 @@
 package onsiteProtection
 
+import "time"
+
 type AddBookingReqDto struct {
 	UserID    string   `json:"userId"`
 	GuardType string   `json:"guardType"`
@@ -8,39 +10,77 @@ type AddBookingReqDto struct {
 	Location  Location `json:"location"`
 	Price     Price    `json:"price"`
 }
+
 type Site struct {
 	SiteLat     float64 `json:"siteLat"`
 	SiteLng     float64 `json:"siteLng"`
 	SiteAddress string  `json:"siteAddress"`
 }
+
 type OtherLocations struct {
 	Lat     float64 `json:"lat"`
 	Lng     float64 `json:"lng"`
 	Address string  `json:"address"`
 }
+
 type WillGuardLeaveProperty struct {
 	Status         bool              `json:"status"`
 	OtherLocations *[]OtherLocations `json:"otherLocations"`
 }
+
 type PolyLine struct {
 	Lat float64 `json:"lat"`
 	Lng float64 `json:"lng"`
 }
+
 type Location struct {
-	Site                   Site                   `json:"site"`
-	WillGuardLeaveProperty WillGuardLeaveProperty `json:"willGuardLeaveProperty"`
-	DistanceInKm           float64                `json:"distanceInKm"`
-	DurationInMint         float64                `json:"durationInMint"`
-	PolyLine               []PolyLine             `json:"polyLine"`
+	DressCode                    DressCode              `json:"dressCode" bson:"dressCode"`
+	NoOfGuards                   int64                  `json:"noOfGuards" bson:"noOfGuards"`
+	NoOfVehicles                 int64                  `json:"noOfVehicles" bson:"noOfVehicles"`
+	BusinessInformation          BusinessInformation    `json:"businessInformation" bson:"businessInformation"`
+	GuardsRoleAndResponsiblities string                 `json:"guardsRoleAndResponsiblities" bson:"guardsRoleAndResponsiblities"`
+	NeededHours                  int64                  `json:"neededHours" bson:"neededHours"`
+	IsMulitpleDays               IsMulitpleDays         `json:"isMulitpleDays" bson:"isMulitpleDays"`
+	Site                         Site                   `json:"site"`
+	WillGuardLeaveProperty       WillGuardLeaveProperty `json:"willGuardLeaveProperty"`
+	PolyLine                     []PolyLine             `json:"polyLine"`
+	// DistanceInKm           float64                `json:"distanceInKm"`
+	// DurationInMint         float64                `json:"durationInMint"`
 }
+
+type DressCode struct {
+	Name  string `json:"name" bson:"name"`
+	Image string `json:"image" bson:"image"`
+}
+
+type BusinessInformation struct {
+	Name        string             `json:"name" bson:"name"`
+	Email       string             `json:"email" bson:"email"`
+	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
+	Business    BusinessBookingReq `json:"business" bson:"business"`
+}
+
+type BusinessBookingReq struct {
+	Name  string  `json:"name" bson:"name"`
+	Price float64 `json:"price" bson:"price"`
+}
+
+type IsMulitpleDays struct {
+	Status   bool       `json:"status" bson:"status"`
+	FromDate *time.Time `json:"fromDate,omitempty" bson:"fromDate,omitempty"`
+	ToDate   *time.Time `json:"toDate,omitempty" bson:"toDate,omitempty"`
+}
+
 type DurationPrice struct {
 	DurationInHour int64   `json:"durationInHour"`
 	Price          float64 `json:"price"`
 }
+
 type DistancePrice struct {
 	DistanceInKm float64 `json:"distanceInKm"`
 	Price        float64 `json:"price"`
 }
+
 type Price struct {
 	DurationPrice *DurationPrice `json:"durationPrice"`
 	DistancePrice *DistancePrice `json:"distancePrice"`

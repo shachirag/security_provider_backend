@@ -40,3 +40,23 @@ type MiscTimerPricePerMinuteEntity struct {
 	Id    string  `json:"id" bson:"_id"`
 	Price float64 `json:"price" bson:"price"`
 }
+
+type BusinessesEntity struct {
+	Id         string     `json:"id" bson:"_id"`
+	Businesses []Business `json:"businesses" bson:"businesses"`
+}
+
+type Business struct {
+	Name  string  `json:"name" bson:"name"`
+	Price float64 `json:"price" bson:"price"`
+}
+
+type DressCodesEntity struct {
+	Id         string       `json:"id" bson:"_id"`
+	DressCodes []DressCodes `json:"dressCodes" bson:"dressCodes"`
+}
+
+type DressCodes struct {
+	Name   string `json:"name" bson:"name"`
+	Image string `json:"image" bson:"image"`
+}

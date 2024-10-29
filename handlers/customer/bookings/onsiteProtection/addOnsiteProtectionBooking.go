@@ -107,24 +107,24 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		}
 	}
 
-	var distanceInKm float64
-	var distancePrice float64
+	// var distanceInKm float64
+	// var distancePrice float64
 
-	if data.Price.DistancePrice != nil {
-		distanceInKm = data.Price.DistancePrice.DistanceInKm
-		distancePrice = data.Price.DistancePrice.Price
-	} else {
-		data.Price.DistancePrice = nil
-	}
+	// if data.Price.DistancePrice != nil {
+	// 	distanceInKm = data.Price.DistancePrice.DistanceInKm
+	// 	distancePrice = data.Price.DistancePrice.Price
+	// } else {
+	// 	data.Price.DistancePrice = nil
+	// }
 
-	var durationInHour int64
-	var durationPrice float64
-	if data.Price.DurationPrice != nil {
-		durationInHour = data.Price.DurationPrice.DurationInHour
-		durationPrice = data.Price.DurationPrice.Price
-	} else {
-		data.Price.DurationPrice = nil
-	}
+	// var durationInHour int64
+	// var durationPrice float64
+	// if data.Price.DurationPrice != nil {
+	// 	durationInHour = data.Price.DurationPrice.DurationInHour
+	// 	durationPrice = data.Price.DurationPrice.Price
+	// } else {
+	// 	data.Price.DurationPrice = nil
+	// }
 
 	otp := utils.Generate4DigitOtp()
 
@@ -138,14 +138,14 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		CustomerId: customerID,
 		Otp:        otp,
 		Price: entity.Price{
-			DurationPrice: &entity.DurationPrice{
-				DurationInHour: durationInHour,
-				Price:          durationPrice,
-			},
-			DistancePrice: &entity.DistancePrice{
-				DistanceInKm: distanceInKm,
-				Price:        distancePrice,
-			},
+			// DurationPrice: &entity.DurationPrice{
+			// 	DurationInHour: durationInHour,
+			// 	Price:          durationPrice,d
+			// },
+			// DistancePrice: &entity.DistancePrice{
+			// 	DistanceInKm: distanceInKm,
+			// 	Price:        distancePrice,
+			// },
 			SubTotal:    data.Price.SubTotal,
 			MichTax:     data.Price.MichTax,
 			FedTax:      data.Price.FedTax,
@@ -154,8 +154,8 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		},
 		DateTime: dateTime,
 		OnSiteLocation: &entity.OnSiteLocation{
-			DistanceInKm:   data.Location.DistanceInKm,
-			DurationInMint: data.Location.DurationInMint,
+			// DistanceInKm:   data.Location.DistanceInKm,
+			// DurationInMint: data.Location.DurationInMint,
 			PolyLines: []entity.PolyLines{
 				{
 					Id:       primitive.NewObjectID(),
