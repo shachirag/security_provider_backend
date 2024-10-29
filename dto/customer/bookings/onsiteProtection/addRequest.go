@@ -1,12 +1,9 @@
 package onsiteProtection
 
-import "time"
-
 type AddBookingReqDto struct {
 	UserID    string   `json:"userId"`
 	GuardType string   `json:"guardType"`
 	Purpose   string   `json:"purpose"`
-	DateTime  string   `json:"dateTime"`
 	Location  Location `json:"location"`
 	Price     Price    `json:"price"`
 }
@@ -41,6 +38,7 @@ type Location struct {
 	GuardsRoleAndResponsiblities string                 `json:"guardsRoleAndResponsiblities" bson:"guardsRoleAndResponsiblities"`
 	NeededHours                  int64                  `json:"neededHours" bson:"neededHours"`
 	IsMulitpleDays               IsMulitpleDays         `json:"isMulitpleDays" bson:"isMulitpleDays"`
+	WillNeedPatrolServices       bool                   `json:"willNeedPatrolServices" bson:"willNeedPatrolServices"`
 	Site                         Site                   `json:"site"`
 	WillGuardLeaveProperty       WillGuardLeaveProperty `json:"willGuardLeaveProperty"`
 	PolyLine                     []PolyLine             `json:"polyLine"`
@@ -66,9 +64,10 @@ type BusinessBookingReq struct {
 }
 
 type IsMulitpleDays struct {
-	Status   bool       `json:"status" bson:"status"`
-	FromDate *time.Time `json:"fromDate,omitempty" bson:"fromDate,omitempty"`
-	ToDate   *time.Time `json:"toDate,omitempty" bson:"toDate,omitempty"`
+	Status   bool    `json:"status" bson:"status"`
+	DateTime *string `json:"dateTime"  bson:"dateTime"`
+	FromDate *string `json:"fromDate,omitempty" bson:"fromDate,omitempty"`
+	ToDate   *string `json:"toDate,omitempty" bson:"toDate,omitempty"`
 }
 
 type DurationPrice struct {
@@ -84,11 +83,11 @@ type DistancePrice struct {
 type Price struct {
 	DurationPrice *DurationPrice `json:"durationPrice"`
 	DistancePrice *DistancePrice `json:"distancePrice"`
-	SubTotal      float64        `json:"subTotal"`
-	MichTax       float64        `json:"michTax"`
-	FedTax        float64        `json:"fedTax"`
-	TotalTaxes    float64        `json:"totalTaxes"`
-	TotalAmount   float64        `json:"totalAmount"`
+	SubTotal    float64 `json:"subTotal"`
+	MichTax     float64 `json:"michTax"`
+	FedTax      float64 `json:"fedTax"`
+	TotalTaxes  float64 `json:"totalTaxes"`
+	TotalAmount float64 `json:"totalAmount"`
 }
 
 type StatusResDto struct {

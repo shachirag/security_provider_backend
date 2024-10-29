@@ -6,7 +6,6 @@ import (
 	bookings "security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
 	dataAccess "security_provider_backend/utils/dataAccess"
-	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -29,13 +28,32 @@ var ctx = context.Background()
 func FetchPendingBookingsWithPagination(c *fiber.Ctx) error {
 	bookingColl := database.GetCollection("booking")
 
-	currentTime := time.Now().UTC()
+	// currentTime := time.Now().UTC()
 
 	filter := bson.M{
 		"status":        "pending",
 		"paymentStatus": "initiated",
-		"dateTime":      bson.M{"$gte": currentTime},
+		// "dateTime":      bson.M{"$gte": currentTime},
 	}
+
+	// filter := bson.M{
+	// 	"status":        "pending",
+	// 	"paymentStatus": "initiated",
+	// 	"$or": []bson.M{
+	// 		{
+	// 			"onSiteLocation.isMulitpleDays.status":   true,
+	// 			"onSiteLocation.isMulitpleDays.fromDate": bson.M{"$gte": currentTime},
+	// 		},
+	// 		{
+	// 			"onSiteLocation.isMulitpleDays.status": false,
+	// 			"dateTime":                             bson.M{"$gte": currentTime},
+	// 		},
+	// 		{
+	// 			"onSiteLocation": bson.M{"$exists": false},
+	// 			"dateTime":       bson.M{"$gte": currentTime},
+	// 		},
+	// 	},
+	// }
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
 
@@ -74,7 +92,7 @@ func FetchPendingBookingsWithPagination(c *fiber.Ctx) error {
 			GuardType:       booking.GuardType,
 			SubType:         &subType,
 			Status:          booking.Status,
-			BookingDateTime: &booking.DateTime,
+			BookingDateTime: &booking.CreatedAt,
 			TotalAmount:     &booking.Price.TotalAmount,
 			Customer:        bookings.Customer{},
 		})

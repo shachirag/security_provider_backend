@@ -130,7 +130,7 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 
 		var adminLocationUnreadCounts int32
 		if booking.StreamChannelIds != nil && booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts != nil {
-			adminLocationUnreadCounts=*booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts
+			adminLocationUnreadCounts = *booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts
 		}
 
 		customerAdminChannelId := ""

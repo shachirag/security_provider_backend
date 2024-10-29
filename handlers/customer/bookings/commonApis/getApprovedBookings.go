@@ -7,6 +7,7 @@ import (
 	middleware "security_provider_backend/dto/middleware"
 	"security_provider_backend/entity"
 	"strconv"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -114,16 +115,54 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 			guardUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.GuardUnreadCounts
 		}
 
+		var bookingDateTime, bookingFromDateTime, bookingToDateTime *time.Time
+		if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
+			if booking.OnSiteLocation.IsMulitpleDays.Status {
+				if booking.OnSiteLocation.IsMulitpleDays.FromDate != nil {
+					bookingFromDateTime = booking.OnSiteLocation.IsMulitpleDays.FromDate
+				} else {
+					bookingFromDateTime = nil
+				}
+				if booking.OnSiteLocation.IsMulitpleDays.ToDate != nil {
+					bookingToDateTime = booking.OnSiteLocation.IsMulitpleDays.ToDate
+				} else {
+					bookingToDateTime = nil
+				}
+			} else {
+				if booking.DateTime != nil {
+					bookingDateTime = booking.DateTime
+				} else {
+					bookingDateTime = nil
+				}
+			}
+		} else {
+			if booking.DateTime != nil {
+				bookingDateTime = booking.DateTime
+			} else {
+				bookingDateTime = nil
+			}
+		}
+
+		var isMultileDays *bool
+		if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
+			isMultileDays = &booking.OnSiteLocation.IsMulitpleDays.Status
+		} else {
+			isMultileDays = nil
+		}
+
 		appointmentRes := onsiteProtection.GetApprovedBookingsRes{
-			Id:              booking.Id,
-			Type:            booking.Type,
-			GuardType:       booking.GuardType,
-			BookingDateTime: booking.DateTime,
-			TotalAmount:     booking.Price.TotalAmount,
-			Status:          booking.Status,
-			SubType:         booking.SubType,
-			DurationInHour:  &durationTime,
-			DistanceInKm:    distanceInKm,
+			Id:                  booking.Id,
+			Type:                booking.Type,
+			GuardType:           booking.GuardType,
+			BookingDateTime:     bookingDateTime,
+			IsMultipleDays:      isMultileDays,
+			BookingFromDateTime: bookingFromDateTime,
+			BookingToDateTime:   bookingToDateTime,
+			TotalAmount:         booking.Price.TotalAmount,
+			Status:              booking.Status,
+			SubType:             booking.SubType,
+			DurationInHour:      &durationTime,
+			DistanceInKm:        distanceInKm,
 			StreamChannelIds: &onsiteProtection.StreamChannelIds{
 				CustomerAdminChannelId: customerAdminChannelId,
 				GuardAdminChannelId:    guardAdminChannelId,

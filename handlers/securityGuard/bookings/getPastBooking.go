@@ -6,6 +6,7 @@ import (
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 	"security_provider_backend/entity"
 	dataAccess "security_provider_backend/utils/dataAccess"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -21,7 +22,6 @@ import (
 // @Router /guard/bookings/get-past-bookings [get]
 func GetPastBookings(c *fiber.Ctx) error {
 
-	
 	var (
 		bookingColl = database.GetCollection("booking")
 	)
@@ -59,12 +59,50 @@ func GetPastBookings(c *fiber.Ctx) error {
 
 		customerIds = append(customerIds, guard.CustomerId)
 
+		var bookingDateTime, bookingFromDateTime, bookingToDateTime *time.Time
+		if guard.Type == "Onsite Protection" && guard.OnSiteLocation != nil {
+			if guard.OnSiteLocation.IsMulitpleDays.Status {
+				if guard.OnSiteLocation.IsMulitpleDays.FromDate != nil {
+					bookingFromDateTime = guard.OnSiteLocation.IsMulitpleDays.FromDate
+				} else {
+					bookingFromDateTime = nil
+				}
+				if guard.OnSiteLocation.IsMulitpleDays.ToDate != nil {
+					bookingToDateTime = guard.OnSiteLocation.IsMulitpleDays.ToDate
+				} else {
+					bookingToDateTime = nil
+				}
+			} else {
+				if guard.DateTime != nil {
+					bookingDateTime = guard.DateTime
+				} else {
+					bookingDateTime = nil
+				}
+			}
+		} else {
+			if guard.DateTime != nil {
+				bookingDateTime = guard.DateTime
+			} else {
+				bookingDateTime = nil
+			}
+		}
+
+		var isMultileDays *bool
+		if guard.Type == "Onsite Protection" && guard.OnSiteLocation != nil {
+			isMultileDays = &guard.OnSiteLocation.IsMulitpleDays.Status
+		} else {
+			isMultileDays = nil
+		}
+
 		bookingData = append(bookingData, guardBookings.GetPastBookingRes{
-			Id:              guard.Id,
-			Type:            guard.Type,
-			BookingDateTime: guard.DateTime,
-			TotalAmount:     guard.Price.TotalAmount,
-			Status:          guard.Status,
+			Id:                  guard.Id,
+			Type:                guard.Type,
+			BookingDateTime:     bookingDateTime,
+			IsMultipleDays:      isMultileDays,
+			BookingFromDateTime: bookingFromDateTime,
+			BookingToDateTime:   bookingToDateTime,
+			TotalAmount:         guard.Price.TotalAmount,
+			Status:              guard.Status,
 		})
 	}
 

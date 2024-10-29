@@ -6,6 +6,7 @@ import (
 	middleware "security_provider_backend/dto/middleware"
 	"security_provider_backend/entity"
 	dataAccess "security_provider_backend/utils/dataAccess"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -73,16 +74,53 @@ func GetPastBookings(c *fiber.Ctx) error {
 			distanceInKm = booking.Price.DistancePrice.DistanceInKm
 		}
 
+		var bookingDateTime, bookingFromDateTime, bookingToDateTime *time.Time
+		if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
+			if booking.OnSiteLocation.IsMulitpleDays.Status {
+				if booking.OnSiteLocation.IsMulitpleDays.FromDate != nil {
+					bookingFromDateTime = booking.OnSiteLocation.IsMulitpleDays.FromDate
+				} else {
+					bookingFromDateTime = nil
+				}
+				if booking.OnSiteLocation.IsMulitpleDays.ToDate != nil {
+					bookingToDateTime = booking.OnSiteLocation.IsMulitpleDays.ToDate
+				} else {
+					bookingToDateTime = nil
+				}
+			} else {
+				if booking.DateTime != nil {
+					bookingDateTime = booking.DateTime
+				} else {
+					bookingDateTime = nil
+				}
+			}
+		} else {
+			if booking.DateTime != nil {
+				bookingDateTime = booking.DateTime
+			} else {
+				bookingDateTime = nil
+			}
+		}
+
+		var isMultileDays *bool
+		if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
+			isMultileDays = &booking.OnSiteLocation.IsMulitpleDays.Status
+		} else {
+			isMultileDays = nil
+		}
 		res := commonApis.GetPastBookingRes{
-			Id:              booking.Id,
-			Type:            booking.Type,
-			SubType:         booking.SubType,
-			BookingDateTime: booking.DateTime,
-			TotalAmount:     booking.Price.TotalAmount,
-			Status:          booking.Status,
-			GuardType:       &booking.GuardType,
-			DurationInHour:  &durationTime,
-			DistanceInKm:    &distanceInKm,
+			Id:                  booking.Id,
+			Type:                booking.Type,
+			SubType:             booking.SubType,
+			IsMultipleDays:      isMultileDays,
+			BookingDateTime:     bookingDateTime,
+			BookingFromDateTime: bookingFromDateTime,
+			BookingToDateTime:   bookingToDateTime,
+			TotalAmount:         booking.Price.TotalAmount,
+			Status:              booking.Status,
+			GuardType:           &booking.GuardType,
+			DurationInHour:      &durationTime,
+			DistanceInKm:        &distanceInKm,
 		}
 
 		if booking.GuardVechileInformation != nil && !booking.GuardVechileInformation.GuardId.IsZero() {

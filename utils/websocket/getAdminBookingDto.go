@@ -4,6 +4,7 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
+	"time"
 
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -98,7 +99,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 
 	var adminLocationUnreadCounts int32
 	if booking.StreamChannelIds != nil && booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts != nil {
-		adminLocationUnreadCounts=*booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts
+		adminLocationUnreadCounts = *booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts
 	}
 
 	customerAdminChannelId := ""
@@ -124,6 +125,22 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		guardUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.GuardUnreadCounts
 	}
 
+	var fromDate time.Time
+	var toDate time.Time
+	var dateTime time.Time
+
+	if booking.OnSiteLocation != nil && booking.OnSiteLocation.IsMulitpleDays.FromDate != nil {
+		fromDate = *booking.OnSiteLocation.IsMulitpleDays.FromDate
+	}
+
+	if booking.OnSiteLocation != nil && booking.OnSiteLocation.IsMulitpleDays.ToDate != nil {
+		toDate = *booking.OnSiteLocation.IsMulitpleDays.ToDate
+	}
+
+	if booking.OnSiteLocation != nil && booking.DateTime != nil {
+		dateTime = *booking.DateTime
+	}
+
 	bookinObj := bookings.GetBookingRes{
 		Id:            booking.Id,
 		BookingId:     booking.BookingId,
@@ -136,7 +153,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		},
 		Status:          booking.Status,
 		TotalAmount:     &booking.Price.TotalAmount,
-		BookingDateTime: &booking.DateTime,
+		BookingDateTime: booking.DateTime,
 		SubType:         booking.SubType,
 		OngoingStatus:   &booking.OngoingStatus,
 		CompletedOn:     booking.CompletedBookingDateTime,
@@ -173,6 +190,34 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			Polylines: securityRidePolylines,
 		},
 		OnSiteLocation: &bookings.OnSiteLocation{
+			DressCode: bookings.DressCode{
+				Name:  booking.OnSiteLocation.DressCode.Name,
+				Image: booking.OnSiteLocation.DressCode.Image,
+			},
+			NoOfGuards:   booking.OnSiteLocation.NoOfGuards,
+			NoOfVehicles: booking.OnSiteLocation.NoOfVehicles,
+			BusinessInformation: bookings.BusinessInformation{
+				Name:  booking.OnSiteLocation.BusinessInformation.Name,
+				Email: booking.OnSiteLocation.BusinessInformation.Email,
+				PhoneNumber: bookings.PhoneNumber{
+					DialCode:    booking.OnSiteLocation.BusinessInformation.PhoneNumber.DialCode,
+					Number:      booking.OnSiteLocation.BusinessInformation.PhoneNumber.Number,
+					CountryCode: booking.OnSiteLocation.BusinessInformation.PhoneNumber.CountryCode,
+				},
+				Business: bookings.BusinessBookingDto{
+					Type:  booking.OnSiteLocation.BusinessInformation.Business.Name,
+					Price: booking.OnSiteLocation.BusinessInformation.Business.Price,
+				},
+			},
+			GuardsRoleAndResponsiblities: booking.OnSiteLocation.GuardsRoleAndResponsiblities,
+			NeededHours:                  booking.OnSiteLocation.NeededHours,
+			WillNeedPatrolServices:       booking.OnSiteLocation.WillNeedPatrolServices,
+			IsMulitpleDays: bookings.IsMulitpleDays{
+				Status:   booking.OnSiteLocation.IsMulitpleDays.Status,
+				FromDate: &fromDate,
+				ToDate:   &toDate,
+				DateTime: &dateTime,
+			},
 			Site: bookings.SiteAddress{
 				SiteAddress: onsiteSiteAddress,
 				Type:        "Point",

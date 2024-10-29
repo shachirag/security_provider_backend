@@ -16,7 +16,7 @@ type BookingEntity struct {
 	BookingId                              string                                    `json:"bookingId" bson:"bookingId"`
 	Price                                  Price                                     `json:"price" bson:"price"`
 	GuardType                              string                                    `json:"guardType" bson:"guardType"`
-	DateTime                               time.Time                                 `json:"dateTime" bson:"dateTime"`
+	DateTime                               *time.Time                                `json:"dateTime,omitempty" bson:"dateTime,omitempty"`
 	Otp                                    string                                    `json:"otp" bson:"otp"`
 	GuardVechileInformation                *GuardVechileInformation                  `json:"guardVechileInformation,omitempty" bson:"guardVechileInformation,omitempty"`
 	SubType                                *string                                   `json:"subType,omitempty" bson:"subType,omitempty"`

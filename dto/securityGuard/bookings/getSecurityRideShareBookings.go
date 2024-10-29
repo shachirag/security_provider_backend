@@ -17,7 +17,10 @@ type GetSecurityGuardBookingRes struct {
 	Type                             string                           `json:"type" bson:"type"`
 	SubType                          *string                          `json:"subType,omitempty" bson:"subType,omitempty"`
 	GuardType                        string                           `json:"guardType" bson:"guardType"`
-	BookingDateTime                  time.Time                        `json:"bookingDateTime" bson:"bookingDateTime"`
+	IsMultipleDays                   *bool                            `json:"isMultipleDays,omitempty" bson:"isMultipleDays,omitempty"`
+	BookingDateTime                  *time.Time                       `json:"bookingDateTime,omitempty" bson:"bookingDateTime,omitempty"`
+	BookingFromDateTime              *time.Time                       `json:"bookingFromDateTime,omitempty" bson:"bookingFromDateTime,omitempty"`
+	BookingToDateTime                *time.Time                       `json:"bookingToDateTime,omitempty" bson:"bookingToDateTime,omitempty"`
 	TotalAmount                      float64                          `json:"totalAmount" bson:"totalAmount"`
 	Status                           string                           `json:"status" bson:"status"`
 	Customer                         CustomerData                     `json:"customer" bson:"customer"`

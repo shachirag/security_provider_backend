@@ -73,19 +73,14 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 	bookingId := fmt.Sprintf("%06d", currentCount+1)
 
 	var dateTime time.Time
-	if data.DateTime != "" {
-		dateTime, err = time.Parse(time.DateTime, data.DateTime)
+	if data.Location.IsMulitpleDays.DateTime != nil {
+		dateTime, err = time.Parse(time.DateTime, *data.Location.IsMulitpleDays.DateTime)
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.AddBookingResDto{
 				Status:  false,
 				Message: "Failed to parse dateTime date: " + err.Error(),
 			})
 		}
-	} else {
-		return c.Status(fiber.StatusBadRequest).JSON(onsiteProtection.AddBookingResDto{
-			Status:  false,
-			Message: "dateTime is mandatory",
-		})
 	}
 
 	var polylines []entity.PolyLine
@@ -107,24 +102,46 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		}
 	}
 
-	// var distanceInKm float64
-	// var distancePrice float64
+	var fromDate time.Time
+	if data.Location.IsMulitpleDays.FromDate != nil {
+		fromDate, err = time.Parse(time.DateTime, *data.Location.IsMulitpleDays.FromDate)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.AddBookingResDto{
+				Status:  false,
+				Message: "Failed to parse FromDate date: " + err.Error(),
+			})
+		}
+	}
 
-	// if data.Price.DistancePrice != nil {
-	// 	distanceInKm = data.Price.DistancePrice.DistanceInKm
-	// 	distancePrice = data.Price.DistancePrice.Price
-	// } else {
-	// 	data.Price.DistancePrice = nil
-	// }
+	var toDate time.Time
+	if data.Location.IsMulitpleDays.ToDate != nil {
+		toDate, err = time.Parse(time.DateTime, *data.Location.IsMulitpleDays.ToDate)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.AddBookingResDto{
+				Status:  false,
+				Message: "Failed to parse toDate date: " + err.Error(),
+			})
+		}
+	}
 
-	// var durationInHour int64
-	// var durationPrice float64
-	// if data.Price.DurationPrice != nil {
-	// 	durationInHour = data.Price.DurationPrice.DurationInHour
-	// 	durationPrice = data.Price.DurationPrice.Price
-	// } else {
-	// 	data.Price.DurationPrice = nil
-	// }
+	var distanceInKm float64
+	var distancePrice float64
+
+	if data.Price.DistancePrice != nil {
+		distanceInKm = data.Price.DistancePrice.DistanceInKm
+		distancePrice = data.Price.DistancePrice.Price
+	} else {
+		data.Price.DistancePrice = nil
+	}
+
+	var durationInHour int64
+	var durationPrice float64
+	if data.Price.DurationPrice != nil {
+		durationInHour = data.Price.DurationPrice.DurationInHour
+		durationPrice = data.Price.DurationPrice.Price
+	} else {
+		data.Price.DurationPrice = nil
+	}
 
 	otp := utils.Generate4DigitOtp()
 
@@ -137,25 +154,50 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		Reason:     data.Purpose,
 		CustomerId: customerID,
 		Otp:        otp,
+		DateTime:   &dateTime,
 		Price: entity.Price{
-			// DurationPrice: &entity.DurationPrice{
-			// 	DurationInHour: durationInHour,
-			// 	Price:          durationPrice,d
-			// },
-			// DistancePrice: &entity.DistancePrice{
-			// 	DistanceInKm: distanceInKm,
-			// 	Price:        distancePrice,
-			// },
+			DurationPrice: &entity.DurationPrice{
+				DurationInHour: durationInHour,
+				Price:          durationPrice,
+			},
+			DistancePrice: &entity.DistancePrice{
+				DistanceInKm: distanceInKm,
+				Price:        distancePrice,
+			},
 			SubTotal:    data.Price.SubTotal,
 			MichTax:     data.Price.MichTax,
 			FedTax:      data.Price.FedTax,
 			TotalTaxes:  data.Price.TotalTaxes,
 			TotalAmount: data.Price.TotalAmount,
 		},
-		DateTime: dateTime,
 		OnSiteLocation: &entity.OnSiteLocation{
-			// DistanceInKm:   data.Location.DistanceInKm,
-			// DurationInMint: data.Location.DurationInMint,
+			DressCode: entity.DressCode{
+				Image: data.Location.DressCode.Image,
+				Name:  data.Location.DressCode.Name,
+			},
+			NoOfGuards:   data.Location.NoOfGuards,
+			NoOfVehicles: data.Location.NoOfVehicles,
+			BusinessInformation: entity.BusinessInformation{
+				Name:  data.Location.BusinessInformation.Name,
+				Email: data.Location.BusinessInformation.Email,
+				PhoneNumber: entity.PhoneNumber{
+					DialCode:    data.Location.BusinessInformation.PhoneNumber.DialCode,
+					Number:      data.Location.BusinessInformation.PhoneNumber.Number,
+					CountryCode: data.Location.BusinessInformation.PhoneNumber.CountryCode,
+				},
+				Business: entity.BusinessBookingEntity{
+					Name:  data.Location.BusinessInformation.Business.Name,
+					Price: data.Location.BusinessInformation.Business.Price,
+				},
+			},
+			GuardsRoleAndResponsiblities: data.Location.GuardsRoleAndResponsiblities,
+			NeededHours:                  data.Location.NeededHours,
+			WillNeedPatrolServices:       data.Location.WillNeedPatrolServices,
+			IsMulitpleDays: entity.IsMulitpleDays{
+				Status:   data.Location.IsMulitpleDays.Status,
+				FromDate: &fromDate,
+				ToDate:   &toDate,
+			},
 			PolyLines: []entity.PolyLines{
 				{
 					Id:       primitive.NewObjectID(),
@@ -172,6 +214,8 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 				Type:        "Point",
 				SiteAddress: data.Location.Site.SiteAddress,
 			},
+			// DistanceInKm:   data.Location.DistanceInKm,
+			// DurationInMint: data.Location.DurationInMint,
 		},
 		PaymentStatus:               "initiated",
 		Status:                      "pending",

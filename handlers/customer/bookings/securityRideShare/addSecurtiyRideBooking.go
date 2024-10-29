@@ -195,7 +195,7 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		},
 		GuardNearByNotificationSent: false,
 		Reason:                      data.Purpose,
-		DateTime:                    dateTime,
+		DateTime:                    &dateTime,
 		Status:                      "pending",
 		OngoingStatus:               "pending",
 		CreatedAt:                   time.Now().UTC(),

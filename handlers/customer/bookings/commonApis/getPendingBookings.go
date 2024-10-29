@@ -8,6 +8,7 @@ import (
 	middleware "security_provider_backend/dto/middleware"
 	"security_provider_backend/entity"
 	"strconv"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -107,17 +108,55 @@ func FetchPendingBookingsWithPagination(c *fiber.Ctx) error {
 			distanceInKm = booking.Price.DistancePrice.DistanceInKm
 		}
 
+		var bookingDateTime, bookingFromDateTime, bookingToDateTime *time.Time
+		if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
+			if booking.OnSiteLocation.IsMulitpleDays.Status {
+				if booking.OnSiteLocation.IsMulitpleDays.FromDate != nil {
+					bookingFromDateTime = booking.OnSiteLocation.IsMulitpleDays.FromDate
+				} else {
+					bookingFromDateTime = nil
+				}
+				if booking.OnSiteLocation.IsMulitpleDays.ToDate != nil {
+					bookingToDateTime = booking.OnSiteLocation.IsMulitpleDays.ToDate
+				} else {
+					bookingToDateTime = nil
+				}
+			} else {
+				if booking.DateTime != nil {
+					bookingDateTime = booking.DateTime
+				} else {
+					bookingDateTime = nil
+				}
+			}
+		} else {
+			if booking.DateTime != nil {
+				bookingDateTime = booking.DateTime
+			} else {
+				bookingDateTime = nil
+			}
+		}
+
+		var isMultileDays *bool
+		if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
+			isMultileDays = &booking.OnSiteLocation.IsMulitpleDays.Status
+		} else {
+			isMultileDays = nil
+		}
+
 		appointmentRes := onsiteProtection.GetBookingsRes{
-			Id:               booking.Id,
-			Type:             booking.Type,
-			GuardType:        booking.GuardType,
-			SubType:          booking.SubType,
-			BookingDateTime:  booking.DateTime,
-			TotalAmount:      booking.Price.TotalAmount,
-			Status:           booking.Status,
-			SiteLocationName: address,
-			DurationInHour:   durationTime,
-			DistanceInKm:     distanceInKm,
+			Id:                  booking.Id,
+			Type:                booking.Type,
+			GuardType:           booking.GuardType,
+			SubType:             booking.SubType,
+			BookingDateTime:     bookingDateTime,
+			IsMultipleDays:      isMultileDays,
+			BookingFromDateTime: bookingFromDateTime,
+			BookingToDateTime:   bookingToDateTime,
+			TotalAmount:         booking.Price.TotalAmount,
+			Status:              booking.Status,
+			SiteLocationName:    address,
+			DurationInHour:      durationTime,
+			DistanceInKm:        distanceInKm,
 		}
 
 		response.BookingsRes = append(response.BookingsRes, appointmentRes)

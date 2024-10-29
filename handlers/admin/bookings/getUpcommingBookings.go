@@ -5,6 +5,7 @@ import (
 	bookings "security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
 	dataAccess "security_provider_backend/utils/dataAccess"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -62,7 +63,7 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 
 		var adminLocationUnreadCounts int32
 		if booking.StreamChannelIds != nil && booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts != nil {
-			adminLocationUnreadCounts=*booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts
+			adminLocationUnreadCounts = *booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts
 		}
 
 		customerAdminChannelId := ""
@@ -88,6 +89,41 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 			guardUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.GuardUnreadCounts
 		}
 
+		var bookingDateTime, bookingFromDateTime, bookingToDateTime *time.Time
+		if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
+			if booking.OnSiteLocation.IsMulitpleDays.Status {
+				if booking.OnSiteLocation.IsMulitpleDays.FromDate != nil {
+					bookingFromDateTime = booking.OnSiteLocation.IsMulitpleDays.FromDate
+				} else {
+					bookingFromDateTime = nil
+				}
+				if booking.OnSiteLocation.IsMulitpleDays.ToDate != nil {
+					bookingToDateTime = booking.OnSiteLocation.IsMulitpleDays.ToDate
+				} else {
+					bookingToDateTime = nil
+				}
+			} else {
+				if booking.DateTime != nil {
+					bookingDateTime = booking.DateTime
+				} else {
+					bookingDateTime = nil
+				}
+			}
+		} else {
+			if booking.DateTime != nil {
+				bookingDateTime = booking.DateTime
+			} else {
+				bookingDateTime = nil
+			}
+		}
+
+		var isMultileDays *bool
+		if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
+			isMultileDays = &booking.OnSiteLocation.IsMulitpleDays.Status
+		} else {
+			isMultileDays = nil
+		}
+
 		bookingData = append(bookingData, bookings.GetBookingRes{
 			Id:                 booking.Id,
 			BookingId:          booking.BookingId,
@@ -95,7 +131,6 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 			GuardType:          booking.GuardType,
 			SubType:            booking.SubType,
 			Status:             booking.Status,
-			BookingDateTime:    &booking.DateTime,
 			TotalAmount:        &booking.Price.TotalAmount,
 			Customer:           bookings.Customer{},
 			VehicleInformation: &bookings.VehicleInformation{},
@@ -105,6 +140,10 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 				GuardAdminChannelId:    guardAdminChannelId,
 				CustomerGuardChannelId: customerGuardChannelId,
 			},
+			IsMultipleDays:      isMultileDays,
+			BookingDateTime:     bookingDateTime,
+			BookingFromDateTime: bookingFromDateTime,
+			BookingToDateTime:   bookingToDateTime,
 			GuardAdminChannelUnreadCounts: bookings.GuardAdminChannelUnreadCounts{
 				AdminUnreadCounts:         adminUnreadCountsInGuardAdminChannel,
 				GuardUnreadCounts:         guardUnreadCountsInGuardAdminChannel,

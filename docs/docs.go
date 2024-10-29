@@ -2369,6 +2369,52 @@ const docTemplate = `{
                 }
             }
         },
+        "/get-businesses": {
+            "get": {
+                "description": "Fetch All dress codes",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "Fetch All dress codes",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/commonApis.BusinessesResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/get-dress-codes": {
+            "get": {
+                "description": "Fetch All dress codes",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "Fetch All dress codes",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/commonApis.DressCodesResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/bookings/accept-route": {
             "put": {
                 "description": "accept route",
@@ -3820,6 +3866,34 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.BusinessBookingDto": {
+            "type": "object",
+            "properties": {
+                "price": {
+                    "type": "number"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "bookings.BusinessInformation": {
+            "type": "object",
+            "properties": {
+                "business": {
+                    "$ref": "#/definitions/bookings.BusinessBookingDto"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/bookings.PhoneNumber"
+                }
+            }
+        },
         "bookings.CancelledBookingsPaginationResponse": {
             "type": "object",
             "properties": {
@@ -3964,6 +4038,17 @@ const docTemplate = `{
                 },
                 "guard": {
                     "$ref": "#/definitions/bookings.GuardRes"
+                }
+            }
+        },
+        "bookings.DressCode": {
+            "type": "object",
+            "properties": {
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
                 }
             }
         },
@@ -4186,6 +4271,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "totalAmount": {
+                    "description": "BookingFromDateTime                    *time.Time                                ` + "`" + `json:\"bookingFromDateTime,omitempty\" bson:\"bookingFromDateTime,omitempty\"` + "`" + `\nBookingToDateTime                      *time.Time                                ` + "`" + `json:\"bookingToDateTime,omitempty\" bson:\"bookingToDateTime,omitempty\"` + "`" + `",
                     "type": "number"
                 },
                 "type": {
@@ -4328,9 +4414,47 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.IsMulitpleDays": {
+            "type": "object",
+            "properties": {
+                "dateTime": {
+                    "type": "string"
+                },
+                "fromDate": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                },
+                "toDate": {
+                    "type": "string"
+                }
+            }
+        },
         "bookings.OnSiteLocation": {
             "type": "object",
             "properties": {
+                "businessInformation": {
+                    "$ref": "#/definitions/bookings.BusinessInformation"
+                },
+                "dressCode": {
+                    "$ref": "#/definitions/bookings.DressCode"
+                },
+                "guardsRoleAndResponsiblities": {
+                    "type": "string"
+                },
+                "isMulitpleDays": {
+                    "$ref": "#/definitions/bookings.IsMulitpleDays"
+                },
+                "neededHours": {
+                    "type": "integer"
+                },
+                "noOfGuards": {
+                    "type": "integer"
+                },
+                "noOfVehicles": {
+                    "type": "integer"
+                },
                 "polyLines": {
                     "type": "array",
                     "items": {
@@ -4342,6 +4466,9 @@ const docTemplate = `{
                 },
                 "willGuardLeaveProperty": {
                     "$ref": "#/definitions/bookings.WillGuardLeavePropertyRes"
+                },
+                "willNeedPatrolServices": {
+                    "type": "boolean"
                 }
             }
         },
@@ -4514,6 +4641,34 @@ const docTemplate = `{
                 }
             }
         },
+        "commonApis.Businesses": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "number"
+                }
+            }
+        },
+        "commonApis.BusinessesResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/commonApis.Businesses"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "commonApis.CheckBookinStatusRes": {
             "type": "object",
             "properties": {
@@ -4530,6 +4685,34 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "paymentStatus": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "commonApis.DressCodes": {
+            "type": "object",
+            "properties": {
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "commonApis.DressCodesResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/commonApis.DressCodes"
+                    }
+                },
+                "message": {
                     "type": "string"
                 },
                 "status": {
@@ -4569,6 +4752,12 @@ const docTemplate = `{
                 "bookingDateTime": {
                     "type": "string"
                 },
+                "bookingFromDateTime": {
+                    "type": "string"
+                },
+                "bookingToDateTime": {
+                    "type": "string"
+                },
                 "distanceInKm": {
                     "type": "number"
                 },
@@ -4583,6 +4772,9 @@ const docTemplate = `{
                 },
                 "id": {
                     "type": "string"
+                },
+                "isMultipleDays": {
+                    "type": "boolean"
                 },
                 "status": {
                     "type": "string"
@@ -5840,11 +6032,20 @@ const docTemplate = `{
                 "bookingDateTime": {
                     "type": "string"
                 },
+                "bookingFromDateTime": {
+                    "type": "string"
+                },
+                "bookingToDateTime": {
+                    "type": "string"
+                },
                 "customer": {
                     "$ref": "#/definitions/guardBookings.CustomerData"
                 },
                 "id": {
                     "type": "string"
+                },
+                "isMultipleDays": {
+                    "type": "boolean"
                 },
                 "status": {
                     "type": "string"
@@ -5864,6 +6065,12 @@ const docTemplate = `{
                     "$ref": "#/definitions/guardBookings.Assist"
                 },
                 "bookingDateTime": {
+                    "type": "string"
+                },
+                "bookingFromDateTime": {
+                    "type": "string"
+                },
+                "bookingToDateTime": {
                     "type": "string"
                 },
                 "customer": {
@@ -5888,6 +6095,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "isAcceptRoute": {
+                    "type": "boolean"
+                },
+                "isMultipleDays": {
                     "type": "boolean"
                 },
                 "status": {
@@ -6440,9 +6650,6 @@ const docTemplate = `{
         "onsiteProtection.AddBookingReqDto": {
             "type": "object",
             "properties": {
-                "dateTime": {
-                    "type": "string"
-                },
                 "guardType": {
                     "type": "string"
                 },
@@ -6590,6 +6797,34 @@ const docTemplate = `{
                 }
             }
         },
+        "onsiteProtection.BusinessBookingReq": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "number"
+                }
+            }
+        },
+        "onsiteProtection.BusinessInformation": {
+            "type": "object",
+            "properties": {
+                "business": {
+                    "$ref": "#/definitions/onsiteProtection.BusinessBookingReq"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/onsiteProtection.PhoneNumber"
+                }
+            }
+        },
         "onsiteProtection.CustomerAdminChannelUnreadCounts": {
             "type": "object",
             "properties": {
@@ -6620,6 +6855,17 @@ const docTemplate = `{
                 },
                 "price": {
                     "type": "number"
+                }
+            }
+        },
+        "onsiteProtection.DressCode": {
+            "type": "object",
+            "properties": {
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
                 }
             }
         },
@@ -6674,7 +6920,13 @@ const docTemplate = `{
                 "bookingDateTime": {
                     "type": "string"
                 },
+                "bookingFromDateTime": {
+                    "type": "string"
+                },
                 "bookingId": {
+                    "type": "string"
+                },
+                "bookingToDateTime": {
                     "type": "string"
                 },
                 "customerAdminChannelUnreadCounts": {
@@ -6699,6 +6951,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "isAcceptRoute": {
+                    "type": "boolean"
+                },
+                "isMultipleDays": {
                     "type": "boolean"
                 },
                 "ongoingStatus": {
@@ -6800,6 +7055,12 @@ const docTemplate = `{
                 "bookingDateTime": {
                     "type": "string"
                 },
+                "bookingFromDateTime": {
+                    "type": "string"
+                },
+                "bookingToDateTime": {
+                    "type": "string"
+                },
                 "distanceInKm": {
                     "type": "number"
                 },
@@ -6811,6 +7072,9 @@ const docTemplate = `{
                 },
                 "id": {
                     "type": "string"
+                },
+                "isMultipleDays": {
+                    "type": "boolean"
                 },
                 "siteLocationName": {
                     "type": "string"
@@ -6985,14 +7249,46 @@ const docTemplate = `{
                 }
             }
         },
+        "onsiteProtection.IsMulitpleDays": {
+            "type": "object",
+            "properties": {
+                "dateTime": {
+                    "type": "string"
+                },
+                "fromDate": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                },
+                "toDate": {
+                    "type": "string"
+                }
+            }
+        },
         "onsiteProtection.Location": {
             "type": "object",
             "properties": {
-                "distanceInKm": {
-                    "type": "number"
+                "businessInformation": {
+                    "$ref": "#/definitions/onsiteProtection.BusinessInformation"
                 },
-                "durationInMint": {
-                    "type": "number"
+                "dressCode": {
+                    "$ref": "#/definitions/onsiteProtection.DressCode"
+                },
+                "guardsRoleAndResponsiblities": {
+                    "type": "string"
+                },
+                "isMulitpleDays": {
+                    "$ref": "#/definitions/onsiteProtection.IsMulitpleDays"
+                },
+                "neededHours": {
+                    "type": "integer"
+                },
+                "noOfGuards": {
+                    "type": "integer"
+                },
+                "noOfVehicles": {
+                    "type": "integer"
                 },
                 "polyLine": {
                     "type": "array",
@@ -7005,6 +7301,9 @@ const docTemplate = `{
                 },
                 "willGuardLeaveProperty": {
                     "$ref": "#/definitions/onsiteProtection.WillGuardLeaveProperty"
+                },
+                "willNeedPatrolServices": {
+                    "type": "boolean"
                 }
             }
         },

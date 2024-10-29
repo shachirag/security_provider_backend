@@ -19,7 +19,10 @@ type GetBookingRes struct {
 	GuardType                              string                                    `json:"guardType" bson:"guardType"`
 	GuardInformation                       *GuardInformation                         `json:"guardInformation,omitempty" bson:"guardInformation,omitempty"`
 	VehicleInformation                     *VehicleInformation                       `json:"vehicleInformation,omitempty" bson:"vehicleInformation,omitempty"`
+	IsMultipleDays                         *bool                                     `json:"isMultipleDays,omitempty" bson:"isMultipleDays,omitempty"`
 	BookingDateTime                        *time.Time                                `json:"bookingDateTime,omitempty" bson:"bookingDateTime,omitempty"`
+	BookingFromDateTime                    *time.Time                                `json:"bookingFromDateTime,omitempty" bson:"bookingFromDateTime,omitempty"`
+	BookingToDateTime                      *time.Time                                `json:"bookingToDateTime,omitempty" bson:"bookingToDateTime,omitempty"`
 	TotalAmount                            *float64                                  `json:"totalAmount,omitempty" bson:"totalAmount,omitempty"`
 	IsAcceptRoute                          bool                                      `json:"isAcceptRoute" bson:"isAcceptRoute"`
 	SecurityRideShareLocation              *SecurityRideShareLocation                `json:"location,omitempty" bson:"location,omitempty"`

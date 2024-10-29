@@ -240,6 +240,24 @@ definitions:
       status:
         type: boolean
     type: object
+  bookings.BusinessBookingDto:
+    properties:
+      price:
+        type: number
+      type:
+        type: string
+    type: object
+  bookings.BusinessInformation:
+    properties:
+      business:
+        $ref: '#/definitions/bookings.BusinessBookingDto'
+      email:
+        type: string
+      name:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/bookings.PhoneNumber'
+    type: object
   bookings.CancelledBookingsPaginationResponse:
     properties:
       bookings:
@@ -334,6 +352,13 @@ definitions:
         $ref: '#/definitions/bookings.CustomerRes'
       guard:
         $ref: '#/definitions/bookings.GuardRes'
+    type: object
+  bookings.DressCode:
+    properties:
+      image:
+        type: string
+      name:
+        type: string
     type: object
   bookings.Drop:
     properties:
@@ -480,6 +505,9 @@ definitions:
       subType:
         type: string
       totalAmount:
+        description: |-
+          BookingFromDateTime                    *time.Time                                `json:"bookingFromDateTime,omitempty" bson:"bookingFromDateTime,omitempty"`
+          BookingToDateTime                      *time.Time                                `json:"bookingToDateTime,omitempty" bson:"bookingToDateTime,omitempty"`
         type: number
       type:
         type: string
@@ -571,8 +599,33 @@ definitions:
       type:
         type: string
     type: object
+  bookings.IsMulitpleDays:
+    properties:
+      dateTime:
+        type: string
+      fromDate:
+        type: string
+      status:
+        type: boolean
+      toDate:
+        type: string
+    type: object
   bookings.OnSiteLocation:
     properties:
+      businessInformation:
+        $ref: '#/definitions/bookings.BusinessInformation'
+      dressCode:
+        $ref: '#/definitions/bookings.DressCode'
+      guardsRoleAndResponsiblities:
+        type: string
+      isMulitpleDays:
+        $ref: '#/definitions/bookings.IsMulitpleDays'
+      neededHours:
+        type: integer
+      noOfGuards:
+        type: integer
+      noOfVehicles:
+        type: integer
       polyLines:
         items:
           $ref: '#/definitions/bookings.PolyLines'
@@ -581,6 +634,8 @@ definitions:
         $ref: '#/definitions/bookings.SiteAddress'
       willGuardLeaveProperty:
         $ref: '#/definitions/bookings.WillGuardLeavePropertyRes'
+      willNeedPatrolServices:
+        type: boolean
     type: object
   bookings.OtherLocationsRes:
     properties:
@@ -691,6 +746,24 @@ definitions:
       status:
         type: boolean
     type: object
+  commonApis.Businesses:
+    properties:
+      name:
+        type: string
+      price:
+        type: number
+    type: object
+  commonApis.BusinessesResDto:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/commonApis.Businesses'
+        type: array
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   commonApis.CheckBookinStatusRes:
     properties:
       bookingId:
@@ -702,6 +775,24 @@ definitions:
       ongoingStatus:
         type: string
       paymentStatus:
+        type: string
+      status:
+        type: boolean
+    type: object
+  commonApis.DressCodes:
+    properties:
+      image:
+        type: string
+      name:
+        type: string
+    type: object
+  commonApis.DressCodesResDto:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/commonApis.DressCodes'
+        type: array
+      message:
         type: string
       status:
         type: boolean
@@ -727,6 +818,10 @@ definitions:
     properties:
       bookingDateTime:
         type: string
+      bookingFromDateTime:
+        type: string
+      bookingToDateTime:
+        type: string
       distanceInKm:
         type: number
       durationInHour:
@@ -737,6 +832,8 @@ definitions:
         type: string
       id:
         type: string
+      isMultipleDays:
+        type: boolean
       status:
         type: string
       subType:
@@ -1548,10 +1645,16 @@ definitions:
     properties:
       bookingDateTime:
         type: string
+      bookingFromDateTime:
+        type: string
+      bookingToDateTime:
+        type: string
       customer:
         $ref: '#/definitions/guardBookings.CustomerData'
       id:
         type: string
+      isMultipleDays:
+        type: boolean
       status:
         type: string
       totalAmount:
@@ -1564,6 +1667,10 @@ definitions:
       assist:
         $ref: '#/definitions/guardBookings.Assist'
       bookingDateTime:
+        type: string
+      bookingFromDateTime:
+        type: string
+      bookingToDateTime:
         type: string
       customer:
         $ref: '#/definitions/guardBookings.CustomerData'
@@ -1580,6 +1687,8 @@ definitions:
       id:
         type: string
       isAcceptRoute:
+        type: boolean
+      isMultipleDays:
         type: boolean
       status:
         type: string
@@ -1936,8 +2045,6 @@ definitions:
     type: object
   onsiteProtection.AddBookingReqDto:
     properties:
-      dateTime:
-        type: string
       guardType:
         type: string
       location:
@@ -2033,6 +2140,24 @@ definitions:
       totalPages:
         type: integer
     type: object
+  onsiteProtection.BusinessBookingReq:
+    properties:
+      name:
+        type: string
+      price:
+        type: number
+    type: object
+  onsiteProtection.BusinessInformation:
+    properties:
+      business:
+        $ref: '#/definitions/onsiteProtection.BusinessBookingReq'
+      email:
+        type: string
+      name:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/onsiteProtection.PhoneNumber'
+    type: object
   onsiteProtection.CustomerAdminChannelUnreadCounts:
     properties:
       adminUnreadCounts:
@@ -2053,6 +2178,13 @@ definitions:
         type: number
       price:
         type: number
+    type: object
+  onsiteProtection.DressCode:
+    properties:
+      image:
+        type: string
+      name:
+        type: string
     type: object
   onsiteProtection.Drop:
     properties:
@@ -2087,7 +2219,11 @@ definitions:
         $ref: '#/definitions/onsiteProtection.Assist'
       bookingDateTime:
         type: string
+      bookingFromDateTime:
+        type: string
       bookingId:
+        type: string
+      bookingToDateTime:
         type: string
       customerAdminChannelUnreadCounts:
         $ref: '#/definitions/onsiteProtection.CustomerAdminChannelUnreadCounts'
@@ -2104,6 +2240,8 @@ definitions:
       id:
         type: string
       isAcceptRoute:
+        type: boolean
+      isMultipleDays:
         type: boolean
       ongoingStatus:
         type: string
@@ -2170,6 +2308,10 @@ definitions:
     properties:
       bookingDateTime:
         type: string
+      bookingFromDateTime:
+        type: string
+      bookingToDateTime:
+        type: string
       distanceInKm:
         type: number
       durationInHour:
@@ -2178,6 +2320,8 @@ definitions:
         type: string
       id:
         type: string
+      isMultipleDays:
+        type: boolean
       siteLocationName:
         type: string
       status:
@@ -2291,12 +2435,33 @@ definitions:
       lng:
         type: number
     type: object
+  onsiteProtection.IsMulitpleDays:
+    properties:
+      dateTime:
+        type: string
+      fromDate:
+        type: string
+      status:
+        type: boolean
+      toDate:
+        type: string
+    type: object
   onsiteProtection.Location:
     properties:
-      distanceInKm:
-        type: number
-      durationInMint:
-        type: number
+      businessInformation:
+        $ref: '#/definitions/onsiteProtection.BusinessInformation'
+      dressCode:
+        $ref: '#/definitions/onsiteProtection.DressCode'
+      guardsRoleAndResponsiblities:
+        type: string
+      isMulitpleDays:
+        $ref: '#/definitions/onsiteProtection.IsMulitpleDays'
+      neededHours:
+        type: integer
+      noOfGuards:
+        type: integer
+      noOfVehicles:
+        type: integer
       polyLine:
         items:
           $ref: '#/definitions/onsiteProtection.PolyLine'
@@ -2305,6 +2470,8 @@ definitions:
         $ref: '#/definitions/onsiteProtection.Site'
       willGuardLeaveProperty:
         $ref: '#/definitions/onsiteProtection.WillGuardLeaveProperty'
+      willNeedPatrolServices:
+        type: boolean
     type: object
   onsiteProtection.OnSiteLocation:
     properties:
@@ -4491,6 +4658,36 @@ paths:
       summary: Verify OTP for signup
       tags:
       - customer authorization
+  /get-businesses:
+    get:
+      consumes:
+      - application/json
+      description: Fetch All dress codes
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/commonApis.BusinessesResDto'
+      summary: Fetch All dress codes
+      tags:
+      - customer booking
+  /get-dress-codes:
+    get:
+      consumes:
+      - application/json
+      description: Fetch All dress codes
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/commonApis.DressCodesResDto'
+      summary: Fetch All dress codes
+      tags:
+      - customer booking
   /guard/bookings/accept-route:
     put:
       consumes:

@@ -25,7 +25,10 @@ type GetApprovedBookingsRes struct {
 	Type                             string                           `json:"type" bson:"type"`
 	BookingId                        string                           `json:"bookingId" bson:"bookingId"`
 	GuardType                        string                           `json:"guardType" bson:"guardType"`
-	BookingDateTime                  time.Time                        `json:"bookingDateTime" bson:"bookingDateTime"`
+	BookingDateTime                  *time.Time                       `json:"bookingDateTime,omitempty" bson:"bookingDateTime,omitempty"`
+	IsMultipleDays                   *bool                            `json:"isMultipleDays,omitempty" bson:"isMultipleDays,omitempty"`
+	BookingFromDateTime              *time.Time                       `json:"bookingFromDateTime,omitempty" bson:"bookingFromDateTime,omitempty"`
+	BookingToDateTime                *time.Time                       `json:"bookingToDateTime,omitempty" bson:"bookingToDateTime,omitempty"`
 	DurationInHour                   *int64                           `json:"durationInHour,omitempty" bson:"durationInHour,omitempty"`
 	DistanceInKm                     float64                          `json:"distanceInKm" bson:"distanceInKm"`
 	TotalAmount                      float64                          `json:"totalAmount" bson:"totalAmount"`
