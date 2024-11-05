@@ -23,8 +23,8 @@ type GetBookingDetailResDto struct {
 	Customer                               CustomerInfo                              `json:"customer" bson:"customer"`
 	SecurityRideShareLocation              *SecurityRideShareLocation                `json:"location,omitempty" bson:"location,omitempty"`
 	OnSiteLocation                         *OnSiteLocation                           `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
-	SecurityGuard                          *SecurityGuardDetails                     `json:"securityGuard,omitempty" bson:"securityGuard,omitempty"`
-	VehicleInformation                     *VehicleInfo                              `json:"vehicleInformation,omitempty" bson:"vehicleInformation,omitempty"`
+	SecurityGuard                          *[]SecurityGuardDetails                   `json:"securityGuard,omitempty" bson:"securityGuard,omitempty"`
+	VehicleInformation                     *[]VehicleInfo                            `json:"vehicleInformation,omitempty" bson:"vehicleInformation,omitempty"`
 	CustomerFeedback                       *Feedback                                 `json:"customerFeedback,omitempty" bson:"customerFeedback,omitempty"`
 	GuardFeedback                          *Feedback                                 `json:"guardFeedback,omitempty" bson:"guardFeedback,omitempty"`
 	CancelReason                           *string                                   `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
@@ -103,8 +103,9 @@ type CustomerInfo struct {
 }
 
 type VehicleInfo struct {
-	Id        primitive.ObjectID `json:"id" bson:"id"`
-	CarNumber string             `json:"carNumber" bson:"carNumber"`
+	Id          primitive.ObjectID `json:"id" bson:"id"`
+	AssetNumber string             `json:"assetNumber" bson:"assetNumber"`
+	Role        string             `json:"role" bson:"role"`
 }
 
 type OnSiteLocation struct {
@@ -174,6 +175,7 @@ type SecurityGuardDetails struct {
 	FirstName   string             `json:"firstName" bson:"firstName"`
 	LastName    string             `json:"lastName" bson:"lastName"`
 	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
+	Role        string             `json:"role" bson:"role"`
 }
 
 type PhoneNumber struct {

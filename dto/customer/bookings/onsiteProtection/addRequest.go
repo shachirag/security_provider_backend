@@ -42,8 +42,8 @@ type Location struct {
 	Site                         Site                   `json:"site"`
 	WillGuardLeaveProperty       WillGuardLeaveProperty `json:"willGuardLeaveProperty"`
 	PolyLine                     []PolyLine             `json:"polyLine"`
-	// DistanceInKm           float64                `json:"distanceInKm"`
-	// DurationInMint         float64                `json:"durationInMint"`
+	DistanceInKm                 float64                `json:"distanceInKm"`
+	DurationInMint               float64                `json:"durationInMint"`
 }
 
 type DressCode struct {
@@ -83,11 +83,11 @@ type DistancePrice struct {
 type Price struct {
 	DurationPrice *DurationPrice `json:"durationPrice"`
 	DistancePrice *DistancePrice `json:"distancePrice"`
-	SubTotal    float64 `json:"subTotal"`
-	MichTax     float64 `json:"michTax"`
-	FedTax      float64 `json:"fedTax"`
-	TotalTaxes  float64 `json:"totalTaxes"`
-	TotalAmount float64 `json:"totalAmount"`
+	SubTotal      float64        `json:"subTotal"`
+	MichTax       float64        `json:"michTax"`
+	FedTax        float64        `json:"fedTax"`
+	TotalTaxes    float64        `json:"totalTaxes"`
+	TotalAmount   float64        `json:"totalAmount"`
 }
 
 type StatusResDto struct {

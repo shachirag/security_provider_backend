@@ -74,9 +74,18 @@ func UpdateEmergencyStatus(c *fiber.Ctx) error {
 
 	var guard entity.SecurityGuardEntity
 	if booking.GuardVechileInformation != nil {
-		guardFilter := bson.M{
-			"_id": booking.GuardVechileInformation.GuardId,
+		var leaderGuardId primitive.ObjectID
+		for _, guard := range booking.GuardVechileInformation.Guards {
+			if guard.Role == "leader" {
+				leaderGuardId = guard.Id
+				break
+			}
 		}
+
+		guardFilter := bson.M{
+			"_id": leaderGuardId,
+		}
+
 		err = database.GetCollection("securityGuard").FindOne(ctx, guardFilter).Decode(&guard)
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetUpdateEmergencyToastResDto{
@@ -85,22 +94,6 @@ func UpdateEmergencyStatus(c *fiber.Ctx) error {
 			})
 		}
 	}
-
-	// var customer entity.CustomerEntity
-	// customerFilter := bson.M{
-	// 	"_id": booking.CustomerId,
-	// }
-
-	// abc, _ := json.Marshal(customerFilter)
-	// fmt.Println(string(abc))
-
-	// err = database.GetCollection("customer").FindOne(ctx, customerFilter).Decode(&customer)
-	// if err != nil {
-	// 	return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetUpdateEmergencyToastResDto{
-	// 		Status:  false,
-	// 		Message: "failed to fetch customer" + err.Error(),
-	// 	})
-	// }
 
 	update := bson.M{
 		"$set": bson.M{
@@ -137,21 +130,9 @@ func UpdateEmergencyStatus(c *fiber.Ctx) error {
 				"bookingType": booking.Type,
 			}
 
-			utils.SendNotificationToUser(guard.DeviceInfo.Token, guard.DeviceInfo.Type, title, body, notifData, booking.GuardVechileInformation.GuardId)
+			utils.SendNotificationToUser(guard.DeviceInfo.Token, guard.DeviceInfo.Type, title, body, notifData, guard.Id)
 		}
 	}
-
-	// if customer.DeviceInfo.Token != "" && customer.DeviceInfo.Type != "" {
-	// 	title := "Admin Action Taken"
-	// 	body := "The admin has responded to your emergency reported"
-
-	// 	notifData := map[string]string{
-	// 		"type":        "admin-action",
-	// 		"bookingId":   booking.Id.Hex(),
-	// 		"bookingType": booking.Type,
-	// 	}
-	// 	utils.SendNotificationToUser(customer.DeviceInfo.Token, customer.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
-	// }
 
 	return c.Status(fiber.StatusOK).JSON(bookings.GetUpdateEmergencyToastResDto{
 		Status:  true,

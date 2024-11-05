@@ -66,22 +66,34 @@ func FetchBookingById(c *fiber.Ctx) error {
 		})
 	}
 
-	var guard entity.SecurityGuardEntity
-	var vehicle entity.VehicleEntity
+	var vehicleInfo []onsiteProtection.Vehicle
+	var guardInfo []onsiteProtection.SecurityGuardDetails
+	guardId := primitive.ObjectID{}
 	if booking.GuardVechileInformation != nil {
-		err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": booking.GuardVechileInformation.GuardId}).Decode(&guard)
-		if err != nil {
-			return c.Status(500).JSON(onsiteProtection.BookingDetailResDto{
-				Status:  false,
-				Message: "Internal server error, while getting the guard: " + err.Error(),
+		for _, guard := range booking.GuardVechileInformation.Guards {
+			if guard.Role == "leader" {
+				guardId = guard.Id
+				break
+			}
+			guardInfo = append(guardInfo, onsiteProtection.SecurityGuardDetails{
+				Id:        guard.Id,
+				Image:     guard.Image,
+				FirstName: guard.FirstName,
+				LastName:  guard.LastName,
+				Role:      guard.Role,
+				PhoneNumber: onsiteProtection.PhoneNumber{
+					DialCode:    guard.PhoneNumber.DialCode,
+					Number:      guard.PhoneNumber.Number,
+					CountryCode: guard.PhoneNumber.CountryCode,
+				},
 			})
 		}
 
-		err = database.GetCollection("vehicle").FindOne(ctx, bson.M{"_id": booking.GuardVechileInformation.VehicleId}).Decode(&vehicle)
-		if err != nil {
-			return c.Status(500).JSON(onsiteProtection.BookingDetailResDto{
-				Status:  false,
-				Message: "Internal server error, while getting the vehicle: " + err.Error(),
+		for _, vehicle := range booking.GuardVechileInformation.Vehicles {
+			vehicleInfo = append(vehicleInfo, onsiteProtection.Vehicle{
+				Id:          vehicle.Id,
+				AssetNumber: vehicle.AssetNumber,
+				Role:        vehicle.Role,
 			})
 		}
 	}
@@ -97,15 +109,10 @@ func FetchBookingById(c *fiber.Ctx) error {
 		})
 	}
 
-	guardObjId := primitive.ObjectID{}
-	if booking.GuardVechileInformation != nil {
-		guardObjId = booking.GuardVechileInformation.GuardId
-	}
-
 	var review entity.CustomerReviewEntity
 	reviewFilter := bson.M{
 		"customerId": booking.CustomerId,
-		"guardId":    guardObjId,
+		"guardId":    guardId,
 		"bookingId":  bookingObjIdID,
 	}
 	err = database.GetCollection("guardReview").FindOne(ctx, reviewFilter).Decode(&review)
@@ -188,26 +195,13 @@ func FetchBookingById(c *fiber.Ctx) error {
 	}
 
 	bookingRes := onsiteProtection.GetBookingDetailResDto{
-		Id:          booking.Id,
-		Type:        booking.Type,
-		GuardType:   booking.GuardType,
-		TotalAmount: booking.Price.TotalAmount,
-		SecurityGuard: onsiteProtection.SecurityGuardDetails{
-			Id:        guard.Id,
-			FirstName: guard.FirstName,
-			LastName:  guard.LastName,
-			PhoneNumber: onsiteProtection.PhoneNumber{
-				DialCode:    guard.PhoneNumber.DialCode,
-				CountryCode: guard.PhoneNumber.CountryCode,
-				Number:      guard.PhoneNumber.Number,
-			},
-		},
-		Vehicle: onsiteProtection.Vehicle{
-			Id:        vehicle.Id,
-			CarNumber: vehicle.Car.AssetNumber,
-			Image:     vehicle.Car.Image,
-		},
-		SubType: booking.SubType,
+		Id:            booking.Id,
+		Type:          booking.Type,
+		GuardType:     booking.GuardType,
+		TotalAmount:   booking.Price.TotalAmount,
+		SecurityGuard: guardInfo,
+		Vehicle:       vehicleInfo,
+		SubType:       booking.SubType,
 		SecurityRideShareLocation: &onsiteProtection.SecurityRideShareLocation{
 			PickUp: onsiteProtection.PickUp{
 				PickupAddress: securityRidePickupAddress,

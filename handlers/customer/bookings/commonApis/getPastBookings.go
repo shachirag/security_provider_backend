@@ -5,12 +5,10 @@ import (
 	commonApis "security_provider_backend/dto/customer/bookings/commonApis"
 	middleware "security_provider_backend/dto/middleware"
 	"security_provider_backend/entity"
-	dataAccess "security_provider_backend/utils/dataAccess"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
-	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
@@ -53,7 +51,6 @@ func GetPastBookings(c *fiber.Ctx) error {
 	defer cursor.Close(c.Context())
 
 	var bookingData []commonApis.GetPastBookingRes
-	guardIdMap := make(map[primitive.ObjectID]struct{})
 
 	for cursor.Next(c.Context()) {
 		var booking entity.BookingEntity
@@ -72,6 +69,16 @@ func GetPastBookings(c *fiber.Ctx) error {
 		var distanceInKm float64
 		if booking.Price.DistancePrice != nil {
 			distanceInKm = booking.Price.DistancePrice.DistanceInKm
+		}
+
+		var leaderGuard *entity.Guards
+		if booking.GuardVechileInformation != nil {
+			for _, guard := range booking.GuardVechileInformation.Guards {
+				if guard.Role == "leader" {
+					leaderGuard = &guard
+					break
+				}
+			}
 		}
 
 		var bookingDateTime, bookingFromDateTime, bookingToDateTime *time.Time
@@ -118,45 +125,19 @@ func GetPastBookings(c *fiber.Ctx) error {
 			BookingToDateTime:   bookingToDateTime,
 			TotalAmount:         booking.Price.TotalAmount,
 			Status:              booking.Status,
-			GuardType:           &booking.GuardType,
-			DurationInHour:      &durationTime,
-			DistanceInKm:        &distanceInKm,
-		}
-
-		if booking.GuardVechileInformation != nil && !booking.GuardVechileInformation.GuardId.IsZero() {
-			res.Guard.Id = booking.GuardVechileInformation.GuardId
-			guardIdMap[booking.GuardVechileInformation.GuardId] = struct{}{}
+			Guard: commonApis.GuardData{
+				Id:        leaderGuard.Id,
+				FirstName: leaderGuard.FirstName,
+				LastName:  leaderGuard.LastName,
+				Image:     leaderGuard.Image,
+				Role:      leaderGuard.Role,
+			},
+			GuardType:      &booking.GuardType,
+			DurationInHour: &durationTime,
+			DistanceInKm:   &distanceInKm,
 		}
 
 		bookingData = append(bookingData, res)
-	}
-
-	var guardIds []primitive.ObjectID
-	for id := range guardIdMap {
-		guardIds = append(guardIds, id)
-	}
-
-	var guardDetails map[primitive.ObjectID]entity.SecurityGuardEntity
-	if len(guardIds) > 0 {
-		guardDetails, err = dataAccess.FetchGuardDetails(ctx, guardIds)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(commonApis.PastBookingResData{
-				Status:  false,
-				Message: "Failed to fetch guard details: " + err.Error(),
-			})
-		}
-
-		for i := range bookingData {
-			guard, exists := guardDetails[bookingData[i].Guard.Id]
-			if exists {
-				bookingData[i].Guard = commonApis.GuardData{
-					Id:        guard.Id,
-					FirstName: guard.FirstName,
-					LastName:  guard.LastName,
-					Image:     guard.Image,
-				}
-			}
-		}
 	}
 
 	if len(bookingData) == 0 {

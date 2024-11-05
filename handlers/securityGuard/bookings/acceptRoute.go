@@ -45,8 +45,12 @@ func AcceptRoute(c *fiber.Ctx) error {
 	guardData := middleware.GetMiddlewareData(c)
 
 	filter := bson.M{
-		"status":                          "ongoing",
-		"guardVechileInformation.guardId": guardData.Id,
+		"status": "ongoing",
+		"guardVechileInformation.guards": bson.M{
+			"$elemMatch": bson.M{
+				"id": guardData.Id,
+			},
+		},
 	}
 
 	var booking entity.BookingEntity

@@ -118,7 +118,14 @@ func FetchVehicleWithPagination(c *fiber.Ctx) error {
 func getVehicleCompletedBookingCount(vehicleIds []primitive.ObjectID) map[primitive.ObjectID]int {
 	completedBookingCount := make(map[primitive.ObjectID]int)
 
-	bookingFilter := bson.M{"guardVechileInformation.vehicleId": bson.M{"$in": vehicleIds}, "status": "completed"}
+	bookingFilter := bson.M{
+		"guardVechileInformation.vehicles": bson.M{
+			"$elemMatch": bson.M{
+				"id": bson.M{"$in": vehicleIds},
+			},
+		},
+		"status": "completed",
+	}
 	bookingCursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
 	if err != nil {
 		return completedBookingCount
@@ -131,8 +138,21 @@ func getVehicleCompletedBookingCount(vehicleIds []primitive.ObjectID) map[primit
 		if err != nil {
 			continue
 		}
-		completedBookingCount[bookingData.GuardVechileInformation.VehicleId]++
+		for _, vehicle := range bookingData.GuardVechileInformation.Vehicles {
+			if containsVehicleId(vehicleIds, vehicle.Id) {
+				completedBookingCount[vehicle.Id]++
+			}
+		}
 	}
 
 	return completedBookingCount
+}
+
+func containsVehicleId(vehicleIds []primitive.ObjectID, vehicleId primitive.ObjectID) bool {
+	for _, id := range vehicleIds {
+		if id == vehicleId {
+			return true
+		}
+	}
+	return false
 }

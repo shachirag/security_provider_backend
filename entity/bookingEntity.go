@@ -140,8 +140,8 @@ type OnSiteLocation struct {
 	Site                         Site                   `json:"site" bson:"site"`
 	WillGuardLeaveProperty       WillGuardLeaveProperty `json:"willGuardLeaveProperty" bson:"willGuardLeaveProperty"`
 	PolyLines                    []PolyLines            `json:"polyLines" bson:"polyLines"`
-	// DistanceInKm                 float64                `json:"distanceInKm" bson:"distanceInKm"`
-	// DurationInMint               float64                `json:"durationInMint" bson:"durationInMint"`
+	DistanceInKm                 float64                `json:"distanceInKm" bson:"distanceInKm"`
+	DurationInMint               float64                `json:"durationInMint" bson:"durationInMint"`
 }
 
 type IsMulitpleDays struct {
@@ -200,8 +200,26 @@ type LocationPoint struct {
 }
 
 type GuardVechileInformation struct {
-	GuardId   primitive.ObjectID `json:"guardId" bson:"guardId"`
-	VehicleId primitive.ObjectID `json:"vehicleId" bson:"vehicleId"`
+	Guards   []Guards   `json:"guards" bson:"guards"`
+	Vehicles []Vehicles `json:"vehicles" bson:"vehicles"`
+}
+
+type Guards struct {
+	Id          primitive.ObjectID `json:"id" bson:"id"`
+	Role        string             `json:"role" bson:"role"`
+	FirstName   string             `json:"firstName" bson:"firstName"`
+	LastName    string             `json:"lastName" bson:"lastName"`
+	Image       string             `json:"image" bson:"image"`
+	Email       string             `json:"email" bson:"email"`
+	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
+}
+
+type Vehicles struct {
+	Id          primitive.ObjectID `json:"id" bson:"id"`
+	Image       string             `json:"image" bson:"image"`
+	AssetNumber string             `json:"assetNumber" bson:"assetNumber"`
+	Role        string             `json:"role" bson:"role"`
+	Name        string             `json:"name" bson:"name"`
 }
 
 type Price struct {

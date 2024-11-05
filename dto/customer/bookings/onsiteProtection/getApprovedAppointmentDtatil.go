@@ -17,8 +17,8 @@ type GetBookingDetailResDto struct {
 	TotalAmount                      float64                          `json:"totalAmount" bson:"totalAmount"`
 	SecurityRideShareLocation        *SecurityRideShareLocation       `json:"location,omitempty" bson:"location,omitempty"`
 	OnSiteLocation                   *OnSiteLocation                  `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
-	SecurityGuard                    SecurityGuardDetails             `json:"securityGuard" bson:"securityGuard"`
-	Vehicle                          Vehicle                          `json:"vehicle" bson:"vehicle"`
+	SecurityGuard                    []SecurityGuardDetails           `json:"securityGuard" bson:"securityGuard"`
+	Vehicle                          []Vehicle                        `json:"vehicle" bson:"vehicle"`
 	SubType                          *string                          `json:"subType,omitempty" bson:"subType,omitempt"`
 	CancelReason                     *string                          `json:"cancelReason,omitempty" bson:"cancelReason,omitempty"`
 	Review                           *Review                          `json:"review" bson:"review"`
@@ -58,9 +58,10 @@ type Review struct {
 }
 
 type Vehicle struct {
-	Id        primitive.ObjectID `json:"id" bson:"id"`
-	CarNumber string             `json:"carNumber" bson:"carNumber"`
-	Image     string             `json:"image" bson:"image"`
+	Id          primitive.ObjectID `json:"id" bson:"id"`
+	AssetNumber string             `json:"carNumber" bson:"carNumber"`
+	Image       string             `json:"image" bson:"image"`
+	Role        string             `json:"role" bson:"role"`
 }
 
 type SecurityRideShareLocation struct {
@@ -108,6 +109,7 @@ type SecurityGuardDetails struct {
 	FirstName   string             `json:"firstName" bson:"firstName"`
 	LastName    string             `json:"lastName" bson:"lastName"`
 	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
+	Role        string             `json:"role" bson:"role"`
 }
 
 type PhoneNumber struct {

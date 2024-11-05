@@ -17,8 +17,8 @@ type GetSecurityRideShareBookingDetailResDto struct {
 	TotalAmount                      float64                          `json:"totalAmount" bson:"totalAmount"`
 	Customer                         CustomerData                     `json:"customer" bson:"customer"`
 	DurationInHour                   int64                            `json:"durationInHour" bson:"durationInHour"`
-	VehicleDetails                   VehicleDetails                   `json:"vehicleDetails" bson:"vehicleDetails"`
-	GuardDetails                     GuardDetails                     `json:"guardDetails" bson:"guardDetails"`
+	VehicleDetails                   []VehicleDetails                   `json:"vehicleDetails" bson:"vehicleDetails"`
+	GuardDetails                     []GuardDetails                     `json:"guardDetails" bson:"guardDetails"`
 	SecurityRideShareLocation        SecurityRideShareLocation        `json:"location" bson:"location"`
 	BookingId                        string                           `json:"bookingId" bson:"bookingId"`
 	Review                           *Review                          `json:"review" bson:"review"`

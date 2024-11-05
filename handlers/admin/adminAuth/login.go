@@ -97,7 +97,7 @@ func LoginAdmin(c *fiber.Ctx) error {
 	}
 
 	_secret := os.Getenv("JWT_SECRET_KEY")
-	month := (time.Hour * 24) * 30
+	month := (time.Hour * 24) 
 	claims := jtoken.MapClaims{
 		"Id":    admin.Id,
 		"email": smallEmail,

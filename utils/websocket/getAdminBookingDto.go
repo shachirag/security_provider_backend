@@ -237,41 +237,35 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		GuardLocationToPickupLocationPolylines: ConvertEntityPolylinesToOnsiteProtectionPolylines(booking.GuardLocationToPickupLocationPolylines),
 	}
 
-	var guard entity.SecurityGuardEntity
-	var guardId primitive.ObjectID
-	var vehcileId primitive.ObjectID
+	var leaderGuard *entity.Guards
 	if booking.GuardVechileInformation != nil {
-		guardId = booking.GuardVechileInformation.GuardId
-		vehcileId = booking.GuardVechileInformation.VehicleId
-
-		guardFilter := bson.M{
-			"_id": guardId,
+		for _, guard := range booking.GuardVechileInformation.Guards {
+			if guard.Role == "leader" {
+				leaderGuard = &guard
+				break
+			}
 		}
 
-		err = database.GetCollection("securityGuard").FindOne(ctx, guardFilter).Decode(&guard)
-		if err != nil {
-			return nil
+		var mainVehicle *entity.Vehicles
+		for _, vehicle := range booking.GuardVechileInformation.Vehicles {
+			if vehicle.Role == "main" {
+				mainVehicle = &vehicle
+				break
+			}
 		}
 
-		var vehicle entity.VehicleEntity
-		vehicleFilter := bson.M{
-			"_id": vehcileId,
-		}
-
-		err = database.GetCollection("vehicle").FindOne(ctx, vehicleFilter).Decode(&vehicle)
-		if err != nil {
-			return nil
-		}
 		bookinObj.GuardInformation = &bookings.GuardInformation{
-			Id:        guard.Id,
-			FirstName: guard.FirstName,
-			LastName:  guard.LastName,
-			Image:     guard.Image,
+			Id:        leaderGuard.Id,
+			FirstName: leaderGuard.FirstName,
+			LastName:  leaderGuard.LastName,
+			Image:     leaderGuard.Image,
+			Role:      leaderGuard.Role,
 		}
 		bookinObj.VehicleInformation = &bookings.VehicleInformation{
-			Id:        vehicle.Id,
-			CarNumber: vehicle.Car.AssetNumber,
-			Image:     vehicle.Car.Image,
+			Id:          mainVehicle.Id,
+			AssetNumber: mainVehicle.AssetNumber,
+			Image:       mainVehicle.Image,
+			Role:        mainVehicle.Role,
 		}
 	}
 
@@ -291,10 +285,11 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 						Address:     emergency.CurrentLocation.Address,
 					},
 					GuardInformation: bookings.GuardInformation{
-						Id:        guard.Id,
-						FirstName: guard.FirstName,
-						LastName:  guard.LastName,
-						Image:     guard.Image,
+						Id:        leaderGuard.Id,
+						FirstName: leaderGuard.FirstName,
+						LastName:  leaderGuard.LastName,
+						Image:     leaderGuard.Image,
+						Role:      leaderGuard.Role,
 					},
 				})
 			}

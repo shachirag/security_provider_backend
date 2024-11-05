@@ -11,7 +11,6 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
-	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
@@ -69,7 +68,6 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 		BookingsRes: []onsiteProtection.GetApprovedBookingsRes{},
 	}
 
-	guardIds := []primitive.ObjectID{}
 	for cursor.Next(ctx) {
 		var booking entity.BookingEntity
 		err := cursor.Decode(&booking)
@@ -80,8 +78,14 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 			})
 		}
 
+		var leaderGuard *entity.Guards
 		if booking.GuardVechileInformation != nil {
-			guardIds = append(guardIds, booking.GuardVechileInformation.GuardId)
+			for _, guard := range booking.GuardVechileInformation.Guards {
+				if guard.Role == "leader" {
+					leaderGuard = &guard
+					break
+				}
+			}
 		}
 
 		var durationTime int64
@@ -158,11 +162,18 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 			IsMultipleDays:      isMultileDays,
 			BookingFromDateTime: bookingFromDateTime,
 			BookingToDateTime:   bookingToDateTime,
-			TotalAmount:         booking.Price.TotalAmount,
-			Status:              booking.Status,
-			SubType:             booking.SubType,
-			DurationInHour:      &durationTime,
-			DistanceInKm:        distanceInKm,
+			SecurityGuard: onsiteProtection.SecurityGuard{
+				Id:        leaderGuard.Id,
+				FirstName: leaderGuard.FirstName,
+				LastName:  leaderGuard.LastName,
+				Image:     leaderGuard.Image,
+				Role:      leaderGuard.Role,
+			},
+			TotalAmount:    booking.Price.TotalAmount,
+			Status:         booking.Status,
+			SubType:        booking.SubType,
+			DurationInHour: &durationTime,
+			DistanceInKm:   distanceInKm,
 			StreamChannelIds: &onsiteProtection.StreamChannelIds{
 				CustomerAdminChannelId: customerAdminChannelId,
 				GuardAdminChannelId:    guardAdminChannelId,
@@ -184,44 +195,6 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 
 		response.BookingsRes = append(response.BookingsRes, appointmentRes)
 
-	}
-
-	// Check if guardIds slice is empty or not before proceeding
-	if len(guardIds) > 0 {
-		guardDetails := map[primitive.ObjectID]entity.SecurityGuardEntity{}
-		guardFilter := bson.M{"_id": bson.M{"$in": guardIds}}
-		guardCur, err := database.GetCollection("securityGuard").Find(ctx, guardFilter)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.GetApprovedBookingsPaginationRes{
-				Status:  false,
-				Message: "Failed to fetch guard details: " + err.Error(),
-			})
-		}
-		defer guardCur.Close(ctx)
-
-		for guardCur.Next(ctx) {
-			var guard entity.SecurityGuardEntity
-			err := guardCur.Decode(&guard)
-			if err != nil {
-				return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.GetApprovedBookingsPaginationRes{
-					Status:  false,
-					Message: "Failed to decode guard data: " + err.Error(),
-				})
-			}
-			guardDetails[guard.Id] = guard
-		}
-
-		for i := 0; i < len(response.BookingsRes); i++ {
-			if i < len(guardIds) {
-				guard, exists := guardDetails[guardIds[i]]
-				if exists {
-					response.BookingsRes[i].SecurityGuard.Id = guard.Id
-					response.BookingsRes[i].SecurityGuard.FirstName = guard.FirstName
-					response.BookingsRes[i].SecurityGuard.LastName = guard.LastName
-					response.BookingsRes[i].SecurityGuard.Image = guard.Image
-				}
-			}
-		}
 	}
 
 	totalCount, err := bookingColl.CountDocuments(ctx, filter)

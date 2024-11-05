@@ -94,10 +94,13 @@ func GetSecurityGuardByID(c *fiber.Ctx) error {
 
 func calculateTotalEarnings(securityGuardID primitive.ObjectID) (float64, error) {
 	filter := bson.M{
-		"status":                          "completed",
-		"guardVechileInformation.guardId": securityGuardID,
+		"status": "completed",
+		"guardVechileInformation.guards": bson.M{
+			"$elemMatch": bson.M{
+				"id": securityGuardID,
+			},
+		},
 	}
-
 	cursor, err := database.GetCollection("booking").Find(ctx, filter)
 	if err != nil {
 		return 0, err

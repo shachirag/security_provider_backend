@@ -17,8 +17,8 @@ type GetOnsiteBookingDetailResDto struct {
 	TotalAmount                      float64                          `json:"totalAmount" bson:"totalAmount"`
 	Customer                         CustomerData                     `json:"customer" bson:"customer"`
 	DurationInHour                   int64                            `json:"durationInHour" bson:"durationInHour"`
-	VehicleDetails                   VehicleDetails                   `json:"vehicleDetails" bson:"vehicleDetails"`
-	GuardDetails                     GuardDetails                     `json:"guardDetails" bson:"guardDetails"`
+	VehicleDetails                   []VehicleDetails                 `json:"vehicleDetails" bson:"vehicleDetails"`
+	GuardDetails                     []GuardDetails                   `json:"guardDetails" bson:"guardDetails"`
 	OnSiteLocation                   *OnSiteLocation                  `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
 	BookingId                        string                           `json:"bookingId" bson:"bookingId"`
 	Review                           *Review                          `json:"review" bson:"review"`
@@ -42,6 +42,7 @@ type VehicleDetails struct {
 	Name      string             `json:"name" bson:"name"`
 	CarNumber string             `json:"carNumber" bson:"carNumber"`
 	Image     string             `json:"image" bson:"image"`
+	Role      string             `json:"role" bson:"role"`
 }
 
 type GuardDetails struct {
@@ -49,6 +50,7 @@ type GuardDetails struct {
 	FirstName string             `json:"firstName" bson:"firstName"`
 	LastName  string             `json:"lastName" bson:"lastName"`
 	Image     string             `json:"image" bson:"image"`
+	Role      string             `json:"role" bson:"role"`
 }
 
 type OnSiteLocation struct {

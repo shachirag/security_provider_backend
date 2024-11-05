@@ -50,9 +50,14 @@ func DeleteVehicle(c *fiber.Ctx) error {
 
 	var bookings []entity.BookingEntity
 	var bookingFilter = bson.M{
-		"guardVechileInformation.vehicleId": objID,
-		"status":                            "approved",
+		"guardVechileInformation.vehicles": bson.M{
+			"$elemMatch": bson.M{
+				"id": objID,
+			},
+		},
+		"status": "approved",
 	}
+
 
 	cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
 	if err != nil {

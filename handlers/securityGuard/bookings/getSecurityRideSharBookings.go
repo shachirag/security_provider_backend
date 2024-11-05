@@ -29,9 +29,13 @@ func GetSecurityRideShareBookings(c *fiber.Ctx) error {
 	guardData := middleware.GetMiddlewareData(c)
 
 	filter := bson.M{
-		"status":                          "approved",
-		"type":                            "Security Ride Share",
-		"guardVechileInformation.guardId": guardData.Id,
+		"status": "approved",
+		"type":   "Security Ride Share",
+		"guardVechileInformation.guards": bson.M{
+			"$elemMatch": bson.M{
+				"id": guardData.Id,
+			},
+		},
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})

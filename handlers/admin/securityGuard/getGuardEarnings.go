@@ -43,8 +43,12 @@ func FetchGuardCompletedBookings(c *fiber.Ctx) error {
 	}
 
 	filter := bson.M{
-		"status":                          "completed",
-		"guardVechileInformation.guardId": guardObjId,
+		"status": "completed",
+		"guardVechileInformation.guards": bson.M{
+			"$elemMatch": bson.M{
+				"id": guardObjId,
+			},
+		},
 	}
 
 	var fromDate, toDate time.Time
@@ -102,7 +106,6 @@ func FetchGuardCompletedBookings(c *fiber.Ctx) error {
 
 	var bookingData []securityGuard.CompletedBookings
 	var customerIDs []primitive.ObjectID
-	var vehicleIDs []primitive.ObjectID
 	var totalEarnings float64
 	for cursor.Next(ctx) {
 		var booking entity.BookingEntity
@@ -115,10 +118,17 @@ func FetchGuardCompletedBookings(c *fiber.Ctx) error {
 
 		customerIDs = append(customerIDs, booking.CustomerId)
 
+		var vehicleInfo []securityGuard.VehicleInformation
 		if booking.GuardVechileInformation != nil {
-			vehicleIDs = append(vehicleIDs, booking.GuardVechileInformation.VehicleId)
+			for _, vehicle := range booking.GuardVechileInformation.Vehicles {
+				vehicleInfo = append(vehicleInfo, securityGuard.VehicleInformation{
+					Id:          vehicle.Id,
+					AssetNumber: vehicle.AssetNumber,
+					Image:       vehicle.Image,
+					Role:        vehicle.Role,
+				})
+			}
 		}
-
 		totalEarnings = totalEarnings + booking.Price.TotalAmount
 
 		var CompletedBookingDateTime time.Time
@@ -132,7 +142,7 @@ func FetchGuardCompletedBookings(c *fiber.Ctx) error {
 			Status:             booking.Status,
 			CompletedOn:        CompletedBookingDateTime,
 			Earnings:           booking.Price.TotalAmount,
-			VehicleInformation: securityGuard.VehicleInformation{},
+			VehicleInformation: vehicleInfo,
 			Customer:           securityGuard.Customer{},
 		})
 	}
@@ -152,27 +162,6 @@ func FetchGuardCompletedBookings(c *fiber.Ctx) error {
 			if exists {
 				bookingData[i].Customer.Name = customer.Name
 				bookingData[i].Customer.Id = customer.Id
-			}
-		}
-	}
-
-	var vehicleDetails map[primitive.ObjectID]entity.VehicleEntity
-	if len(vehicleIDs) > 0 {
-		vehicleDetails, err = dataAccess.FetchVehicleDetails(vehicleIDs)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.GuardEarningBookingRes{
-				Status:  false,
-				Message: "Failed to fetch vehicle details: " + err.Error(),
-			})
-		}
-
-		for i, _ := range bookingData {
-
-			vehicle, exists := vehicleDetails[vehicleIDs[i]]
-			if exists {
-				bookingData[i].VehicleInformation.Id = vehicle.Id
-				bookingData[i].VehicleInformation.CarNumber = vehicle.Car.AssetNumber
-				bookingData[i].VehicleInformation.Image = vehicle.Car.Image
 			}
 		}
 	}
@@ -207,8 +196,12 @@ func getGuardAssignedBookingCount(guardId primitive.ObjectID) int64 {
 	bookingColl := database.GetCollection("booking")
 
 	filter := bson.M{
-		"status":                          bson.M{"$in": []string{"approved", "ongoing"}},
-		"guardVechileInformation.guardId": guardId,
+		"status": bson.M{"$in": []string{"approved", "ongoing"}},
+		"guardVechileInformation.guards": bson.M{
+			"$elemMatch": bson.M{
+				"id": guardId,
+			},
+		},
 	}
 
 	count, err := bookingColl.CountDocuments(ctx, filter)

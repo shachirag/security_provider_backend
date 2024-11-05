@@ -37,7 +37,11 @@ func GetBookingsByDateWise(c *fiber.Ctx) error {
 
 	filter := bson.M{
 		"status":                          "completed",
-		"guardVechileInformation.guardId": guardData.Id,
+		"guardVechileInformation.guards": bson.M{
+			"$elemMatch": bson.M{
+				"id": guardData.Id,
+			},
+		},
 	}
 
 	if year != "" {

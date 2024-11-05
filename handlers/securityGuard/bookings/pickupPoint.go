@@ -87,38 +87,34 @@ func GetPickUpPoint(c *fiber.Ctx) error {
 	// 	})
 	// }
 
-	if booking.GuardVechileInformation != nil {
-		if booking.GuardVechileInformation.GuardId != guardData.Id {
-			return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PickupDetailResDto{
-				Status:  false,
-				Message: "The provided guard ID does not match the assigned guard for this booking",
-			})
-		}
-	}
+	// if booking.GuardVechileInformation != nil {
+	// 	if booking.GuardVechileInformation.GuardId != guardData.Id {
+	// 		return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PickupDetailResDto{
+	// 			Status:  false,
+	// 			Message: "The provided guard ID does not match the assigned guard for this booking",
+	// 		})
+	// 	}
+	// }
 
-	var bookings []entity.BookingEntity
 	if booking.GuardVechileInformation != nil {
 		var bookingFilter = bson.M{
-			"guardVechileInformation.guardId": booking.GuardVechileInformation.GuardId,
-			"status":                          "ongoing",
+			"guardVechileInformation.guards": bson.M{
+				"$elemMatch": bson.M{
+					"id": guardData.Id,
+				},
+			},
+			"status": "ongoing",
 		}
 
-		cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
+		guardBookingCounts, err := database.GetCollection("booking").CountDocuments(ctx, bookingFilter)
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
 				Status:  false,
 				Message: "failed to fetch bookings",
 			})
 		}
-		defer cursor.Close(ctx)
-		if err := cursor.All(ctx, &bookings); err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
-				Status:  false,
-				Message: "failed to decode bookings",
-			})
-		}
 
-		if len(bookings) > 0 {
+		if guardBookingCounts > 0 {
 			return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PickupDetailResDto{
 				Status:  false,
 				Message: "This security guard has already ongoing booking associated with them",
@@ -132,22 +128,15 @@ func GetPickUpPoint(c *fiber.Ctx) error {
 			"status":     "ongoing",
 		}
 
-		cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
+		customerBookingCounts, err := database.GetCollection("booking").CountDocuments(ctx, bookingFilter)
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
 				Status:  false,
 				Message: "failed to fetch bookings",
 			})
 		}
-		defer cursor.Close(ctx)
-		if err := cursor.All(ctx, &bookings); err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
-				Status:  false,
-				Message: "failed to decode bookings",
-			})
-		}
 
-		if len(bookings) > 0 {
+		if customerBookingCounts > 0 {
 			return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PickupDetailResDto{
 				Status:  false,
 				Message: "This Customer has already ongoing booking associated with them",

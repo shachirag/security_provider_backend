@@ -54,12 +54,14 @@ type GuardInformation struct {
 	LastName    string             `json:"lastName" bson:"lastName"`
 	Image       string             `json:"image" bson:"image"`
 	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
+	Role        string             `json:"role" bson:"role"`
 }
 
 type VehicleInformation struct {
 	Id        primitive.ObjectID `json:"id" bson:"id"`
 	CarNumber string             `json:"carNumber" bson:"carNumber"`
 	Image     string             `json:"image" bson:"image"`
+	Role      string             `json:"role" bson:"role"`
 }
 
 type Polylines struct {

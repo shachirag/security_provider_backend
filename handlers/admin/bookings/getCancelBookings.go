@@ -1,7 +1,6 @@
 package bookingsHandler
 
 import (
-	"fmt"
 	"math"
 	"security_provider_backend/database"
 	bookings "security_provider_backend/dto/admin/bookings"
@@ -25,6 +24,8 @@ import (
 //
 // @Param page query int false "Page no. to fetch the products for 1"
 // @Param perPage query int false "Limit of products to fetch is 15"
+// @Param bookingType query string false "search by type"
+// @Param bookingSubType query string false "search by subType"
 // @Produce json
 // @Success 200 {object} bookings.GetCancelledBookingsPaginationRes
 // @Router /admin/bookings/get-cancelled-bookings [get]
@@ -32,11 +33,21 @@ func FetchCancelledBookingsWithPagination(c *fiber.Ctx) error {
 
 	page, _ := strconv.Atoi(c.Query("page", "1"))
 	limit, _ := strconv.Atoi(c.Query("perPage", "15"))
+	bookingType := c.Query("bookingType")
+	bookingSubType := c.Query("bookingSubType")
 
 	bookingColl := database.GetCollection("booking")
 
 	filter := bson.M{
 		"status": "rejected",
+	}
+
+	if bookingType != "" {
+		filter["type"] = bookingType
+	}
+
+	if bookingSubType != "" {
+		filter["guardType"] = bookingSubType
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
@@ -80,16 +91,23 @@ func FetchCancelledBookingsWithPagination(c *fiber.Ctx) error {
 
 		customerIds = append(customerIds, booking.CustomerId)
 
-		var securityGuard entity.SecurityGuardEntity
-		var vehicle entity.VehicleEntity
+		var leaderGuard *entity.Guards
 		if booking.GuardVechileInformation != nil {
-			err := database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": booking.GuardVechileInformation.GuardId}).Decode(&securityGuard)
-			if err != nil {
-				return fmt.Errorf("error finding securityGuard: %v", err)
+			for _, guard := range booking.GuardVechileInformation.Guards {
+				if guard.Role == "leader" {
+					leaderGuard = &guard
+					break
+				}
 			}
-			err = database.GetCollection("vehicle").FindOne(ctx, bson.M{"_id": booking.GuardVechileInformation.VehicleId}).Decode(&vehicle)
-			if err != nil {
-				return fmt.Errorf("error finding vehicle: %v", err)
+		}
+
+		var mainVehicle *entity.Vehicles
+		if booking.GuardVechileInformation != nil {
+			for _, vehicle := range booking.GuardVechileInformation.Vehicles {
+				if vehicle.Role == "main" {
+					mainVehicle = &vehicle
+					break
+				}
 			}
 		}
 
@@ -104,15 +122,17 @@ func FetchCancelledBookingsWithPagination(c *fiber.Ctx) error {
 			Status:    booking.Status,
 			Customer:  bookings.Customer{},
 			VehicleInformation: &bookings.VehicleInformation{
-				Id:        vehicle.Id,
-				CarNumber: vehicle.Car.AssetNumber,
-				Image:     vehicle.Car.Image,
+				Id:          mainVehicle.Id,
+				AssetNumber: mainVehicle.AssetNumber,
+				Image:       mainVehicle.Image,
+				Role:        mainVehicle.Role,
 			},
 			GuardInformation: &bookings.GuardInformation{
-				Id:        securityGuard.Id,
-				FirstName: securityGuard.FirstName,
-				LastName:  securityGuard.LastName,
-				Image:     securityGuard.Image,
+				Id:        leaderGuard.Id,
+				FirstName: leaderGuard.FirstName,
+				LastName:  leaderGuard.LastName,
+				Image:     leaderGuard.Image,
+				Role:      leaderGuard.Role,
 			},
 			CancelBy: &cancelBy,
 		}

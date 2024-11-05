@@ -50,17 +50,13 @@ func GetGuardCustomerByBookingOd(c *fiber.Ctx) error {
 		})
 	}
 
-	guardId := primitive.ObjectID{}
-	var guard entity.SecurityGuardEntity
-
+	var leaderGuard *entity.Guards
 	if booking.GuardVechileInformation != nil {
-		guardId = booking.GuardVechileInformation.GuardId
-		err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": guardId}).Decode(&guard)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(bookings.GuardCustomerResDto{
-				Status:  false,
-				Message: "Failed to get the guard: " + err.Error(),
-			})
+		for _, leader := range booking.GuardVechileInformation.Guards {
+			if leader.Role == "leader" {
+				leaderGuard = &leader
+				break
+			}
 		}
 	}
 
@@ -82,10 +78,10 @@ func GetGuardCustomerByBookingOd(c *fiber.Ctx) error {
 			ChatRoomType:        "customerAdminChatRoom",
 		},
 		Guard: bookings.GuardRes{
-			Id:                  guard.Id,
+			Id:                  leaderGuard.Id,
 			Type:                "Guard",
-			FirstName:           guard.FirstName,
-			LastName:            guard.LastName,
+			FirstName:           leaderGuard.FirstName,
+			LastName:            leaderGuard.LastName,
 			ChatRoomType:        "guardAdminChatRoom",
 		},
 	}

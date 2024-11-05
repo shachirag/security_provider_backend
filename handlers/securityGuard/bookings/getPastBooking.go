@@ -32,7 +32,11 @@ func GetPastBookings(c *fiber.Ctx) error {
 		"status": bson.M{
 			"$in": []string{"completed", "rejected"},
 		},
-		"guardVechileInformation.guardId": guardData.Id,
+		"guardVechileInformation.guards": bson.M{
+			"$elemMatch": bson.M{
+				"id": guardData.Id,
+			},
+		},
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})

@@ -33,6 +33,7 @@ type GuardData struct {
 	FirstName string             `json:"firstName" bson:"firstName"`
 	LastName  string             `json:"lastName" bson:"lastName"`
 	Image     string             `json:"image" bson:"image"`
+	Role      string             `json:"role" bson:"role"`
 }
 
 type PickupPointResData struct {

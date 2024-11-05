@@ -55,4 +55,5 @@ type SecurityGuard struct {
 	Image     string             `json:"image" bson:"image"`
 	FirstName string             `json:"firstName" bson:"firstName"`
 	LastName  string             `json:"lastName" bson:"lastName"`
+	Role      string             `json:"role" bson:"role"`
 }

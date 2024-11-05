@@ -52,15 +52,39 @@ func FetchBookingById(c *fiber.Ctx) error {
 	}
 
 	guardId := primitive.ObjectID{}
-	var guard entity.SecurityGuardEntity
-
+	var vehicleInfo []bookings.VehicleInfo
+	var guardInfo []bookings.SecurityGuardDetails
 	if booking.GuardVechileInformation != nil {
-		guardId = booking.GuardVechileInformation.GuardId
-		err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": guardId}).Decode(&guard)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingDetailResDto{
-				Status:  false,
-				Message: "Failed to get the guard: " + err.Error(),
+
+		for _, guard := range booking.GuardVechileInformation.Guards {
+			if guard.Role == "leader" {
+				guardId = guard.Id
+				break
+			}
+		}
+
+		for _, guard := range booking.GuardVechileInformation.Guards {
+
+			guardInfo = append(guardInfo, bookings.SecurityGuardDetails{
+				Id:        guard.Id,
+				Image:     guard.Image,
+				FirstName: guard.FirstName,
+				LastName:  guard.LastName,
+				Email:     guard.Email,
+				Role:      guard.Role,
+				PhoneNumber: bookings.PhoneNumber{
+					DialCode:    guard.PhoneNumber.DialCode,
+					Number:      guard.PhoneNumber.Number,
+					CountryCode: guard.PhoneNumber.CountryCode,
+				},
+			})
+		}
+
+		for _, vehicle := range booking.GuardVechileInformation.Vehicles {
+			vehicleInfo = append(vehicleInfo, bookings.VehicleInfo{
+				Id:          vehicle.Id,
+				AssetNumber: vehicle.AssetNumber,
+				Role:        vehicle.Role,
 			})
 		}
 	}
@@ -108,17 +132,6 @@ func FetchBookingById(c *fiber.Ctx) error {
 		})
 	}
 
-	var vehicle entity.VehicleEntity
-	if booking.GuardVechileInformation != nil {
-		err = database.GetCollection("vehicle").FindOne(ctx, bson.M{"_id": booking.GuardVechileInformation.VehicleId}).Decode(&vehicle)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingDetailResDto{
-				Status:  false,
-				Message: "Failed to get the vehicle: " + err.Error(),
-			})
-		}
-	}
-
 	cancelReason := ""
 	cancelBy := ""
 	var cancelTime time.Time
@@ -132,6 +145,23 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var securityRidePickupCoordinates []float64
 	var securityRideDropAddress string
 	var securityRideDropCoordinates []float64
+
+	var dressName string
+	var dressImage string
+	var noOfGuards int64
+	var noOfVehicles int64
+	var businessName string
+	var businessEmail string
+	var businessDialCode string
+	var businessNumber string
+	var businessCountryCode string
+	var businessPrice float64
+	var businessType string
+	var guardsRoleAndResponsiblities string
+	var willNeedPatrolServices bool
+	var neededHours int64
+	var isMulitpleDaysStatus bool
+
 	var onsiteSiteAddress string
 	var onsiteSiteCoordinates []float64
 	var onsiteSiteWillGuardLeavePropertyStatus bool
@@ -149,6 +179,24 @@ func FetchBookingById(c *fiber.Ctx) error {
 			onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
 			onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
 			onsiteLocationLocations = onsiteSiteWillGuardOtherLocation
+
+			dressName = booking.OnSiteLocation.DressCode.Name
+			dressImage = booking.OnSiteLocation.DressCode.Image
+			noOfGuards = booking.OnSiteLocation.NoOfGuards
+			noOfVehicles = booking.OnSiteLocation.NoOfVehicles
+
+			businessName = booking.OnSiteLocation.BusinessInformation.Name
+			businessEmail = booking.OnSiteLocation.BusinessInformation.Email
+			businessDialCode = booking.OnSiteLocation.BusinessInformation.PhoneNumber.DialCode
+			businessNumber = booking.OnSiteLocation.BusinessInformation.PhoneNumber.Number
+			businessCountryCode = booking.OnSiteLocation.BusinessInformation.PhoneNumber.CountryCode
+			businessType = booking.OnSiteLocation.BusinessInformation.Business.Name
+			businessPrice = booking.OnSiteLocation.BusinessInformation.Business.Price
+
+			guardsRoleAndResponsiblities = booking.OnSiteLocation.GuardsRoleAndResponsiblities
+			willNeedPatrolServices = booking.OnSiteLocation.WillNeedPatrolServices
+			neededHours = booking.OnSiteLocation.NeededHours
+			isMulitpleDaysStatus = booking.OnSiteLocation.IsMulitpleDays.Status
 			if booking.OnSiteLocation != nil {
 				for _, polyLine := range booking.OnSiteLocation.PolyLines {
 					if polyLine.Status {
@@ -240,25 +288,14 @@ func FetchBookingById(c *fiber.Ctx) error {
 	}
 
 	bookingRes := bookings.GetBookingDetailResDto{
-		Id:              booking.Id,
-		Type:            booking.Type,
-		GuardType:       booking.GuardType,
-		TotalAmount:     booking.Price.TotalAmount,
-		SubType:         booking.SubType,
-		BookingDateTime: booking.DateTime,
-		Purpose:         booking.Reason,
-		SecurityGuard: &bookings.SecurityGuardDetails{
-			Id:        guard.Id,
-			FirstName: guard.FirstName,
-			LastName:  guard.LastName,
-			Email:     guard.Email,
-			Image:     guard.Image,
-			PhoneNumber: bookings.PhoneNumber{
-				DialCode:    guard.PhoneNumber.DialCode,
-				CountryCode: guard.PhoneNumber.CountryCode,
-				Number:      guard.PhoneNumber.Number,
-			},
-		},
+		Id:                           booking.Id,
+		Type:                         booking.Type,
+		GuardType:                    booking.GuardType,
+		TotalAmount:                  booking.Price.TotalAmount,
+		SubType:                      booking.SubType,
+		BookingDateTime:              booking.DateTime,
+		Purpose:                      booking.Reason,
+		SecurityGuard:                &guardInfo,
 		GuardLastLocationUpdatedTime: booking.GuardLastLocationUpdatedTime,
 		Customer: bookings.CustomerInfo{
 			Id:    customer.Id,
@@ -271,10 +308,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 				Number:      customer.PhoneNumber.Number,
 			},
 		},
-		VehicleInformation: &bookings.VehicleInfo{
-			Id:        vehicle.Id,
-			CarNumber: vehicle.Car.AssetNumber,
-		},
+		VehicleInformation: &vehicleInfo,
 		CustomerFeedback: &bookings.Feedback{
 			Rating:      guardReview.Rating,
 			Description: guardReview.Description,
@@ -298,29 +332,29 @@ func FetchBookingById(c *fiber.Ctx) error {
 		},
 		OnSiteLocation: &bookings.OnSiteLocation{
 			DressCode: bookings.DressCode{
-				Name:  booking.OnSiteLocation.DressCode.Name,
-				Image: booking.OnSiteLocation.DressCode.Image,
+				Name:  dressName,
+				Image: dressImage,
 			},
-			NoOfGuards:   booking.OnSiteLocation.NoOfGuards,
-			NoOfVehicles: booking.OnSiteLocation.NoOfVehicles,
+			NoOfGuards:   noOfGuards,
+			NoOfVehicles: noOfVehicles,
 			BusinessInformation: bookings.BusinessInformation{
-				Name:  booking.OnSiteLocation.BusinessInformation.Name,
-				Email: booking.OnSiteLocation.BusinessInformation.Email,
+				Name:  businessName,
+				Email: businessEmail,
 				PhoneNumber: bookings.PhoneNumber{
-					DialCode:    booking.OnSiteLocation.BusinessInformation.PhoneNumber.DialCode,
-					Number:      booking.OnSiteLocation.BusinessInformation.PhoneNumber.Number,
-					CountryCode: booking.OnSiteLocation.BusinessInformation.PhoneNumber.CountryCode,
+					DialCode:    businessDialCode,
+					Number:      businessNumber,
+					CountryCode: businessCountryCode,
 				},
 				Business: bookings.BusinessBookingDto{
-					Type:  booking.OnSiteLocation.BusinessInformation.Business.Name,
-					Price: booking.OnSiteLocation.BusinessInformation.Business.Price,
+					Type:  businessType,
+					Price: businessPrice,
 				},
 			},
-			GuardsRoleAndResponsiblities: booking.OnSiteLocation.GuardsRoleAndResponsiblities,
-			NeededHours:                  booking.OnSiteLocation.NeededHours,
-			WillNeedPatrolServices:       booking.OnSiteLocation.WillNeedPatrolServices,
+			GuardsRoleAndResponsiblities: guardsRoleAndResponsiblities,
+			NeededHours:                  neededHours,
+			WillNeedPatrolServices:       willNeedPatrolServices,
 			IsMulitpleDays: bookings.IsMulitpleDays{
-				Status:   booking.OnSiteLocation.IsMulitpleDays.Status,
+				Status:   isMulitpleDaysStatus,
 				FromDate: &fromDate,
 				ToDate:   &toDate,
 				DateTime: &dateTime,

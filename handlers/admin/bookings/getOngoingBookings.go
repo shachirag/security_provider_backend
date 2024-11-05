@@ -19,14 +19,26 @@ import (
 //
 //	@Param Authorization header	string true	"Authentication header"
 //
+// @Param bookingType query string false "search by type"
+// @Param bookingSubType query string false "search by subType"
 // @Produce json
 // @Success 200 {object} bookings.BookingRes
 // @Router /admin/bookings/get-ongoing-bookings [get]
 func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 	bookingColl := database.GetCollection("booking")
+	bookingType := c.Query("bookingType")
+	bookingSubType := c.Query("bookingSubType")
 
 	filter := bson.M{
 		"status": "ongoing",
+	}
+
+	if bookingType != "" {
+		filter["type"] = bookingType
+	}
+
+	if bookingSubType != "" {
+		filter["guardType"] = bookingSubType
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
@@ -42,8 +54,6 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 
 	var bookingData []bookings.GetBookingRes
 	var customerIDs []primitive.ObjectID
-	var guardIds []primitive.ObjectID
-	var vehicleIds []primitive.ObjectID
 
 	for cursor.Next(ctx) {
 		var booking entity.BookingEntity
@@ -56,9 +66,24 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 
 		customerIDs = append(customerIDs, booking.CustomerId)
 
+		var leaderGuard *entity.Guards
 		if booking.GuardVechileInformation != nil {
-			guardIds = append(guardIds, booking.GuardVechileInformation.GuardId)
-			vehicleIds = append(vehicleIds, booking.GuardVechileInformation.VehicleId)
+			for _, guard := range booking.GuardVechileInformation.Guards {
+				if guard.Role == "leader" {
+					leaderGuard = &guard
+					break
+				}
+			}
+		}
+
+		var mainVehicle *entity.Vehicles
+		if booking.GuardVechileInformation != nil {
+			for _, vehicle := range booking.GuardVechileInformation.Vehicles {
+				if vehicle.Role == "main" {
+					mainVehicle = &vehicle
+					break
+				}
+			}
 		}
 
 		var subType string
@@ -157,16 +182,27 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		}
 
 		bookingData = append(bookingData, bookings.GetBookingRes{
-			Id:                 booking.Id,
-			BookingId:          booking.BookingId,
-			Type:               booking.Type,
-			GuardType:          booking.GuardType,
-			Status:             booking.Status,
-			SubType:            &subType,
-			OngoingStatus:      &booking.OngoingStatus,
-			Customer:           bookings.Customer{},
-			VehicleInformation: &bookings.VehicleInformation{},
-			GuardInformation:   &bookings.GuardInformation{},
+			Id:            booking.Id,
+			BookingId:     booking.BookingId,
+			Type:          booking.Type,
+			GuardType:     booking.GuardType,
+			Status:        booking.Status,
+			SubType:       &subType,
+			OngoingStatus: &booking.OngoingStatus,
+			Customer:      bookings.Customer{},
+			VehicleInformation: &bookings.VehicleInformation{
+				Id:          mainVehicle.Id,
+				AssetNumber: mainVehicle.AssetNumber,
+				Image:       mainVehicle.Image,
+				Role:        mainVehicle.Role,
+			},
+			GuardInformation: &bookings.GuardInformation{
+				Id:        leaderGuard.Id,
+				FirstName: leaderGuard.FirstName,
+				LastName:  leaderGuard.LastName,
+				Image:     leaderGuard.Image,
+				Role:      leaderGuard.Role,
+			},
 			StreamChannelIds: &bookings.StreamChannelIds{
 				CustomerAdminChannelId: customerAdminChannelId,
 				GuardAdminChannelId:    guardAdminChannelId,
@@ -234,55 +270,6 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		if exists {
 			bookingData[i].Customer.Name = customer.Name
 			bookingData[i].Customer.Id = customer.Id
-		}
-	}
-
-	var guardDetails map[primitive.ObjectID]entity.SecurityGuardEntity
-	if len(guardIds) > 0 {
-		guardDetails, err = dataAccess.FetchGuardDetails(ctx, guardIds)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
-				Status:  false,
-				Message: "Failed to fetch guard details: " + err.Error(),
-			})
-		}
-	}
-
-	for i, _ := range bookingData {
-		if i < len(guardIds) {
-			guard, exists := guardDetails[guardIds[i]]
-			if exists {
-				if bookingData[i].GuardInformation != nil {
-					bookingData[i].GuardInformation.Id = guard.Id
-					bookingData[i].GuardInformation.FirstName = guard.FirstName
-					bookingData[i].GuardInformation.LastName = guard.LastName
-					bookingData[i].GuardInformation.Image = guard.Image
-				}
-			}
-		}
-	}
-
-	var vehicleDetails map[primitive.ObjectID]entity.VehicleEntity
-	if len(vehicleIds) > 0 {
-		vehicleDetails, err = dataAccess.FetchVehicleDetails(vehicleIds)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
-				Status:  false,
-				Message: "Failed to fetch vehicle details: " + err.Error(),
-			})
-		}
-	}
-
-	for i, _ := range bookingData {
-		if i < len(vehicleIds) {
-			vehicle, exists := vehicleDetails[vehicleIds[i]]
-			if exists {
-				if bookingData[i].VehicleInformation != nil {
-					bookingData[i].VehicleInformation.Id = vehicle.Id
-					bookingData[i].VehicleInformation.CarNumber = vehicle.Car.AssetNumber
-					bookingData[i].VehicleInformation.Image = vehicle.Car.Image
-				}
-			}
 		}
 	}
 

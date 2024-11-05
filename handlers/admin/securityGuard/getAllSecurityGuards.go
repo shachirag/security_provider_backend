@@ -126,7 +126,14 @@ func FetchSecurityGuardsWithPagination(c *fiber.Ctx) error {
 func getCompletedBookingCount(guardIds []primitive.ObjectID) map[primitive.ObjectID]int {
 	completedBookingCount := make(map[primitive.ObjectID]int)
 
-	bookingFilter := bson.M{"guardVechileInformation.guardId": bson.M{"$in": guardIds}, "status": "completed"}
+	bookingFilter := bson.M{
+		"status": "completed",
+		"guardVechileInformation.guards": bson.M{
+			"$elemMatch": bson.M{
+				"id": bson.M{"$in": guardIds},
+			},
+		},
+	}
 	bookingCursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
 	if err != nil {
 		return completedBookingCount
@@ -139,8 +146,22 @@ func getCompletedBookingCount(guardIds []primitive.ObjectID) map[primitive.Objec
 		if err != nil {
 			continue
 		}
-		completedBookingCount[bookingData.GuardVechileInformation.GuardId]++
+		for _, guard := range bookingData.GuardVechileInformation.Guards {
+			if containsGuardId(guardIds, guard.Id) {
+				completedBookingCount[guard.Id]++
+			}
+		}
 	}
 
 	return completedBookingCount
 }
+
+func containsGuardId(guardIds []primitive.ObjectID, guardId primitive.ObjectID) bool {
+	for _, id := range guardIds {
+		if id == guardId {
+			return true
+		}
+	}
+	return false
+}
+

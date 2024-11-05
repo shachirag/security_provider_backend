@@ -34,8 +34,12 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 	guardData := middleware.GetMiddlewareData(c)
 
 	filter := bson.M{
-		"status":                          "ongoing",
-		"guardVechileInformation.guardId": guardData.Id,
+		"status": "ongoing",
+		"guardVechileInformation.guards": bson.M{
+			"$elemMatch": bson.M{
+				"id": guardData.Id,
+			},
+		},
 	}
 
 	err := bookingColl.FindOne(ctx, filter).Decode(&booking)

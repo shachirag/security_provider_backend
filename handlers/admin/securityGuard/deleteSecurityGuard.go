@@ -47,8 +47,12 @@ func DeleteSecurityGuard(c *fiber.Ctx) error {
 
 	var bookings []entity.BookingEntity
 	var bookingFilter = bson.M{
-		"guardVechileInformation.guardId": objID,
-		"status":                          "approved",
+		"guardVechileInformation.guards": bson.M{
+			"$elemMatch": bson.M{
+				"id": objID,
+			},
+		},
+		"status": "approved",
 	}
 
 	cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)

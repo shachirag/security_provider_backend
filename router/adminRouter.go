@@ -17,7 +17,7 @@ import (
 func AdminSetupsRoutes(app *fiber.App) {
 
 	app.Static("/", ".puplic")
-	
+
 	/* ---------- HEALTH ---------- */
 	app.Get("/health", handlers.HealthCheck)
 	app.Post("/stream-webhook", streamWebhook.StreamWebHook)
@@ -62,7 +62,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 	vehicle.Delete("/delete-vehicle/:id", vechileHandler.DeleteVehicle)
 
 	bookings := admin.Group("/bookings")
-	bookings.Use(jwt, middlewares.Data)
+	// bookings.Use(jwt, middlewares.Data)
 	bookings.Get("/get-pending-bookings", bookingsHandler.FetchPendingBookingsWithPagination)
 	bookings.Get("/get-upcoming-bookings", bookingsHandler.FetchUpcomingBookingsWithPagination)
 	bookings.Put("/update-emergency-status", bookingsHandler.UpdateEmergencyStatus)

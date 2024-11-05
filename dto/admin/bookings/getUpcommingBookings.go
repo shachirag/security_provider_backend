@@ -60,12 +60,14 @@ type GuardInformation struct {
 	FirstName string             `json:"firstName" bson:"firstName"`
 	LastName  string             `json:"lastName" bson:"lastName"`
 	Image     string             `json:"image" bson:"image"`
+	Role      string             `json:"role" bson:"role"`
 }
 
 type VehicleInformation struct {
-	Id        primitive.ObjectID `json:"id" bson:"id"`
-	CarNumber string             `json:"carNumber" bson:"carNumber"`
-	Image     string             `json:"image" bson:"image"`
+	Id          primitive.ObjectID `json:"id" bson:"id"`
+	AssetNumber string             `json:"assetNumber" bson:"assetNumber"`
+	Image       string             `json:"image" bson:"image"`
+	Role        string             `json:"role" bson:"role"`
 }
 
 type GetRealTimeData struct {

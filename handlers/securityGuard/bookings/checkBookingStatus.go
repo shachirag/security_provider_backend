@@ -26,10 +26,14 @@ func CheckBookingStatus(c *fiber.Ctx) error {
 	var bookings []entity.BookingEntity
 
 	var bookingFilter = bson.M{
-		"guardVechileInformation.guardId": guardData.Id,
-		"status":                          "ongoing",
+		"guardVechileInformation.guards": bson.M{
+			"$elemMatch": bson.M{
+				"id": guardData.Id,
+			},
+		},
+		"status": "ongoing",
 	}
-
+	
 	cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.BokkingStatusResDto{

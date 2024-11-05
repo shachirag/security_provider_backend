@@ -15,6 +15,7 @@ import (
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
+	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
 // @Summary Complete booking
@@ -53,6 +54,27 @@ func CompleteBooking(c *fiber.Ctx) error {
 		})
 	}
 
+	guardIds := []primitive.ObjectID{}
+	for _, guard := range booking.GuardVechileInformation.Guards {
+		guardIds = append(guardIds, guard.Id)
+	}
+
+	var guardsData []*entity.SecurityGuardEntity
+	if len(guardIds) > 0 {
+		guardsData, err = GetGuardsByIds(guardIds)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
+				Status:  false,
+				Message: "Error by finding guards " + err.Error(),
+			})
+		}
+	}
+
+	vehicleIds := []primitive.ObjectID{}
+	for _, vehicle := range booking.GuardVechileInformation.Vehicles {
+		vehicleIds = append(vehicleIds, vehicle.Id)
+	}
+
 	update := bson.M{
 		"$set": bson.M{
 			"status":                   "completed",
@@ -83,8 +105,6 @@ func CompleteBooking(c *fiber.Ctx) error {
 		}
 
 		if booking.GuardVechileInformation != nil {
-			guardId := booking.GuardVechileInformation.GuardId
-			vehicleId := booking.GuardVechileInformation.VehicleId
 
 			guardUpdate := bson.M{
 				"$set": bson.M{
@@ -92,7 +112,7 @@ func CompleteBooking(c *fiber.Ctx) error {
 				},
 			}
 
-			securityGuardFilter := bson.M{"_id": guardId}
+			securityGuardFilter := bson.M{"_id": bson.M{"$in": guardIds}}
 			_, err = database.GetCollection("securityGuard").UpdateOne(sessCtx, securityGuardFilter, guardUpdate)
 			if err != nil {
 				return nil, errors.New("failed to update Security Guard")
@@ -104,10 +124,12 @@ func CompleteBooking(c *fiber.Ctx) error {
 				},
 			}
 
-			vehicleFilter := bson.M{"_id": vehicleId}
-			_, err = database.GetCollection("vehicle").UpdateOne(sessCtx, vehicleFilter, vehicleUpdate)
-			if err != nil {
-				return nil, errors.New("failed to update Vehicle")
+			if len(vehicleIds) > 0 {
+				vehicleFilter := bson.M{"_id": bson.M{"$in": vehicleIds}}
+				_, err = database.GetCollection("vehicle").UpdateOne(sessCtx, vehicleFilter, vehicleUpdate)
+				if err != nil {
+					return nil, errors.New("failed to update Vehicle")
+				}
 			}
 		}
 
@@ -147,25 +169,19 @@ func CompleteBooking(c *fiber.Ctx) error {
 	}
 
 	if booking.GuardVechileInformation != nil {
-		var guard entity.SecurityGuardEntity
-		err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": booking.GuardVechileInformation.GuardId}).Decode(&guard)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
-				Status:  false,
-				Message: "Error finding security guard: " + err.Error(),
-			})
+
+		guardTitle := "Trip Ended"
+		guardBody := "The booking you were assigned to has been completed successfully."
+		guardNotifData := map[string]string{
+			"type":        "booking-completed",
+			"bookingId":   bookingId,
+			"bookingType": booking.Type,
 		}
 
-		if guard.DeviceInfo.Token != "" && guard.DeviceInfo.Type != "" {
-			guardTitle := "Trip Ended"
-			guardBody := "The booking you were assigned to has been completed successfully."
-			guardNotifData := map[string]string{
-				"type":        "booking-completed",
-				"bookingId":   bookingId,
-				"bookingType": booking.Type,
+		for _, guard := range guardsData {
+			if guard.DeviceInfo.Token != "" && guard.DeviceInfo.Type != "" {
+				utils.SendNotificationToUser(guard.DeviceInfo.Token, guard.DeviceInfo.Type, guardTitle, guardBody, guardNotifData, guard.Id)
 			}
-
-			utils.SendNotificationToUser(guard.DeviceInfo.Token, guard.DeviceInfo.Type, guardTitle, guardBody, guardNotifData, guard.Id)
 		}
 	}
 
@@ -206,4 +222,32 @@ func FreezeRelatedChannels(booking *entity.BookingEntity) error {
 	}
 
 	return nil
+}
+
+func GetGuardsByIds(guardIds []primitive.ObjectID) ([]*entity.SecurityGuardEntity, error) {
+	guardColl := database.GetCollection("securityGuard")
+	filter := bson.M{"_id": bson.M{"$in": guardIds}}
+	opts := options.Find().SetSort(bson.D{{Key: "updatedAt", Value: -1}})
+
+	cursor, err := guardColl.Find(ctx, filter, opts)
+	if err != nil {
+		return nil, err
+	}
+	defer cursor.Close(ctx)
+
+	var guards []*entity.SecurityGuardEntity
+
+	for cursor.Next(ctx) {
+		var guard entity.SecurityGuardEntity
+		if err := cursor.Decode(&guard); err != nil {
+			return nil, err
+		}
+		guards = append(guards, &guard)
+	}
+
+	if len(guards) == 0 {
+		return nil, errors.New("failed to get guards")
+	}
+
+	return guards, nil
 }

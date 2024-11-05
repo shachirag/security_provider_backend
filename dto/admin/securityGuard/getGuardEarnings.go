@@ -20,7 +20,7 @@ type GetGuardEarningBookingRes struct {
 type CompletedBookings struct {
 	Id                 primitive.ObjectID `json:"id" bson:"id"`
 	BookingId          string             `json:"bookingId" bson:"bookingId"`
-	VehicleInformation VehicleInformation `json:"vehicleInformation" bson:"vehicleInformation"`
+	VehicleInformation []VehicleInformation `json:"vehicleInformation" bson:"vehicleInformation"`
 	Customer           Customer           `json:"customer" bson:"customer"`
 	CompletedOn        time.Time          `json:"completedOn" bson:"completedOn"`
 	Earnings           float64            `json:"earnings" bson:"earnings"`
@@ -34,9 +34,10 @@ type Counts struct {
 }
 
 type VehicleInformation struct {
-	Id        primitive.ObjectID `json:"id" bson:"id"`
-	CarNumber string             `json:"carNumber" bson:"carNumber"`
-	Image     string             `json:"image" bson:"image"`
+	Id          primitive.ObjectID `json:"id" bson:"id"`
+	AssetNumber string             `json:"assetNumber" bson:"assetNumber"`
+	Image       string             `json:"image" bson:"image"`
+	Role        string             `json:"image" bson:"role"`
 }
 
 type Customer struct {

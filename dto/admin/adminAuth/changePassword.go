@@ -14,9 +14,19 @@ type ChangeAdminPasswordResDto struct {
 }
 
 type BookingStatusReqDto struct {
-	CancelReason *string             `json:"cancelReason" bson:"cancelReason"`
-	GuardId      *primitive.ObjectID `json:"guardId" bson:"guardId"`
-	VehicleId    *primitive.ObjectID `json:"vehicleId" bson:"vehicleId"`
+	CancelReason *string     `json:"cancelReason" bson:"cancelReason"`
+	Guards       *[]Guards   `json:"guards" bson:"guards"`
+	Vehicles     *[]Vehicles `json:"vehicles" bson:"vehicles"`
+}
+
+type Guards struct {
+	Id   primitive.ObjectID `json:"id" bson:"id"`
+	Role string             `json:"role" bson:"role"`
+}
+
+type Vehicles struct {
+	Id   primitive.ObjectID `json:"id" bson:"id"`
+	Role string             `json:"role" bson:"role"`
 }
 
 type StatusResDto struct {

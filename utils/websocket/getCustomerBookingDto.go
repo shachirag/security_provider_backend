@@ -113,21 +113,20 @@ func GetCustomerBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *on
 	}
 
 	if booking.GuardVechileInformation != nil {
-		var guard entity.SecurityGuardEntity
-		guardFilter := bson.M{
-			"_id": booking.GuardVechileInformation.GuardId,
-		}
-
-		err = database.GetCollection("securityGuard").FindOne(ctx, guardFilter).Decode(&guard)
-		if err != nil {
-			return nil
+		var leaderGuard *entity.Guards
+		for _, guard := range booking.GuardVechileInformation.Guards {
+			if guard.Role == "leader" {
+				leaderGuard = &guard
+				break
+			}
 		}
 
 		bookinObj.SecurityGuard = onsiteProtection.SecurityGuard{
-			Id:        guard.Id,
-			FirstName: guard.FirstName,
-			LastName:  guard.LastName,
-			Image:     guard.Image,
+			Id:        leaderGuard.Id,
+			FirstName: leaderGuard.FirstName,
+			LastName:  leaderGuard.LastName,
+			Image:     leaderGuard.Image,
+			Role:      leaderGuard.Role,
 		}
 	}
 

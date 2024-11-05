@@ -29,9 +29,13 @@ func GetOnsiteBookings(c *fiber.Ctx) error {
 	guardData := middleware.GetMiddlewareData(c)
 
 	filter := bson.M{
-		"status":                          "approved",
-		"type":                            "Onsite Protection",
-		"guardVechileInformation.guardId": guardData.Id,
+		"status": "approved",
+		"type":   "Onsite Protection",
+		"guardVechileInformation.guards": bson.M{
+			"$elemMatch": bson.M{
+				"id": guardData.Id,
+			},
+		},
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})

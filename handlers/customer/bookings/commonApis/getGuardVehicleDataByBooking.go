@@ -25,10 +25,8 @@ import (
 func FetchGuardByBooking(c *fiber.Ctx) error {
 
 	var (
-		booking           entity.BookingEntity
-		bookingColl       = database.GetCollection("booking")
-		securityGuardColl = database.GetCollection("securityGuard")
-		vehicleColl       = database.GetCollection("vehicle")
+		booking     entity.BookingEntity
+		bookingColl = database.GetCollection("booking")
 	)
 
 	customerData := middleware.GetMiddlewareData(c)
@@ -64,31 +62,23 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	var guard entity.SecurityGuardEntity
+	var leaderGuard *entity.Guards
 	if booking.GuardVechileInformation != nil {
-		guardFilter := bson.M{
-			"_id": booking.GuardVechileInformation.GuardId,
-		}
-		err = securityGuardColl.FindOne(ctx, guardFilter).Decode(&guard)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.BookingCustomerResDto{
-				Status:  false,
-				Message: "Failed to fetch guard from MongoDB: " + err.Error(),
-			})
+		for _, guard := range booking.GuardVechileInformation.Guards {
+			if guard.Role == "leader" {
+				leaderGuard = &guard
+				break
+			}
 		}
 	}
 
-	var vehicle entity.VehicleEntity
+	var mainVehicle *entity.Vehicles
 	if booking.GuardVechileInformation != nil {
-		vehicleFilter := bson.M{
-			"_id": booking.GuardVechileInformation.VehicleId,
-		}
-		err = vehicleColl.FindOne(ctx, vehicleFilter).Decode(&vehicle)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.BookingCustomerResDto{
-				Status:  false,
-				Message: "Failed to fetch vehicle from MongoDB: " + err.Error(),
-			})
+		for _, vehicle := range booking.GuardVechileInformation.Vehicles {
+			if vehicle.Role == "main" {
+				mainVehicle = &vehicle
+				break
+			}
 		}
 	}
 
@@ -190,14 +180,14 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 	guardVehicleRes := onsiteProtection.GetGuardDataByBookingRes{
 		Id: booking.Id,
 		GuardInformation: onsiteProtection.GuardInformation{
-			Id:        guard.Id,
-			FirstName: guard.FirstName,
-			LastName:  guard.LastName,
-			Image:     guard.Image,
+			Id:        leaderGuard.Id,
+			FirstName: leaderGuard.FirstName,
+			LastName:  leaderGuard.LastName,
+			Image:     leaderGuard.Image,
 			PhoneNumber: onsiteProtection.PhoneNumber{
-				DialCode:    guard.PhoneNumber.DialCode,
-				CountryCode: guard.PhoneNumber.CountryCode,
-				Number:      guard.PhoneNumber.Number,
+				DialCode:    leaderGuard.PhoneNumber.DialCode,
+				CountryCode: leaderGuard.PhoneNumber.CountryCode,
+				Number:      leaderGuard.PhoneNumber.Number,
 			},
 		},
 		SecurityRideShareLocation: &onsiteProtection.SecurityRideShareLocation{
@@ -225,9 +215,10 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 		},
 		Type: booking.Type,
 		VehicleInformation: onsiteProtection.VehicleInformation{
-			Id:        vehicle.Id,
-			Image:     vehicle.Car.Image,
-			CarNumber: vehicle.Car.AssetNumber,
+			Id:        mainVehicle.Id,
+			Image:     mainVehicle.Image,
+			CarNumber: mainVehicle.AssetNumber,
+			Role:      mainVehicle.Role,
 		},
 		Polylines:                              polylines,
 		Otp:                                    booking.Otp,
