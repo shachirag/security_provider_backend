@@ -22,6 +22,7 @@ type BookingEntity struct {
 	SubType                                *string                                   `json:"subType,omitempty" bson:"subType,omitempty"`
 	Location                               *Locations                                `json:"location,omitempty" bson:"location,omitempty"`
 	OnSiteLocation                         *OnSiteLocation                           `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	Entourage                              *Entourage                                `json:"entourage,omitempty" bson:"entourage,omitempty"`
 	CancelBy                               *CancelBy                                 `json:"cancelBy,omitempty" bson:"cancelBy,omitempty"`
 	OngoingStatus                          string                                    `json:"ongoingStatus" bson:"ongoingStatus"`
 	CompletedBookingDateTime               *time.Time                                `json:"completedBookingDateTime,omitempty" bson:"completedBookingDateTime,omitempty"`
@@ -144,6 +145,37 @@ type OnSiteLocation struct {
 	DurationInMint               float64                `json:"durationInMint" bson:"durationInMint"`
 }
 
+type Entourage struct {
+	IsMoreThanOneLocation bool            `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
+	PolyLines             []PolyLines     `json:"polyLines" bson:"polyLines"`
+	MoreLocations         []MoreLocations `json:"moreLocations" bson:"moreLocations"`
+}
+
+type EntouragePrice struct {
+	Package        Package        `json:"package" bson:"package"`
+	CompanyVehicle CompanyVehicle `json:"companyVehicle" bson:"companyVehicle"`
+}
+
+type Package struct {
+	Name                   string `json:"package" bson:"package"`
+	AllotedTimeInHrs       int64  `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
+	GuardsAssigned         int64  `json:"guardsAssigned" bson:"guardsAssigned"`
+	OvertimeChargesPerHour string `json:"overtimeChargesPerHour" bson:"overtimeChargesPerHour"`
+}
+
+type CompanyVehicle struct {
+	NeedCompanyVehicle bool   `json:"needCompanyVehicle" bson:"needCompanyVehicle"`
+	VehicleName        string `json:"vehicleName" bson:"vehicleName"`
+	AddionalCharges    string `json:"addionalCharges" bson:"addionalCharges"`
+}
+
+type MoreLocations struct {
+	Coordinates       []float64 `json:"coordinates" bson:"coordinates"`
+	Type              string    `json:"type" bson:"type"`
+	Address           string    `json:"address" bson:"siteAddress"`
+	StayTimeInMinutes int64     `json:"stayTimeInMinutes" bson:"stayTimeInMinutes"`
+}
+
 type IsMulitpleDays struct {
 	Status   bool       `json:"status" bson:"status"`
 	FromDate *time.Time `json:"fromDate,omitempty" bson:"fromDate,omitempty"`
@@ -223,13 +255,14 @@ type Vehicles struct {
 }
 
 type Price struct {
-	DurationPrice *DurationPrice `json:"durationPrice,omitempty" bson:"durationPrice,omitempty"`
-	DistancePrice *DistancePrice `json:"distancePrice,omitempty" bson:"distancePrice,omitempty"`
-	SubTotal      float64        `json:"subTotal" bson:"subTotal"`
-	MichTax       float64        `json:"michTax" bson:"michTax"`
-	FedTax        float64        `json:"fedTax" bson:"fedTax"`
-	TotalTaxes    float64        `json:"totalTaxes" bson:"totalTaxes"`
-	TotalAmount   float64        `json:"totalAmount" bson:"totalAmount"`
+	DurationPrice *DurationPrice  `json:"durationPrice,omitempty" bson:"durationPrice,omitempty"`
+	DistancePrice *DistancePrice  `json:"distancePrice,omitempty" bson:"distancePrice,omitempty"`
+	SubTotal      float64         `json:"subTotal" bson:"subTotal"`
+	MichTax       float64         `json:"michTax" bson:"michTax"`
+	FedTax        float64         `json:"fedTax" bson:"fedTax"`
+	TotalTaxes    float64         `json:"totalTaxes" bson:"totalTaxes"`
+	TotalAmount   float64         `json:"totalAmount" bson:"totalAmount"`
+	Entourage     *EntouragePrice `json:"entouragePrice,omitempty" bson:"entouragePrice,omitempty"`
 }
 
 type DurationPrice struct {

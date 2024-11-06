@@ -1,0 +1,141 @@
+package entourage
+
+import (
+	"context"
+	"fmt"
+	"time"
+
+	"security_provider_backend/database"
+	"security_provider_backend/dto/customer/bookings/entourage"
+	"security_provider_backend/entity"
+	"security_provider_backend/utils"
+	"security_provider_backend/utils/websocket"
+
+	"github.com/gofiber/fiber/v2"
+	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/bson/primitive"
+)
+
+var ctx = context.Background()
+
+// @Summary add entourage booking
+// @Description add entourage booking
+// @Tags customer booking
+// @Accept application/json
+//
+//	@Param Authorization header	string true	"Authentication header"
+//
+// @Param customer body entourage.AddBookingReqDto true "add entourage booking"
+// @Produce json
+// @Success 200 {object} entourage.AddBookingResDto
+// @Router /customer/bookings/add-entourage-booking [post]
+func AddEntourageBooking(c *fiber.Ctx) error {
+	var (
+		bookingColl   = database.GetCollection("booking")
+		data          entourage.AddBookingReqDto
+		bookingEntity entity.BookingEntity
+	)
+
+	err := c.BodyParser(&data)
+	if err != nil {
+		return c.Status(500).JSON(entourage.AddBookingResDto{
+			Status:  false,
+			Message: err.Error(),
+		})
+	}
+
+	customerID, err := primitive.ObjectIDFromHex(data.UserID)
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(entourage.AddBookingResDto{
+			Status:  false,
+			Message: "Invalid customer ID",
+		})
+	}
+
+	var user entity.CustomerEntity
+	filter := bson.M{"_id": customerID}
+	err = database.GetCollection("customer").FindOne(ctx, filter).Decode(&user)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(entourage.AddBookingResDto{
+			Status:  false,
+			Message: "Failed to get customer",
+		})
+	}
+
+	currentCount, err := bookingColl.CountDocuments(ctx, bson.M{})
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(entourage.AddBookingResDto{
+			Status:  false,
+			Message: "Failed to count documents in service collection: " + err.Error(),
+		})
+	}
+
+	bookingId := fmt.Sprintf("%06d", currentCount+1)
+
+	var dateTime time.Time
+	dateTime, err = time.Parse(time.DateTime, data.DateTime)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(entourage.AddBookingResDto{
+			Status:  false,
+			Message: "Failed to parse dateTime date: " + err.Error(),
+		})
+	}
+
+	var polylines []entity.PolyLine
+	for _, polyline := range data.Entourage.PolyLine {
+		polylines = append(polylines, entity.PolyLine{
+			Lat: polyline.Lat,
+			Lng: polyline.Lng,
+		})
+	}
+	
+	otp := utils.Generate4DigitOtp()
+
+	id := primitive.NewObjectID()
+	bookingEntity = entity.BookingEntity{
+		Id:         id,
+		GuardType:  data.GuardType,
+		Type:       "Onsite Protection",
+		BookingId:  bookingId,
+		Reason:     data.Purpose,
+		CustomerId: customerID,
+		Otp:        otp,
+		DateTime:   &dateTime,
+		Price: entity.Price{
+			SubTotal:    data.Price.SubTotal,
+			MichTax:     data.Price.MichTax,
+			FedTax:      data.Price.FedTax,
+			TotalTaxes:  data.Price.TotalTaxes,
+			TotalAmount: data.Price.TotalAmount,
+		},
+		PaymentStatus:               "initiated",
+		Status:                      "pending",
+		OngoingStatus:               "pending",
+		GuardNearByNotificationSent: false,
+		CreatedAt:                   time.Now().UTC(),
+		UpdatedAt:                   time.Now().UTC(),
+	}
+
+	// paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user)
+	// if err != nil {
+	// 	return c.Status(500).JSON(entourage.AddBookingResDto{
+	// 		Status:  false,
+	// 		Message: "Failed to create payment intent: " + err.Error(),
+	// 	})
+	// }
+
+	_, err = bookingColl.InsertOne(ctx, bookingEntity)
+	if err != nil {
+		return c.Status(500).JSON(entourage.AddBookingResDto{
+			Status:  false,
+			Message: "Failed to add route: " + err.Error(),
+		})
+	}
+
+	websocket.SendWebsocketBookingData(id, true, false, false)
+
+	return c.Status(200).JSON(entourage.AddBookingResDto{
+		Status:  true,
+		Message: "Booking created successfully",
+	})
+}
