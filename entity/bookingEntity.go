@@ -157,16 +157,17 @@ type EntouragePrice struct {
 }
 
 type Package struct {
-	Name                   string `json:"package" bson:"package"`
-	AllotedTimeInHrs       int64  `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
-	GuardsAssigned         int64  `json:"guardsAssigned" bson:"guardsAssigned"`
-	OvertimeChargesPerHour string `json:"overtimeChargesPerHour" bson:"overtimeChargesPerHour"`
+	Name             string  `json:"package" bson:"package"`
+	AllotedTimeInHrs int64   `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
+	GuardsAssigned   int64   `json:"guardsAssigned" bson:"guardsAssigned"`
+	PackageCharge    float64 `json:"packageCharge" bson:"packageCharge"`
+	// OvertimeChargesPerHour *float64 `json:"overtimeChargesPerHour,omitempty" bson:"overtimeChargesPerHour,omitempty"`
 }
 
 type CompanyVehicle struct {
-	NeedCompanyVehicle bool   `json:"needCompanyVehicle" bson:"needCompanyVehicle"`
-	VehicleName        string `json:"vehicleName" bson:"vehicleName"`
-	AddionalCharges    string `json:"addionalCharges" bson:"addionalCharges"`
+	NeedCompanyVehicle bool    `json:"needCompanyVehicle" bson:"needCompanyVehicle"`
+	VehicleName        *string `json:"vehicleName,omitempty" bson:"vehicleName,omitempty"`
+	AddionalCharges    *string `json:"addionalCharges,omitempty" bson:"addionalCharges,omitempty"`
 }
 
 type MoreLocations struct {

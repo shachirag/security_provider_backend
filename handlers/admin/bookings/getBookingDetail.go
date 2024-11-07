@@ -161,6 +161,8 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var willNeedPatrolServices bool
 	var neededHours int64
 	var isMulitpleDaysStatus bool
+	var isMoreThanOneLocationEntourage bool
+	var entourageMoreLocations []bookings.MoreLocations
 
 	var onsiteSiteAddress string
 	var onsiteSiteCoordinates []float64
@@ -170,6 +172,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 		onsiteSiteWillGuardOtherLocation = ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(*booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations)
 	}
 	var onsiteLocationLocations []bookings.OtherLocationsRes
+	var entouragePolylines []bookings.PolyLines
 	var onsitePolylines []bookings.PolyLines
 	var securityRidePolylines []bookings.PolyLines
 	switch booking.Type {
@@ -230,6 +233,22 @@ func FetchBookingById(c *fiber.Ctx) error {
 					}
 				}
 			}
+		}
+	case "Entourage":
+		if booking.Entourage != nil {
+			for _, polyLine := range booking.Entourage.PolyLines {
+				if polyLine.Status {
+					for _, line := range polyLine.PolyLine {
+						polyline := bookings.PolyLines{
+							Lat: line.Lat,
+							Lng: line.Lng,
+						}
+						entouragePolylines = append(entouragePolylines, polyline)
+					}
+				}
+			}
+			isMoreThanOneLocationEntourage = booking.Entourage.IsMoreThanOneLocation
+			entourageMoreLocations = ConvertEntityMoreLocationsToEntourageMoreLocations(booking.Entourage.MoreLocations)
 		}
 	default:
 		return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingDetailResDto{
@@ -370,6 +389,11 @@ func FetchBookingById(c *fiber.Ctx) error {
 			},
 			Polylines: onsitePolylines,
 		},
+		Entourage: &bookings.Entourage{
+			PolyLines:             entouragePolylines,
+			IsMoreThanOneLocation: isMoreThanOneLocationEntourage,
+			MoreLocations:         entourageMoreLocations,
+		},
 		CancelBy:                               &cancelBy,
 		CancelReason:                           &cancelReason,
 		CancelOn:                               &cancelTime,
@@ -420,6 +444,22 @@ func ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(entityLoc []ent
 		}
 	}
 	return onsiteLocs
+}
+
+func ConvertEntityMoreLocationsToEntourageMoreLocations(entityLoc []entity.MoreLocations) []bookings.MoreLocations {
+	if entityLoc == nil {
+		return nil
+	}
+	entourageLocs := make([]bookings.MoreLocations, len(entityLoc))
+	for i, loc := range entityLoc {
+		entourageLocs[i] = bookings.MoreLocations{
+			Type:              "Point",
+			Coordinates:       loc.Coordinates,
+			Address:           loc.Address,
+			StayTimeInMinutes: loc.StayTimeInMinutes,
+		}
+	}
+	return entourageLocs
 }
 
 func ConvertEntityPolylinesToOnsiteProtectionPolylines(entityPolylines *[]entity.GuardLocationToPickupLocationPolylines) *[]bookings.GuardLocationToPickupLocationPolylines {

@@ -1,0 +1,176 @@
+package guardBookingHandler
+
+import (
+	"security_provider_backend/database"
+	middleware "security_provider_backend/dto/middleware"
+	guardBookings "security_provider_backend/dto/securityGuard/bookings"
+	"security_provider_backend/entity"
+	dataAccess "security_provider_backend/utils/dataAccess"
+	"time"
+
+	"github.com/gofiber/fiber/v2"
+	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.mongodb.org/mongo-driver/mongo/options"
+)
+
+// @Summary Get bookings
+// @Tags guard bookings
+// @Description Get bookings
+// @Produce json
+// @Success 200 {object} guardBookings.EntourageBookingResData
+// @Router /guard/bookings/get-entourage-bookings [get]
+func GetEntourageBookings(c *fiber.Ctx) error {
+	bookingColl := database.GetCollection("booking")
+
+	guardData := middleware.GetMiddlewareData(c)
+
+	filter := bson.M{
+		"status": "approved",
+		"type":   "Entourage",
+		"guardVechileInformation.guards": bson.M{
+			"$elemMatch": bson.M{
+				"id": guardData.Id,
+			},
+		},
+	}
+
+	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
+
+	cursor, err := bookingColl.Find(ctx, filter, sortOptions)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.EntourageBookingResData{
+			Status:  false,
+			Message: "Failed to fetch booking data: " + err.Error(),
+		})
+	}
+	defer cursor.Close(ctx)
+
+	var bookingData []guardBookings.GetSecurityGuardBookingRes
+	var customerIDs []primitive.ObjectID
+
+	for cursor.Next(ctx) {
+		var booking entity.BookingEntity
+		if err := cursor.Decode(&booking); err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.EntourageBookingResData{
+				Status:  false,
+				Message: "Failed to decode bookings data: " + err.Error(),
+			})
+		}
+
+		customerIDs = append(customerIDs, booking.CustomerId)
+
+		customerAdminChannelId := ""
+		guardAdminChannelId := ""
+		customerGuardChannelId := ""
+		var adminUnreadCountsInGuardAdminChannel int64
+		var adminUnreadCountsInCustomerAdminChannel int64
+		var customerUnreadCountsInCustomerAdminChannel int64
+		var customerUnreadCountsInCustomerGuardChannel int64
+		var guardUnreadCountsInGuardAdminChannel int64
+		var guardUnreadCountsInCustomerGuardChannel int64
+		if booking.StreamChannelIds != nil {
+			customerAdminChannelId = booking.StreamChannelIds.CustomerAdminChannel.CustomerAdminChannelId
+			guardAdminChannelId = booking.StreamChannelIds.GuardAdminChannel.GuardAdminChannelId
+			customerGuardChannelId = booking.StreamChannelIds.CustomerGuardChannel.CustomerGuardChannelId
+			adminUnreadCountsInGuardAdminChannel = booking.StreamChannelIds.GuardAdminChannel.AdminUnreadCounts
+			adminUnreadCountsInCustomerAdminChannel = booking.StreamChannelIds.CustomerAdminChannel.AdminUnreadCounts
+			customerUnreadCountsInCustomerAdminChannel = booking.StreamChannelIds.CustomerAdminChannel.CustomerUnreadCounts
+			customerUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.CustomerUnreadCounts
+			guardUnreadCountsInGuardAdminChannel = booking.StreamChannelIds.GuardAdminChannel.GuardUnreadCounts
+			guardUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.GuardUnreadCounts
+		}
+
+		var bookingDateTime, bookingFromDateTime, bookingToDateTime *time.Time
+		if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
+			if booking.OnSiteLocation.IsMulitpleDays.Status {
+				if booking.OnSiteLocation.IsMulitpleDays.FromDate != nil {
+					bookingFromDateTime = booking.OnSiteLocation.IsMulitpleDays.FromDate
+				} else {
+					bookingFromDateTime = nil
+				}
+				if booking.OnSiteLocation.IsMulitpleDays.ToDate != nil {
+					bookingToDateTime = booking.OnSiteLocation.IsMulitpleDays.ToDate
+				} else {
+					bookingToDateTime = nil
+				}
+			} else {
+				if booking.DateTime != nil {
+					bookingDateTime = booking.DateTime
+				} else {
+					bookingDateTime = nil
+				}
+			}
+		} else {
+			if booking.DateTime != nil {
+				bookingDateTime = booking.DateTime
+			} else {
+				bookingDateTime = nil
+			}
+		}
+
+		bookingData = append(bookingData, guardBookings.GetSecurityGuardBookingRes{
+			Id:                  booking.Id,
+			Type:                booking.Type,
+			GuardType:           booking.GuardType,
+			BookingDateTime:     bookingDateTime,
+			BookingFromDateTime: bookingFromDateTime,
+			BookingToDateTime:   bookingToDateTime,
+			TotalAmount:         booking.Price.TotalAmount,
+			Status:              booking.Status,
+			StreamChannelIds: &guardBookings.StreamChannelIds{
+				CustomerAdminChannelId: customerAdminChannelId,
+				GuardAdminChannelId:    guardAdminChannelId,
+				CustomerGuardChannelId: customerGuardChannelId,
+			},
+			GuardAdminChannelUnreadCounts: guardBookings.GuardAdminChannelUnreadCounts{
+				AdminUnreadCounts: adminUnreadCountsInGuardAdminChannel,
+				GuardUnreadCounts: guardUnreadCountsInGuardAdminChannel,
+			},
+			CustomerAdminChannelUnreadCounts: guardBookings.CustomerAdminChannelUnreadCounts{
+				AdminUnreadCounts:    adminUnreadCountsInCustomerAdminChannel,
+				CustomerUnreadCounts: customerUnreadCountsInCustomerAdminChannel,
+			},
+			CustomerGuardChannelUnreadCounts: guardBookings.CustomerGuardChannelUnreadCounts{
+				GuardUnreadCounts:    guardUnreadCountsInCustomerGuardChannel,
+				CustomerUnreadCounts: customerUnreadCountsInCustomerGuardChannel,
+			},
+		})
+	}
+
+	var customerDetails map[primitive.ObjectID]entity.CustomerEntity
+	if len(customerIDs) > 0 {
+		customerDetails, err = dataAccess.FetchCustomerDetails(customerIDs)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PastBookingResData{
+				Status:  false,
+				Message: "Failed to fetch customer details: " + err.Error(),
+			})
+		}
+	}
+
+	for i, _ := range bookingData {
+		customer, exists := customerDetails[customerIDs[i]]
+		if exists {
+			bookingData[i].Customer.Id = customer.Id
+			bookingData[i].Customer.Name = customer.Name
+			bookingData[i].Customer.Image = customer.Image
+			bookingData[i].Customer.PhoneNumber.DialCode = customer.PhoneNumber.DialCode
+			bookingData[i].Customer.PhoneNumber.CountryCode = customer.PhoneNumber.CountryCode
+			bookingData[i].Customer.PhoneNumber.Number = customer.PhoneNumber.Number
+		}
+	}
+
+	if len(bookingData) == 0 {
+		return c.Status(fiber.StatusOK).JSON(guardBookings.EntourageBookingResData{
+			Status:  true,
+			Message: "No bookings data found.",
+		})
+	}
+
+	return c.Status(fiber.StatusOK).JSON(guardBookings.EntourageBookingResData{
+		Status:  true,
+		Message: "Successfully fetched bookings",
+		Data:    bookingData,
+	})
+}

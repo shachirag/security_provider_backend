@@ -45,10 +45,14 @@ definitions:
     properties:
       cancelReason:
         type: string
-      guardId:
-        type: string
-      vehicleId:
-        type: string
+      guards:
+        items:
+          $ref: '#/definitions/adminAuth.Guards'
+        type: array
+      vehicles:
+        items:
+          $ref: '#/definitions/adminAuth.Vehicles'
+        type: array
     type: object
   adminAuth.ChangeAdminPasswordReqDto:
     properties:
@@ -71,6 +75,13 @@ definitions:
       streamId:
         type: string
       streamToken:
+        type: string
+    type: object
+  adminAuth.Guards:
+    properties:
+      id:
+        type: string
+      role:
         type: string
     type: object
   adminAuth.LoginAdminReqDto:
@@ -140,6 +151,13 @@ definitions:
         type: string
       status:
         type: boolean
+    type: object
+  adminAuth.Vehicles:
+    properties:
+      id:
+        type: string
+      role:
+        type: string
     type: object
   adminAuth.VerifyOtpReqDto:
     properties:
@@ -371,6 +389,19 @@ definitions:
       type:
         type: string
     type: object
+  bookings.Entourage:
+    properties:
+      isMoreThanOneLocation:
+        type: boolean
+      moreLocations:
+        items:
+          $ref: '#/definitions/bookings.MoreLocations'
+        type: array
+      polyLines:
+        items:
+          $ref: '#/definitions/bookings.PolyLines'
+        type: array
+    type: object
   bookings.Feedback:
     properties:
       description:
@@ -405,6 +436,8 @@ definitions:
         $ref: '#/definitions/bookings.Feedback'
       customerGuardChannelUnreadCounts:
         $ref: '#/definitions/bookings.CustomerGuardChannelUnreadCounts'
+      entourage:
+        $ref: '#/definitions/bookings.Entourage'
       guardAdminChannelUnreadCounts:
         $ref: '#/definitions/bookings.GuardAdminChannelUnreadCounts'
       guardCurrentLocation:
@@ -436,7 +469,9 @@ definitions:
       requiredHour:
         type: integer
       securityGuard:
-        $ref: '#/definitions/bookings.SecurityGuardDetails'
+        items:
+          $ref: '#/definitions/bookings.SecurityGuardDetails'
+        type: array
       status:
         type: string
       streamChannelIds:
@@ -448,7 +483,9 @@ definitions:
       type:
         type: string
       vehicleInformation:
-        $ref: '#/definitions/bookings.VehicleInfo'
+        items:
+          $ref: '#/definitions/bookings.VehicleInfo'
+        type: array
     type: object
   bookings.GetBookingRes:
     properties:
@@ -458,7 +495,11 @@ definitions:
         type: array
       bookingDateTime:
         type: string
+      bookingFromDateTime:
+        type: string
       bookingId:
+        type: string
+      bookingToDateTime:
         type: string
       cancelBy:
         type: string
@@ -490,6 +531,8 @@ definitions:
         type: string
       isAcceptRoute:
         type: boolean
+      isMultipleDays:
+        type: boolean
       location:
         $ref: '#/definitions/bookings.SecurityRideShareLocation'
       onSiteLocation:
@@ -505,9 +548,6 @@ definitions:
       subType:
         type: string
       totalAmount:
-        description: |-
-          BookingFromDateTime                    *time.Time                                `json:"bookingFromDateTime,omitempty" bson:"bookingFromDateTime,omitempty"`
-          BookingToDateTime                      *time.Time                                `json:"bookingToDateTime,omitempty" bson:"bookingToDateTime,omitempty"`
         type: number
       type:
         type: string
@@ -576,6 +616,8 @@ definitions:
         type: string
       lastName:
         type: string
+      role:
+        type: string
     type: object
   bookings.GuardLocationToPickupLocationPolylines:
     properties:
@@ -608,6 +650,19 @@ definitions:
       status:
         type: boolean
       toDate:
+        type: string
+    type: object
+  bookings.MoreLocations:
+    properties:
+      address:
+        type: string
+      coordinates:
+        items:
+          type: number
+        type: array
+      stayTimeInMinutes:
+        type: integer
+      type:
         type: string
     type: object
   bookings.OnSiteLocation:
@@ -689,6 +744,8 @@ definitions:
         type: string
       phoneNumber:
         $ref: '#/definitions/bookings.PhoneNumber'
+      role:
+        type: string
     type: object
   bookings.SecurityRideShareLocation:
     properties:
@@ -723,18 +780,22 @@ definitions:
     type: object
   bookings.VehicleInfo:
     properties:
-      carNumber:
+      assetNumber:
         type: string
       id:
+        type: string
+      role:
         type: string
     type: object
   bookings.VehicleInformation:
     properties:
-      carNumber:
+      assetNumber:
         type: string
       id:
         type: string
       image:
+        type: string
+      role:
         type: string
     type: object
   bookings.WillGuardLeavePropertyRes:
@@ -797,6 +858,30 @@ definitions:
       status:
         type: boolean
     type: object
+  commonApis.EntouragePackages:
+    properties:
+      allotedTimeInHrs:
+        type: integer
+      guardsAssigned:
+        type: string
+      name:
+        type: string
+      overtimeChargesPerHrs:
+        type: number
+      packageCharge:
+        type: number
+    type: object
+  commonApis.EntouragePackagesResDto:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/commonApis.EntouragePackages'
+        type: array
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   commonApis.GetNotificationRes:
     properties:
       body:
@@ -852,6 +937,8 @@ definitions:
       image:
         type: string
       lastName:
+        type: string
+      role:
         type: string
     type: object
   commonApis.NotificationResData:
@@ -1147,6 +1234,96 @@ definitions:
         type: string
       status:
         type: boolean
+    type: object
+  entourage.AddBookingReqDto:
+    properties:
+      dateTime:
+        type: string
+      entourage:
+        $ref: '#/definitions/entourage.Entourage'
+      guardType:
+        type: string
+      price:
+        $ref: '#/definitions/entourage.EntouragePrice'
+      purpose:
+        type: string
+      userId:
+        type: string
+    type: object
+  entourage.AddBookingResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  entourage.CompanyVehicle:
+    properties:
+      addionalCharges:
+        type: string
+      needCompanyVehicle:
+        type: boolean
+      vehicleName:
+        type: string
+    type: object
+  entourage.Entourage:
+    properties:
+      isMoreThanOneLocation:
+        type: boolean
+      moreLocations:
+        items:
+          $ref: '#/definitions/entourage.MoreLocations'
+        type: array
+      polyLine:
+        items:
+          $ref: '#/definitions/entourage.PolyLine'
+        type: array
+    type: object
+  entourage.EntouragePrice:
+    properties:
+      fedTax:
+        type: number
+      michTax:
+        type: number
+      package:
+        $ref: '#/definitions/entourage.Package'
+      subTotal:
+        type: number
+      totalAmount:
+        type: number
+      totalTaxes:
+        type: number
+    type: object
+  entourage.MoreLocations:
+    properties:
+      address:
+        type: string
+      lat:
+        type: number
+      lng:
+        type: number
+      stayTimeInHrs:
+        type: integer
+    type: object
+  entourage.Package:
+    properties:
+      allotedTimeInHrs:
+        type: integer
+      companyVehicle:
+        $ref: '#/definitions/entourage.CompanyVehicle'
+      name:
+        type: string
+      noOfGuards:
+        type: integer
+      packageCharge:
+        type: number
+    type: object
+  entourage.PolyLine:
+    properties:
+      lat:
+        type: number
+      lng:
+        type: number
     type: object
   googleApiHandlers.ApiRes:
     properties:
@@ -1519,6 +1696,33 @@ definitions:
       status:
         type: boolean
     type: object
+  guardBookings.Entourage:
+    properties:
+      moreLocations:
+        items:
+          $ref: '#/definitions/guardBookings.MoreLocations'
+        type: array
+    type: object
+  guardBookings.EntourageBookingDetailResDto:
+    properties:
+      data:
+        $ref: '#/definitions/guardBookings.GetEntourageBookingDetailResDto'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  guardBookings.EntourageBookingResData:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/guardBookings.GetSecurityGuardBookingRes'
+        type: array
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   guardBookings.GenrateOtpResDto:
     properties:
       message:
@@ -1576,6 +1780,47 @@ definitions:
       status:
         type: boolean
     type: object
+  guardBookings.GetEntourageBookingDetailResDto:
+    properties:
+      adminNumber:
+        $ref: '#/definitions/guardBookings.PhoneNumber'
+      bookingId:
+        type: string
+      cancelReason:
+        type: string
+      customer:
+        $ref: '#/definitions/guardBookings.CustomerData'
+      customerAdminChannelUnreadCounts:
+        $ref: '#/definitions/guardBookings.CustomerAdminChannelUnreadCounts'
+      customerGuardChannelUnreadCounts:
+        $ref: '#/definitions/guardBookings.CustomerGuardChannelUnreadCounts'
+      entourage:
+        $ref: '#/definitions/guardBookings.Entourage'
+      guardAdminChannelUnreadCounts:
+        $ref: '#/definitions/guardBookings.GuardAdminChannelUnreadCounts'
+      guardDetails:
+        items:
+          $ref: '#/definitions/guardBookings.GuardDetails'
+        type: array
+      guardPhoneNumber:
+        $ref: '#/definitions/guardBookings.PhoneNumber'
+      guardType:
+        type: string
+      id:
+        type: string
+      review:
+        $ref: '#/definitions/guardBookings.Review'
+      streamChannelIds:
+        $ref: '#/definitions/guardBookings.StreamChannelIds'
+      totalAmount:
+        type: number
+      type:
+        type: string
+      vehicleDetails:
+        items:
+          $ref: '#/definitions/guardBookings.VehicleDetails'
+        type: array
+    type: object
   guardBookings.GetGuardEarningsDto:
     properties:
       bookingsCompletedByDateWise:
@@ -1621,7 +1866,9 @@ definitions:
       guardAdminChannelUnreadCounts:
         $ref: '#/definitions/guardBookings.GuardAdminChannelUnreadCounts'
       guardDetails:
-        $ref: '#/definitions/guardBookings.GuardDetails'
+        items:
+          $ref: '#/definitions/guardBookings.GuardDetails'
+        type: array
       guardPhoneNumber:
         $ref: '#/definitions/guardBookings.PhoneNumber'
       guardType:
@@ -1639,7 +1886,9 @@ definitions:
       type:
         type: string
       vehicleDetails:
-        $ref: '#/definitions/guardBookings.VehicleDetails'
+        items:
+          $ref: '#/definitions/guardBookings.VehicleDetails'
+        type: array
     type: object
   guardBookings.GetPastBookingRes:
     properties:
@@ -1720,7 +1969,9 @@ definitions:
       guardAdminChannelUnreadCounts:
         $ref: '#/definitions/guardBookings.GuardAdminChannelUnreadCounts'
       guardDetails:
-        $ref: '#/definitions/guardBookings.GuardDetails'
+        items:
+          $ref: '#/definitions/guardBookings.GuardDetails'
+        type: array
       guardPhoneNumber:
         $ref: '#/definitions/guardBookings.PhoneNumber'
       guardType:
@@ -1738,7 +1989,9 @@ definitions:
       type:
         type: string
       vehicleDetails:
-        $ref: '#/definitions/guardBookings.VehicleDetails'
+        items:
+          $ref: '#/definitions/guardBookings.VehicleDetails'
+        type: array
     type: object
   guardBookings.GetVehicleRes:
     properties:
@@ -1766,12 +2019,27 @@ definitions:
         type: string
       lastName:
         type: string
+      role:
+        type: string
     type: object
   guardBookings.Insurance:
     properties:
       insuranceDoc:
         type: string
       policyNumber:
+        type: string
+    type: object
+  guardBookings.MoreLocations:
+    properties:
+      address:
+        type: string
+      coordinates:
+        items:
+          type: number
+        type: array
+      stayTimeInMinutes:
+        type: integer
+      type:
         type: string
     type: object
   guardBookings.NotificationResData:
@@ -1985,6 +2253,8 @@ definitions:
       image:
         type: string
       name:
+        type: string
+      role:
         type: string
     type: object
   guardBookings.VehicleResponse:
@@ -2283,7 +2553,9 @@ definitions:
       review:
         $ref: '#/definitions/onsiteProtection.Review'
       securityGuard:
-        $ref: '#/definitions/onsiteProtection.SecurityGuardDetails'
+        items:
+          $ref: '#/definitions/onsiteProtection.SecurityGuardDetails'
+        type: array
       streamChannelIds:
         $ref: '#/definitions/onsiteProtection.StreamChannelIds'
       subType:
@@ -2293,7 +2565,9 @@ definitions:
       type:
         type: string
       vehicle:
-        $ref: '#/definitions/onsiteProtection.Vehicle'
+        items:
+          $ref: '#/definitions/onsiteProtection.Vehicle'
+        type: array
     type: object
   onsiteProtection.GetBookingsPaginationRes:
     properties:
@@ -2427,6 +2701,8 @@ definitions:
         type: string
       phoneNumber:
         $ref: '#/definitions/onsiteProtection.PhoneNumber'
+      role:
+        type: string
     type: object
   onsiteProtection.GuardLocationToPickupLocationPolylines:
     properties:
@@ -2450,8 +2726,12 @@ definitions:
     properties:
       businessInformation:
         $ref: '#/definitions/onsiteProtection.BusinessInformation'
+      distanceInKm:
+        type: number
       dressCode:
         $ref: '#/definitions/onsiteProtection.DressCode'
+      durationInMint:
+        type: number
       guardsRoleAndResponsiblities:
         type: string
       isMulitpleDays:
@@ -2601,6 +2881,8 @@ definitions:
         type: string
       lastName:
         type: string
+      role:
+        type: string
     type: object
   onsiteProtection.SecurityGuardDetails:
     properties:
@@ -2614,6 +2896,8 @@ definitions:
         type: string
       phoneNumber:
         $ref: '#/definitions/onsiteProtection.PhoneNumber'
+      role:
+        type: string
     type: object
   onsiteProtection.SecurityRideShareLocation:
     properties:
@@ -2682,6 +2966,8 @@ definitions:
         type: string
       image:
         type: string
+      role:
+        type: string
     type: object
   onsiteProtection.VehicleInformation:
     properties:
@@ -2690,6 +2976,8 @@ definitions:
       id:
         type: string
       image:
+        type: string
+      role:
         type: string
     type: object
   onsiteProtection.WillGuardLeaveProperty:
@@ -2732,7 +3020,9 @@ definitions:
       status:
         type: string
       vehicleInformation:
-        $ref: '#/definitions/securityGuard.VehicleInformation'
+        items:
+          $ref: '#/definitions/securityGuard.VehicleInformation'
+        type: array
     type: object
   securityGuard.Counts:
     properties:
@@ -2894,7 +3184,7 @@ definitions:
     type: object
   securityGuard.VehicleInformation:
     properties:
-      carNumber:
+      assetNumber:
         type: string
       id:
         type: string
@@ -3254,6 +3544,14 @@ paths:
         in: query
         name: perPage
         type: integer
+      - description: search by type
+        in: query
+        name: bookingType
+        type: string
+      - description: search by subType
+        in: query
+        name: bookingSubType
+        type: string
       produces:
       - application/json
       responses:
@@ -3283,6 +3581,14 @@ paths:
         in: query
         name: perPage
         type: integer
+      - description: search by type
+        in: query
+        name: bookingType
+        type: string
+      - description: search by subType
+        in: query
+        name: bookingSubType
+        type: string
       produces:
       - application/json
       responses:
@@ -3351,6 +3657,14 @@ paths:
         name: Authorization
         required: true
         type: string
+      - description: search by type
+        in: query
+        name: bookingType
+        type: string
+      - description: search by subType
+        in: query
+        name: bookingSubType
+        type: string
       produces:
       - application/json
       responses:
@@ -3392,6 +3706,14 @@ paths:
         in: header
         name: Authorization
         required: true
+        type: string
+      - description: search by type
+        in: query
+        name: bookingType
+        type: string
+      - description: search by subType
+        in: query
+        name: bookingSubType
         type: string
       produces:
       - application/json
@@ -4054,6 +4376,33 @@ paths:
       summary: Verify customer OTP
       tags:
       - admin authorization
+  /customer/bookings/add-entourage-booking:
+    post:
+      consumes:
+      - application/json
+      description: add entourage booking
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: add entourage booking
+        in: body
+        name: customer
+        required: true
+        schema:
+          $ref: '#/definitions/entourage.AddBookingReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/entourage.AddBookingResDto'
+      summary: add entourage booking
+      tags:
+      - customer booking
   /customer/bookings/add-onsiteProtection-booking:
     post:
       consumes:
@@ -4688,6 +5037,21 @@ paths:
       summary: Fetch All dress codes
       tags:
       - customer booking
+  /get-entourage-packages:
+    get:
+      consumes:
+      - application/json
+      description: Fetch entourage packages
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/commonApis.EntouragePackagesResDto'
+      summary: Fetch entourage packages
+      tags:
+      - customer booking
   /guard/bookings/accept-route:
     put:
       consumes:
@@ -4945,6 +5309,19 @@ paths:
           schema:
             $ref: '#/definitions/guardBookings.GetEarningsDetailResDto'
       summary: Get bookings by datewise
+      tags:
+      - guard bookings
+  /guard/bookings/get-entourage-bookings:
+    get:
+      description: Get bookings
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardBookings.EntourageBookingResData'
+      summary: Get bookings
       tags:
       - guard bookings
   /guard/bookings/get-notifications:

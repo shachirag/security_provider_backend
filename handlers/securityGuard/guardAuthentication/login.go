@@ -81,13 +81,13 @@ func LoginGuard(c *fiber.Ctx) error {
 		})
 	}
 
-	_, err = utils.SendEmailForGuardLogin(email, guard.FirstName+" "+guard.LastName, otp)
-	if err != nil {
-		return c.Status(500).JSON(guardAuthorization.LoginGuardResDto{
-			Status:  false,
-			Message: "Internal server error, while sending email: " + err.Error(),
-		})
-	}
+	// _, err = utils.SendEmailForGuardLogin(email, guard.FirstName+" "+guard.LastName, otp)
+	// if err != nil {
+	// 	return c.Status(500).JSON(guardAuthorization.LoginGuardResDto{
+	// 		Status:  false,
+	// 		Message: "Internal server error, while sending email: " + err.Error(),
+	// 	})
+	// }
 
 	return c.Status(200).JSON(guardAuthorization.LoginGuardResDto{
 		Status:  true,

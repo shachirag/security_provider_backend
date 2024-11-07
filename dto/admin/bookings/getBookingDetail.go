@@ -23,6 +23,7 @@ type GetBookingDetailResDto struct {
 	Customer                               CustomerInfo                              `json:"customer" bson:"customer"`
 	SecurityRideShareLocation              *SecurityRideShareLocation                `json:"location,omitempty" bson:"location,omitempty"`
 	OnSiteLocation                         *OnSiteLocation                           `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	Entourage                              *Entourage                                `json:"entourage,omitempty" bson:"entourage,omitempty"`
 	SecurityGuard                          *[]SecurityGuardDetails                   `json:"securityGuard,omitempty" bson:"securityGuard,omitempty"`
 	VehicleInformation                     *[]VehicleInfo                            `json:"vehicleInformation,omitempty" bson:"vehicleInformation,omitempty"`
 	CustomerFeedback                       *Feedback                                 `json:"customerFeedback,omitempty" bson:"customerFeedback,omitempty"`
@@ -42,6 +43,19 @@ type GetBookingDetailResDto struct {
 	CustomerGuardChannelUnreadCounts       CustomerGuardChannelUnreadCounts          `json:"customerGuardChannelUnreadCounts" bson:"customerGuardChannelUnreadCounts"`
 	OngoingStatus                          string                                    `json:"ongoingStatus" bson:"ongoingStatus"`
 	Status                                 string                                    `json:"status" bson:"status"`
+}
+
+type Entourage struct {
+	IsMoreThanOneLocation bool            `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
+	PolyLines             []PolyLines     `json:"polyLines" bson:"polyLines"`
+	MoreLocations         []MoreLocations `json:"moreLocations" bson:"moreLocations"`
+}
+
+type MoreLocations struct {
+	Coordinates       []float64 `json:"coordinates" bson:"coordinates"`
+	Type              string    `json:"type" bson:"type"`
+	Address           string    `json:"address" bson:"siteAddress"`
+	StayTimeInMinutes int64     `json:"stayTimeInMinutes" bson:"stayTimeInMinutes"`
 }
 
 type GuardAdminChannelUnreadCounts struct {

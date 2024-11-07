@@ -37,17 +37,17 @@ type EntouragePrice struct {
 }
 
 type Package struct {
-	Name                   string         `json:"name"`
-	NoOfGuards             int64          `json:"noOfGuards"`
-	AllotedTimeInHrs       int64          `json:"allotedTimeInHrs"`
-	OvertimeChargesPerHour float64        `json:"overtimeChargesPerHour"`
-	CompanyVehicle         CompanyVehicle `json:"companyVehicle"`
+	Name             string         `json:"name"`
+	NoOfGuards       int64          `json:"noOfGuards"`
+	AllotedTimeInHrs int64          `json:"allotedTimeInHrs"`
+	PackageCharge    float64        `json:"packageCharge"`
+	CompanyVehicle   CompanyVehicle `json:"companyVehicle"`
 }
 
 type CompanyVehicle struct {
-	NeedCompanyVehicle bool   `json:"needCompanyVehicle"`
-	VehicleName        string `json:"vehicleName"`
-	AddionalCharges    string `json:"addionalCharges"`
+	NeedCompanyVehicle bool    `json:"needCompanyVehicle"`
+	VehicleName        *string `json:"vehicleName"`
+	AddionalCharges    *string `json:"addionalCharges"`
 }
 
 type AddBookingResDto struct {

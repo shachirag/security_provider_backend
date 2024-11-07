@@ -88,14 +88,24 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 			Lng: polyline.Lng,
 		})
 	}
-	
+
+	var moreLocations []entity.MoreLocations
+	for _, location := range data.Entourage.MoreLocations {
+		moreLocations = append(moreLocations, entity.MoreLocations{
+			Coordinates:       []float64{location.Lng, location.Lat},
+			Address:           location.Address,
+			Type:              "Point",
+			StayTimeInMinutes: location.StayTimeInHrs,
+		})
+	}
+
 	otp := utils.Generate4DigitOtp()
 
 	id := primitive.NewObjectID()
 	bookingEntity = entity.BookingEntity{
 		Id:         id,
 		GuardType:  data.GuardType,
-		Type:       "Onsite Protection",
+		Type:       "Entourage",
 		BookingId:  bookingId,
 		Reason:     data.Purpose,
 		CustomerId: customerID,
@@ -107,6 +117,30 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 			FedTax:      data.Price.FedTax,
 			TotalTaxes:  data.Price.TotalTaxes,
 			TotalAmount: data.Price.TotalAmount,
+			Entourage: &entity.EntouragePrice{
+				Package: entity.Package{
+					Name:             data.Price.Package.Name,
+					AllotedTimeInHrs: data.Price.Package.AllotedTimeInHrs,
+					GuardsAssigned:   data.Price.Package.NoOfGuards,
+					PackageCharge:    data.Price.Package.PackageCharge,
+				},
+				CompanyVehicle: entity.CompanyVehicle{
+					NeedCompanyVehicle: data.Price.Package.CompanyVehicle.NeedCompanyVehicle,
+					VehicleName:        data.Price.Package.CompanyVehicle.VehicleName,
+					AddionalCharges:    data.Price.Package.CompanyVehicle.AddionalCharges,
+				},
+			},
+		},
+		Entourage: &entity.Entourage{
+			IsMoreThanOneLocation: data.Entourage.IsMoreThanOneLocation,
+			PolyLines: []entity.PolyLines{
+				{
+					Id:       primitive.NewObjectID(),
+					Status:   true,
+					PolyLine: polylines,
+				},
+			},
+			MoreLocations: moreLocations,
 		},
 		PaymentStatus:               "initiated",
 		Status:                      "pending",

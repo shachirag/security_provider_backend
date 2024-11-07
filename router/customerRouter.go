@@ -4,6 +4,7 @@ import (
 	"os"
 	"security_provider_backend/handlers"
 	commonApis "security_provider_backend/handlers/customer/bookings/commonApis"
+	entourageHandler "security_provider_backend/handlers/customer/bookings/entourage"
 	onsiteProtectionHandler "security_provider_backend/handlers/customer/bookings/onsiteProtection"
 	securityRideHandler "security_provider_backend/handlers/customer/bookings/securityRideShare"
 	customerAuthentication "security_provider_backend/handlers/customer/customerAuth"
@@ -25,6 +26,7 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	app.Post("/payment-intent-status", stripedetailsHandler.PaymentIntentStatusWebhookNew)
 	app.Get("/get-businesses", commonApis.FetchBusiness)
 	app.Get("/get-dress-codes", commonApis.FetchDressCodes)
+	app.Get("/get-entourage-packages", commonApis.FetchEntouragePackages)
 
 	/* ---------- Protected Routes ----- */
 	secret := os.Getenv("JWT_SECRET_KEY")
@@ -57,9 +59,10 @@ func CustomerSetupsRoutes(app *fiber.App) {
 
 	// bookings
 	bookings := customer.Group("/bookings")
-	bookings.Use(jwt, middlewares.Data)
+	// bookings.Use(jwt, middlewares.Data)
 	bookings.Post("/add-securityRide-booking", securityRideHandler.AddSecurityRideBooking)
 	bookings.Post("/add-onsiteProtection-booking", onsiteProtectionHandler.AddOnsiteProtectionBooking)
+	bookings.Post("/add-entourage-booking", entourageHandler.AddEntourageBooking)
 	bookings.Put("/change-payment-status", commonApis.ChangePaymentStatus)
 	bookings.Get("/get-pending-bookings", commonApis.FetchPendingBookingsWithPagination)
 	bookings.Get("/get-time-price-detail/:id", commonApis.FetchTimerPriceBookingById)

@@ -16,7 +16,7 @@ func GuardSetupsRoutes(app *fiber.App) {
 	app.Static("/", ".puplic")
 	// app.Get("/get-channels", guardBookingHandler.GetUnreadChannels)
 	// app.Get("/delete-channels", guardBookingHandler.DeleteChannels)
-	
+
 	/* ---------- HEALTH ---------- */
 	app.Get("/health", handlers.HealthCheck)
 	websocket := app.Group("/websocket")
@@ -45,8 +45,10 @@ func GuardSetupsRoutes(app *fiber.App) {
 	bookings := guard.Group("/bookings")
 	bookings.Use(jwt, middlewares.Data)
 	bookings.Get("/get-onsite-bookings", guardBookingHandler.GetOnsiteBookings)
+	bookings.Get("/get-entourage-bookings", guardBookingHandler.GetEntourageBookings)
 	bookings.Get("/get-securityRideShare-bookings", guardBookingHandler.GetSecurityRideShareBookings)
 	bookings.Get("/get-onsite-booking/:id", guardBookingHandler.FetchOnsiteBookingById)
+	bookings.Get("/get-entourage-booking/:id", guardBookingHandler.FetchEntourageBookingById)
 	bookings.Get("/get-securityRideShare-booking/:id", guardBookingHandler.FetchSecurityRideShareById)
 	bookings.Get("/get-past-bookings", guardBookingHandler.GetPastBookings)
 	bookings.Put("/pickUp-point", guardBookingHandler.GetPickUpPoint)

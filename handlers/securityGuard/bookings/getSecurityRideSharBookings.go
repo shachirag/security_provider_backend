@@ -161,11 +161,14 @@ func GetSecurityRideShareBookings(c *fiber.Ctx) error {
 	}
 
 	for i, _ := range bookingData {
-		guard, exists := customerDetails[customerIds[i]]
+		customer, exists := customerDetails[customerIds[i]]
 		if exists {
-			bookingData[i].Customer.Id = guard.Id
-			bookingData[i].Customer.Name = guard.Name
-			bookingData[i].Customer.Image = guard.Image
+			bookingData[i].Customer.Id = customer.Id
+			bookingData[i].Customer.Name = customer.Name
+			bookingData[i].Customer.Image = customer.Image
+			bookingData[i].Customer.PhoneNumber.DialCode = customer.PhoneNumber.DialCode
+			bookingData[i].Customer.PhoneNumber.CountryCode = customer.PhoneNumber.CountryCode
+			bookingData[i].Customer.PhoneNumber.Number = customer.PhoneNumber.Number
 		}
 	}
 

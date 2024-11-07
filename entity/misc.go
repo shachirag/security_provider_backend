@@ -57,6 +57,19 @@ type DressCodesEntity struct {
 }
 
 type DressCodes struct {
-	Name   string `json:"name" bson:"name"`
+	Name  string `json:"name" bson:"name"`
 	Image string `json:"image" bson:"image"`
+}
+
+type EntouragePackageMiscEntity struct {
+	Id                string              `json:"id" bson:"_id"`
+	EntouragePackages []EntouragePackages `json:"entouragePackages" bson:"entouragePackages"`
+}
+
+type EntouragePackages struct {
+	Name                  string  `json:"name" bson:"name"`
+	GuardsAssigned        string  `json:"guardsAssigned" bson:"guardsAssigned"`
+	AllotedTimeInHrs      int64   `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
+	OvertimeChargesPerHrs float64 `json:"overtimeChargesPerHrs" bson:"overtimeChargesPerHrs"`
+	PackageCharge         float64 `json:"packageCharge" bson:"packageCharge"`
 }
