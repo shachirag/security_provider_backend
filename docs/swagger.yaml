@@ -269,12 +269,12 @@ definitions:
     properties:
       business:
         $ref: '#/definitions/bookings.BusinessBookingDto'
+      contactInformation:
+        $ref: '#/definitions/bookings.ContactInformation'
       email:
         type: string
       name:
         type: string
-      phoneNumber:
-        $ref: '#/definitions/bookings.PhoneNumber'
     type: object
   bookings.CancelledBookingsPaginationResponse:
     properties:
@@ -305,6 +305,17 @@ definitions:
         type: integer
       totalPages:
         type: integer
+    type: object
+  bookings.ContactInformation:
+    properties:
+      email:
+        type: string
+      firstName:
+        type: string
+      lastName:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/bookings.PhoneNumber'
     type: object
   bookings.CurrentLocation:
     properties:
@@ -511,6 +522,8 @@ definitions:
         $ref: '#/definitions/bookings.CustomerAdminChannelUnreadCounts'
       customerGuardChannelUnreadCounts:
         $ref: '#/definitions/bookings.CustomerGuardChannelUnreadCounts'
+      entourage:
+        $ref: '#/definitions/bookings.Entourage'
       guardAdminChannelUnreadCounts:
         $ref: '#/definitions/bookings.GuardAdminChannelUnreadCounts'
       guardCurrentLocation:
@@ -687,6 +700,8 @@ definitions:
         type: array
       site:
         $ref: '#/definitions/bookings.SiteAddress'
+      vehicleType:
+        type: string
       willGuardLeaveProperty:
         $ref: '#/definitions/bookings.WillGuardLeavePropertyRes'
       willNeedPatrolServices:
@@ -2421,9 +2436,20 @@ definitions:
     properties:
       business:
         $ref: '#/definitions/onsiteProtection.BusinessBookingReq'
+      contactInformation:
+        $ref: '#/definitions/onsiteProtection.ContactInformation'
       email:
         type: string
       name:
+        type: string
+    type: object
+  onsiteProtection.ContactInformation:
+    properties:
+      email:
+        type: string
+      firstName:
+        type: string
+      lastName:
         type: string
       phoneNumber:
         $ref: '#/definitions/onsiteProtection.PhoneNumber'
@@ -2748,6 +2774,8 @@ definitions:
         type: array
       site:
         $ref: '#/definitions/onsiteProtection.Site'
+      vehicleType:
+        type: string
       willGuardLeaveProperty:
         $ref: '#/definitions/onsiteProtection.WillGuardLeaveProperty'
       willNeedPatrolServices:

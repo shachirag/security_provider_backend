@@ -126,6 +126,7 @@ type OnSiteLocation struct {
 	DressCode                    DressCode                 `json:"dressCode" bson:"dressCode"`
 	NoOfGuards                   int64                     `json:"noOfGuards" bson:"noOfGuards"`
 	NoOfVehicles                 int64                     `json:"noOfVehicles" bson:"noOfVehicles"`
+	VehicleType                  string                    `json:"vehicleType" bson:"vehicleType"`
 	BusinessInformation          BusinessInformation       `json:"businessInformation" bson:"businessInformation"`
 	GuardsRoleAndResponsiblities string                    `json:"guardsRoleAndResponsiblities" bson:"guardsRoleAndResponsiblities"`
 	NeededHours                  int64                     `json:"neededHours" bson:"neededHours"`
@@ -142,10 +143,17 @@ type DressCode struct {
 }
 
 type BusinessInformation struct {
-	Name        string             `json:"name" bson:"name"`
-	Email       string             `json:"email" bson:"email"`
-	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
-	Business    BusinessBookingDto `json:"business" bson:"business"`
+	Name               string             `json:"name" bson:"name"`
+	Email              string             `json:"email" bson:"email"`
+	ContactInformation ContactInformation `json:"contactInformation" bson:"contactInformation"`
+	Business           BusinessBookingDto `json:"business" bson:"business"`
+}
+
+type ContactInformation struct {
+	FirstName   string      `json:"firstName" bson:"firstName"`
+	LastName    string      `json:"lastName" bson:"lastName"`
+	Email       string      `json:"email" bson:"email"`
+	PhoneNumber PhoneNumber `json:"phoneNumber" bson:"phoneNumber"`
 }
 
 type BusinessBookingDto struct {

@@ -33,6 +33,7 @@ type PolyLine struct {
 type Location struct {
 	DressCode                    DressCode              `json:"dressCode" bson:"dressCode"`
 	NoOfGuards                   int64                  `json:"noOfGuards" bson:"noOfGuards"`
+	VehicleType                  string                 `json:"vehicleType" bson:"vehicleType"`
 	NoOfVehicles                 int64                  `json:"noOfVehicles" bson:"noOfVehicles"`
 	BusinessInformation          BusinessInformation    `json:"businessInformation" bson:"businessInformation"`
 	GuardsRoleAndResponsiblities string                 `json:"guardsRoleAndResponsiblities" bson:"guardsRoleAndResponsiblities"`
@@ -52,10 +53,17 @@ type DressCode struct {
 }
 
 type BusinessInformation struct {
-	Name        string             `json:"name" bson:"name"`
-	Email       string             `json:"email" bson:"email"`
-	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
-	Business    BusinessBookingReq `json:"business" bson:"business"`
+	Name               string             `json:"name" bson:"name"`
+	Email              string             `json:"email" bson:"email"`
+	Business           BusinessBookingReq `json:"business" bson:"business"`
+	ContactInformation ContactInformation `json:"contactInformation" bson:"contactInformation"`
+}
+
+type ContactInformation struct {
+	FirstName   string      `json:"firstName" bson:"firstName"`
+	LastName    string      `json:"lastName" bson:"lastName"`
+	Email       string      `json:"email" bson:"email"`
+	PhoneNumber PhoneNumber `json:"phoneNumber" bson:"phoneNumber"`
 }
 
 type BusinessBookingReq struct {

@@ -46,10 +46,17 @@ type DressCode struct {
 }
 
 type BusinessInformation struct {
-	Name        string                `json:"name" bson:"name"`
-	Email       string                `json:"email" bson:"email"`
-	PhoneNumber PhoneNumber           `json:"phoneNumber" bson:"phoneNumber"`
-	Business    BusinessBookingEntity `json:"business" bson:"business"`
+	Name               string                `json:"name" bson:"name"`
+	Email              string                `json:"email" bson:"email"`
+	Business           BusinessBookingEntity `json:"business" bson:"business"`
+	ContactInformation ContactInformation    `json:"contactInformation" bson:"contactInformation"`
+}
+
+type ContactInformation struct {
+	FirstName   string      `json:"firstName" bson:"firstName"`
+	LastName    string      `json:"lastName" bson:"lastName"`
+	Email       string      `json:"email" bson:"email"`
+	PhoneNumber PhoneNumber `json:"phoneNumber" bson:"phoneNumber"`
 }
 
 type BusinessBookingEntity struct {
@@ -131,8 +138,9 @@ type GuardCurrentLocation struct {
 
 type OnSiteLocation struct {
 	DressCode                    DressCode              `json:"dressCode" bson:"dressCode"`
-	NoOfGuards                   int64                  `json:"noOfGuards" bson:"noOfGuards"`
 	NoOfVehicles                 int64                  `json:"noOfVehicles" bson:"noOfVehicles"`
+	NoOfGuards                   int64                  `json:"noOfGuards" bson:"noOfGuards"`
+	VehiclesType                 string                 `json:"vehiclesType" bson:"vehiclesType"`
 	BusinessInformation          BusinessInformation    `json:"businessInformation" bson:"businessInformation"`
 	GuardsRoleAndResponsiblities string                 `json:"guardsRoleAndResponsiblities" bson:"guardsRoleAndResponsiblities"`
 	NeededHours                  int64                  `json:"neededHours" bson:"neededHours"`

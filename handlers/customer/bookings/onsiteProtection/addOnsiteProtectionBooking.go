@@ -175,19 +175,25 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 				Image: data.Location.DressCode.Image,
 				Name:  data.Location.DressCode.Name,
 			},
-			NoOfGuards:   data.Location.NoOfGuards,
 			NoOfVehicles: data.Location.NoOfVehicles,
+			NoOfGuards:   data.Location.NoOfGuards,
+			VehiclesType: data.Location.VehicleType,
 			BusinessInformation: entity.BusinessInformation{
 				Name:  data.Location.BusinessInformation.Name,
 				Email: data.Location.BusinessInformation.Email,
-				PhoneNumber: entity.PhoneNumber{
-					DialCode:    data.Location.BusinessInformation.PhoneNumber.DialCode,
-					Number:      data.Location.BusinessInformation.PhoneNumber.Number,
-					CountryCode: data.Location.BusinessInformation.PhoneNumber.CountryCode,
-				},
 				Business: entity.BusinessBookingEntity{
 					Name:  data.Location.BusinessInformation.Business.Name,
 					Price: data.Location.BusinessInformation.Business.Price,
+				},
+				ContactInformation: entity.ContactInformation{
+					FirstName: data.Location.BusinessInformation.ContactInformation.FirstName,
+					LastName:  data.Location.BusinessInformation.ContactInformation.LastName,
+					Email:     data.Location.BusinessInformation.ContactInformation.Email,
+					PhoneNumber: entity.PhoneNumber{
+						DialCode:    data.Location.BusinessInformation.ContactInformation.PhoneNumber.DialCode,
+						Number:      data.Location.BusinessInformation.ContactInformation.PhoneNumber.Number,
+						CountryCode: data.Location.BusinessInformation.ContactInformation.PhoneNumber.CountryCode,
+					},
 				},
 			},
 			GuardsRoleAndResponsiblities: data.Location.GuardsRoleAndResponsiblities,

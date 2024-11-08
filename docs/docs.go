@@ -4043,14 +4043,14 @@ const docTemplate = `{
                 "business": {
                     "$ref": "#/definitions/bookings.BusinessBookingDto"
                 },
+                "contactInformation": {
+                    "$ref": "#/definitions/bookings.ContactInformation"
+                },
                 "email": {
                     "type": "string"
                 },
                 "name": {
                     "type": "string"
-                },
-                "phoneNumber": {
-                    "$ref": "#/definitions/bookings.PhoneNumber"
                 }
             }
         },
@@ -4097,6 +4097,23 @@ const docTemplate = `{
                 },
                 "totalPages": {
                     "type": "integer"
+                }
+            }
+        },
+        "bookings.ContactInformation": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/bookings.PhoneNumber"
                 }
             }
         },
@@ -4414,6 +4431,9 @@ const docTemplate = `{
                 "customerGuardChannelUnreadCounts": {
                     "$ref": "#/definitions/bookings.CustomerGuardChannelUnreadCounts"
                 },
+                "entourage": {
+                    "$ref": "#/definitions/bookings.Entourage"
+                },
                 "guardAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/bookings.GuardAdminChannelUnreadCounts"
                 },
@@ -4683,6 +4703,9 @@ const docTemplate = `{
                 },
                 "site": {
                     "$ref": "#/definitions/bookings.SiteAddress"
+                },
+                "vehicleType": {
+                    "type": "string"
                 },
                 "willGuardLeaveProperty": {
                     "$ref": "#/definitions/bookings.WillGuardLeavePropertyRes"
@@ -7364,10 +7387,27 @@ const docTemplate = `{
                 "business": {
                     "$ref": "#/definitions/onsiteProtection.BusinessBookingReq"
                 },
+                "contactInformation": {
+                    "$ref": "#/definitions/onsiteProtection.ContactInformation"
+                },
                 "email": {
                     "type": "string"
                 },
                 "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "onsiteProtection.ContactInformation": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
                     "type": "string"
                 },
                 "phoneNumber": {
@@ -7863,6 +7903,9 @@ const docTemplate = `{
                 },
                 "site": {
                     "$ref": "#/definitions/onsiteProtection.Site"
+                },
+                "vehicleType": {
+                    "type": "string"
                 },
                 "willGuardLeaveProperty": {
                     "$ref": "#/definitions/onsiteProtection.WillGuardLeaveProperty"

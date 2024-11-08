@@ -38,6 +38,29 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		cancelby = booking.CancelBy.Type
 	}
 
+	var dressName string
+	var dressImage string
+	var noOfGuards int64
+	var noOfVehicles int64
+	var vehiclesType string
+	var businessName string
+	var businessEmail string
+	var contactDialCode string
+	var contactNumber string
+	var contactCountryCode string
+	var contactEmail string
+	var contactFirstName string
+	var contactLastName string
+	var businessPrice float64
+	var businessType string
+	var guardsRoleAndResponsiblities string
+	var willNeedPatrolServices bool
+	var neededHours int64
+	var isMulitpleDaysStatus bool
+
+	var isMoreThanOneLocationEntourage bool
+	var entourageMoreLocations []bookings.MoreLocations
+	var entouragePolylines []bookings.PolyLines
 	var securityRidePickupAddress string
 	var securityRidePickupCoordinates []float64
 	var securityRideDropAddress string
@@ -59,6 +82,27 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
 			onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
 			onsiteLocationLocations = onsiteSiteWillGuardOtherLocation
+
+			dressName = booking.OnSiteLocation.DressCode.Name
+			dressImage = booking.OnSiteLocation.DressCode.Image
+			noOfGuards = booking.OnSiteLocation.NoOfGuards
+			vehiclesType = booking.OnSiteLocation.VehiclesType
+
+			businessName = booking.OnSiteLocation.BusinessInformation.Name
+			businessEmail = booking.OnSiteLocation.BusinessInformation.Email
+			contactDialCode = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.DialCode
+			contactNumber = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.Number
+			contactCountryCode = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.CountryCode
+			contactEmail = booking.OnSiteLocation.BusinessInformation.ContactInformation.Email
+			contactFirstName = booking.OnSiteLocation.BusinessInformation.ContactInformation.FirstName
+			contactLastName = booking.OnSiteLocation.BusinessInformation.ContactInformation.LastName
+			businessType = booking.OnSiteLocation.BusinessInformation.Business.Name
+			businessPrice = booking.OnSiteLocation.BusinessInformation.Business.Price
+
+			guardsRoleAndResponsiblities = booking.OnSiteLocation.GuardsRoleAndResponsiblities
+			willNeedPatrolServices = booking.OnSiteLocation.WillNeedPatrolServices
+			neededHours = booking.OnSiteLocation.NeededHours
+			isMulitpleDaysStatus = booking.OnSiteLocation.IsMulitpleDays.Status
 			if booking.OnSiteLocation != nil {
 				for _, polyLine := range booking.OnSiteLocation.PolyLines {
 					if polyLine.Status {
@@ -92,6 +136,22 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 					}
 				}
 			}
+		}
+	case "Entourage":
+		if booking.Entourage != nil {
+			for _, polyLine := range booking.Entourage.PolyLines {
+				if polyLine.Status {
+					for _, line := range polyLine.PolyLine {
+						polyline := bookings.PolyLines{
+							Lat: line.Lat,
+							Lng: line.Lng,
+						}
+						entouragePolylines = append(entouragePolylines, polyline)
+					}
+				}
+			}
+			isMoreThanOneLocationEntourage = booking.Entourage.IsMoreThanOneLocation
+			entourageMoreLocations = ConvertEntityMoreLocationsToEntourageMoreLocations(booking.Entourage.MoreLocations)
 		}
 	default:
 		return nil
@@ -189,31 +249,42 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			},
 			Polylines: securityRidePolylines,
 		},
+		Entourage: &bookings.Entourage{
+			PolyLines:             entouragePolylines,
+			IsMoreThanOneLocation: isMoreThanOneLocationEntourage,
+			MoreLocations:         entourageMoreLocations,
+		},
 		OnSiteLocation: &bookings.OnSiteLocation{
 			DressCode: bookings.DressCode{
-				Name:  booking.OnSiteLocation.DressCode.Name,
-				Image: booking.OnSiteLocation.DressCode.Image,
+				Name:  dressName,
+				Image: dressImage,
 			},
-			NoOfGuards:   booking.OnSiteLocation.NoOfGuards,
-			NoOfVehicles: booking.OnSiteLocation.NoOfVehicles,
+			NoOfVehicles: noOfVehicles,
+			NoOfGuards:   noOfGuards,
+			VehicleType:  vehiclesType,
 			BusinessInformation: bookings.BusinessInformation{
-				Name:  booking.OnSiteLocation.BusinessInformation.Name,
-				Email: booking.OnSiteLocation.BusinessInformation.Email,
-				PhoneNumber: bookings.PhoneNumber{
-					DialCode:    booking.OnSiteLocation.BusinessInformation.PhoneNumber.DialCode,
-					Number:      booking.OnSiteLocation.BusinessInformation.PhoneNumber.Number,
-					CountryCode: booking.OnSiteLocation.BusinessInformation.PhoneNumber.CountryCode,
-				},
+				Name:  businessName,
+				Email: businessEmail,
 				Business: bookings.BusinessBookingDto{
-					Type:  booking.OnSiteLocation.BusinessInformation.Business.Name,
-					Price: booking.OnSiteLocation.BusinessInformation.Business.Price,
+					Type:  businessType,
+					Price: businessPrice,
+				},
+				ContactInformation: bookings.ContactInformation{
+					FirstName: contactFirstName,
+					LastName:  contactLastName,
+					Email:     contactEmail,
+					PhoneNumber: bookings.PhoneNumber{
+						DialCode:    contactDialCode,
+						Number:      contactNumber,
+						CountryCode: contactCountryCode,
+					},
 				},
 			},
-			GuardsRoleAndResponsiblities: booking.OnSiteLocation.GuardsRoleAndResponsiblities,
-			NeededHours:                  booking.OnSiteLocation.NeededHours,
-			WillNeedPatrolServices:       booking.OnSiteLocation.WillNeedPatrolServices,
+			GuardsRoleAndResponsiblities: guardsRoleAndResponsiblities,
+			NeededHours:                  neededHours,
+			WillNeedPatrolServices:       willNeedPatrolServices,
 			IsMulitpleDays: bookings.IsMulitpleDays{
-				Status:   booking.OnSiteLocation.IsMulitpleDays.Status,
+				Status:   isMulitpleDaysStatus,
 				FromDate: &fromDate,
 				ToDate:   &toDate,
 				DateTime: &dateTime,
@@ -297,6 +368,22 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 	}
 
 	return &bookinObj
+}
+
+func ConvertEntityMoreLocationsToEntourageMoreLocations(entityLoc []entity.MoreLocations) []bookings.MoreLocations {
+	if entityLoc == nil {
+		return nil
+	}
+	entourageLocs := make([]bookings.MoreLocations, len(entityLoc))
+	for i, loc := range entityLoc {
+		entourageLocs[i] = bookings.MoreLocations{
+			Type:              "Point",
+			Coordinates:       loc.Coordinates,
+			Address:           loc.Address,
+			StayTimeInMinutes: loc.StayTimeInMinutes,
+		}
+	}
+	return entourageLocs
 }
 
 func ConvertEntityPolylinesToOnsiteProtectionPolylines(entityPolylines *[]entity.GuardLocationToPickupLocationPolylines) *[]bookings.GuardLocationToPickupLocationPolylines {

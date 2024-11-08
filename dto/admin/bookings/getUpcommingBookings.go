@@ -27,6 +27,7 @@ type GetBookingRes struct {
 	IsAcceptRoute                          bool                                      `json:"isAcceptRoute" bson:"isAcceptRoute"`
 	SecurityRideShareLocation              *SecurityRideShareLocation                `json:"location,omitempty" bson:"location,omitempty"`
 	OnSiteLocation                         *OnSiteLocation                           `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	Entourage                              *Entourage                                `json:"entourage,omitempty" bson:"entourage,omitempty"`
 	Customer                               Customer                                  `json:"customer" bson:"customer"`
 	SubType                                *string                                   `json:"subType,omitempty" bson:"subType,omitempty"`
 	OngoingStatus                          *string                                   `json:"ongoingStatus,omitempty" bson:"ongoingStatus,omitempty"`

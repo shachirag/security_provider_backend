@@ -150,11 +150,15 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var dressImage string
 	var noOfGuards int64
 	var noOfVehicles int64
+	var vehiclesType string
 	var businessName string
 	var businessEmail string
-	var businessDialCode string
-	var businessNumber string
-	var businessCountryCode string
+	var contactDialCode string
+	var contactNumber string
+	var contactCountryCode string
+	var contactEmail string
+	var contactFirstName string
+	var contactLastName string
 	var businessPrice float64
 	var businessType string
 	var guardsRoleAndResponsiblities string
@@ -186,13 +190,16 @@ func FetchBookingById(c *fiber.Ctx) error {
 			dressName = booking.OnSiteLocation.DressCode.Name
 			dressImage = booking.OnSiteLocation.DressCode.Image
 			noOfGuards = booking.OnSiteLocation.NoOfGuards
-			noOfVehicles = booking.OnSiteLocation.NoOfVehicles
+			vehiclesType = booking.OnSiteLocation.VehiclesType
 
 			businessName = booking.OnSiteLocation.BusinessInformation.Name
 			businessEmail = booking.OnSiteLocation.BusinessInformation.Email
-			businessDialCode = booking.OnSiteLocation.BusinessInformation.PhoneNumber.DialCode
-			businessNumber = booking.OnSiteLocation.BusinessInformation.PhoneNumber.Number
-			businessCountryCode = booking.OnSiteLocation.BusinessInformation.PhoneNumber.CountryCode
+			contactDialCode = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.DialCode
+			contactNumber = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.Number
+			contactCountryCode = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.CountryCode
+			contactEmail = booking.OnSiteLocation.BusinessInformation.ContactInformation.Email
+			contactFirstName = booking.OnSiteLocation.BusinessInformation.ContactInformation.FirstName
+			contactLastName = booking.OnSiteLocation.BusinessInformation.ContactInformation.LastName
 			businessType = booking.OnSiteLocation.BusinessInformation.Business.Name
 			businessPrice = booking.OnSiteLocation.BusinessInformation.Business.Price
 
@@ -354,19 +361,25 @@ func FetchBookingById(c *fiber.Ctx) error {
 				Name:  dressName,
 				Image: dressImage,
 			},
-			NoOfGuards:   noOfGuards,
 			NoOfVehicles: noOfVehicles,
+			NoOfGuards:   noOfGuards,
+			VehicleType:  vehiclesType,
 			BusinessInformation: bookings.BusinessInformation{
 				Name:  businessName,
 				Email: businessEmail,
-				PhoneNumber: bookings.PhoneNumber{
-					DialCode:    businessDialCode,
-					Number:      businessNumber,
-					CountryCode: businessCountryCode,
-				},
 				Business: bookings.BusinessBookingDto{
 					Type:  businessType,
 					Price: businessPrice,
+				},
+				ContactInformation: bookings.ContactInformation{
+					FirstName: contactFirstName,
+					LastName:  contactLastName,
+					Email:     contactEmail,
+					PhoneNumber: bookings.PhoneNumber{
+						DialCode:    contactDialCode,
+						Number:      contactNumber,
+						CountryCode: contactCountryCode,
+					},
 				},
 			},
 			GuardsRoleAndResponsiblities: guardsRoleAndResponsiblities,
