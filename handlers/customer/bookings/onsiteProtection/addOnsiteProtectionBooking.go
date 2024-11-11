@@ -164,11 +164,12 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 				DistanceInKm: distanceInKm,
 				Price:        distancePrice,
 			},
-			SubTotal:    data.Price.SubTotal,
-			MichTax:     data.Price.MichTax,
-			FedTax:      data.Price.FedTax,
-			TotalTaxes:  data.Price.TotalTaxes,
-			TotalAmount: data.Price.TotalAmount,
+			PatrolServicePrice: data.Price.PatrolServicePrice,
+			SubTotal:           data.Price.SubTotal,
+			MichTax:            data.Price.MichTax,
+			FedTax:             data.Price.FedTax,
+			TotalTaxes:         data.Price.TotalTaxes,
+			TotalAmount:        data.Price.TotalAmount,
 		},
 		OnSiteLocation: &entity.OnSiteLocation{
 			DressCode: entity.DressCode{
@@ -176,6 +177,8 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 				Name:  data.Location.DressCode.Name,
 			},
 			NoOfVehicles: data.Location.NoOfVehicles,
+			NoOfSUVs:     data.Location.NoOfSUVs,
+			NoOfLuvs:     data.Location.NoOfLuvs,
 			NoOfGuards:   data.Location.NoOfGuards,
 			VehiclesType: data.Location.VehicleType,
 			BusinessInformation: entity.BusinessInformation{

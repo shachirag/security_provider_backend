@@ -138,7 +138,9 @@ type GuardCurrentLocation struct {
 
 type OnSiteLocation struct {
 	DressCode                    DressCode              `json:"dressCode" bson:"dressCode"`
-	NoOfVehicles                 int64                  `json:"noOfVehicles" bson:"noOfVehicles"`
+	NoOfVehicles                 *int64                 `json:"noOfVehicles,omitempty" bson:"noOfVehicles,omitempty"`
+	NoOfSUVs                     *int64                 `json:"noOfSUVs,omitempty" bson:"noOfSUVs,omitempty"`
+	NoOfLuvs                     *int64                 `json:"noOfLuvs,omitempty" bson:"noOfLuvs,omitempty"`
 	NoOfGuards                   int64                  `json:"noOfGuards" bson:"noOfGuards"`
 	VehiclesType                 string                 `json:"vehiclesType" bson:"vehiclesType"`
 	BusinessInformation          BusinessInformation    `json:"businessInformation" bson:"businessInformation"`
@@ -264,14 +266,15 @@ type Vehicles struct {
 }
 
 type Price struct {
-	DurationPrice *DurationPrice  `json:"durationPrice,omitempty" bson:"durationPrice,omitempty"`
-	DistancePrice *DistancePrice  `json:"distancePrice,omitempty" bson:"distancePrice,omitempty"`
-	SubTotal      float64         `json:"subTotal" bson:"subTotal"`
-	MichTax       float64         `json:"michTax" bson:"michTax"`
-	FedTax        float64         `json:"fedTax" bson:"fedTax"`
-	TotalTaxes    float64         `json:"totalTaxes" bson:"totalTaxes"`
-	TotalAmount   float64         `json:"totalAmount" bson:"totalAmount"`
-	Entourage     *EntouragePrice `json:"entouragePrice,omitempty" bson:"entouragePrice,omitempty"`
+	DurationPrice      *DurationPrice  `json:"durationPrice,omitempty" bson:"durationPrice,omitempty"`
+	DistancePrice      *DistancePrice  `json:"distancePrice,omitempty" bson:"distancePrice,omitempty"`
+	PatrolServicePrice *float64        `json:"patrolServicePrice,omitempty" bson:"patrolServicePrice,omitempty"`
+	SubTotal           float64         `json:"subTotal" bson:"subTotal"`
+	MichTax            float64         `json:"michTax" bson:"michTax"`
+	FedTax             float64         `json:"fedTax" bson:"fedTax"`
+	TotalTaxes         float64         `json:"totalTaxes" bson:"totalTaxes"`
+	TotalAmount        float64         `json:"totalAmount" bson:"totalAmount"`
+	Entourage          *EntouragePrice `json:"entouragePrice,omitempty" bson:"entouragePrice,omitempty"`
 }
 
 type DurationPrice struct {

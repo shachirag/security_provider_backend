@@ -4692,6 +4692,12 @@ const docTemplate = `{
                 "noOfGuards": {
                     "type": "integer"
                 },
+                "noOfLuvs": {
+                    "type": "integer"
+                },
+                "noOfSUVs": {
+                    "type": "integer"
+                },
                 "noOfVehicles": {
                     "type": "integer"
                 },
@@ -7892,6 +7898,12 @@ const docTemplate = `{
                 "noOfGuards": {
                     "type": "integer"
                 },
+                "noOfLuvs": {
+                    "type": "integer"
+                },
+                "noOfSUVs": {
+                    "type": "integer"
+                },
                 "noOfVehicles": {
                     "type": "integer"
                 },
@@ -8023,6 +8035,9 @@ const docTemplate = `{
                     "type": "number"
                 },
                 "michTax": {
+                    "type": "number"
+                },
+                "patrolServicePrice": {
                     "type": "number"
                 },
                 "subTotal": {

@@ -4685,6 +4685,12 @@
                 "noOfGuards": {
                     "type": "integer"
                 },
+                "noOfLuvs": {
+                    "type": "integer"
+                },
+                "noOfSUVs": {
+                    "type": "integer"
+                },
                 "noOfVehicles": {
                     "type": "integer"
                 },
@@ -7885,6 +7891,12 @@
                 "noOfGuards": {
                     "type": "integer"
                 },
+                "noOfLuvs": {
+                    "type": "integer"
+                },
+                "noOfSUVs": {
+                    "type": "integer"
+                },
                 "noOfVehicles": {
                     "type": "integer"
                 },
@@ -8016,6 +8028,9 @@
                     "type": "number"
                 },
                 "michTax": {
+                    "type": "number"
+                },
+                "patrolServicePrice": {
                     "type": "number"
                 },
                 "subTotal": {

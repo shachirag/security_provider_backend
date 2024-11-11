@@ -125,7 +125,9 @@ type VehicleInfo struct {
 type OnSiteLocation struct {
 	DressCode                    DressCode                 `json:"dressCode" bson:"dressCode"`
 	NoOfGuards                   int64                     `json:"noOfGuards" bson:"noOfGuards"`
-	NoOfVehicles                 int64                     `json:"noOfVehicles" bson:"noOfVehicles"`
+	NoOfVehicles                 *int64                    `json:"noOfVehicles,omitempty" bson:"noOfVehicles,omitempty"`
+	NoOfSUVs                     *int64                    `json:"noOfSUVs,omitempty" bson:"noOfSUVs,omitempty"`
+	NoOfLuvs                     *int64                    `json:"noOfLuvs,omitempty" bson:"noOfLuvs,omitempty"`
 	VehicleType                  string                    `json:"vehicleType" bson:"vehicleType"`
 	BusinessInformation          BusinessInformation       `json:"businessInformation" bson:"businessInformation"`
 	GuardsRoleAndResponsiblities string                    `json:"guardsRoleAndResponsiblities" bson:"guardsRoleAndResponsiblities"`

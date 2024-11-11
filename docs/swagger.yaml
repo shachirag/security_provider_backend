@@ -692,6 +692,10 @@ definitions:
         type: integer
       noOfGuards:
         type: integer
+      noOfLuvs:
+        type: integer
+      noOfSUVs:
+        type: integer
       noOfVehicles:
         type: integer
       polyLines:
@@ -2766,6 +2770,10 @@ definitions:
         type: integer
       noOfGuards:
         type: integer
+      noOfLuvs:
+        type: integer
+      noOfSUVs:
+        type: integer
       noOfVehicles:
         type: integer
       polyLine:
@@ -2851,6 +2859,8 @@ definitions:
       fedTax:
         type: number
       michTax:
+        type: number
+      patrolServicePrice:
         type: number
       subTotal:
         type: number

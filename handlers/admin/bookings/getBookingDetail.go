@@ -149,7 +149,9 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var dressName string
 	var dressImage string
 	var noOfGuards int64
-	var noOfVehicles int64
+	var noOfVehicles *int64
+	var noOfLuvs *int64
+	var noOfSuvs *int64
 	var vehiclesType string
 	var businessName string
 	var businessEmail string
@@ -190,6 +192,9 @@ func FetchBookingById(c *fiber.Ctx) error {
 			dressName = booking.OnSiteLocation.DressCode.Name
 			dressImage = booking.OnSiteLocation.DressCode.Image
 			noOfGuards = booking.OnSiteLocation.NoOfGuards
+			noOfVehicles = booking.OnSiteLocation.NoOfVehicles
+			noOfLuvs = booking.OnSiteLocation.NoOfLuvs
+			noOfSuvs = booking.OnSiteLocation.NoOfSUVs
 			vehiclesType = booking.OnSiteLocation.VehiclesType
 
 			businessName = booking.OnSiteLocation.BusinessInformation.Name
@@ -363,6 +368,8 @@ func FetchBookingById(c *fiber.Ctx) error {
 			},
 			NoOfVehicles: noOfVehicles,
 			NoOfGuards:   noOfGuards,
+			NoOfSUVs:     noOfSuvs,
+			NoOfLuvs:     noOfLuvs,
 			VehicleType:  vehiclesType,
 			BusinessInformation: bookings.BusinessInformation{
 				Name:  businessName,

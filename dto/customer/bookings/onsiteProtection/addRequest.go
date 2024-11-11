@@ -34,7 +34,9 @@ type Location struct {
 	DressCode                    DressCode              `json:"dressCode" bson:"dressCode"`
 	NoOfGuards                   int64                  `json:"noOfGuards" bson:"noOfGuards"`
 	VehicleType                  string                 `json:"vehicleType" bson:"vehicleType"`
-	NoOfVehicles                 int64                  `json:"noOfVehicles" bson:"noOfVehicles"`
+	NoOfVehicles                 *int64                 `json:"noOfVehicles,omitempty" bson:"noOfVehicles,omitempty"`
+	NoOfSUVs                     *int64                 `json:"noOfSUVs,omitempty" bson:"noOfSUVs,omitempty"`
+	NoOfLuvs                     *int64                 `json:"noOfLuvs,omitempty" bson:"noOfLuvs,omitempty"`
 	BusinessInformation          BusinessInformation    `json:"businessInformation" bson:"businessInformation"`
 	GuardsRoleAndResponsiblities string                 `json:"guardsRoleAndResponsiblities" bson:"guardsRoleAndResponsiblities"`
 	NeededHours                  int64                  `json:"neededHours" bson:"neededHours"`
@@ -89,13 +91,14 @@ type DistancePrice struct {
 }
 
 type Price struct {
-	DurationPrice *DurationPrice `json:"durationPrice"`
-	DistancePrice *DistancePrice `json:"distancePrice"`
-	SubTotal      float64        `json:"subTotal"`
-	MichTax       float64        `json:"michTax"`
-	FedTax        float64        `json:"fedTax"`
-	TotalTaxes    float64        `json:"totalTaxes"`
-	TotalAmount   float64        `json:"totalAmount"`
+	DurationPrice      *DurationPrice `json:"durationPrice"`
+	DistancePrice      *DistancePrice `json:"distancePrice"`
+	PatrolServicePrice *float64       `json:"patrolServicePrice"`
+	SubTotal           float64        `json:"subTotal"`
+	MichTax            float64        `json:"michTax"`
+	FedTax             float64        `json:"fedTax"`
+	TotalTaxes         float64        `json:"totalTaxes"`
+	TotalAmount        float64        `json:"totalAmount"`
 }
 
 type StatusResDto struct {
