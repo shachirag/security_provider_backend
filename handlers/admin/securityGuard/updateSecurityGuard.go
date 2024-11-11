@@ -1,6 +1,7 @@
 package securityGuardHandler
 
 import (
+	"errors"
 	"fmt"
 	"mime/multipart"
 	"strconv"
@@ -14,6 +15,7 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.mongodb.org/mongo-driver/mongo"
 )
 
 // @Summary update SecurityGuard
@@ -142,11 +144,53 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 
 	filter := bson.M{"_id": objUserID}
 
-	_, err = securityGuardColl.UpdateOne(ctx, filter, update)
+	session, err := database.GetMongoClient().StartSession()
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.UpdateSecurityGuardResDto{
 			Status:  false,
-			Message: "Failed to update security guard data into MongoDB: " + err.Error(),
+			Message: "Failed to start session",
+		})
+	}
+	defer session.EndSession(ctx)
+
+	callback := func(sessCtx mongo.SessionContext) (interface{}, error) {
+		_, err = securityGuardColl.UpdateOne(sessCtx, filter, update)
+		if err != nil {
+			return nil, errors.New("Failed to update security guard data into MongoDB: " + err.Error())
+		}
+
+		bookingGuardFilter := bson.M{
+			"guardVechileInformation.guards": bson.M{
+				"$elemMatch": bson.M{
+					"id": objUserID,
+				},
+			},
+		}
+
+		bookingGuardUpdate := bson.M{
+			"$set": bson.M{
+				"guardVechileInformation.guards.$.firstName":               data.FirstName,
+				"guardVechileInformation.guards.$.lastName":                data.LastName,
+				"guardVechileInformation.guards.$.phoneNumber.dialCode":    data.DialCode,
+				"guardVechileInformation.guards.$.phoneNumber.number":      data.Number,
+				"guardVechileInformation.guards.$.phoneNumber.countryCode": data.CountryCode,
+				"guardVechileInformation.guards.$.image":                   imageURL,
+			},
+		}
+
+		_, err = database.GetCollection("booking").UpdateOne(sessCtx, bookingGuardFilter, bookingGuardUpdate)
+		if err != nil && err != mongo.ErrNoDocuments {
+			return nil, errors.New("Failed to update booking data into MongoDB: " + err.Error())
+		}
+
+		return nil, nil
+	}
+
+	_, err = session.WithTransaction(ctx, callback)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.UpdateSecurityGuardResDto{
+			Status:  false,
+			Message: "Failed to insert review data or update totalReviews" + err.Error(),
 		})
 	}
 
@@ -162,8 +206,8 @@ func updateQualificationsData(data securityGuard.UpdateSecurityGuardReqDto, form
 
 	for addQualificationIndex := 0; addQualificationIndex < len(data.QualificationName); addQualificationIndex++ {
 
-		formFiles := form.File["qualifications#" + strconv.Itoa(addQualificationIndex)]
-		formFileValues := form.Value["oldQualificationsUrl#" + strconv.Itoa(addQualificationIndex)]
+		formFiles := form.File["qualifications#"+strconv.Itoa(addQualificationIndex)]
+		formFileValues := form.Value["oldQualificationsUrl#"+strconv.Itoa(addQualificationIndex)]
 
 		var addContentObj entity.Qualifications
 

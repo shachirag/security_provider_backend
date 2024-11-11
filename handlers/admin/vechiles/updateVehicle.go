@@ -1,6 +1,7 @@
 package vechileHandler
 
 import (
+	"errors"
 	"fmt"
 	"security_provider_backend/database"
 	vehicle "security_provider_backend/dto/admin/vehicle"
@@ -158,18 +159,54 @@ func UpdateVehicle(c *fiber.Ctx) error {
 		},
 	}
 
-	updateRes, err := vehicleColl.UpdateOne(ctx, filter, update)
+	session, err := database.GetMongoClient().StartSession()
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(vehicle.UpdateVehicleResDto{
 			Status:  false,
-			Message: "Failed to update vehicle data in MongoDB: " + err.Error(),
+			Message: "Failed to start session",
 		})
 	}
+	defer session.EndSession(ctx)
 
-	if updateRes.MatchedCount == 0 {
-		return c.Status(fiber.StatusNotFound).JSON(vehicle.UpdateVehicleResDto{
+	callback := func(sessCtx mongo.SessionContext) (interface{}, error) {
+		updateRes, err := vehicleColl.UpdateOne(sessCtx, filter, update)
+		if err != nil {
+			return nil, errors.New("Failed to update vehicle data into MongoDB: " + err.Error())
+		}
+
+		if updateRes.MatchedCount == 0 {
+			return nil, errors.New("vehicle Not Found")
+		}
+
+		bookingVehicleFilter := bson.M{
+			"guardVechileInformation.vehicles": bson.M{
+				"$elemMatch": bson.M{
+					"id": objVehicleID,
+				},
+			},
+		}
+
+		bookingVehicleUpdate := bson.M{
+			"$set": bson.M{
+				"guardVechileInformation.vehicles.$.image":       imageURL,
+				"guardVechileInformation.vehicles.$.assetNumber": data.AssetNumber,
+				"guardVechileInformation.vehicles.$.name":        data.Model,
+			},
+		}
+
+		_, err = database.GetCollection("booking").UpdateOne(sessCtx, bookingVehicleFilter, bookingVehicleUpdate)
+		if err != nil && err != mongo.ErrNoDocuments {
+			return nil, errors.New("Failed to update booking data into MongoDB: " + err.Error())
+		}
+
+		return nil, nil
+	}
+
+	_, err = session.WithTransaction(ctx, callback)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(vehicle.UpdateVehicleResDto{
 			Status:  false,
-			Message: "Vehicle not found",
+			Message: "Failed to insert review data or update totalReviews" + err.Error(),
 		})
 	}
 

@@ -68,7 +68,7 @@ func ResendOTP(c *fiber.Ctx) error {
 	}
 
 	var adminData entity.AdminEntity
-	err = database.GetCollection("admin").FindOne(ctx, bson.M{"email": smallEmail}).Decode(&adminData)
+	err = database.GetCollection("admin").FindOne(ctx, bson.M{"email": smallEmail, "isDeleted": false}).Decode(&adminData)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.UserPasswordResDto{
 			Status:  false,
