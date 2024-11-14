@@ -47,8 +47,9 @@ type BusinessesEntity struct {
 }
 
 type Business struct {
-	Name  string  `json:"name" bson:"name"`
-	Price float64 `json:"price" bson:"price"`
+	Name          string  `json:"name" bson:"name"`
+	Price         float64 `json:"price" bson:"price"`
+	SecurityLevel float64 `json:"securityLevel" bson:"securityLevel"`
 }
 
 type DressCodesEntity struct {
@@ -72,4 +73,65 @@ type EntouragePackages struct {
 	AllotedTimeInHrs      int64   `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
 	OvertimeChargesPerHrs float64 `json:"overtimeChargesPerHrs" bson:"overtimeChargesPerHrs"`
 	PackageCharge         float64 `json:"packageCharge" bson:"packageCharge"`
+}
+
+type SecurityRideShareMisEntity struct {
+	Id                         string                         `json:"id" bson:"_id"`
+	SecurityRideShareMisEntity SecurityRideSharePricesDetails `json:"securityRideShare" bson:"securityRideShare"`
+}
+
+type SecurityRideSharePricesDetails struct {
+	Info           Info                     `json:"info" bson:"info"`
+	Guards         []SecurityRideShareGuard `json:"guards" bson:"guards"`
+	PricePerMile   float64                  `json:"pricePerMile" bson:"pricePerMile"`
+	PricePerMinute float64                  `json:"pricePerMinute" bson:"pricePerMinute"`
+}
+
+type GuardInfoMisc struct {
+	Name  string `json:"name" bson:"name"`
+	Image string `json:"image" bson:"image"`
+}
+
+type SecurityRideShareGuard struct {
+	Info GuardInfoMisc          `json:"info" bson:"info"`
+	Fees []SecurityRideShareFee `json:"fees" bson:"fees"`
+}
+
+type SecurityRideShareFee struct {
+	Price float64 `json:"price" bson:"price"`
+}
+
+type OnsiteProtectionMiscEntity struct {
+	OnsiteProtection OnsiteProtectionPricesDetails `json:"onsiteProtection" bson:"onsiteProtection"`
+}
+
+type OnsiteProtectionPricesDetails struct {
+	Info         Info                    `json:"info" bson:"info"`
+	Guards       []OnsiteProtectionGuard `json:"guards" bson:"guards"`
+	PricePerMile float64                 `json:"pricePerMile" bson:"pricePerMile"`
+}
+
+type OnsiteProtectionGuard struct {
+	Info           Info             `json:"info" bson:"info"`
+	SecurityLevels []SecurityLevels `json:"securityLevels" bson:"securityLevels"`
+}
+
+type SecurityLevels struct {
+	Name  string  `json:"name" bson:"name"`
+	Price float64 `json:"price" bson:"price"`
+}
+
+type EntourageMiscEntity struct {
+	EntouragePricesDetails EntouragePricesDetails `json:"entouragePackage" bson:"entouragePackage"`
+}
+
+type EntouragePricesDetails struct {
+	Info         Info             `json:"info" bson:"info"`
+	Guards       []EntourageGuard `json:"guards" bson:"guards"`
+	PricePerMile float64          `json:"pricePerMile" bson:"pricePerMile"`
+}
+
+type EntourageGuard struct {
+	Info           Info             `json:"info" bson:"info"`
+	SecurityLevels []SecurityLevels `json:"securityLevels" bson:"securityLevels"`
 }

@@ -1,0 +1,32 @@
+package onsiteProtection
+
+type GetOnsiteProtectionMiscResDto struct {
+	Status  bool                   `json:"status"`
+	Message string                 `json:"message"`
+	Data    OnsiteProtectionMisRes `json:"data"`
+}
+
+type OnsiteProtectionMisRes struct {
+	OnsiteProtection OnsiteProtectionPricesDetails `json:"onsiteProtection" bson:"onsiteProtection"`
+}
+
+type OnsiteProtectionPricesDetails struct {
+	Info         Info                    `json:"info" bson:"info"`
+	Guards       []OnsiteProtectionGuard `json:"guards" bson:"guards"`
+	PricePerMile float64                 `json:"pricePerMile" bson:"pricePerMile"`
+}
+
+type OnsiteProtectionGuard struct {
+	Info           Info             `json:"info" bson:"info"`
+	SecurityLevels []SecurityLevels `json:"securityLevels" bson:"securityLevels"`
+}
+
+type SecurityLevels struct {
+	Name  string  `json:"name" bson:"name"`
+	Price float64 `json:"price" bson:"price"`
+}
+
+type Info struct {
+	Name  string `json:"name" bson:"name"`
+	Image string `json:"image" bson:"image"`
+}

@@ -7,6 +7,7 @@ type BusinessesResDto struct {
 }
 
 type Businesses struct {
-	Name  string  `json:"name"`
-	Price float64 `json:"price"`
+	Name          string  `json:"name"`
+	Price         float64 `json:"price"`
+	SecurityLevel float64 `json:"securityLevel" bson:"securityLevel"`
 }

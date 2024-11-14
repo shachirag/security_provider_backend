@@ -1,0 +1,37 @@
+package securityRideShare
+
+type GetSecurityRideShareMiscResDto struct {
+	Status  bool                    `json:"status"`
+	Message string                  `json:"message"`
+	Data    SecurityRideShareMisRes `json:"data"`
+}
+
+type SecurityRideShareMisRes struct {
+	SecurityRideShareMisEntity SecurityRideSharePricesDetails `json:"securityRideShare" bson:"securityRideShare"`
+}
+
+type SecurityRideSharePricesDetails struct {
+	Info           Info                     `json:"info" bson:"info"`
+	Guards         []SecurityRideShareGuard `json:"guards" bson:"guards"`
+	PricePerMile   float64                  `json:"pricePerMile" bson:"pricePerMile"`
+	PricePerMinute float64                  `json:"pricePerMinute" bson:"pricePerMinute"`
+}
+
+type GuardInfoMisc struct {
+	Name  string `json:"name" bson:"name"`
+	Image string `json:"image" bson:"image"`
+}
+
+type SecurityRideShareGuard struct {
+	Info GuardInfoMisc          `json:"info" bson:"info"`
+	Fees []SecurityRideShareFee `json:"fees" bson:"fees"`
+}
+
+type SecurityRideShareFee struct {
+	Price float64 `json:"price" bson:"price"`
+}
+
+type Info struct {
+	Name  string `json:"name" bson:"name"`
+	Image string `json:"image" bson:"image"`
+}
