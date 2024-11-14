@@ -75,7 +75,7 @@ type EntouragePackages struct {
 	PackageCharge         float64 `json:"packageCharge" bson:"packageCharge"`
 }
 
-type SecurityRideShareMisEntity struct {
+type SecurityRideShareMiscEntity struct {
 	Id                         string                         `json:"id" bson:"_id"`
 	SecurityRideShareMisEntity SecurityRideSharePricesDetails `json:"securityRideShare" bson:"securityRideShare"`
 }

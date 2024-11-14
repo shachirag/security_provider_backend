@@ -2089,6 +2089,29 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/get-entourage-prices": {
+            "get": {
+                "description": "Fetch sentouragePackage prices",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "Fetch entouragePackage prices",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/entourage.GetEntourageMiscResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/get-misc-data": {
             "get": {
                 "description": "Fetch All Misc data",
@@ -2116,6 +2139,52 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customerAuth.GetMiscResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/get-onsite-protection-prices": {
+            "get": {
+                "description": "Fetch onsite-protection-prices",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "Fetch onsite-protection-prices",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/entourage.GetEntourageMiscResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/get-security-ride-share-prices": {
+            "get": {
+                "description": "Fetch security ride share prices",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "Fetch security ride share prices",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/securityRideShare.GetSecurityRideShareMiscResDto"
                         }
                     }
                 }
@@ -4907,6 +4976,9 @@ const docTemplate = `{
                 },
                 "price": {
                     "type": "number"
+                },
+                "securityLevel": {
+                    "type": "number"
                 }
             }
         },
@@ -5629,6 +5701,28 @@ const docTemplate = `{
                 }
             }
         },
+        "entourage.EntourageGuard": {
+            "type": "object",
+            "properties": {
+                "info": {
+                    "$ref": "#/definitions/entourage.Info"
+                },
+                "securityLevels": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/entourage.SecurityLevels"
+                    }
+                }
+            }
+        },
+        "entourage.EntourageMisRes": {
+            "type": "object",
+            "properties": {
+                "entouragePackage": {
+                    "$ref": "#/definitions/entourage.EntouragePricesDetails"
+                }
+            }
+        },
         "entourage.EntouragePrice": {
             "type": "object",
             "properties": {
@@ -5649,6 +5743,48 @@ const docTemplate = `{
                 },
                 "totalTaxes": {
                     "type": "number"
+                }
+            }
+        },
+        "entourage.EntouragePricesDetails": {
+            "type": "object",
+            "properties": {
+                "guards": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/entourage.EntourageGuard"
+                    }
+                },
+                "info": {
+                    "$ref": "#/definitions/entourage.Info"
+                },
+                "pricePerMile": {
+                    "type": "number"
+                }
+            }
+        },
+        "entourage.GetEntourageMiscResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/entourage.EntourageMisRes"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "entourage.Info": {
+            "type": "object",
+            "properties": {
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
                 }
             }
         },
@@ -5696,6 +5832,17 @@ const docTemplate = `{
                     "type": "number"
                 },
                 "lng": {
+                    "type": "number"
+                }
+            }
+        },
+        "entourage.SecurityLevels": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "price": {
                     "type": "number"
                 }
             }
@@ -8681,6 +8828,42 @@ const docTemplate = `{
                 }
             }
         },
+        "securityRideShare.GetSecurityRideShareMiscResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/securityRideShare.SecurityRideShareMisRes"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "securityRideShare.GuardInfoMisc": {
+            "type": "object",
+            "properties": {
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "securityRideShare.Info": {
+            "type": "object",
+            "properties": {
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
         "securityRideShare.Locations": {
             "type": "object",
             "properties": {
@@ -8751,6 +8934,56 @@ const docTemplate = `{
                     "type": "number"
                 },
                 "totalTaxes": {
+                    "type": "number"
+                }
+            }
+        },
+        "securityRideShare.SecurityRideShareFee": {
+            "type": "object",
+            "properties": {
+                "price": {
+                    "type": "number"
+                }
+            }
+        },
+        "securityRideShare.SecurityRideShareGuard": {
+            "type": "object",
+            "properties": {
+                "fees": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/securityRideShare.SecurityRideShareFee"
+                    }
+                },
+                "info": {
+                    "$ref": "#/definitions/securityRideShare.GuardInfoMisc"
+                }
+            }
+        },
+        "securityRideShare.SecurityRideShareMisRes": {
+            "type": "object",
+            "properties": {
+                "securityRideShare": {
+                    "$ref": "#/definitions/securityRideShare.SecurityRideSharePricesDetails"
+                }
+            }
+        },
+        "securityRideShare.SecurityRideSharePricesDetails": {
+            "type": "object",
+            "properties": {
+                "guards": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/securityRideShare.SecurityRideShareGuard"
+                    }
+                },
+                "info": {
+                    "$ref": "#/definitions/securityRideShare.Info"
+                },
+                "pricePerMile": {
+                    "type": "number"
+                },
+                "pricePerMinute": {
                     "type": "number"
                 }
             }

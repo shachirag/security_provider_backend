@@ -832,6 +832,8 @@ definitions:
         type: string
       price:
         type: number
+      securityLevel:
+        type: number
     type: object
   commonApis.BusinessesResDto:
     properties:
@@ -1298,6 +1300,20 @@ definitions:
           $ref: '#/definitions/entourage.PolyLine'
         type: array
     type: object
+  entourage.EntourageGuard:
+    properties:
+      info:
+        $ref: '#/definitions/entourage.Info'
+      securityLevels:
+        items:
+          $ref: '#/definitions/entourage.SecurityLevels'
+        type: array
+    type: object
+  entourage.EntourageMisRes:
+    properties:
+      entouragePackage:
+        $ref: '#/definitions/entourage.EntouragePricesDetails'
+    type: object
   entourage.EntouragePrice:
     properties:
       fedTax:
@@ -1312,6 +1328,33 @@ definitions:
         type: number
       totalTaxes:
         type: number
+    type: object
+  entourage.EntouragePricesDetails:
+    properties:
+      guards:
+        items:
+          $ref: '#/definitions/entourage.EntourageGuard'
+        type: array
+      info:
+        $ref: '#/definitions/entourage.Info'
+      pricePerMile:
+        type: number
+    type: object
+  entourage.GetEntourageMiscResDto:
+    properties:
+      data:
+        $ref: '#/definitions/entourage.EntourageMisRes'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  entourage.Info:
+    properties:
+      image:
+        type: string
+      name:
+        type: string
     type: object
   entourage.MoreLocations:
     properties:
@@ -1342,6 +1385,13 @@ definitions:
       lat:
         type: number
       lng:
+        type: number
+    type: object
+  entourage.SecurityLevels:
+    properties:
+      name:
+        type: string
+      price:
         type: number
     type: object
   googleApiHandlers.ApiRes:
@@ -3276,6 +3326,29 @@ definitions:
       price:
         type: number
     type: object
+  securityRideShare.GetSecurityRideShareMiscResDto:
+    properties:
+      data:
+        $ref: '#/definitions/securityRideShare.SecurityRideShareMisRes'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  securityRideShare.GuardInfoMisc:
+    properties:
+      image:
+        type: string
+      name:
+        type: string
+    type: object
+  securityRideShare.Info:
+    properties:
+      image:
+        type: string
+      name:
+        type: string
+    type: object
   securityRideShare.Locations:
     properties:
       distanceInKm:
@@ -3322,6 +3395,38 @@ definitions:
       totalAmount:
         type: number
       totalTaxes:
+        type: number
+    type: object
+  securityRideShare.SecurityRideShareFee:
+    properties:
+      price:
+        type: number
+    type: object
+  securityRideShare.SecurityRideShareGuard:
+    properties:
+      fees:
+        items:
+          $ref: '#/definitions/securityRideShare.SecurityRideShareFee'
+        type: array
+      info:
+        $ref: '#/definitions/securityRideShare.GuardInfoMisc'
+    type: object
+  securityRideShare.SecurityRideShareMisRes:
+    properties:
+      securityRideShare:
+        $ref: '#/definitions/securityRideShare.SecurityRideSharePricesDetails'
+    type: object
+  securityRideShare.SecurityRideSharePricesDetails:
+    properties:
+      guards:
+        items:
+          $ref: '#/definitions/securityRideShare.SecurityRideShareGuard'
+        type: array
+      info:
+        $ref: '#/definitions/securityRideShare.Info'
+      pricePerMile:
+        type: number
+      pricePerMinute:
         type: number
     type: object
   vehicle.AddVehicleResDto:
@@ -4805,6 +4910,21 @@ paths:
       summary: Forgot Password
       tags:
       - customer authorization
+  /customer/get-entourage-prices:
+    get:
+      consumes:
+      - application/json
+      description: Fetch sentouragePackage prices
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/entourage.GetEntourageMiscResDto'
+      summary: Fetch entouragePackage prices
+      tags:
+      - customer booking
   /customer/get-misc-data:
     get:
       consumes:
@@ -4826,6 +4946,36 @@ paths:
       summary: Fetch All Misc data
       tags:
       - customer authorization
+  /customer/get-onsite-protection-prices:
+    get:
+      consumes:
+      - application/json
+      description: Fetch onsite-protection-prices
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/entourage.GetEntourageMiscResDto'
+      summary: Fetch onsite-protection-prices
+      tags:
+      - customer booking
+  /customer/get-security-ride-share-prices:
+    get:
+      consumes:
+      - application/json
+      description: Fetch security ride share prices
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/securityRideShare.GetSecurityRideShareMiscResDto'
+      summary: Fetch security ride share prices
+      tags:
+      - customer booking
   /customer/login:
     post:
       consumes:

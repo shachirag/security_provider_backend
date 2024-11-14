@@ -42,6 +42,9 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	customer.Post("/signup", customerAuthentication.SignupCustomer)
 	customer.Post("/verify-otp-for-signup", customerAuthentication.VerifyOtpForSignup)
 	customer.Get("/get-misc-data", customerAuthentication.FetchAllMiscData)
+	customer.Get("/get-security-ride-share-prices", securityRideHandler.FetchSecurityRideSharePrices)
+	customer.Get("/get-onsite-protection-prices", onsiteProtectionHandler.FetchOnsiteProtectionPrices)
+	customer.Get("/get-entourage-prices", entourageHandler.FetchEntouragePrices)
 
 	customerProfile := customer.Group("/profile")
 	customerProfile.Use(jwt, middlewares.Data)
