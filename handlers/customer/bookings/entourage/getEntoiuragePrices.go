@@ -60,9 +60,18 @@ func convertToDto(data entity.EntouragePricesDetails) entourage.EntouragePricesD
 		})
 	}
 
+	var vehicles []entourage.Vehicles
+	for _, vehicle := range data.Vehicles {
+		vehicles = append(vehicles, entourage.Vehicles{
+			Name:  vehicle.Name,
+			Price: vehicle.Price,
+		})
+	}
+
 	return entourage.EntouragePricesDetails{
 		Info:         entourage.Info{Name: data.Info.Name, Image: data.Info.Image},
 		Guards:       guards,
 		PricePerMile: data.PricePerMile,
+		Vehicles:     vehicles,
 	}
 }

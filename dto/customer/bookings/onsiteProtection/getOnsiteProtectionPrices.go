@@ -14,6 +14,12 @@ type OnsiteProtectionPricesDetails struct {
 	Info         Info                    `json:"info" bson:"info"`
 	Guards       []OnsiteProtectionGuard `json:"guards" bson:"guards"`
 	PricePerMile float64                 `json:"pricePerMile" bson:"pricePerMile"`
+	Vehicles     []Vehicles              `json:"vehicles" bson:"vehicles"`
+}
+
+type Vehicles struct {
+	Name  string  `json:"name" bson:"name"`
+	Price float64 `json:"price" bson:"price"`
 }
 
 type OnsiteProtectionGuard struct {

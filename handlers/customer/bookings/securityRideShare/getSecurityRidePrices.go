@@ -30,6 +30,14 @@ func FetchSecurityRideSharePrices(c *fiber.Ctx) error {
 		})
 	}
 
+	var vehicles []securityRideShare.Vehicles
+	for _, vehicle := range miscData.SecurityRideShareMisEntity.Vehicles {
+		vehicles = append(vehicles, securityRideShare.Vehicles{
+			Name:  vehicle.Name,
+			Price: vehicle.Price,
+		})
+	}
+
 	response := securityRideShare.GetSecurityRideShareMiscResDto{
 		Status:  true,
 		Message: "Misc data fetched successfully",
@@ -39,6 +47,7 @@ func FetchSecurityRideSharePrices(c *fiber.Ctx) error {
 				Guards:         mapGuards(miscData.SecurityRideShareMisEntity.Guards),
 				PricePerMile:   miscData.SecurityRideShareMisEntity.PricePerMile,
 				PricePerMinute: miscData.SecurityRideShareMisEntity.PricePerMinute,
+				Vehicles:       vehicles,
 			},
 		},
 	}

@@ -5760,6 +5760,12 @@ const docTemplate = `{
                 },
                 "pricePerMile": {
                     "type": "number"
+                },
+                "vehicles": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/entourage.Vehicles"
+                    }
                 }
             }
         },
@@ -5837,6 +5843,17 @@ const docTemplate = `{
             }
         },
         "entourage.SecurityLevels": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "number"
+                }
+            }
+        },
+        "entourage.Vehicles": {
             "type": "object",
             "properties": {
                 "name": {
@@ -8984,6 +9001,23 @@ const docTemplate = `{
                     "type": "number"
                 },
                 "pricePerMinute": {
+                    "type": "number"
+                },
+                "vehicles": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/securityRideShare.Vehicles"
+                    }
+                }
+            }
+        },
+        "securityRideShare.Vehicles": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "price": {
                     "type": "number"
                 }
             }

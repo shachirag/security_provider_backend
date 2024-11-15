@@ -1339,6 +1339,10 @@ definitions:
         $ref: '#/definitions/entourage.Info'
       pricePerMile:
         type: number
+      vehicles:
+        items:
+          $ref: '#/definitions/entourage.Vehicles'
+        type: array
     type: object
   entourage.GetEntourageMiscResDto:
     properties:
@@ -1388,6 +1392,13 @@ definitions:
         type: number
     type: object
   entourage.SecurityLevels:
+    properties:
+      name:
+        type: string
+      price:
+        type: number
+    type: object
+  entourage.Vehicles:
     properties:
       name:
         type: string
@@ -3427,6 +3438,17 @@ definitions:
       pricePerMile:
         type: number
       pricePerMinute:
+        type: number
+      vehicles:
+        items:
+          $ref: '#/definitions/securityRideShare.Vehicles'
+        type: array
+    type: object
+  securityRideShare.Vehicles:
+    properties:
+      name:
+        type: string
+      price:
         type: number
     type: object
   vehicle.AddVehicleResDto:

@@ -60,9 +60,18 @@ func convertToDto(data entity.OnsiteProtectionPricesDetails) onsiteProtection.On
 		})
 	}
 
+	var vehicles []onsiteProtection.Vehicles
+	for _, vehicle := range data.Vehicles {
+		vehicles = append(vehicles, onsiteProtection.Vehicles{
+			Name:  vehicle.Name,
+			Price: vehicle.Price,
+		})
+	}
+
 	return onsiteProtection.OnsiteProtectionPricesDetails{
 		Info:         onsiteProtection.Info{Name: data.Info.Name, Image: data.Info.Image},
 		Guards:       guards,
 		PricePerMile: data.PricePerMile,
+		Vehicles:     vehicles,
 	}
 }
