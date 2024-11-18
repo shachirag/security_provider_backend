@@ -86,6 +86,7 @@ type SecurityRideSharePricesDetails struct {
 	Vehicles       []VehiclesMisc           `json:"vehicles" bson:"vehicles"`
 	PricePerMile   float64                  `json:"pricePerMile" bson:"pricePerMile"`
 	PricePerMinute float64                  `json:"pricePerMinute" bson:"pricePerMinute"`
+	PatrolService  float64                  `json:"patrolService" bson:"patrolService"`
 }
 
 type GuardInfoMisc struct {
@@ -107,10 +108,11 @@ type OnsiteProtectionMiscEntity struct {
 }
 
 type OnsiteProtectionPricesDetails struct {
-	Info         Info                    `json:"info" bson:"info"`
-	Guards       []OnsiteProtectionGuard `json:"guards" bson:"guards"`
-	PricePerMile float64                 `json:"pricePerMile" bson:"pricePerMile"`
-	Vehicles     []VehiclesMisc          `json:"vehicles" bson:"vehicles"`
+	Info          Info                    `json:"info" bson:"info"`
+	Guards        []OnsiteProtectionGuard `json:"guards" bson:"guards"`
+	PricePerMile  float64                 `json:"pricePerMile" bson:"pricePerMile"`
+	PatrolService float64                 `json:"patrolService" bson:"patrolService"`
+	Vehicles      []VehiclesMisc          `json:"vehicles" bson:"vehicles"`
 }
 
 type VehiclesMisc struct {
@@ -133,10 +135,11 @@ type EntourageMiscEntity struct {
 }
 
 type EntouragePricesDetails struct {
-	Info         Info             `json:"info" bson:"info"`
-	Guards       []EntourageGuard `json:"guards" bson:"guards"`
-	PricePerMile float64          `json:"pricePerMile" bson:"pricePerMile"`
-	Vehicles     []VehiclesMisc   `json:"vehicles" bson:"vehicles"`
+	Info          Info             `json:"info" bson:"info"`
+	Guards        []EntourageGuard `json:"guards" bson:"guards"`
+	PricePerMile  float64          `json:"pricePerMile" bson:"pricePerMile"`
+	PatrolService float64          `json:"patrolService" bson:"patrolService"`
+	Vehicles      []VehiclesMisc   `json:"vehicles" bson:"vehicles"`
 }
 
 type EntourageGuard struct {

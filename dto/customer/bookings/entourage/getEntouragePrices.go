@@ -11,10 +11,11 @@ type EntourageMisRes struct {
 }
 
 type EntouragePricesDetails struct {
-	Info         Info             `json:"info" bson:"info"`
-	Guards       []EntourageGuard `json:"guards" bson:"guards"`
-	PricePerMile float64          `json:"pricePerMile" bson:"pricePerMile"`
-	Vehicles     []Vehicles       `json:"vehicles" bson:"vehicles"`
+	Info          Info             `json:"info" bson:"info"`
+	Guards        []EntourageGuard `json:"guards" bson:"guards"`
+	PricePerMile  float64          `json:"pricePerMile" bson:"pricePerMile"`
+	PatrolService float64          `json:"patrolService" bson:"patrolService"`
+	Vehicles      []Vehicles       `json:"vehicles" bson:"vehicles"`
 }
 
 type Vehicles struct {

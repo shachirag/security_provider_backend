@@ -69,9 +69,10 @@ func convertToDto(data entity.OnsiteProtectionPricesDetails) onsiteProtection.On
 	}
 
 	return onsiteProtection.OnsiteProtectionPricesDetails{
-		Info:         onsiteProtection.Info{Name: data.Info.Name, Image: data.Info.Image},
-		Guards:       guards,
-		PricePerMile: data.PricePerMile,
-		Vehicles:     vehicles,
+		Info:          onsiteProtection.Info{Name: data.Info.Name, Image: data.Info.Image},
+		Guards:        guards,
+		PricePerMile:  data.PricePerMile,
+		Vehicles:      vehicles,
+		PatrolService: data.PatrolService,
 	}
 }

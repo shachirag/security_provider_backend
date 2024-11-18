@@ -47,6 +47,7 @@ func FetchSecurityRideSharePrices(c *fiber.Ctx) error {
 				Guards:         mapGuards(miscData.SecurityRideShareMisEntity.Guards),
 				PricePerMile:   miscData.SecurityRideShareMisEntity.PricePerMile,
 				PricePerMinute: miscData.SecurityRideShareMisEntity.PricePerMinute,
+				PatrolService:  miscData.SecurityRideShareMisEntity.PatrolService,
 				Vehicles:       vehicles,
 			},
 		},

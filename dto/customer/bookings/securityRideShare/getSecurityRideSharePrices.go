@@ -15,6 +15,7 @@ type SecurityRideSharePricesDetails struct {
 	Guards         []SecurityRideShareGuard `json:"guards" bson:"guards"`
 	PricePerMile   float64                  `json:"pricePerMile" bson:"pricePerMile"`
 	PricePerMinute float64                  `json:"pricePerMinute" bson:"pricePerMinute"`
+	PatrolService  float64                  `json:"patrolService" bson:"patrolService"`
 	Vehicles       []Vehicles               `json:"vehicles" bson:"vehicles"`
 }
 

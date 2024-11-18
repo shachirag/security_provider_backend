@@ -5758,6 +5758,9 @@ const docTemplate = `{
                 "info": {
                     "$ref": "#/definitions/entourage.Info"
                 },
+                "patrolService": {
+                    "type": "number"
+                },
                 "pricePerMile": {
                     "type": "number"
                 },
@@ -8996,6 +8999,9 @@ const docTemplate = `{
                 },
                 "info": {
                     "$ref": "#/definitions/securityRideShare.Info"
+                },
+                "patrolService": {
+                    "type": "number"
                 },
                 "pricePerMile": {
                     "type": "number"
