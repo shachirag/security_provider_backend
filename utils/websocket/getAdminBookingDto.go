@@ -53,12 +53,22 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 	var contactEmail string
 	var contactFirstName string
 	var contactLastName string
-	var businessPrice float64
+	// var businessPrice float64
 	var businessType string
 	var guardsRoleAndResponsiblities string
 	var willNeedPatrolServices bool
 	var neededHours int64
 	var isMulitpleDaysStatus bool
+
+	var businessNameEntourage string
+	var businessEmailEntourage string
+	var contactDialCodeEntourage string
+	var contactNumberEntourage string
+	var contactCountryCodeEntourage string
+	var contactEmailEntourage string
+	var contactFirstNameEntourage string
+	var contactLastNameEntourage string
+	var businessTypeEntourage string
 
 	var isMoreThanOneLocationEntourage bool
 	var entourageMoreLocations []bookings.MoreLocations
@@ -143,6 +153,15 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		}
 	case "Entourage":
 		if booking.Entourage != nil {
+			businessName = booking.OnSiteLocation.BusinessInformation.Name
+			businessEmail = booking.OnSiteLocation.BusinessInformation.Email
+			contactDialCode = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.DialCode
+			contactNumber = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.Number
+			contactCountryCode = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.CountryCode
+			contactEmail = booking.OnSiteLocation.BusinessInformation.ContactInformation.Email
+			contactFirstName = booking.OnSiteLocation.BusinessInformation.ContactInformation.FirstName
+			contactLastName = booking.OnSiteLocation.BusinessInformation.ContactInformation.LastName
+			businessType = booking.OnSiteLocation.BusinessInformation.Business.Name
 			for _, polyLine := range booking.Entourage.PolyLines {
 				if polyLine.Status {
 					for _, line := range polyLine.PolyLine {
@@ -257,6 +276,24 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			PolyLines:             entouragePolylines,
 			IsMoreThanOneLocation: isMoreThanOneLocationEntourage,
 			MoreLocations:         entourageMoreLocations,
+			BusinessInformation: bookings.BusinessInformation{
+				Name:  businessNameEntourage,
+				Email: businessEmailEntourage,
+				Business: bookings.BusinessBookingDto{
+					Type: businessTypeEntourage,
+					// Price: businessPrice,
+				},
+				ContactInformation: bookings.ContactInformation{
+					FirstName: contactFirstNameEntourage,
+					LastName:  contactLastNameEntourage,
+					Email:     contactEmailEntourage,
+					PhoneNumber: bookings.PhoneNumber{
+						DialCode:    contactDialCodeEntourage,
+						Number:      contactNumberEntourage,
+						CountryCode: contactCountryCodeEntourage,
+					},
+				},
+			},
 		},
 		OnSiteLocation: &bookings.OnSiteLocation{
 			DressCode: bookings.DressCode{
@@ -272,8 +309,8 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 				Name:  businessName,
 				Email: businessEmail,
 				Business: bookings.BusinessBookingDto{
-					Type:  businessType,
-					Price: businessPrice,
+					Type: businessType,
+					// Price: businessPrice,
 				},
 				ContactInformation: bookings.ContactInformation{
 					FirstName: contactFirstName,

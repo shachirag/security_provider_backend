@@ -4098,9 +4098,6 @@ const docTemplate = `{
         "bookings.BusinessBookingDto": {
             "type": "object",
             "properties": {
-                "price": {
-                    "type": "number"
-                },
                 "type": {
                     "type": "string"
                 }
@@ -4318,6 +4315,9 @@ const docTemplate = `{
         "bookings.Entourage": {
             "type": "object",
             "properties": {
+                "businessInformation": {
+                    "$ref": "#/definitions/bookings.BusinessInformation"
+                },
                 "isMoreThanOneLocation": {
                     "type": "boolean"
                 },
@@ -5667,9 +5667,26 @@ const docTemplate = `{
                 }
             }
         },
+        "entourage.BusinessBookingEntity": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
         "entourage.BusinesssInformation": {
             "type": "object",
             "properties": {
+                "business": {
+                    "$ref": "#/definitions/entourage.BusinessBookingEntity"
+                },
+                "contactInformation": {
+                    "$ref": "#/definitions/entourage.ContactInformation"
+                },
+                "email": {
+                    "type": "string"
+                },
                 "name": {
                     "type": "string"
                 }
@@ -5686,6 +5703,23 @@ const docTemplate = `{
                 },
                 "vehicleName": {
                     "type": "string"
+                }
+            }
+        },
+        "entourage.ContactInformation": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/entourage.PhoneNumber"
                 }
             }
         },
@@ -5842,6 +5876,20 @@ const docTemplate = `{
                 },
                 "packageCharge": {
                     "type": "number"
+                }
+            }
+        },
+        "entourage.PhoneNumber": {
+            "type": "object",
+            "properties": {
+                "countryCode": {
+                    "type": "string"
+                },
+                "dialCode": {
+                    "type": "string"
+                },
+                "number": {
+                    "type": "string"
                 }
             }
         },

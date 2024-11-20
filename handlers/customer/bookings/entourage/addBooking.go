@@ -141,7 +141,21 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 				},
 			},
 			BusinessInformation: entity.BusinessInformationEntourage{
-				Name: data.Entourage.BusinesssInformation.Name,
+				Name:  data.Entourage.BusinesssInformation.Name,
+				Email: data.Entourage.BusinesssInformation.Email,
+				Business: entity.BusinessBookingEntity{
+					Name: data.Entourage.BusinesssInformation.Business.Name,
+				},
+				ContactInformation: entity.ContactInformation{
+					FirstName: data.Entourage.BusinesssInformation.ContactInformation.FirstName,
+					LastName:  data.Entourage.BusinesssInformation.ContactInformation.LastName,
+					Email:     data.Entourage.BusinesssInformation.ContactInformation.Email,
+					PhoneNumber: entity.PhoneNumber{
+						DialCode:    data.Entourage.BusinesssInformation.ContactInformation.PhoneNumber.DialCode,
+						Number:      data.Entourage.BusinesssInformation.ContactInformation.PhoneNumber.Number,
+						CountryCode: data.Entourage.BusinesssInformation.ContactInformation.PhoneNumber.CountryCode,
+					},
+				},
 			},
 			MoreLocations: moreLocations,
 		},

@@ -163,7 +163,10 @@ type Entourage struct {
 }
 
 type BusinessInformationEntourage struct {
-	Name string `json:"name" bson:"name"`
+	Name               string                `json:"name" bson:"name"`
+	Email              string                `json:"email" bson:"email"`
+	Business           BusinessBookingEntity `json:"business" bson:"business"`
+	ContactInformation ContactInformation    `json:"contactInformation" bson:"contactInformation"`
 }
 
 type EntouragePrice struct {

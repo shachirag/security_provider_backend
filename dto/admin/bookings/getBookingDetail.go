@@ -46,9 +46,10 @@ type GetBookingDetailResDto struct {
 }
 
 type Entourage struct {
-	IsMoreThanOneLocation bool            `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
-	PolyLines             []PolyLines     `json:"polyLines" bson:"polyLines"`
-	MoreLocations         []MoreLocations `json:"moreLocations" bson:"moreLocations"`
+	IsMoreThanOneLocation bool                `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
+	PolyLines             []PolyLines         `json:"polyLines" bson:"polyLines"`
+	MoreLocations         []MoreLocations     `json:"moreLocations" bson:"moreLocations"`
+	BusinessInformation   BusinessInformation `json:"businessInformation" bson:"businessInformation"`
 }
 
 type MoreLocations struct {
@@ -159,8 +160,8 @@ type ContactInformation struct {
 }
 
 type BusinessBookingDto struct {
-	Type  string  `json:"type" bson:"type"`
-	Price float64 `json:"price" bson:"price"`
+	Type string `json:"type" bson:"type"`
+	// Price float64 `json:"price" bson:"price"`
 }
 
 type IsMulitpleDays struct {

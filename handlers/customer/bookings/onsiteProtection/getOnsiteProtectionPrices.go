@@ -50,9 +50,8 @@ func convertToDto(data entity.OnsiteProtectionPricesDetails) onsiteProtection.On
 		var securityLevels []onsiteProtection.SecurityLevels
 		for _, level := range guard.SecurityLevels {
 			securityLevels = append(securityLevels, onsiteProtection.SecurityLevels{
-				Name:   level.Name,
-				Price:  level.Price,
-				Hourly: level.Hourly,
+				Name:  level.Name,
+				Price: level.Price,
 			})
 		}
 		guards = append(guards, onsiteProtection.OnsiteProtectionGuard{

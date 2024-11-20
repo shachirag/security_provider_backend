@@ -17,8 +17,31 @@ type Entourage struct {
 }
 
 type BusinesssInformation struct {
-	Name string `json:"name"`
+	Name               string                `json:"name" bson:"name"`
+	Email              string                `json:"email" bson:"email"`
+	Business           BusinessBookingEntity `json:"business" bson:"business"`
+	ContactInformation ContactInformation    `json:"contactInformation" bson:"contactInformation"`
 }
+
+type ContactInformation struct {
+	FirstName   string      `json:"firstName" bson:"firstName"`
+	LastName    string      `json:"lastName" bson:"lastName"`
+	Email       string      `json:"email" bson:"email"`
+	PhoneNumber PhoneNumber `json:"phoneNumber" bson:"phoneNumber"`
+}
+
+type BusinessBookingEntity struct {
+	Name string `json:"name" bson:"name"`
+	// Price float64 `json:"price" bson:"price"`
+}
+
+type PhoneNumber struct {
+	DialCode    string `json:"dialCode" bson:"dialCode"`
+	CountryCode string `json:"countryCode" bson:"countryCode"`
+	Number      string `json:"number" bson:"number"`
+}
+
+
 
 type MoreLocations struct {
 	Lat           float64 `json:"lat"`

@@ -161,7 +161,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var contactEmail string
 	var contactFirstName string
 	var contactLastName string
-	var businessPrice float64
+	// var businessPrice float64
 	var businessType string
 	var guardsRoleAndResponsiblities string
 	var willNeedPatrolServices bool
@@ -169,6 +169,16 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var isMulitpleDaysStatus bool
 	var isMoreThanOneLocationEntourage bool
 	var entourageMoreLocations []bookings.MoreLocations
+
+	var businessNameEntourage string
+	var businessEmailEntourage string
+	var contactDialCodeEntourage string
+	var contactNumberEntourage string
+	var contactCountryCodeEntourage string
+	var contactEmailEntourage string
+	var contactFirstNameEntourage string
+	var contactLastNameEntourage string
+	var businessTypeEntourage string
 
 	var onsiteSiteAddress string
 	var onsiteSiteCoordinates []float64
@@ -248,6 +258,15 @@ func FetchBookingById(c *fiber.Ctx) error {
 		}
 	case "Entourage":
 		if booking.Entourage != nil {
+			businessNameEntourage = booking.Entourage.BusinessInformation.Name
+			businessEmailEntourage = booking.Entourage.BusinessInformation.Email
+			contactDialCodeEntourage = booking.Entourage.BusinessInformation.ContactInformation.PhoneNumber.DialCode
+			contactNumberEntourage = booking.Entourage.BusinessInformation.ContactInformation.PhoneNumber.Number
+			contactCountryCodeEntourage = booking.Entourage.BusinessInformation.ContactInformation.PhoneNumber.CountryCode
+			contactEmailEntourage = booking.Entourage.BusinessInformation.ContactInformation.Email
+			contactFirstNameEntourage = booking.Entourage.BusinessInformation.ContactInformation.FirstName
+			contactLastNameEntourage = booking.Entourage.BusinessInformation.ContactInformation.LastName
+			businessType = booking.Entourage.BusinessInformation.Business.Name
 			for _, polyLine := range booking.Entourage.PolyLines {
 				if polyLine.Status {
 					for _, line := range polyLine.PolyLine {
@@ -375,8 +394,8 @@ func FetchBookingById(c *fiber.Ctx) error {
 				Name:  businessName,
 				Email: businessEmail,
 				Business: bookings.BusinessBookingDto{
-					Type:  businessType,
-					Price: businessPrice,
+					Type: businessType,
+					// Price: businessPrice,
 				},
 				ContactInformation: bookings.ContactInformation{
 					FirstName: contactFirstName,
@@ -413,6 +432,24 @@ func FetchBookingById(c *fiber.Ctx) error {
 			PolyLines:             entouragePolylines,
 			IsMoreThanOneLocation: isMoreThanOneLocationEntourage,
 			MoreLocations:         entourageMoreLocations,
+			BusinessInformation: bookings.BusinessInformation{
+				Name:  businessNameEntourage,
+				Email: businessEmailEntourage,
+				Business: bookings.BusinessBookingDto{
+					Type: businessTypeEntourage,
+					// Price: businessPrice,
+				},
+				ContactInformation: bookings.ContactInformation{
+					FirstName: contactFirstNameEntourage,
+					LastName:  contactLastNameEntourage,
+					Email:     contactEmailEntourage,
+					PhoneNumber: bookings.PhoneNumber{
+						DialCode:    contactDialCodeEntourage,
+						Number:      contactNumberEntourage,
+						CountryCode: contactCountryCodeEntourage,
+					},
+				},
+			},
 		},
 		CancelBy:                               &cancelBy,
 		CancelReason:                           &cancelReason,
