@@ -50,8 +50,9 @@ func convertToDto(data entity.EntouragePricesDetails) entourage.EntouragePricesD
 		var securityLevels []entourage.SecurityLevels
 		for _, level := range guard.SecurityLevels {
 			securityLevels = append(securityLevels, entourage.SecurityLevels{
-				Name:  level.Name,
-				Price: level.Price,
+				Name:   level.Name,
+				Price:  level.Price,
+				Hourly: level.Hourly,
 			})
 		}
 		guards = append(guards, entourage.EntourageGuard{

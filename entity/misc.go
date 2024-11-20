@@ -126,8 +126,9 @@ type OnsiteProtectionGuard struct {
 }
 
 type SecurityLevels struct {
-	Name  string  `json:"name" bson:"name"`
-	Price float64 `json:"price" bson:"price"`
+	Name   string  `json:"name" bson:"name"`
+	Price  float64 `json:"price" bson:"price"`
+	Hourly float64 `json:"hourly" bson:"hourly"`
 }
 
 type EntourageMiscEntity struct {

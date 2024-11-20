@@ -140,6 +140,9 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 					PolyLine: polylines,
 				},
 			},
+			BusinessInformation: entity.BusinessInformationEntourage{
+				Name: data.Entourage.BusinesssInformation.Name,
+			},
 			MoreLocations: moreLocations,
 		},
 		PaymentStatus:               "initiated",

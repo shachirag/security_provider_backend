@@ -60,8 +60,8 @@ type ContactInformation struct {
 }
 
 type BusinessBookingEntity struct {
-	Name  string  `json:"name" bson:"name"`
-	Price float64 `json:"price" bson:"price"`
+	Name string `json:"name" bson:"name"`
+	// Price float64 `json:"price" bson:"price"`
 }
 
 type Emergency struct {
@@ -156,9 +156,14 @@ type OnSiteLocation struct {
 }
 
 type Entourage struct {
-	IsMoreThanOneLocation bool            `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
-	PolyLines             []PolyLines     `json:"polyLines" bson:"polyLines"`
-	MoreLocations         []MoreLocations `json:"moreLocations" bson:"moreLocations"`
+	BusinessInformation   BusinessInformationEntourage `json:"businessInformation" bson:"businessInformation"`
+	IsMoreThanOneLocation bool                         `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
+	PolyLines             []PolyLines                  `json:"polyLines" bson:"polyLines"`
+	MoreLocations         []MoreLocations              `json:"moreLocations" bson:"moreLocations"`
+}
+
+type BusinessInformationEntourage struct {
+	Name string `json:"name" bson:"name"`
 }
 
 type EntouragePrice struct {

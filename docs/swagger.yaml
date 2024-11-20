@@ -1278,6 +1278,11 @@ definitions:
       status:
         type: boolean
     type: object
+  entourage.BusinesssInformation:
+    properties:
+      name:
+        type: string
+    type: object
   entourage.CompanyVehicle:
     properties:
       addionalCharges:
@@ -1289,6 +1294,8 @@ definitions:
     type: object
   entourage.Entourage:
     properties:
+      businesssInformation:
+        $ref: '#/definitions/entourage.BusinesssInformation'
       isMoreThanOneLocation:
         type: boolean
       moreLocations:
@@ -1395,6 +1402,8 @@ definitions:
     type: object
   entourage.SecurityLevels:
     properties:
+      hourly:
+        type: number
       name:
         type: string
       price:
@@ -2496,8 +2505,6 @@ definitions:
     properties:
       name:
         type: string
-      price:
-        type: number
     type: object
   onsiteProtection.BusinessInformation:
     properties:

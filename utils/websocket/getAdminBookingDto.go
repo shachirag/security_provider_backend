@@ -101,7 +101,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			contactFirstName = booking.OnSiteLocation.BusinessInformation.ContactInformation.FirstName
 			contactLastName = booking.OnSiteLocation.BusinessInformation.ContactInformation.LastName
 			businessType = booking.OnSiteLocation.BusinessInformation.Business.Name
-			businessPrice = booking.OnSiteLocation.BusinessInformation.Business.Price
+			// businessPrice = booking.OnSiteLocation.BusinessInformation.Business.Price
 
 			guardsRoleAndResponsiblities = booking.OnSiteLocation.GuardsRoleAndResponsiblities
 			willNeedPatrolServices = booking.OnSiteLocation.WillNeedPatrolServices

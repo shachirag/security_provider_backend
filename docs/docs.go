@@ -5667,6 +5667,14 @@ const docTemplate = `{
                 }
             }
         },
+        "entourage.BusinesssInformation": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
         "entourage.CompanyVehicle": {
             "type": "object",
             "properties": {
@@ -5684,6 +5692,9 @@ const docTemplate = `{
         "entourage.Entourage": {
             "type": "object",
             "properties": {
+                "businesssInformation": {
+                    "$ref": "#/definitions/entourage.BusinesssInformation"
+                },
                 "isMoreThanOneLocation": {
                     "type": "boolean"
                 },
@@ -5848,6 +5859,9 @@ const docTemplate = `{
         "entourage.SecurityLevels": {
             "type": "object",
             "properties": {
+                "hourly": {
+                    "type": "number"
+                },
                 "name": {
                     "type": "string"
                 },
@@ -7548,9 +7562,6 @@ const docTemplate = `{
             "properties": {
                 "name": {
                     "type": "string"
-                },
-                "price": {
-                    "type": "number"
                 }
             }
         },

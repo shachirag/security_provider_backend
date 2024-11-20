@@ -186,7 +186,7 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 				Email: data.Location.BusinessInformation.Email,
 				Business: entity.BusinessBookingEntity{
 					Name:  data.Location.BusinessInformation.Business.Name,
-					Price: data.Location.BusinessInformation.Business.Price,
+					// Price: data.Location.BusinessInformation.Business.Price,
 				},
 				ContactInformation: entity.ContactInformation{
 					FirstName: data.Location.BusinessInformation.ContactInformation.FirstName,

@@ -10,9 +10,14 @@ type AddBookingReqDto struct {
 }
 
 type Entourage struct {
-	IsMoreThanOneLocation bool            `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
-	PolyLine              []PolyLine      `json:"polyLine" bson:"polyLine"`
-	MoreLocations         []MoreLocations `json:"moreLocations" bson:"moreLocations"`
+	IsMoreThanOneLocation bool                 `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
+	BusinesssInformation  BusinesssInformation `json:"businesssInformation" bson:"businesssInformation"`
+	PolyLine              []PolyLine           `json:"polyLine" bson:"polyLine"`
+	MoreLocations         []MoreLocations      `json:"moreLocations" bson:"moreLocations"`
+}
+
+type BusinesssInformation struct {
+	Name string `json:"name"`
 }
 
 type MoreLocations struct {
