@@ -38,17 +38,26 @@ func FetchSecurityRideSharePrices(c *fiber.Ctx) error {
 		})
 	}
 
+	var howMuchTimePrices []securityRideShare.HowMuchTimePrice
+	for _, price := range miscData.SecurityRideShareMisEntity.HowMuchTimePrice {
+		howMuchTimePrices = append(howMuchTimePrices, securityRideShare.HowMuchTimePrice{
+			Hour:  price.Hour,
+			Price: price.Price,
+		})
+	}
+
 	response := securityRideShare.GetSecurityRideShareMiscResDto{
 		Status:  true,
 		Message: "Misc data fetched successfully",
 		Data: securityRideShare.SecurityRideShareMisRes{
 			SecurityRideShareMisEntity: securityRideShare.SecurityRideSharePricesDetails{
-				Info:           securityRideShare.Info{Name: miscData.SecurityRideShareMisEntity.Info.Name, Image: miscData.SecurityRideShareMisEntity.Info.Image},
-				Guards:         mapGuards(miscData.SecurityRideShareMisEntity.Guards),
-				PricePerMile:   miscData.SecurityRideShareMisEntity.PricePerMile,
-				PricePerMinute: miscData.SecurityRideShareMisEntity.PricePerMinute,
-				PatrolService:  miscData.SecurityRideShareMisEntity.PatrolService,
-				Vehicles:       vehicles,
+				Info:             securityRideShare.Info{Name: miscData.SecurityRideShareMisEntity.Info.Name, Image: miscData.SecurityRideShareMisEntity.Info.Image},
+				Guards:           mapGuards(miscData.SecurityRideShareMisEntity.Guards),
+				HowMuchTimePrice: howMuchTimePrices,
+				PricePerMile:     miscData.SecurityRideShareMisEntity.PricePerMile,
+				PricePerMinute:   miscData.SecurityRideShareMisEntity.PricePerMinute,
+				PatrolService:    miscData.SecurityRideShareMisEntity.PatrolService,
+				Vehicles:         vehicles,
 			},
 		},
 	}

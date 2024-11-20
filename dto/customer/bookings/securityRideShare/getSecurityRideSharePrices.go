@@ -11,12 +11,18 @@ type SecurityRideShareMisRes struct {
 }
 
 type SecurityRideSharePricesDetails struct {
-	Info           Info                     `json:"info" bson:"info"`
-	Guards         []SecurityRideShareGuard `json:"guards" bson:"guards"`
-	PricePerMile   float64                  `json:"pricePerMile" bson:"pricePerMile"`
-	PricePerMinute float64                  `json:"pricePerMinute" bson:"pricePerMinute"`
-	PatrolService  float64                  `json:"patrolService" bson:"patrolService"`
-	Vehicles       []Vehicles               `json:"vehicles" bson:"vehicles"`
+	Info             Info                     `json:"info" bson:"info"`
+	Guards           []SecurityRideShareGuard `json:"guards" bson:"guards"`
+	HowMuchTimePrice []HowMuchTimePrice       `json:"howMuchTimePrice" bson:"howMuchTimePrice"`
+	PricePerMile     float64                  `json:"pricePerMile" bson:"pricePerMile"`
+	PricePerMinute   float64                  `json:"pricePerMinute" bson:"pricePerMinute"`
+	PatrolService    float64                  `json:"patrolService" bson:"patrolService"`
+	Vehicles         []Vehicles               `json:"vehicles" bson:"vehicles"`
+}
+
+type HowMuchTimePrice struct {
+	Hour  int64   `json:"hour" bson:"hour"`
+	Price float64 `json:"price" bson:"price"`
 }
 
 type Vehicles struct {

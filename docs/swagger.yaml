@@ -1433,10 +1433,10 @@ definitions:
     type: object
   entourage.SecurityLevels:
     properties:
-      hourly:
-        type: number
       name:
         type: string
+      overTimeHourly:
+        type: number
       price:
         type: number
     type: object
@@ -3393,6 +3393,13 @@ definitions:
       name:
         type: string
     type: object
+  securityRideShare.HowMuchTimePrice:
+    properties:
+      hour:
+        type: integer
+      price:
+        type: number
+    type: object
   securityRideShare.Info:
     properties:
       image:
@@ -3472,6 +3479,10 @@ definitions:
       guards:
         items:
           $ref: '#/definitions/securityRideShare.SecurityRideShareGuard'
+        type: array
+      howMuchTimePrice:
+        items:
+          $ref: '#/definitions/securityRideShare.HowMuchTimePrice'
         type: array
       info:
         $ref: '#/definitions/securityRideShare.Info'

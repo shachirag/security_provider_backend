@@ -7,21 +7,7 @@ type GetOnsiteProtectionMiscResDto struct {
 }
 
 type OnsiteProtectionMisRes struct {
-	OnsiteProtection       OnsiteProtectionPricesDetails `json:"onsiteProtection" bson:"onsiteProtection"`
-	EntouragePricesDetails EntouragePricesDetails        `json:"entouragePackage" bson:"entouragePackage"`
-}
-
-type EntouragePricesDetails struct {
-	Info          Info             `json:"info" bson:"info"`
-	Guards        []EntourageGuard `json:"guards" bson:"guards"`
-	PricePerMile  float64          `json:"pricePerMile" bson:"pricePerMile"`
-	PatrolService float64          `json:"patrolService" bson:"patrolService"`
-	Vehicles      []VehiclesMisc   `json:"vehicles" bson:"vehicles"`
-}
-
-type EntourageGuard struct {
-	Info           Info             `json:"info" bson:"info"`
-	SecurityLevels []SecurityLevels `json:"securityLevels" bson:"securityLevels"`
+	OnsiteProtection OnsiteProtectionPricesDetails `json:"onsiteProtection" bson:"onsiteProtection"`
 }
 
 type OnsiteProtectionPricesDetails struct {
@@ -50,7 +36,7 @@ type OnsiteProtectionGuard struct {
 type SecurityLevels struct {
 	Name   string  `json:"name" bson:"name"`
 	Price  float64 `json:"price" bson:"price"`
-	Hourly float64 `json:"hourly" bson:"hourly"`
+	Hourly float64 `json:"overTimeHourly" bson:"overTimeHourly"`
 }
 
 type Info struct {

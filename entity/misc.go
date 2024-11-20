@@ -49,7 +49,7 @@ type BusinessesEntity struct {
 type Business struct {
 	Name          string  `json:"name" bson:"name"`
 	Price         float64 `json:"price" bson:"price"`
-	SecurityLevel float64 `json:"securityLevel" bson:"securityLevel"`
+	SecurityLevel string  `json:"securityLevel" bson:"securityLevel"`
 }
 
 type DressCodesEntity struct {
@@ -81,12 +81,18 @@ type SecurityRideShareMiscEntity struct {
 }
 
 type SecurityRideSharePricesDetails struct {
-	Info           Info                     `json:"info" bson:"info"`
-	Guards         []SecurityRideShareGuard `json:"guards" bson:"guards"`
-	Vehicles       []VehiclesMisc           `json:"vehicles" bson:"vehicles"`
-	PricePerMile   float64                  `json:"pricePerMile" bson:"pricePerMile"`
-	PricePerMinute float64                  `json:"pricePerMinute" bson:"pricePerMinute"`
-	PatrolService  float64                  `json:"patrolService" bson:"patrolService"`
+	Info             Info                     `json:"info" bson:"info"`
+	Guards           []SecurityRideShareGuard `json:"guards" bson:"guards"`
+	HowMuchTimePrice []HowMuchTimePrice       `json:"howMuchTimePrice" bson:"howMuchTimePrice"`
+	Vehicles         []VehiclesMisc           `json:"vehicles" bson:"vehicles"`
+	PricePerMile     float64                  `json:"pricePerMile" bson:"pricePerMile"`
+	PricePerMinute   float64                  `json:"pricePerMinute" bson:"pricePerMinute"`
+	PatrolService    float64                  `json:"patrolService" bson:"patrolService"`
+}
+
+type HowMuchTimePrice struct {
+	Hour  int64   `json:"hour" bson:"hour"`
+	Price float64 `json:"price" bson:"price"`
 }
 
 type GuardInfoMisc struct {
@@ -128,7 +134,7 @@ type OnsiteProtectionGuard struct {
 type SecurityLevels struct {
 	Name   string  `json:"name" bson:"name"`
 	Price  float64 `json:"price" bson:"price"`
-	Hourly float64 `json:"hourly" bson:"hourly"`
+	Hourly float64 `json:"overTimeHourly" bson:"overTimeHourly"`
 }
 
 type EntourageMiscEntity struct {

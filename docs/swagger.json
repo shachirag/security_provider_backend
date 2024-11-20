@@ -5900,11 +5900,11 @@
         "entourage.SecurityLevels": {
             "type": "object",
             "properties": {
-                "hourly": {
-                    "type": "number"
-                },
                 "name": {
                     "type": "string"
+                },
+                "overTimeHourly": {
+                    "type": "number"
                 },
                 "price": {
                     "type": "number"
@@ -8925,6 +8925,17 @@
                 }
             }
         },
+        "securityRideShare.HowMuchTimePrice": {
+            "type": "object",
+            "properties": {
+                "hour": {
+                    "type": "integer"
+                },
+                "price": {
+                    "type": "number"
+                }
+            }
+        },
         "securityRideShare.Info": {
             "type": "object",
             "properties": {
@@ -9047,6 +9058,12 @@
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/securityRideShare.SecurityRideShareGuard"
+                    }
+                },
+                "howMuchTimePrice": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/securityRideShare.HowMuchTimePrice"
                     }
                 },
                 "info": {

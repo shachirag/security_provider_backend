@@ -5907,11 +5907,11 @@ const docTemplate = `{
         "entourage.SecurityLevels": {
             "type": "object",
             "properties": {
-                "hourly": {
-                    "type": "number"
-                },
                 "name": {
                     "type": "string"
+                },
+                "overTimeHourly": {
+                    "type": "number"
                 },
                 "price": {
                     "type": "number"
@@ -8932,6 +8932,17 @@ const docTemplate = `{
                 }
             }
         },
+        "securityRideShare.HowMuchTimePrice": {
+            "type": "object",
+            "properties": {
+                "hour": {
+                    "type": "integer"
+                },
+                "price": {
+                    "type": "number"
+                }
+            }
+        },
         "securityRideShare.Info": {
             "type": "object",
             "properties": {
@@ -9054,6 +9065,12 @@ const docTemplate = `{
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/securityRideShare.SecurityRideShareGuard"
+                    }
+                },
+                "howMuchTimePrice": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/securityRideShare.HowMuchTimePrice"
                     }
                 },
                 "info": {
