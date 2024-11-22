@@ -46,6 +46,7 @@ type GetBookingDetailResDto struct {
 }
 
 type Entourage struct {
+	DressCode             DressCode           `json:"dressCode" bson:"dressCode"`
 	IsMoreThanOneLocation bool                `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
 	PolyLines             []PolyLines         `json:"polyLines" bson:"polyLines"`
 	MoreLocations         []MoreLocations     `json:"moreLocations" bson:"moreLocations"`

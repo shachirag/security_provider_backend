@@ -4318,6 +4318,9 @@ const docTemplate = `{
                 "businessInformation": {
                     "$ref": "#/definitions/bookings.BusinessInformation"
                 },
+                "dressCode": {
+                    "$ref": "#/definitions/bookings.DressCode"
+                },
                 "isMoreThanOneLocation": {
                     "type": "boolean"
                 },
@@ -4978,7 +4981,7 @@ const docTemplate = `{
                     "type": "number"
                 },
                 "securityLevel": {
-                    "type": "number"
+                    "type": "string"
                 }
             }
         },
@@ -5723,11 +5726,25 @@ const docTemplate = `{
                 }
             }
         },
+        "entourage.DressCode": {
+            "type": "object",
+            "properties": {
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
         "entourage.Entourage": {
             "type": "object",
             "properties": {
                 "businesssInformation": {
                     "$ref": "#/definitions/entourage.BusinesssInformation"
+                },
+                "dressCode": {
+                    "$ref": "#/definitions/entourage.DressCode"
                 },
                 "isMoreThanOneLocation": {
                     "type": "boolean"

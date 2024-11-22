@@ -5,6 +5,7 @@ import (
 	bookings "security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
 	dataAccess "security_provider_backend/utils/dataAccess"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -91,6 +92,22 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 			subType = *booking.SubType
 		}
 
+		var isMoreThanOneLocationEntourage bool
+		var entourageMoreLocations []bookings.MoreLocations
+
+		var businessNameEntourage string
+		var businessEmailEntourage string
+		var contactDialCodeEntourage string
+		var contactNumberEntourage string
+		var contactCountryCodeEntourage string
+		var contactEmailEntourage string
+		var contactFirstNameEntourage string
+		var contactLastNameEntourage string
+		var businessTypeEntourage string
+		var dressCodeNameEntourage string
+		var dressCodeImageEntourage string
+		var entouragePolylines []bookings.PolyLines
+
 		var securityRidePickupAddress string
 		var securityRidePickupCoordinates []float64
 		var securityRideDropAddress string
@@ -105,6 +122,27 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		var onsiteLocationLocations []bookings.OtherLocationsRes
 		var onsitePolylines []bookings.PolyLines
 		var securityRidePolylines []bookings.PolyLines
+		var dressName string
+		var dressImage string
+		var noOfGuards int64
+		var noOfVehicles *int64
+		var noOfLuvs *int64
+		var noOfSuvs *int64
+		var vehiclesType string
+		var businessName string
+		var businessEmail string
+		var contactDialCode string
+		var contactNumber string
+		var contactCountryCode string
+		var contactEmail string
+		var contactFirstName string
+		var contactLastName string
+		// var businessPrice float64
+		var businessType string
+		var guardsRoleAndResponsiblities string
+		var willNeedPatrolServices bool
+		var neededHours int64
+		var isMulitpleDaysStatus bool
 		switch booking.Type {
 		case "Onsite Protection":
 			if booking.OnSiteLocation != nil {
@@ -112,6 +150,29 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 				onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
 				onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
 				onsiteLocationLocations = onsiteSiteWillGuardOtherLocation
+				dressName = booking.OnSiteLocation.DressCode.Name
+				dressImage = booking.OnSiteLocation.DressCode.Image
+				noOfGuards = booking.OnSiteLocation.NoOfGuards
+				noOfVehicles = booking.OnSiteLocation.NoOfVehicles
+				noOfLuvs = booking.OnSiteLocation.NoOfLuvs
+				noOfSuvs = booking.OnSiteLocation.NoOfSUVs
+				vehiclesType = booking.OnSiteLocation.VehiclesType
+
+				businessName = booking.OnSiteLocation.BusinessInformation.Name
+				businessEmail = booking.OnSiteLocation.BusinessInformation.Email
+				contactDialCode = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.DialCode
+				contactNumber = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.Number
+				contactCountryCode = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.CountryCode
+				contactEmail = booking.OnSiteLocation.BusinessInformation.ContactInformation.Email
+				contactFirstName = booking.OnSiteLocation.BusinessInformation.ContactInformation.FirstName
+				contactLastName = booking.OnSiteLocation.BusinessInformation.ContactInformation.LastName
+				businessType = booking.OnSiteLocation.BusinessInformation.Business.Name
+				// businessPrice = booking.OnSiteLocation.BusinessInformation.Business.Price
+
+				guardsRoleAndResponsiblities = booking.OnSiteLocation.GuardsRoleAndResponsiblities
+				willNeedPatrolServices = booking.OnSiteLocation.WillNeedPatrolServices
+				neededHours = booking.OnSiteLocation.NeededHours
+				isMulitpleDaysStatus = booking.OnSiteLocation.IsMulitpleDays.Status
 				if booking.OnSiteLocation != nil {
 					for _, polyLine := range booking.OnSiteLocation.PolyLines {
 						if polyLine.Status {
@@ -146,6 +207,33 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 					}
 				}
 			}
+		case "Entourage":
+			if booking.Entourage != nil {
+				dressCodeNameEntourage = booking.Entourage.DressCode.Name
+				dressCodeImageEntourage = booking.Entourage.DressCode.Image
+				businessNameEntourage = booking.Entourage.BusinessInformation.Name
+				businessEmailEntourage = booking.Entourage.BusinessInformation.Email
+				contactDialCodeEntourage = booking.Entourage.BusinessInformation.ContactInformation.PhoneNumber.DialCode
+				contactNumberEntourage = booking.Entourage.BusinessInformation.ContactInformation.PhoneNumber.Number
+				contactCountryCodeEntourage = booking.Entourage.BusinessInformation.ContactInformation.PhoneNumber.CountryCode
+				contactEmailEntourage = booking.Entourage.BusinessInformation.ContactInformation.Email
+				contactFirstNameEntourage = booking.Entourage.BusinessInformation.ContactInformation.FirstName
+				contactLastNameEntourage = booking.Entourage.BusinessInformation.ContactInformation.LastName
+				businessType = booking.Entourage.BusinessInformation.Business.Name
+				for _, polyLine := range booking.Entourage.PolyLines {
+					if polyLine.Status {
+						for _, line := range polyLine.PolyLine {
+							polyline := bookings.PolyLines{
+								Lat: line.Lat,
+								Lng: line.Lng,
+							}
+							entouragePolylines = append(entouragePolylines, polyline)
+						}
+					}
+				}
+				isMoreThanOneLocationEntourage = booking.Entourage.IsMoreThanOneLocation
+				entourageMoreLocations = ConvertEntityMoreLocationsToEntourageMoreLocations(booking.Entourage.MoreLocations)
+			}
 		default:
 			return c.Status(fiber.StatusInternalServerError).JSON(bookings.BookingRes{
 				Status:  false,
@@ -156,6 +244,22 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		var adminLocationUnreadCounts int32
 		if booking.StreamChannelIds != nil && booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts != nil {
 			adminLocationUnreadCounts = *booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts
+		}
+
+		var fromDate time.Time
+		var toDate time.Time
+		var dateTime time.Time
+
+		if booking.OnSiteLocation != nil && booking.OnSiteLocation.IsMulitpleDays.FromDate != nil {
+			fromDate = *booking.OnSiteLocation.IsMulitpleDays.FromDate
+		}
+
+		if booking.OnSiteLocation != nil && booking.OnSiteLocation.IsMulitpleDays.ToDate != nil {
+			toDate = *booking.OnSiteLocation.IsMulitpleDays.ToDate
+		}
+
+		if booking.OnSiteLocation != nil && booking.DateTime != nil {
+			dateTime = *booking.DateTime
 		}
 
 		customerAdminChannelId := ""
@@ -222,6 +326,43 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 				Polylines: securityRidePolylines,
 			},
 			OnSiteLocation: &bookings.OnSiteLocation{
+				DressCode: bookings.DressCode{
+					Name:  dressName,
+					Image: dressImage,
+				},
+				NoOfVehicles: noOfVehicles,
+				NoOfGuards:   noOfGuards,
+				NoOfSUVs:     noOfSuvs,
+				NoOfLuvs:     noOfLuvs,
+				VehicleType:  vehiclesType,
+				BusinessInformation: bookings.BusinessInformation{
+					Name:  businessName,
+					Email: businessEmail,
+					Business: bookings.BusinessBookingDto{
+						Type: businessType,
+						// Price: businessPrice,
+					},
+					ContactInformation: bookings.ContactInformation{
+						FirstName: contactFirstName,
+						LastName:  contactLastName,
+						Email:     contactEmail,
+						PhoneNumber: bookings.PhoneNumber{
+							DialCode:    contactDialCode,
+							Number:      contactNumber,
+							CountryCode: contactCountryCode,
+						},
+					},
+				},
+
+				GuardsRoleAndResponsiblities: guardsRoleAndResponsiblities,
+				NeededHours:                  neededHours,
+				WillNeedPatrolServices:       willNeedPatrolServices,
+				IsMulitpleDays: bookings.IsMulitpleDays{
+					Status:   isMulitpleDaysStatus,
+					FromDate: &fromDate,
+					ToDate:   &toDate,
+					DateTime: &dateTime,
+				},
 				Site: bookings.SiteAddress{
 					SiteAddress: onsiteSiteAddress,
 					Type:        "Point",
@@ -232,6 +373,33 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 					OtherLocations: &onsiteLocationLocations,
 				},
 				Polylines: onsitePolylines,
+			},
+			Entourage: &bookings.Entourage{
+				DressCode: bookings.DressCode{
+					Name:  dressCodeNameEntourage,
+					Image: dressCodeImageEntourage,
+				},
+				PolyLines:             entouragePolylines,
+				IsMoreThanOneLocation: isMoreThanOneLocationEntourage,
+				MoreLocations:         entourageMoreLocations,
+				BusinessInformation: bookings.BusinessInformation{
+					Name:  businessNameEntourage,
+					Email: businessEmailEntourage,
+					Business: bookings.BusinessBookingDto{
+						Type: businessTypeEntourage,
+						// Price: businessPrice,
+					},
+					ContactInformation: bookings.ContactInformation{
+						FirstName: contactFirstNameEntourage,
+						LastName:  contactLastNameEntourage,
+						Email:     contactEmailEntourage,
+						PhoneNumber: bookings.PhoneNumber{
+							DialCode:    contactDialCodeEntourage,
+							Number:      contactNumberEntourage,
+							CountryCode: contactCountryCodeEntourage,
+						},
+					},
+				},
 			},
 			GuardAdminChannelUnreadCounts: bookings.GuardAdminChannelUnreadCounts{
 				AdminUnreadCounts:         adminUnreadCountsInGuardAdminChannel,

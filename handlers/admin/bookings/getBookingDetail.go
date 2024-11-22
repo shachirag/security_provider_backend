@@ -179,6 +179,8 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var contactFirstNameEntourage string
 	var contactLastNameEntourage string
 	var businessTypeEntourage string
+	var dressCodeNameEntourage string
+	var dressCodeImageEntourage string
 
 	var onsiteSiteAddress string
 	var onsiteSiteCoordinates []float64
@@ -258,6 +260,8 @@ func FetchBookingById(c *fiber.Ctx) error {
 		}
 	case "Entourage":
 		if booking.Entourage != nil {
+			dressCodeNameEntourage = booking.Entourage.DressCode.Name
+			dressCodeImageEntourage = booking.Entourage.DressCode.Image
 			businessNameEntourage = booking.Entourage.BusinessInformation.Name
 			businessEmailEntourage = booking.Entourage.BusinessInformation.Email
 			contactDialCodeEntourage = booking.Entourage.BusinessInformation.ContactInformation.PhoneNumber.DialCode
@@ -429,6 +433,10 @@ func FetchBookingById(c *fiber.Ctx) error {
 			Polylines: onsitePolylines,
 		},
 		Entourage: &bookings.Entourage{
+			DressCode: bookings.DressCode{
+				Name:  dressCodeNameEntourage,
+				Image: dressCodeImageEntourage,
+			},
 			PolyLines:             entouragePolylines,
 			IsMoreThanOneLocation: isMoreThanOneLocationEntourage,
 			MoreLocations:         entourageMoreLocations,

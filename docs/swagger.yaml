@@ -402,6 +402,8 @@ definitions:
     properties:
       businessInformation:
         $ref: '#/definitions/bookings.BusinessInformation'
+      dressCode:
+        $ref: '#/definitions/bookings.DressCode'
       isMoreThanOneLocation:
         type: boolean
       moreLocations:
@@ -833,7 +835,7 @@ definitions:
       price:
         type: number
       securityLevel:
-        type: number
+        type: string
     type: object
   commonApis.BusinessesResDto:
     properties:
@@ -1314,10 +1316,19 @@ definitions:
       phoneNumber:
         $ref: '#/definitions/entourage.PhoneNumber'
     type: object
+  entourage.DressCode:
+    properties:
+      image:
+        type: string
+      name:
+        type: string
+    type: object
   entourage.Entourage:
     properties:
       businesssInformation:
         $ref: '#/definitions/entourage.BusinesssInformation'
+      dressCode:
+        $ref: '#/definitions/entourage.DressCode'
       isMoreThanOneLocation:
         type: boolean
       moreLocations:

@@ -156,6 +156,7 @@ type OnSiteLocation struct {
 }
 
 type Entourage struct {
+	DressCode             DressCode                    `json:"dressCode" bson:"dressCode"`
 	BusinessInformation   BusinessInformationEntourage `json:"businessInformation" bson:"businessInformation"`
 	IsMoreThanOneLocation bool                         `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
 	PolyLines             []PolyLines                  `json:"polyLines" bson:"polyLines"`

@@ -69,6 +69,8 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 	var contactFirstNameEntourage string
 	var contactLastNameEntourage string
 	var businessTypeEntourage string
+	var dressCodeNameEntourage string
+	var dressCodeImageEntourage string
 
 	var isMoreThanOneLocationEntourage bool
 	var entourageMoreLocations []bookings.MoreLocations
@@ -153,6 +155,8 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		}
 	case "Entourage":
 		if booking.Entourage != nil {
+			dressCodeNameEntourage = booking.Entourage.DressCode.Name
+			dressCodeImageEntourage = booking.Entourage.DressCode.Image
 			businessName = booking.OnSiteLocation.BusinessInformation.Name
 			businessEmail = booking.OnSiteLocation.BusinessInformation.Email
 			contactDialCode = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.DialCode
@@ -273,6 +277,10 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			Polylines: securityRidePolylines,
 		},
 		Entourage: &bookings.Entourage{
+			DressCode: bookings.DressCode{
+				Name:  dressCodeNameEntourage,
+				Image: dressCodeImageEntourage,
+			},
 			PolyLines:             entouragePolylines,
 			IsMoreThanOneLocation: isMoreThanOneLocationEntourage,
 			MoreLocations:         entourageMoreLocations,

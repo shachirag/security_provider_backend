@@ -10,10 +10,16 @@ type AddBookingReqDto struct {
 }
 
 type Entourage struct {
+	DressCode             DressCode            `json:"dressCode" bson:"dressCode"`
 	IsMoreThanOneLocation bool                 `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
 	BusinesssInformation  BusinesssInformation `json:"businesssInformation" bson:"businesssInformation"`
 	PolyLine              []PolyLine           `json:"polyLine" bson:"polyLine"`
 	MoreLocations         []MoreLocations      `json:"moreLocations" bson:"moreLocations"`
+}
+
+type DressCode struct {
+	Name  string `json:"name" bson:"name"`
+	Image string `json:"image" bson:"image"`
 }
 
 type BusinesssInformation struct {
@@ -40,8 +46,6 @@ type PhoneNumber struct {
 	CountryCode string `json:"countryCode" bson:"countryCode"`
 	Number      string `json:"number" bson:"number"`
 }
-
-
 
 type MoreLocations struct {
 	Lat           float64 `json:"lat"`
