@@ -9062,6 +9062,12 @@ const docTemplate = `{
                         "$ref": "#/definitions/securityRideShare.SecurityRideShareFee"
                     }
                 },
+                "howMuchTimePrice": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/securityRideShare.HowMuchTimePrice"
+                    }
+                },
                 "info": {
                     "$ref": "#/definitions/securityRideShare.GuardInfoMisc"
                 }
@@ -9082,12 +9088,6 @@ const docTemplate = `{
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/securityRideShare.SecurityRideShareGuard"
-                    }
-                },
-                "howMuchTimePrice": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/securityRideShare.HowMuchTimePrice"
                     }
                 },
                 "info": {

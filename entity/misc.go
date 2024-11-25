@@ -81,13 +81,12 @@ type SecurityRideShareMiscEntity struct {
 }
 
 type SecurityRideSharePricesDetails struct {
-	Info             Info                     `json:"info" bson:"info"`
-	Guards           []SecurityRideShareGuard `json:"guards" bson:"guards"`
-	HowMuchTimePrice []HowMuchTimePrice       `json:"howMuchTimePrice" bson:"howMuchTimePrice"`
-	Vehicles         []VehiclesMisc           `json:"vehicles" bson:"vehicles"`
-	PricePerMile     float64                  `json:"pricePerMile" bson:"pricePerMile"`
-	PricePerMinute   float64                  `json:"pricePerMinute" bson:"pricePerMinute"`
-	PatrolService    float64                  `json:"patrolService" bson:"patrolService"`
+	Info           Info                     `json:"info" bson:"info"`
+	Guards         []SecurityRideShareGuard `json:"guards" bson:"guards"`
+	Vehicles       []VehiclesMisc           `json:"vehicles" bson:"vehicles"`
+	PricePerMile   float64                  `json:"pricePerMile" bson:"pricePerMile"`
+	PricePerMinute float64                  `json:"pricePerMinute" bson:"pricePerMinute"`
+	PatrolService  float64                  `json:"patrolService" bson:"patrolService"`
 }
 
 type HowMuchTimePrice struct {
@@ -101,8 +100,9 @@ type GuardInfoMisc struct {
 }
 
 type SecurityRideShareGuard struct {
-	Info GuardInfoMisc          `json:"info" bson:"info"`
-	Fees []SecurityRideShareFee `json:"fees" bson:"fees"`
+	Info             GuardInfoMisc          `json:"info" bson:"info"`
+	Fees             []SecurityRideShareFee `json:"fees" bson:"fees"`
+	HowMuchTimePrice []HowMuchTimePrice     `json:"howMuchTimePrice" bson:"howMuchTimePrice"`
 }
 
 type SecurityRideShareFee struct {

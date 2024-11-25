@@ -3477,6 +3477,10 @@ definitions:
         items:
           $ref: '#/definitions/securityRideShare.SecurityRideShareFee'
         type: array
+      howMuchTimePrice:
+        items:
+          $ref: '#/definitions/securityRideShare.HowMuchTimePrice'
+        type: array
       info:
         $ref: '#/definitions/securityRideShare.GuardInfoMisc'
     type: object
@@ -3490,10 +3494,6 @@ definitions:
       guards:
         items:
           $ref: '#/definitions/securityRideShare.SecurityRideShareGuard'
-        type: array
-      howMuchTimePrice:
-        items:
-          $ref: '#/definitions/securityRideShare.HowMuchTimePrice'
         type: array
       info:
         $ref: '#/definitions/securityRideShare.Info'

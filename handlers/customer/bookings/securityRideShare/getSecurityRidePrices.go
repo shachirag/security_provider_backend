@@ -38,26 +38,17 @@ func FetchSecurityRideSharePrices(c *fiber.Ctx) error {
 		})
 	}
 
-	var howMuchTimePrices []securityRideShare.HowMuchTimePrice
-	for _, price := range miscData.SecurityRideShareMisEntity.HowMuchTimePrice {
-		howMuchTimePrices = append(howMuchTimePrices, securityRideShare.HowMuchTimePrice{
-			Hour:  price.Hour,
-			Price: price.Price,
-		})
-	}
-
 	response := securityRideShare.GetSecurityRideShareMiscResDto{
 		Status:  true,
 		Message: "Misc data fetched successfully",
 		Data: securityRideShare.SecurityRideShareMisRes{
 			SecurityRideShareMisEntity: securityRideShare.SecurityRideSharePricesDetails{
-				Info:             securityRideShare.Info{Name: miscData.SecurityRideShareMisEntity.Info.Name, Image: miscData.SecurityRideShareMisEntity.Info.Image},
-				Guards:           mapGuards(miscData.SecurityRideShareMisEntity.Guards),
-				HowMuchTimePrice: howMuchTimePrices,
-				PricePerMile:     miscData.SecurityRideShareMisEntity.PricePerMile,
-				PricePerMinute:   miscData.SecurityRideShareMisEntity.PricePerMinute,
-				PatrolService:    miscData.SecurityRideShareMisEntity.PatrolService,
-				Vehicles:         vehicles,
+				Info:           securityRideShare.Info{Name: miscData.SecurityRideShareMisEntity.Info.Name, Image: miscData.SecurityRideShareMisEntity.Info.Image},
+				Guards:         mapGuards(miscData.SecurityRideShareMisEntity.Guards),
+				PricePerMile:   miscData.SecurityRideShareMisEntity.PricePerMile,
+				PricePerMinute: miscData.SecurityRideShareMisEntity.PricePerMinute,
+				PatrolService:  miscData.SecurityRideShareMisEntity.PatrolService,
+				Vehicles:       vehicles,
 			},
 		},
 	}
@@ -73,7 +64,8 @@ func mapGuards(guards []entity.SecurityRideShareGuard) []securityRideShare.Secur
 				Name:  guard.Info.Name,
 				Image: guard.Info.Image,
 			},
-			Fees: mapFees(guard.Fees),
+			Fees:             mapFees(guard.Fees),
+			HowMuchTimePrice: mapHowMuchTimePrice(guard.HowMuchTimePrice),
 		}
 		mappedGuards = append(mappedGuards, mappedGuard)
 	}
@@ -86,4 +78,12 @@ func mapFees(fees []entity.SecurityRideShareFee) []securityRideShare.SecurityRid
 		mappedFees = append(mappedFees, securityRideShare.SecurityRideShareFee{Price: fee.Price})
 	}
 	return mappedFees
+}
+
+func mapHowMuchTimePrice(howMuchTimePrice []entity.HowMuchTimePrice) []securityRideShare.HowMuchTimePrice {
+	var mappedTimePrice []securityRideShare.HowMuchTimePrice
+	for _, price := range howMuchTimePrice {
+		mappedTimePrice = append(mappedTimePrice, securityRideShare.HowMuchTimePrice{Hour: price.Hour, Price: price.Price})
+	}
+	return mappedTimePrice
 }

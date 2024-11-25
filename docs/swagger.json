@@ -9055,6 +9055,12 @@
                         "$ref": "#/definitions/securityRideShare.SecurityRideShareFee"
                     }
                 },
+                "howMuchTimePrice": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/securityRideShare.HowMuchTimePrice"
+                    }
+                },
                 "info": {
                     "$ref": "#/definitions/securityRideShare.GuardInfoMisc"
                 }
@@ -9075,12 +9081,6 @@
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/securityRideShare.SecurityRideShareGuard"
-                    }
-                },
-                "howMuchTimePrice": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/securityRideShare.HowMuchTimePrice"
                     }
                 },
                 "info": {
