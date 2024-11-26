@@ -32,7 +32,7 @@ func PaymentIntentStatusWebhookNew(c *fiber.Ctx) error {
 			"message": "Set STRIPE_PAYMENT_INTENT environment variable",
 		})
 	}
-	fmt.Println("35",endpointSecret)
+	fmt.Println("35", endpointSecret)
 	stripe.Key = secretKey
 
 	var payload = c.Body()
@@ -42,7 +42,7 @@ func PaymentIntentStatusWebhookNew(c *fiber.Ctx) error {
 		IgnoreAPIVersionMismatch: true,
 	})
 	if err != nil {
-		fmt.Println(err)
+		fmt.Println("45", err)
 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
 			"message": "Error verifying webhook signature: " + err.Error(),
 		})

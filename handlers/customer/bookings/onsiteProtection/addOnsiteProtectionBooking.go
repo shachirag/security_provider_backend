@@ -8,6 +8,7 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/bookings/onsiteProtection"
 	"security_provider_backend/entity"
+	stripedetailsHandler "security_provider_backend/handlers/customer/stripeHandler"
 	"security_provider_backend/utils"
 	"security_provider_backend/utils/websocket"
 
@@ -185,7 +186,7 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 				Name:  data.Location.BusinessInformation.Name,
 				Email: data.Location.BusinessInformation.Email,
 				Business: entity.BusinessBookingEntity{
-					Name:  data.Location.BusinessInformation.Business.Name,
+					Name: data.Location.BusinessInformation.Business.Name,
 					// Price: data.Location.BusinessInformation.Business.Price,
 				},
 				ContactInformation: entity.ContactInformation{
@@ -234,13 +235,15 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		UpdatedAt:                   time.Now().UTC(),
 	}
 
-	// paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user)
-	// if err != nil {
-	// 	return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
-	// 		Status:  false,
-	// 		Message: "Failed to create payment intent: " + err.Error(),
-	// 	})
-	// }
+	paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user)
+	if err != nil {
+		return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
+			Status:  false,
+			Message: "Failed to create payment intent: " + err.Error(),
+		})
+	}
+
+	bookingEntity.PaymentIntentId = paymentIntentId
 
 	_, err = bookingColl.InsertOne(ctx, bookingEntity)
 	if err != nil {

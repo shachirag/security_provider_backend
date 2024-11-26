@@ -31,7 +31,7 @@ type BookingEntity struct {
 	GuardLocationToPickupLocationPolylines *[]GuardLocationToPickupLocationPolylines `json:"guardLocationToPickupLocationPolylines,omitempty" bson:"guardLocationToPickupLocationPolylines,omitempty"`
 	RemainingDistanceInKm                  *float64                                  `json:"remainingDistanceInKm,omitempty" bson:"remainingDistanceInKm,omitempty"`
 	Heading                                *float64                                  `json:"heading,omitempty" bson:"heading,omitempty"`
-	PaymentIntentId                        *string                                   `json:"paymentIntentId,omitempty" bson:"paymentIntentId,omitempty"`
+	PaymentIntentId                        string                                    `json:"paymentIntentId,omitempty" bson:"paymentIntentId,omitempty"`
 	GuardCurrentLocation                   *GuardCurrentLocation                     `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
 	StreamChannelIds                       *StreamChannelIds                         `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 	GuardNearByNotificationSent            bool                                      `json:"guardNearByNotificationSent" bson:"guardNearByNotificationSent"`
