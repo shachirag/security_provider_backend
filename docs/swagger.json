@@ -11,7 +11,7 @@
         },
         "version": "0.0.1"
     },
-    "host": "127.0.0.1:5062",
+    "host": "zn2j5663-5062.inc1.devtunnels.ms",
     "paths": {
         "/admin/bookings/add-new-route": {
             "post": {
@@ -636,6 +636,220 @@
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/adminAuth.LoginAdminResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/packages/add-package": {
+            "post": {
+                "description": "Add package",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin package"
+                ],
+                "summary": "Add package",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "add fitnessCenter",
+                        "name": "provider",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/packageDto.AddPackageReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/packageDto.AddPackageResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/packages/delete-package/{id}": {
+            "delete": {
+                "description": "Delete package",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin package"
+                ],
+                "summary": "Delete package",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "package ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/packageDto.DeletePackageResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/packages/get-packages": {
+            "get": {
+                "description": "Fetch package",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin package"
+                ],
+                "summary": "Fetch package",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Page no. to fetch the products for 1",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit of products to fetch is 15",
+                        "name": "perPage",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter package name",
+                        "name": "search",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/packageDto.GetPackagePaginationRes"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/packages/get-packege/{id}": {
+            "get": {
+                "description": "Get packege by ID",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin package"
+                ],
+                "summary": "Get packege by ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "packege ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/packageDto.GetPackageRes"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/packages/update-package/{id}": {
+            "put": {
+                "description": "update package",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin package"
+                ],
+                "summary": "update package",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "add fitnessCenter",
+                        "name": "provider",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/packageDto.EditPackageReqDto"
+                        }
+                    },
+                    {
+                        "type": "string",
+                        "description": "security guard ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/packageDto.EditPackageResDto"
                         }
                     }
                 }
@@ -8543,6 +8757,272 @@
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "packageDto.AddPackageReqDto": {
+            "type": "object",
+            "properties": {
+                "armedType": {
+                    "$ref": "#/definitions/packageDto.ArmedTypeReq"
+                },
+                "guardsAllotted": {
+                    "type": "integer"
+                },
+                "isDeleted": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "timeAllotted": {
+                    "type": "integer"
+                },
+                "unarmedType": {
+                    "$ref": "#/definitions/packageDto.UnarmedTypeReq"
+                }
+            }
+        },
+        "packageDto.AddPackageResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "packageDto.ArmedType": {
+            "type": "object",
+            "properties": {
+                "overTime": {
+                    "type": "number"
+                },
+                "price": {
+                    "type": "number"
+                },
+                "subType": {
+                    "type": "string"
+                }
+            }
+        },
+        "packageDto.ArmedTypeReq": {
+            "type": "object",
+            "properties": {
+                "overTime": {
+                    "type": "number"
+                },
+                "price": {
+                    "type": "number"
+                },
+                "subType": {
+                    "type": "string"
+                }
+            }
+        },
+        "packageDto.DeletePackageResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "packageDto.EditArmedTypeReq": {
+            "type": "object",
+            "properties": {
+                "overTime": {
+                    "type": "number"
+                },
+                "price": {
+                    "type": "number"
+                },
+                "subType": {
+                    "type": "string"
+                }
+            }
+        },
+        "packageDto.EditPackageReqDto": {
+            "type": "object",
+            "properties": {
+                "armedType": {
+                    "$ref": "#/definitions/packageDto.EditArmedTypeReq"
+                },
+                "guardsAllotted": {
+                    "type": "integer"
+                },
+                "isDeleted": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "timeAllotted": {
+                    "type": "integer"
+                },
+                "unarmedType": {
+                    "$ref": "#/definitions/packageDto.EditUnarmedTypeReq"
+                }
+            }
+        },
+        "packageDto.EditPackageResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "packageDto.EditUnarmedTypeReq": {
+            "type": "object",
+            "properties": {
+                "overTime": {
+                    "type": "number"
+                },
+                "price": {
+                    "type": "number"
+                },
+                "subType": {
+                    "type": "string"
+                }
+            }
+        },
+        "packageDto.GetPackagePaginationRes": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/packageDto.PackagePaginationResponse"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "packageDto.GetPackageRes": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/packageDto.PackageResponse"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "packageDto.PackagePaginationResponse": {
+            "type": "object",
+            "properties": {
+                "currentPage": {
+                    "type": "integer"
+                },
+                "packageRes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/packageDto.PackageRes"
+                    }
+                },
+                "perPage": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "totalPages": {
+                    "type": "integer"
+                }
+            }
+        },
+        "packageDto.PackageRes": {
+            "type": "object",
+            "properties": {
+                "armedType": {
+                    "$ref": "#/definitions/packageDto.ArmedType"
+                },
+                "guardsAllotted": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "isDeleted": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "timeAllotted": {
+                    "type": "integer"
+                },
+                "unarmedType": {
+                    "$ref": "#/definitions/packageDto.UnarmedType"
+                }
+            }
+        },
+        "packageDto.PackageResponse": {
+            "type": "object",
+            "properties": {
+                "armedType": {
+                    "$ref": "#/definitions/packageDto.ArmedType"
+                },
+                "guardsAllotted": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "isDeleted": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "timeAllotted": {
+                    "type": "integer"
+                },
+                "unarmedType": {
+                    "$ref": "#/definitions/packageDto.UnarmedType"
+                }
+            }
+        },
+        "packageDto.UnarmedType": {
+            "type": "object",
+            "properties": {
+                "overTime": {
+                    "type": "number"
+                },
+                "price": {
+                    "type": "number"
+                },
+                "subType": {
+                    "type": "string"
+                }
+            }
+        },
+        "packageDto.UnarmedTypeReq": {
+            "type": "object",
+            "properties": {
+                "overTime": {
+                    "type": "number"
+                },
+                "price": {
+                    "type": "number"
+                },
+                "subType": {
+                    "type": "string"
                 }
             }
         },

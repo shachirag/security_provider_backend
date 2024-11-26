@@ -11,7 +11,7 @@ import (
 )
 
 // @Summary Get packege by ID
-// @Tags admin packege
+// @Tags admin package
 // @Description Get packege by ID
 //
 //	@Param Authorization header	string true	"Authentication header"

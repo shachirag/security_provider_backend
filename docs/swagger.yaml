@@ -3148,6 +3148,178 @@ definitions:
       status:
         type: boolean
     type: object
+  packageDto.AddPackageReqDto:
+    properties:
+      armedType:
+        $ref: '#/definitions/packageDto.ArmedTypeReq'
+      guardsAllotted:
+        type: integer
+      isDeleted:
+        type: boolean
+      name:
+        type: string
+      timeAllotted:
+        type: integer
+      unarmedType:
+        $ref: '#/definitions/packageDto.UnarmedTypeReq'
+    type: object
+  packageDto.AddPackageResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  packageDto.ArmedType:
+    properties:
+      overTime:
+        type: number
+      price:
+        type: number
+      subType:
+        type: string
+    type: object
+  packageDto.ArmedTypeReq:
+    properties:
+      overTime:
+        type: number
+      price:
+        type: number
+      subType:
+        type: string
+    type: object
+  packageDto.DeletePackageResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  packageDto.EditArmedTypeReq:
+    properties:
+      overTime:
+        type: number
+      price:
+        type: number
+      subType:
+        type: string
+    type: object
+  packageDto.EditPackageReqDto:
+    properties:
+      armedType:
+        $ref: '#/definitions/packageDto.EditArmedTypeReq'
+      guardsAllotted:
+        type: integer
+      isDeleted:
+        type: boolean
+      name:
+        type: string
+      timeAllotted:
+        type: integer
+      unarmedType:
+        $ref: '#/definitions/packageDto.EditUnarmedTypeReq'
+    type: object
+  packageDto.EditPackageResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  packageDto.EditUnarmedTypeReq:
+    properties:
+      overTime:
+        type: number
+      price:
+        type: number
+      subType:
+        type: string
+    type: object
+  packageDto.GetPackagePaginationRes:
+    properties:
+      data:
+        $ref: '#/definitions/packageDto.PackagePaginationResponse'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  packageDto.GetPackageRes:
+    properties:
+      data:
+        $ref: '#/definitions/packageDto.PackageResponse'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  packageDto.PackagePaginationResponse:
+    properties:
+      currentPage:
+        type: integer
+      packageRes:
+        items:
+          $ref: '#/definitions/packageDto.PackageRes'
+        type: array
+      perPage:
+        type: integer
+      total:
+        type: integer
+      totalPages:
+        type: integer
+    type: object
+  packageDto.PackageRes:
+    properties:
+      armedType:
+        $ref: '#/definitions/packageDto.ArmedType'
+      guardsAllotted:
+        type: integer
+      id:
+        type: string
+      isDeleted:
+        type: boolean
+      name:
+        type: string
+      timeAllotted:
+        type: integer
+      unarmedType:
+        $ref: '#/definitions/packageDto.UnarmedType'
+    type: object
+  packageDto.PackageResponse:
+    properties:
+      armedType:
+        $ref: '#/definitions/packageDto.ArmedType'
+      guardsAllotted:
+        type: integer
+      id:
+        type: string
+      isDeleted:
+        type: boolean
+      name:
+        type: string
+      timeAllotted:
+        type: integer
+      unarmedType:
+        $ref: '#/definitions/packageDto.UnarmedType'
+    type: object
+  packageDto.UnarmedType:
+    properties:
+      overTime:
+        type: number
+      price:
+        type: number
+      subType:
+        type: string
+    type: object
+  packageDto.UnarmedTypeReq:
+    properties:
+      overTime:
+        type: number
+      price:
+        type: number
+      subType:
+        type: string
+    type: object
   securityGuard.AddSecurityGuardResDto:
     properties:
       message:
@@ -3621,7 +3793,7 @@ definitions:
       updatedAt:
         type: string
     type: object
-host: 127.0.0.1:5062
+host: zn2j5663-5062.inc1.devtunnels.ms
 info:
   contact:
     name: Chirag Sharma
@@ -4045,6 +4217,148 @@ paths:
       summary: Login admin
       tags:
       - admin authorization
+  /admin/packages/add-package:
+    post:
+      consumes:
+      - application/json
+      description: Add package
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: add fitnessCenter
+        in: body
+        name: provider
+        required: true
+        schema:
+          $ref: '#/definitions/packageDto.AddPackageReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/packageDto.AddPackageResDto'
+      summary: Add package
+      tags:
+      - admin package
+  /admin/packages/delete-package/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete package
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: package ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/packageDto.DeletePackageResDto'
+      summary: Delete package
+      tags:
+      - admin package
+  /admin/packages/get-packages:
+    get:
+      consumes:
+      - application/json
+      description: Fetch package
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Page no. to fetch the products for 1
+        in: query
+        name: page
+        type: integer
+      - description: Limit of products to fetch is 15
+        in: query
+        name: perPage
+        type: integer
+      - description: Filter package name
+        in: query
+        name: search
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/packageDto.GetPackagePaginationRes'
+      summary: Fetch package
+      tags:
+      - admin package
+  /admin/packages/get-packege/{id}:
+    get:
+      description: Get packege by ID
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: packege ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/packageDto.GetPackageRes'
+      summary: Get packege by ID
+      tags:
+      - admin package
+  /admin/packages/update-package/{id}:
+    put:
+      consumes:
+      - application/json
+      description: update package
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: add fitnessCenter
+        in: body
+        name: provider
+        required: true
+        schema:
+          $ref: '#/definitions/packageDto.EditPackageReqDto'
+      - description: security guard ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/packageDto.EditPackageResDto'
+      summary: update package
+      tags:
+      - admin package
   /admin/profile/change-password:
     put:
       consumes:

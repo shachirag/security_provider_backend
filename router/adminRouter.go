@@ -6,6 +6,7 @@ import (
 	adminAuthentication "security_provider_backend/handlers/admin/adminAuth"
 	bookingsHandler "security_provider_backend/handlers/admin/bookings"
 	dashboardHandler "security_provider_backend/handlers/admin/dashboard"
+	packageHandlers "security_provider_backend/handlers/admin/package"
 	securityGuardHandler "security_provider_backend/handlers/admin/securityGuard"
 	vechileHandler "security_provider_backend/handlers/admin/vechiles"
 	streamWebhook "security_provider_backend/handlers/streamWebhook"
@@ -62,7 +63,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 	vehicle.Delete("/delete-vehicle/:id", vechileHandler.DeleteVehicle)
 
 	bookings := admin.Group("/bookings")
-	// bookings.Use(jwt, middlewares.Data)
+	bookings.Use(jwt, middlewares.Data)
 	bookings.Get("/get-pending-bookings", bookingsHandler.FetchPendingBookingsWithPagination)
 	bookings.Get("/get-upcoming-bookings", bookingsHandler.FetchUpcomingBookingsWithPagination)
 	bookings.Put("/update-emergency-status", bookingsHandler.UpdateEmergencyStatus)
@@ -76,4 +77,12 @@ func AdminSetupsRoutes(app *fiber.App) {
 	bookings.Put("/change-booking-status", adminAuthentication.ChangeBookingStatus)
 	bookings.Get("/get-guard-customer", bookingsHandler.GetGuardCustomerByBookingOd)
 	bookings.Post("/add-new-route", bookingsHandler.AddNewRoute)
+
+	packages := admin.Group("/packages")
+	packages.Use(jwt, middlewares.Data)
+	packages.Post("/add-package", packageHandlers.AddPackage)
+	packages.Put("/update-package/:id", packageHandlers.UpdatePackage)
+	packages.Get("/add-package/:id", packageHandlers.GetPackegeByID)
+	packages.Get("/get-packages", packageHandlers.FetchPackagePagination)
+	packages.Delete("/delete-package", packageHandlers.DeletePackege)
 }
