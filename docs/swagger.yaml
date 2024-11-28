@@ -828,6 +828,15 @@ definitions:
       status:
         type: boolean
     type: object
+  commonApis.ArmedType:
+    properties:
+      overTime:
+        type: number
+      price:
+        type: number
+      subType:
+        type: string
+    type: object
   commonApis.Businesses:
     properties:
       name:
@@ -883,16 +892,18 @@ definitions:
     type: object
   commonApis.EntouragePackages:
     properties:
-      allotedTimeInHrs:
+      armedType:
+        $ref: '#/definitions/commonApis.ArmedType'
+      guardsAllotted:
         type: integer
-      guardsAssigned:
+      id:
         type: string
       name:
         type: string
-      overtimeChargesPerHrs:
-        type: number
-      packageCharge:
-        type: number
+      timeAllotted:
+        type: integer
+      unarmedType:
+        $ref: '#/definitions/commonApis.UnarmedType'
     type: object
   commonApis.EntouragePackagesResDto:
     properties:
@@ -985,6 +996,15 @@ definitions:
         type: string
       status:
         type: boolean
+    type: object
+  commonApis.UnarmedType:
+    properties:
+      overTime:
+        type: number
+      price:
+        type: number
+      subType:
+        type: string
     type: object
   customerAuth.ChangeCustomerPasswordReqDto:
     properties:

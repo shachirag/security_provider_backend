@@ -1,5 +1,9 @@
 package commonApis
 
+import (
+	"go.mongodb.org/mongo-driver/bson/primitive"
+)
+
 type EntouragePackagesResDto struct {
 	Status  bool                `json:"status"`
 	Message string              `json:"message"`
@@ -7,9 +11,22 @@ type EntouragePackagesResDto struct {
 }
 
 type EntouragePackages struct {
-	Name                  string  `json:"name" bson:"name"`
-	GuardsAssigned        string  `json:"guardsAssigned" bson:"guardsAssigned"`
-	AllotedTimeInHrs      int64   `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
-	OvertimeChargesPerHrs float64 `json:"overtimeChargesPerHrs" bson:"overtimeChargesPerHrs"`
-	PackageCharge         float64 `json:"packageCharge" bson:"packageCharge"`
+	Id             primitive.ObjectID `json:"id" bson:"_id"`
+	Name           string             `json:"name" bson:"name"`
+	GuardsAllotted int64              `json:"guardsAllotted" bson:"guardsAllotted"`
+	TimeAllotted   int64              `json:"timeAllotted" bson:"timeAllotted"`
+	ArmedType      ArmedType          `json:"armedType" bson:"armedType"`
+	UnarmedType    UnarmedType        `json:"unarmedType" bson:"unarmedType"`
+}
+
+type ArmedType struct {
+	SubType  string  `json:"subType" bson:"subType"`
+	OverTime float64 `json:"overTime" bson:"overTime"`
+	Price    float64 `json:"price" bson:"price"`
+}
+
+type UnarmedType struct {
+	SubType  string  `json:"subType" bson:"subType"`
+	OverTime float64 `json:"overTime" bson:"overTime"`
+	Price    float64 `json:"price" bson:"price"`
 }

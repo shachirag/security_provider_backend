@@ -5185,6 +5185,20 @@ const docTemplate = `{
                 }
             }
         },
+        "commonApis.ArmedType": {
+            "type": "object",
+            "properties": {
+                "overTime": {
+                    "type": "number"
+                },
+                "price": {
+                    "type": "number"
+                },
+                "subType": {
+                    "type": "string"
+                }
+            }
+        },
         "commonApis.Businesses": {
             "type": "object",
             "properties": {
@@ -5270,20 +5284,23 @@ const docTemplate = `{
         "commonApis.EntouragePackages": {
             "type": "object",
             "properties": {
-                "allotedTimeInHrs": {
+                "armedType": {
+                    "$ref": "#/definitions/commonApis.ArmedType"
+                },
+                "guardsAllotted": {
                     "type": "integer"
                 },
-                "guardsAssigned": {
+                "id": {
                     "type": "string"
                 },
                 "name": {
                     "type": "string"
                 },
-                "overtimeChargesPerHrs": {
-                    "type": "number"
+                "timeAllotted": {
+                    "type": "integer"
                 },
-                "packageCharge": {
-                    "type": "number"
+                "unarmedType": {
+                    "$ref": "#/definitions/commonApis.UnarmedType"
                 }
             }
         },
@@ -5425,6 +5442,20 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "commonApis.UnarmedType": {
+            "type": "object",
+            "properties": {
+                "overTime": {
+                    "type": "number"
+                },
+                "price": {
+                    "type": "number"
+                },
+                "subType": {
+                    "type": "string"
                 }
             }
         },
