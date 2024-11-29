@@ -108,6 +108,9 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		var dressCodeImageEntourage string
 		var entouragePolylines []bookings.PolyLines
 
+		var securityRideShareDressCode string
+		var securityRideShareDressImage string
+		var securityRideShareVehicleType string
 		var securityRidePickupAddress string
 		var securityRidePickupCoordinates []float64
 		var securityRideDropAddress string
@@ -143,9 +146,15 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		var willNeedPatrolServices bool
 		var neededHours int64
 		var isMulitpleDaysStatus bool
+		var arrivalTime time.Time
+		var arrivalTimeForEachDay time.Time
+		var endTimeForEachDay time.Time
 		switch booking.Type {
 		case "Onsite Protection":
 			if booking.OnSiteLocation != nil {
+				arrivalTime = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTime
+				arrivalTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay
+				endTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay
 				onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
 				onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
 				onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
@@ -189,6 +198,9 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 			}
 		case "Security Ride Share":
 			if booking.Location != nil {
+				securityRideShareDressCode = booking.Location.DressCode.Name
+				securityRideShareDressImage = booking.Location.DressCode.Image
+				securityRideShareVehicleType = booking.Location.VehiclesType
 				securityRidePickupAddress = booking.Location.PickUp.PickupAddress
 				securityRidePickupCoordinates = booking.Location.PickUp.Coordinates
 				securityRideDropAddress = booking.Location.Drop.DropAddress
@@ -285,15 +297,31 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 			guardUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.GuardUnreadCounts
 		}
 
+		var leaderGuardCurrentLocation []bookings.GuardCurrentLocation
+		if booking.GuardCurrentLocation != nil {
+			for _, guard := range *booking.GuardCurrentLocation {
+				leaderGuardCurrentLocation = append(leaderGuardCurrentLocation, bookings.GuardCurrentLocation{
+					GuardId:                      guard.GuardId,
+					Coordinates:                  guard.Coordinates,
+					GuardLastLocationUpdatedTime: guard.GuardLastLocationUpdatedTime,
+					GuardRole:                    guard.GuardRole,
+					Type:                         guard.Type,
+					RemainingDistanceInKm:        guard.RemainingDistanceInKm,
+					Heading:                      guard.Heading,
+				})
+			}
+		}
+
 		bookingData = append(bookingData, bookings.GetBookingRes{
-			Id:            booking.Id,
-			BookingId:     booking.BookingId,
-			Type:          booking.Type,
-			GuardType:     booking.GuardType,
-			Status:        booking.Status,
-			SubType:       &subType,
-			OngoingStatus: &booking.OngoingStatus,
-			Customer:      bookings.Customer{},
+			Id:             booking.Id,
+			BookingId:      booking.BookingId,
+			BookingGroupId: booking.BookingGroupId,
+			Type:           booking.Type,
+			GuardType:      booking.GuardType,
+			Status:         booking.Status,
+			SubType:        &subType,
+			OngoingStatus:  &booking.OngoingStatus,
+			Customer:       bookings.Customer{},
 			VehicleInformation: &bookings.VehicleInformation{
 				Id:          mainVehicle.Id,
 				AssetNumber: mainVehicle.AssetNumber,
@@ -313,6 +341,11 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 				CustomerGuardChannelId: customerGuardChannelId,
 			},
 			SecurityRideShareLocation: &bookings.SecurityRideShareLocation{
+				DressCode: bookings.DressCode{
+					Name:  securityRideShareDressCode,
+					Image: securityRideShareDressImage,
+				},
+				VehiclesType: securityRideShareVehicleType,
 				PickUp: bookings.PickUp{
 					PickupAddress: securityRidePickupAddress,
 					Type:          "Point",
@@ -358,10 +391,13 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 				NeededHours:                  neededHours,
 				WillNeedPatrolServices:       willNeedPatrolServices,
 				IsMulitpleDays: bookings.IsMulitpleDays{
-					Status:   isMulitpleDaysStatus,
-					FromDate: &fromDate,
-					ToDate:   &toDate,
-					DateTime: &dateTime,
+					ArrivalTime:           &arrivalTime,
+					ArrivalTimeForEachDay: &arrivalTimeForEachDay,
+					EndTimeForEachDay:     &endTimeForEachDay,
+					Status:                isMulitpleDaysStatus,
+					FromDate:              &fromDate,
+					ToDate:                &toDate,
+					DateTime:              &dateTime,
 				},
 				Site: bookings.SiteAddress{
 					SiteAddress: onsiteSiteAddress,
@@ -414,10 +450,7 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 				GuardUnreadCounts:    guardUnreadCountsInCustomerGuardChannel,
 				CustomerUnreadCounts: customerUnreadCountsInCustomerGuardChannel,
 			},
-			Heading:                                booking.Heading,
-			RemainingDistanceInKm:                  booking.RemainingDistanceInKm,
-			GuardLastLocationUpdatedTime:           booking.GuardLastLocationUpdatedTime,
-			GuardCurrentLocation:                   (*bookings.GuardCurrentLocation)(booking.GuardCurrentLocation),
+			GuardCurrentLocation:                   &leaderGuardCurrentLocation,
 			GuardLocationToPickupLocationPolylines: ConvertEntityPolylinesToOnsiteProtectionPolylines(booking.GuardLocationToPickupLocationPolylines),
 		})
 	}

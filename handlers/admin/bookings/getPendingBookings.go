@@ -28,32 +28,10 @@ var ctx = context.Background()
 func FetchPendingBookingsWithPagination(c *fiber.Ctx) error {
 	bookingColl := database.GetCollection("booking")
 
-	// currentTime := time.Now().UTC()
-
 	filter := bson.M{
 		"status":        "pending",
 		"paymentStatus": "initiated",
-		// "dateTime":      bson.M{"$gte": currentTime},
 	}
-
-	// filter := bson.M{
-	// 	"status":        "pending",
-	// 	"paymentStatus": "initiated",
-	// 	"$or": []bson.M{
-	// 		{
-	// 			"onSiteLocation.isMulitpleDays.status":   true,
-	// 			"onSiteLocation.isMulitpleDays.fromDate": bson.M{"$gte": currentTime},
-	// 		},
-	// 		{
-	// 			"onSiteLocation.isMulitpleDays.status": false,
-	// 			"dateTime":                             bson.M{"$gte": currentTime},
-	// 		},
-	// 		{
-	// 			"onSiteLocation": bson.M{"$exists": false},
-	// 			"dateTime":       bson.M{"$gte": currentTime},
-	// 		},
-	// 	},
-	// }
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
 
@@ -69,6 +47,8 @@ func FetchPendingBookingsWithPagination(c *fiber.Ctx) error {
 	var bookingData []bookings.GetBookingRes
 	var customerIDs []primitive.ObjectID
 
+	uniqueBookings := make(map[string]bool)
+
 	for cursor.Next(ctx) {
 		var booking entity.BookingEntity
 		if err := cursor.Decode(&booking); err != nil {
@@ -79,6 +59,11 @@ func FetchPendingBookingsWithPagination(c *fiber.Ctx) error {
 		}
 
 		customerIDs = append(customerIDs, booking.CustomerId)
+
+		if uniqueBookings[booking.BookingId] {
+			continue
+		}
+		uniqueBookings[booking.BookingId] = true
 
 		var subType string
 		if booking.SubType != nil {

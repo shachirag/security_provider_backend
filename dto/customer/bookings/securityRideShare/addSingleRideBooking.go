@@ -41,11 +41,18 @@ type PolyLine struct {
 	Lng float64 `json:"lng"`
 }
 type Locations struct {
+	VehiclesType   string     `json:"vehiclesType" bson:"vehiclesType"`
+	DressCode      DressCode  `json:"dressCode" bson:"dressCode"`
 	PickUp         PickUp     `json:"pickUp"`
 	Drop           Drop       `json:"drop"`
 	DistanceInKm   float64    `json:"distanceInKm"`
 	DurationInMint int64      `json:"durationInMint"`
 	PolyLine       []PolyLine `json:"polyLine"`
+}
+
+type DressCode struct {
+	Name  string `json:"name" bson:"name"`
+	Image string `json:"image" bson:"image"`
 }
 
 type AddBookingResDto struct {

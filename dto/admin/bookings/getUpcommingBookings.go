@@ -15,6 +15,7 @@ type BookingRes struct {
 type GetBookingRes struct {
 	Id                                     primitive.ObjectID                        `json:"id" bson:"id"`
 	BookingId                              string                                    `json:"bookingId" bson:"bookingId"`
+	BookingGroupId                         *string                                   `json:"bookingGroupId,omitempty" bson:"bookingGroupId,omitempty"`
 	Type                                   string                                    `json:"type" bson:"type"`
 	GuardType                              string                                    `json:"guardType" bson:"guardType"`
 	GuardInformation                       *GuardInformation                         `json:"guardInformation,omitempty" bson:"guardInformation,omitempty"`
@@ -39,10 +40,7 @@ type GetBookingRes struct {
 	CustomerAdminChannelUnreadCounts       CustomerAdminChannelUnreadCounts          `json:"customerAdminChannelUnreadCounts" bson:"customerAdminChannelUnreadCounts"`
 	CustomerGuardChannelUnreadCounts       CustomerGuardChannelUnreadCounts          `json:"customerGuardChannelUnreadCounts" bson:"customerGuardChannelUnreadCounts"`
 	AllActiveEmergencyToastsRes            []AllActiveEmergencyToastsRes             `json:"alAllActiveEmergencyToastsReslActiveEmergencyToastsRes"`
-	GuardCurrentLocation                   *GuardCurrentLocation                     `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
-	GuardLastLocationUpdatedTime           *time.Time                                `json:"guardLastLocationUpdatedTime,omitempty" bson:"guardLastLocationUpdatedTime,omitempty"`
-	RemainingDistanceInKm                  *float64                                  `json:"remainingDistanceInKm,omitempty" bson:"remainingDistanceInKm,omitempty"`
-	Heading                                *float64                                  `json:"heading,omitempty" bson:"heading,omitempty"`
+	GuardCurrentLocation                   *[]GuardCurrentLocation                   `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
 	GuardLocationToPickupLocationPolylines *[]GuardLocationToPickupLocationPolylines `json:"guardLocationToPickupLocationPolylines,omitempty" bson:"guardLocationToPickupLocationPolylines,omitempty"`
 }
 

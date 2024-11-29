@@ -452,21 +452,25 @@ definitions:
       entourage:
         $ref: '#/definitions/bookings.Entourage'
       guardAdminChannelUnreadCounts:
-        $ref: '#/definitions/bookings.GuardAdminChannelUnreadCounts'
+        allOf:
+        - $ref: '#/definitions/bookings.GuardAdminChannelUnreadCounts'
+        description: GuardLastLocationUpdatedTime           *time.Time                                `json:"guardLastLocationUpdatedTime,omitempty"
+          bson:"guardLastLocationUpdatedTime,omitempty"`
       guardCurrentLocation:
-        $ref: '#/definitions/bookings.GuardCurrentLocation'
+        items:
+          $ref: '#/definitions/bookings.GuardCurrentLocation'
+        type: array
       guardFeedback:
         $ref: '#/definitions/bookings.Feedback'
-      guardLastLocationUpdatedTime:
-        type: string
       guardLocationToPickupLocationPolylines:
+        description: |-
+          RemainingDistanceInKm                  *float64                                  `json:"remainingDistanceInKm,omitempty" bson:"remainingDistanceInKm,omitempty"`
+          Heading                                *float64                                  `json:"heading,omitempty" bson:"heading,omitempty"`
         items:
           $ref: '#/definitions/bookings.GuardLocationToPickupLocationPolylines'
         type: array
       guardType:
         type: string
-      heading:
-        type: number
       id:
         type: string
       location:
@@ -477,8 +481,6 @@ definitions:
         type: string
       purpose:
         type: string
-      remainingDistanceInKm:
-        type: number
       requiredHour:
         type: integer
       securityGuard:
@@ -510,6 +512,8 @@ definitions:
         type: string
       bookingFromDateTime:
         type: string
+      bookingGroupId:
+        type: string
       bookingId:
         type: string
       bookingToDateTime:
@@ -529,19 +533,17 @@ definitions:
       guardAdminChannelUnreadCounts:
         $ref: '#/definitions/bookings.GuardAdminChannelUnreadCounts'
       guardCurrentLocation:
-        $ref: '#/definitions/bookings.GuardCurrentLocation'
+        items:
+          $ref: '#/definitions/bookings.GuardCurrentLocation'
+        type: array
       guardInformation:
         $ref: '#/definitions/bookings.GuardInformation'
-      guardLastLocationUpdatedTime:
-        type: string
       guardLocationToPickupLocationPolylines:
         items:
           $ref: '#/definitions/bookings.GuardLocationToPickupLocationPolylines'
         type: array
       guardType:
         type: string
-      heading:
-        type: number
       id:
         type: string
       isAcceptRoute:
@@ -554,8 +556,6 @@ definitions:
         $ref: '#/definitions/bookings.OnSiteLocation'
       ongoingStatus:
         type: string
-      remainingDistanceInKm:
-        type: number
       status:
         type: string
       streamChannelIds:
@@ -609,6 +609,16 @@ definitions:
         items:
           type: number
         type: array
+      guardId:
+        type: string
+      guardLastLocationUpdatedTime:
+        type: string
+      guardRole:
+        type: string
+      heading:
+        type: number
+      remainingDistanceInKm:
+        type: number
       type:
         type: string
     type: object
@@ -658,7 +668,13 @@ definitions:
     type: object
   bookings.IsMulitpleDays:
     properties:
+      arrivalTime:
+        type: string
+      arrivalTimeForEachDay:
+        type: string
       dateTime:
+        type: string
+      endTimeForEachDay:
         type: string
       fromDate:
         type: string
@@ -770,6 +786,8 @@ definitions:
     type: object
   bookings.SecurityRideShareLocation:
     properties:
+      dressCode:
+        $ref: '#/definitions/bookings.DressCode'
       drop:
         $ref: '#/definitions/bookings.Drop'
       pickUp:
@@ -778,6 +796,8 @@ definitions:
         items:
           $ref: '#/definitions/bookings.PolyLines'
         type: array
+      vehiclesType:
+        type: string
     type: object
   bookings.SiteAddress:
     properties:
@@ -2786,11 +2806,12 @@ definitions:
       guardInformation:
         $ref: '#/definitions/onsiteProtection.GuardInformation'
       guardLocationToPickupLocationPolylines:
+        description: |-
+          RemainingDistanceInKm                  *float64                                  `json:"remainingDistanceInKm,omitempty" bson:"remainingDistanceInKm,omitempty"`
+          Heading                                *float64                                  `json:"heading,omitempty" bson:"heading,omitempty"`
         items:
           $ref: '#/definitions/onsiteProtection.GuardLocationToPickupLocationPolylines'
         type: array
-      heading:
-        type: number
       id:
         type: string
       location:
@@ -2803,8 +2824,6 @@ definitions:
         items:
           $ref: '#/definitions/onsiteProtection.Polylines'
         type: array
-      remainingDistanceInKm:
-        type: number
       streamChannelIds:
         $ref: '#/definitions/onsiteProtection.StreamChannelIds'
       type:
@@ -2848,6 +2867,16 @@ definitions:
         items:
           type: number
         type: array
+      guardId:
+        type: string
+      guardLastLocationUpdatedTime:
+        type: string
+      guardRole:
+        type: string
+      heading:
+        type: number
+      remainingDistanceInKm:
+        type: number
       type:
         type: string
     type: object
@@ -2875,7 +2904,13 @@ definitions:
     type: object
   onsiteProtection.IsMulitpleDays:
     properties:
+      arrivalTime:
+        type: string
+      arrivalTimeForEachDay:
+        type: string
       dateTime:
+        type: string
+      endTimeForEachDay:
         type: string
       fromDate:
         type: string
@@ -3564,6 +3599,13 @@ definitions:
       price:
         type: number
     type: object
+  securityRideShare.DressCode:
+    properties:
+      image:
+        type: string
+      name:
+        type: string
+    type: object
   securityRideShare.Drop:
     properties:
       dropAddress:
@@ -3614,6 +3656,8 @@ definitions:
     properties:
       distanceInKm:
         type: number
+      dressCode:
+        $ref: '#/definitions/securityRideShare.DressCode'
       drop:
         $ref: '#/definitions/securityRideShare.Drop'
       durationInMint:
@@ -3624,6 +3668,8 @@ definitions:
         items:
           $ref: '#/definitions/securityRideShare.PolyLine'
         type: array
+      vehiclesType:
+        type: string
     type: object
   securityRideShare.PickUp:
     properties:

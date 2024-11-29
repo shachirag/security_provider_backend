@@ -177,6 +177,24 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 		lastTimerStartTime = booking.Assist.Timer[len(booking.Assist.Timer)-1].StartTime.String()
 	}
 
+	var leaderGuardCurrentLocation *onsiteProtection.GuardCurrentLocation
+	if booking.GuardCurrentLocation != nil {
+		for _, guard := range *booking.GuardCurrentLocation {
+			if guard.GuardRole == "leader" {
+				leaderGuardCurrentLocation = &onsiteProtection.GuardCurrentLocation{
+					GuardId:                      guard.GuardId,
+					Coordinates:                  guard.Coordinates,
+					GuardLastLocationUpdatedTime: guard.GuardLastLocationUpdatedTime,
+					GuardRole:                    guard.GuardRole,
+					Type:                         guard.Type,
+					RemainingDistanceInKm:        guard.RemainingDistanceInKm,
+					Heading:                      guard.Heading,
+				}
+				break
+			}
+		}
+	}
+
 	guardVehicleRes := onsiteProtection.GetGuardDataByBookingRes{
 		Id: booking.Id,
 		GuardInformation: onsiteProtection.GuardInformation{
@@ -220,11 +238,11 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 			CarNumber: mainVehicle.AssetNumber,
 			Role:      mainVehicle.Role,
 		},
-		Polylines:                              polylines,
-		Otp:                                    booking.Otp,
-		RemainingDistanceInKm:                  booking.RemainingDistanceInKm,
-		Heading:                                booking.Heading,
-		GuardCurrentLocation:                   (*onsiteProtection.GuardCurrentLocation)(booking.GuardCurrentLocation),
+		Polylines: polylines,
+		Otp:       booking.Otp,
+		// RemainingDistanceInKm:                  booking.RemainingDistanceInKm,
+		// Heading:                                booking.Heading,
+		GuardCurrentLocation:                   leaderGuardCurrentLocation,
 		GuardLocationToPickupLocationPolylines: ConvertEntityPolylinesToOnsiteProtectionPolylines(booking.GuardLocationToPickupLocationPolylines),
 		StreamChannelIds: &onsiteProtection.StreamChannelIds{
 			CustomerAdminChannelId: customerAdminChannelId,

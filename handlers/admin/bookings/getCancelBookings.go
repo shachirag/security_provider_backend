@@ -116,11 +116,20 @@ func FetchCancelledBookingsWithPagination(c *fiber.Ctx) error {
 			cancelBy = booking.CancelBy.Type
 		}
 
+		var isMultileDays *bool
+		if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
+			isMultileDays = &booking.OnSiteLocation.IsMulitpleDays.Status
+		} else {
+			isMultileDays = nil
+		}
+
 		appointmentRes := bookings.GetBookingRes{
-			Id:        booking.Id,
-			BookingId: booking.BookingId,
-			Status:    booking.Status,
-			Customer:  bookings.Customer{},
+			Id:             booking.Id,
+			BookingId:      booking.BookingId,
+			BookingGroupId: booking.BookingGroupId,
+			Status:         booking.Status,
+			Customer:       bookings.Customer{},
+			IsMultipleDays: isMultileDays,
 			VehicleInformation: &bookings.VehicleInformation{
 				Id:          mainVehicle.Id,
 				AssetNumber: mainVehicle.AssetNumber,

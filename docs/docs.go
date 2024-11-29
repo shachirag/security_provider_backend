@@ -4608,18 +4608,24 @@ const docTemplate = `{
                     "$ref": "#/definitions/bookings.Entourage"
                 },
                 "guardAdminChannelUnreadCounts": {
-                    "$ref": "#/definitions/bookings.GuardAdminChannelUnreadCounts"
+                    "description": "GuardLastLocationUpdatedTime           *time.Time                                ` + "`" + `json:\"guardLastLocationUpdatedTime,omitempty\" bson:\"guardLastLocationUpdatedTime,omitempty\"` + "`" + `",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/bookings.GuardAdminChannelUnreadCounts"
+                        }
+                    ]
                 },
                 "guardCurrentLocation": {
-                    "$ref": "#/definitions/bookings.GuardCurrentLocation"
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.GuardCurrentLocation"
+                    }
                 },
                 "guardFeedback": {
                     "$ref": "#/definitions/bookings.Feedback"
                 },
-                "guardLastLocationUpdatedTime": {
-                    "type": "string"
-                },
                 "guardLocationToPickupLocationPolylines": {
+                    "description": "RemainingDistanceInKm                  *float64                                  ` + "`" + `json:\"remainingDistanceInKm,omitempty\" bson:\"remainingDistanceInKm,omitempty\"` + "`" + `\nHeading                                *float64                                  ` + "`" + `json:\"heading,omitempty\" bson:\"heading,omitempty\"` + "`" + `",
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/bookings.GuardLocationToPickupLocationPolylines"
@@ -4627,9 +4633,6 @@ const docTemplate = `{
                 },
                 "guardType": {
                     "type": "string"
-                },
-                "heading": {
-                    "type": "number"
                 },
                 "id": {
                     "type": "string"
@@ -4645,9 +4648,6 @@ const docTemplate = `{
                 },
                 "purpose": {
                     "type": "string"
-                },
-                "remainingDistanceInKm": {
-                    "type": "number"
                 },
                 "requiredHour": {
                     "type": "integer"
@@ -4696,6 +4696,9 @@ const docTemplate = `{
                 "bookingFromDateTime": {
                     "type": "string"
                 },
+                "bookingGroupId": {
+                    "type": "string"
+                },
                 "bookingId": {
                     "type": "string"
                 },
@@ -4724,13 +4727,13 @@ const docTemplate = `{
                     "$ref": "#/definitions/bookings.GuardAdminChannelUnreadCounts"
                 },
                 "guardCurrentLocation": {
-                    "$ref": "#/definitions/bookings.GuardCurrentLocation"
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.GuardCurrentLocation"
+                    }
                 },
                 "guardInformation": {
                     "$ref": "#/definitions/bookings.GuardInformation"
-                },
-                "guardLastLocationUpdatedTime": {
-                    "type": "string"
                 },
                 "guardLocationToPickupLocationPolylines": {
                     "type": "array",
@@ -4740,9 +4743,6 @@ const docTemplate = `{
                 },
                 "guardType": {
                     "type": "string"
-                },
-                "heading": {
-                    "type": "number"
                 },
                 "id": {
                     "type": "string"
@@ -4761,9 +4761,6 @@ const docTemplate = `{
                 },
                 "ongoingStatus": {
                     "type": "string"
-                },
-                "remainingDistanceInKm": {
-                    "type": "number"
                 },
                 "status": {
                     "type": "string"
@@ -4847,6 +4844,21 @@ const docTemplate = `{
                         "type": "number"
                     }
                 },
+                "guardId": {
+                    "type": "string"
+                },
+                "guardLastLocationUpdatedTime": {
+                    "type": "string"
+                },
+                "guardRole": {
+                    "type": "string"
+                },
+                "heading": {
+                    "type": "number"
+                },
+                "remainingDistanceInKm": {
+                    "type": "number"
+                },
                 "type": {
                     "type": "string"
                 }
@@ -4923,7 +4935,16 @@ const docTemplate = `{
         "bookings.IsMulitpleDays": {
             "type": "object",
             "properties": {
+                "arrivalTime": {
+                    "type": "string"
+                },
+                "arrivalTimeForEachDay": {
+                    "type": "string"
+                },
                 "dateTime": {
+                    "type": "string"
+                },
+                "endTimeForEachDay": {
                     "type": "string"
                 },
                 "fromDate": {
@@ -5095,6 +5116,9 @@ const docTemplate = `{
         "bookings.SecurityRideShareLocation": {
             "type": "object",
             "properties": {
+                "dressCode": {
+                    "$ref": "#/definitions/bookings.DressCode"
+                },
                 "drop": {
                     "$ref": "#/definitions/bookings.Drop"
                 },
@@ -5106,6 +5130,9 @@ const docTemplate = `{
                     "items": {
                         "$ref": "#/definitions/bookings.PolyLines"
                     }
+                },
+                "vehiclesType": {
+                    "type": "string"
                 }
             }
         },
@@ -8208,13 +8235,11 @@ const docTemplate = `{
                     "$ref": "#/definitions/onsiteProtection.GuardInformation"
                 },
                 "guardLocationToPickupLocationPolylines": {
+                    "description": "RemainingDistanceInKm                  *float64                                  ` + "`" + `json:\"remainingDistanceInKm,omitempty\" bson:\"remainingDistanceInKm,omitempty\"` + "`" + `\nHeading                                *float64                                  ` + "`" + `json:\"heading,omitempty\" bson:\"heading,omitempty\"` + "`" + `",
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/onsiteProtection.GuardLocationToPickupLocationPolylines"
                     }
-                },
-                "heading": {
-                    "type": "number"
                 },
                 "id": {
                     "type": "string"
@@ -8233,9 +8258,6 @@ const docTemplate = `{
                     "items": {
                         "$ref": "#/definitions/onsiteProtection.Polylines"
                     }
-                },
-                "remainingDistanceInKm": {
-                    "type": "number"
                 },
                 "streamChannelIds": {
                     "$ref": "#/definitions/onsiteProtection.StreamChannelIds"
@@ -8303,6 +8325,21 @@ const docTemplate = `{
                         "type": "number"
                     }
                 },
+                "guardId": {
+                    "type": "string"
+                },
+                "guardLastLocationUpdatedTime": {
+                    "type": "string"
+                },
+                "guardRole": {
+                    "type": "string"
+                },
+                "heading": {
+                    "type": "number"
+                },
+                "remainingDistanceInKm": {
+                    "type": "number"
+                },
                 "type": {
                     "type": "string"
                 }
@@ -8345,7 +8382,16 @@ const docTemplate = `{
         "onsiteProtection.IsMulitpleDays": {
             "type": "object",
             "properties": {
+                "arrivalTime": {
+                    "type": "string"
+                },
+                "arrivalTimeForEachDay": {
+                    "type": "string"
+                },
                 "dateTime": {
+                    "type": "string"
+                },
+                "endTimeForEachDay": {
                     "type": "string"
                 },
                 "fromDate": {
@@ -9410,6 +9456,17 @@ const docTemplate = `{
                 }
             }
         },
+        "securityRideShare.DressCode": {
+            "type": "object",
+            "properties": {
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
         "securityRideShare.Drop": {
             "type": "object",
             "properties": {
@@ -9488,6 +9545,9 @@ const docTemplate = `{
                 "distanceInKm": {
                     "type": "number"
                 },
+                "dressCode": {
+                    "$ref": "#/definitions/securityRideShare.DressCode"
+                },
                 "drop": {
                     "$ref": "#/definitions/securityRideShare.Drop"
                 },
@@ -9502,6 +9562,9 @@ const docTemplate = `{
                     "items": {
                         "$ref": "#/definitions/securityRideShare.PolyLine"
                     }
+                },
+                "vehiclesType": {
+                    "type": "string"
                 }
             }
         },

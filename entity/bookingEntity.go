@@ -14,6 +14,7 @@ type BookingEntity struct {
 	PaymentStatus                          string                                    `json:"paymentStatus" bson:"paymentStatus"`
 	Reason                                 string                                    `json:"reason" bson:"reason"`
 	BookingId                              string                                    `json:"bookingId" bson:"bookingId"`
+	BookingGroupId                         *string                                   `json:"bookingGroupId,omitempty" bson:"bookingGroupId,omitempty"`
 	Price                                  Price                                     `json:"price" bson:"price"`
 	GuardType                              string                                    `json:"guardType" bson:"guardType"`
 	DateTime                               *time.Time                                `json:"dateTime,omitempty" bson:"dateTime,omitempty"`
@@ -29,13 +30,10 @@ type BookingEntity struct {
 	CreatedAt                              time.Time                                 `json:"createdAt" bson:"createdAt"`
 	UpdatedAt                              time.Time                                 `json:"updatedAt" bson:"updatedAt"`
 	GuardLocationToPickupLocationPolylines *[]GuardLocationToPickupLocationPolylines `json:"guardLocationToPickupLocationPolylines,omitempty" bson:"guardLocationToPickupLocationPolylines,omitempty"`
-	RemainingDistanceInKm                  *float64                                  `json:"remainingDistanceInKm,omitempty" bson:"remainingDistanceInKm,omitempty"`
-	Heading                                *float64                                  `json:"heading,omitempty" bson:"heading,omitempty"`
 	PaymentIntentId                        string                                    `json:"paymentIntentId,omitempty" bson:"paymentIntentId,omitempty"`
-	GuardCurrentLocation                   *GuardCurrentLocation                     `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
+	GuardCurrentLocation                   *[]GuardCurrentLocation                   `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
 	StreamChannelIds                       *StreamChannelIds                         `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 	GuardNearByNotificationSent            bool                                      `json:"guardNearByNotificationSent" bson:"guardNearByNotificationSent"`
-	GuardLastLocationUpdatedTime           *time.Time                                `json:"guardLastLocationUpdatedTime,omitempty" bson:"guardLastLocationUpdatedTime,omitempty"`
 	Assist                                 *Assist                                   `json:"assist,omitempty" bson:"assist,omitempty"`
 	Emergency                              *[]Emergency                              `json:"emergency,omitempty" bson:"emergency,omitempty"`
 }
@@ -132,8 +130,13 @@ type GuardLocationToPickupLocationPolylines struct {
 }
 
 type GuardCurrentLocation struct {
-	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
-	Type        string    `json:"type" bson:"type"`
+	GuardId                      primitive.ObjectID `json:"guardId" bson:"guardId"`
+	GuardRole                    string             `json:"guardRole" bson:"guardRole"`
+	Coordinates                  []float64          `json:"coordinates" bson:"coordinates"`
+	Type                         string             `json:"type" bson:"type"`
+	RemainingDistanceInKm        *float64           `json:"remainingDistanceInKm,omitempty" bson:"remainingDistanceInKm,omitempty"`
+	Heading                      *float64           `json:"heading,omitempty" bson:"heading,omitempty"`
+	GuardLastLocationUpdatedTime *time.Time         `json:"guardLastLocationUpdatedTime,omitempty" bson:"guardLastLocationUpdatedTime,omitempty"`
 }
 
 type OnSiteLocation struct {
@@ -176,10 +179,11 @@ type EntouragePrice struct {
 }
 
 type Package struct {
-	Name             string  `json:"package" bson:"package"`
-	AllotedTimeInHrs int64   `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
-	GuardsAssigned   int64   `json:"guardsAssigned" bson:"guardsAssigned"`
-	PackageCharge    float64 `json:"packageCharge" bson:"packageCharge"`
+	Id               primitive.ObjectID `json:"id" bson:"id"`
+	Name             string             `json:"name" bson:"name"`
+	AllotedTimeInHrs int64              `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
+	GuardsAssigned   int64              `json:"guardsAssigned" bson:"guardsAssigned"`
+	PackageCharge    float64            `json:"packageCharge" bson:"packageCharge"`
 	// OvertimeChargesPerHour *float64 `json:"overtimeChargesPerHour,omitempty" bson:"overtimeChargesPerHour,omitempty"`
 }
 
@@ -197,9 +201,12 @@ type MoreLocations struct {
 }
 
 type IsMulitpleDays struct {
-	Status   bool       `json:"status" bson:"status"`
-	FromDate *time.Time `json:"fromDate,omitempty" bson:"fromDate,omitempty"`
-	ToDate   *time.Time `json:"toDate,omitempty" bson:"toDate,omitempty"`
+	Status                bool       `json:"status" bson:"status"`
+	ArrivalTime           *time.Time `json:"arrivalTime,omitempty" bson:"arrivalTime,omitempty"`
+	ArrivalTimeForEachDay *time.Time `json:"arrivalTimeForEachDay,omitempty"  bson:"arrivalTimeForEachDay,omitempty"`
+	EndTimeForEachDay     *time.Time `json:"endTimeForEachDay,omitempty"  bson:"endTimeForEachDay,omitempty"`
+	FromDate              *time.Time `json:"fromDate,omitempty" bson:"fromDate,omitempty"`
+	ToDate                *time.Time `json:"toDate,omitempty" bson:"toDate,omitempty"`
 }
 
 type WillGuardLeaveProperty struct {
@@ -220,6 +227,8 @@ type Site struct {
 }
 
 type Locations struct {
+	VehiclesType   string      `json:"vehiclesType" bson:"vehiclesType"`
+	DressCode      DressCode   `json:"dressCode" bson:"dressCode"`
 	PickUp         PickUp      `json:"pickUp" bson:"pickUp"`
 	Drop           Drop        `json:"drop" bson:"drop"`
 	DistanceInKm   float64     `json:"distanceInKm" bson:"distanceInKm"`

@@ -76,10 +76,16 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 	var entourageMoreLocations []bookings.MoreLocations
 	var entouragePolylines []bookings.PolyLines
 	var securityRidePickupAddress string
+	var securityRideShareDressCode string
+	var securityRideShareDressImage string
+	var securityRideShareVehicleType string
 	var securityRidePickupCoordinates []float64
 	var securityRideDropAddress string
 	var securityRideDropCoordinates []float64
 	var onsiteSiteAddress string
+	var arrivalTime time.Time
+	var arrivalTimeForEachDay time.Time
+	var endTimeForEachDay time.Time
 	var onsiteSiteCoordinates []float64
 	var onsiteSiteWillGuardLeavePropertyStatus bool
 	var onsiteSiteWillGuardOtherLocation []bookings.OtherLocationsRes
@@ -92,6 +98,9 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 	switch booking.Type {
 	case "Onsite Protection":
 		if booking.OnSiteLocation != nil {
+			arrivalTime = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTime
+			arrivalTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay
+			endTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay
 			onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
 			onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
 			onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
@@ -135,6 +144,9 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		}
 	case "Security Ride Share":
 		if booking.Location != nil {
+			securityRideShareDressCode = booking.Location.DressCode.Name
+			securityRideShareDressImage = booking.Location.DressCode.Image
+			securityRideShareVehicleType = booking.Location.VehiclesType
 			securityRidePickupAddress = booking.Location.PickUp.PickupAddress
 			securityRidePickupCoordinates = booking.Location.PickUp.Coordinates
 			securityRideDropAddress = booking.Location.Drop.DropAddress
@@ -228,12 +240,28 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		dateTime = *booking.DateTime
 	}
 
+	var leaderGuardCurrentLocation []bookings.GuardCurrentLocation
+	if booking.GuardCurrentLocation != nil {
+		for _, guard := range *booking.GuardCurrentLocation {
+			leaderGuardCurrentLocation = append(leaderGuardCurrentLocation, bookings.GuardCurrentLocation{
+				GuardId:                      guard.GuardId,
+				Coordinates:                  guard.Coordinates,
+				GuardLastLocationUpdatedTime: guard.GuardLastLocationUpdatedTime,
+				GuardRole:                    guard.GuardRole,
+				Type:                         guard.Type,
+				RemainingDistanceInKm:        guard.RemainingDistanceInKm,
+				Heading:                      guard.Heading,
+			})
+		}
+	}
+
 	bookinObj := bookings.GetBookingRes{
-		Id:            booking.Id,
-		BookingId:     booking.BookingId,
-		Type:          booking.Type,
-		GuardType:     booking.GuardType,
-		IsAcceptRoute: isAcceptRoute,
+		Id:             booking.Id,
+		BookingId:      booking.BookingId,
+		BookingGroupId: booking.BookingGroupId,
+		Type:           booking.Type,
+		GuardType:      booking.GuardType,
+		IsAcceptRoute:  isAcceptRoute,
 		Customer: bookings.Customer{
 			Id:   customer.Id,
 			Name: customer.Name,
@@ -264,6 +292,11 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			CustomerUnreadCounts: customerUnreadCountsInCustomerGuardChannel,
 		},
 		SecurityRideShareLocation: &bookings.SecurityRideShareLocation{
+			DressCode: bookings.DressCode{
+				Name:  securityRideShareDressCode,
+				Image: securityRideShareDressImage,
+			},
+			VehiclesType: securityRideShareVehicleType,
 			PickUp: bookings.PickUp{
 				PickupAddress: securityRidePickupAddress,
 				Type:          "Point",
@@ -335,10 +368,13 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			NeededHours:                  neededHours,
 			WillNeedPatrolServices:       willNeedPatrolServices,
 			IsMulitpleDays: bookings.IsMulitpleDays{
-				Status:   isMulitpleDaysStatus,
-				FromDate: &fromDate,
-				ToDate:   &toDate,
-				DateTime: &dateTime,
+				ArrivalTime:           &arrivalTime,
+				ArrivalTimeForEachDay: &arrivalTimeForEachDay,
+				EndTimeForEachDay:     &endTimeForEachDay,
+				Status:                isMulitpleDaysStatus,
+				FromDate:              &fromDate,
+				ToDate:                &toDate,
+				DateTime:              &dateTime,
 			},
 			Site: bookings.SiteAddress{
 				SiteAddress: onsiteSiteAddress,
@@ -352,10 +388,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			Polylines: onsitePolylines,
 		},
 		AllActiveEmergencyToastsRes:            []bookings.AllActiveEmergencyToastsRes{},
-		Heading:                                booking.Heading,
-		RemainingDistanceInKm:                  booking.RemainingDistanceInKm,
-		GuardLastLocationUpdatedTime:           booking.GuardLastLocationUpdatedTime,
-		GuardCurrentLocation:                   (*bookings.GuardCurrentLocation)(booking.GuardCurrentLocation),
+		GuardCurrentLocation:                   &leaderGuardCurrentLocation,
 		GuardLocationToPickupLocationPolylines: ConvertEntityPolylinesToOnsiteProtectionPolylines(booking.GuardLocationToPickupLocationPolylines),
 	}
 

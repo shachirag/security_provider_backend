@@ -74,10 +74,13 @@ type BusinessBookingReq struct {
 }
 
 type IsMulitpleDays struct {
-	Status   bool    `json:"status" bson:"status"`
-	DateTime *string `json:"dateTime"  bson:"dateTime"`
-	FromDate *string `json:"fromDate,omitempty" bson:"fromDate,omitempty"`
-	ToDate   *string `json:"toDate,omitempty" bson:"toDate,omitempty"`
+	Status                bool    `json:"status" bson:"status"`
+	DateTime              *string `json:"dateTime"  bson:"dateTime"`
+	ArrivalTime           *string `json:"arrivalTime"  bson:"arrivalTime"`
+	ArrivalTimeForEachDay *string `json:"arrivalTimeForEachDay"  bson:"arrivalTimeForEachDay"`
+	EndTimeForEachDay     *string `json:"endTimeForEachDay"  bson:"endTimeForEachDay"`
+	FromDate              *string `json:"fromDate,omitempty" bson:"fromDate,omitempty"`
+	ToDate                *string `json:"toDate,omitempty" bson:"toDate,omitempty"`
 }
 
 type DurationPrice struct {

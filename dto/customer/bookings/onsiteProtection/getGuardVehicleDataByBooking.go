@@ -1,6 +1,8 @@
 package onsiteProtection
 
 import (
+	"time"
+
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
@@ -11,17 +13,17 @@ type BookingCustomerResDto struct {
 }
 
 type GetGuardDataByBookingRes struct {
-	Id                                     primitive.ObjectID                        `json:"id" bson:"_id"`
-	GuardInformation                       GuardInformation                          `json:"guardInformation" bson:"guardInformation"`
-	VehicleInformation                     VehicleInformation                        `json:"vehicleInformation" bson:"vehicleInformation"`
-	SecurityRideShareLocation              *SecurityRideShareLocation                `json:"location,omitempty" bson:"location,omitempty"`
-	OnSiteLocation                         *OnSiteLocation                           `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
-	Polylines                              []Polylines                               `json:"polylines" bson:"polylines"`
-	Otp                                    string                                    `json:"otp" bson:"otp"`
-	Type                                   string                                    `json:"type" bson:"type"`
-	GuardCurrentLocation                   *GuardCurrentLocation                     `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
-	RemainingDistanceInKm                  *float64                                  `json:"remainingDistanceInKm,omitempty" bson:"remainingDistanceInKm,omitempty"`
-	Heading                                *float64                                  `json:"heading,omitempty" bson:"heading,omitempty"`
+	Id                        primitive.ObjectID         `json:"id" bson:"_id"`
+	GuardInformation          GuardInformation           `json:"guardInformation" bson:"guardInformation"`
+	VehicleInformation        VehicleInformation         `json:"vehicleInformation" bson:"vehicleInformation"`
+	SecurityRideShareLocation *SecurityRideShareLocation `json:"location,omitempty" bson:"location,omitempty"`
+	OnSiteLocation            *OnSiteLocation            `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	Polylines                 []Polylines                `json:"polylines" bson:"polylines"`
+	Otp                       string                     `json:"otp" bson:"otp"`
+	Type                      string                     `json:"type" bson:"type"`
+	GuardCurrentLocation      *GuardCurrentLocation      `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
+	// RemainingDistanceInKm                  *float64                                  `json:"remainingDistanceInKm,omitempty" bson:"remainingDistanceInKm,omitempty"`
+	// Heading                                *float64                                  `json:"heading,omitempty" bson:"heading,omitempty"`
 	GuardLocationToPickupLocationPolylines *[]GuardLocationToPickupLocationPolylines `json:"guardLocationToPickupLocationPolylines,omitempty" bson:"guardLocationToPickupLocationPolylines,omitempty"`
 	StreamChannelIds                       *StreamChannelIds                         `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 	CustomerPhoneNumber                    PhoneNumber                               `json:"customerPhoneNumber" bson:"customerPhoneNumber"`
@@ -44,8 +46,13 @@ type GuardLocationToPickupLocationPolylines struct {
 }
 
 type GuardCurrentLocation struct {
-	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
-	Type        string    `json:"type" vson:"type"`
+	GuardId                      primitive.ObjectID `json:"guardId" bson:"guardId"`
+	GuardRole                    string             `json:"guardRole" bson:"guardRole"`
+	Coordinates                  []float64          `json:"coordinates" bson:"coordinates"`
+	Type                         string             `json:"type" bson:"type"`
+	RemainingDistanceInKm        *float64           `json:"remainingDistanceInKm,omitempty" bson:"remainingDistanceInKm,omitempty"`
+	Heading                      *float64           `json:"heading,omitempty" bson:"heading,omitempty"`
+	GuardLastLocationUpdatedTime *time.Time         `json:"guardLastLocationUpdatedTime,omitempty" bson:"guardLastLocationUpdatedTime,omitempty"`
 }
 
 type GuardInformation struct {

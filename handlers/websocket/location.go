@@ -42,17 +42,27 @@ func WebsocketLocation(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusInternalServerError).SendString("Failed to retrieve customer")
 	}
 
+	newLocation := entity.GuardCurrentLocation{
+		GuardId:                      data.Body.Payload.GuardId,
+		Coordinates:                  []float64{data.Body.Payload.Location.Longitude, data.Body.Payload.Location.Latitude},
+		Type:                         "Point",
+		RemainingDistanceInKm:        data.Body.Payload.RemainingDistanceInKm,
+		Heading:                      data.Body.Payload.Heading,
+		GuardLastLocationUpdatedTime: Ptr(time.Now().UTC()),
+	}
+
 	update := bson.M{
-		"$set": bson.M{
-			"guardCurrentLocation": entity.GuardCurrentLocation{
-				Coordinates: []float64{data.Body.Payload.Location.Longitude, data.Body.Payload.Location.Latitude},
-				Type:        "Point",
+		"$addToSet": bson.M{
+			"guardCurrentLocation": bson.M{
+				"$each": []entity.GuardCurrentLocation{newLocation},
 			},
-			"remainingDistanceInKm":        data.Body.Payload.RemainingDistanceInKm,
-			"heading":                      data.Body.Payload.Heading,
-			"ongoingStatus":                data.Body.Payload.DestinationStatus,
-			"guardLastLocationUpdatedTime": time.Now().UTC(),
 		},
+	}
+
+	if data.Body.Payload.GuardRole == "leader" {
+		update["$set"] = bson.M{
+			"ongoingStatus": data.Body.Payload.DestinationStatus,
+		}
 	}
 
 	_, err = database.GetCollection("booking").UpdateOne(ctx, filter, update)
@@ -78,28 +88,30 @@ func WebsocketLocation(c *fiber.Ctx) error {
 		)
 
 		if distance <= 100 && !booking.GuardNearByNotificationSent {
-			title := "Guard Nearby"
-			body := "Guard is within 100 meters of the pickup location."
-			notifData := map[string]string{
-				"type":        "guard-nearby",
-				"bookingId":   data.Body.Payload.BookingId.Hex(),
-				"bookingType": booking.Type,
-			}
+			if data.Body.Payload.GuardRole == "leader" {
+				title := "Guard Nearby"
+				body := "Guard is within 100 meters of the pickup location."
+				notifData := map[string]string{
+					"type":        "guard-nearby",
+					"bookingId":   data.Body.Payload.BookingId.Hex(),
+					"bookingType": booking.Type,
+				}
 
-			utils.SendNotificationToUser(
-				customer.DeviceInfo.Token,
-				customer.DeviceInfo.Type,
-				title,
-				body,
-				notifData,
-				booking.CustomerId,
-			)
+				utils.SendNotificationToUser(
+					customer.DeviceInfo.Token,
+					customer.DeviceInfo.Type,
+					title,
+					body,
+					notifData,
+					booking.CustomerId,
+				)
 
-			_, err := database.GetCollection("booking").UpdateOne(ctx, filter, bson.M{
-				"$set": bson.M{"guardNearByNotificationSent": true},
-			})
-			if err != nil {
-				return c.Status(fiber.StatusInternalServerError).SendString("Failed to update notification flag")
+				_, err := database.GetCollection("booking").UpdateOne(ctx, filter, bson.M{
+					"$set": bson.M{"guardNearByNotificationSent": true},
+				})
+				if err != nil {
+					return c.Status(fiber.StatusInternalServerError).SendString("Failed to update notification flag")
+				}
 			}
 		}
 	}
@@ -120,4 +132,8 @@ func CalculateDistance(lat1, lon1, lat2, lon2 float64) float64 {
 	c := 2 * math.Atan2(math.Sqrt(a), math.Sqrt(1-a))
 
 	return R * c
+}
+
+func Ptr[T any](v T) *T {
+	return &v
 }

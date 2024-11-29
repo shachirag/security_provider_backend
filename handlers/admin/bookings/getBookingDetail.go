@@ -141,6 +141,9 @@ func FetchBookingById(c *fiber.Ctx) error {
 		cancelBy = booking.CancelBy.Type
 	}
 
+	var securityRideShareDressCode string
+	var securityRideShareDressImage string
+	var securityRideShareVehicleType string
 	var securityRidePickupAddress string
 	var securityRidePickupCoordinates []float64
 	var securityRideDropAddress string
@@ -167,6 +170,9 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var willNeedPatrolServices bool
 	var neededHours int64
 	var isMulitpleDaysStatus bool
+	var arrivalTime time.Time
+	var arrivalTimeForEachDay time.Time
+	var endTimeForEachDay time.Time
 	var isMoreThanOneLocationEntourage bool
 	var entourageMoreLocations []bookings.MoreLocations
 
@@ -196,6 +202,9 @@ func FetchBookingById(c *fiber.Ctx) error {
 	switch booking.Type {
 	case "Onsite Protection":
 		if booking.OnSiteLocation != nil {
+			arrivalTime = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTime
+			arrivalTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay
+			endTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay
 			onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
 			onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
 			onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
@@ -240,6 +249,9 @@ func FetchBookingById(c *fiber.Ctx) error {
 		}
 	case "Security Ride Share":
 		if booking.Location != nil {
+			securityRideShareDressCode = booking.Location.DressCode.Name
+			securityRideShareDressImage = booking.Location.DressCode.Image
+			securityRideShareVehicleType = booking.Location.VehiclesType
 			securityRidePickupAddress = booking.Location.PickUp.PickupAddress
 			securityRidePickupCoordinates = booking.Location.PickUp.Coordinates
 			securityRideDropAddress = booking.Location.Drop.DropAddress
@@ -341,16 +353,31 @@ func FetchBookingById(c *fiber.Ctx) error {
 		dateTime = *booking.DateTime
 	}
 
+	var leaderGuardCurrentLocation []bookings.GuardCurrentLocation
+	if booking.GuardCurrentLocation != nil {
+		for _, guard := range *booking.GuardCurrentLocation {
+			leaderGuardCurrentLocation = append(leaderGuardCurrentLocation, bookings.GuardCurrentLocation{
+				GuardId:                      guard.GuardId,
+				Coordinates:                  guard.Coordinates,
+				GuardLastLocationUpdatedTime: guard.GuardLastLocationUpdatedTime,
+				GuardRole:                    guard.GuardRole,
+				Type:                         guard.Type,
+				RemainingDistanceInKm:        guard.RemainingDistanceInKm,
+				Heading:                      guard.Heading,
+			})
+		}
+	}
+
 	bookingRes := bookings.GetBookingDetailResDto{
-		Id:                           booking.Id,
-		Type:                         booking.Type,
-		GuardType:                    booking.GuardType,
-		TotalAmount:                  booking.Price.TotalAmount,
-		SubType:                      booking.SubType,
-		BookingDateTime:              booking.DateTime,
-		Purpose:                      booking.Reason,
-		SecurityGuard:                &guardInfo,
-		GuardLastLocationUpdatedTime: booking.GuardLastLocationUpdatedTime,
+		Id:              booking.Id,
+		Type:            booking.Type,
+		GuardType:       booking.GuardType,
+		TotalAmount:     booking.Price.TotalAmount,
+		SubType:         booking.SubType,
+		BookingDateTime: booking.DateTime,
+		Purpose:         booking.Reason,
+		SecurityGuard:   &guardInfo,
+		// GuardLastLocationUpdatedTime: booking.GuardLastLocationUpdatedTime,
 		Customer: bookings.CustomerInfo{
 			Id:    customer.Id,
 			Name:  customer.Name,
@@ -372,6 +399,11 @@ func FetchBookingById(c *fiber.Ctx) error {
 			Description: customerReview.Description,
 		},
 		SecurityRideShareLocation: &bookings.SecurityRideShareLocation{
+			DressCode: bookings.DressCode{
+				Name:  securityRideShareDressCode,
+				Image: securityRideShareDressImage,
+			},
+			VehiclesType: securityRideShareVehicleType,
 			PickUp: bookings.PickUp{
 				PickupAddress: securityRidePickupAddress,
 				Type:          "Point",
@@ -416,10 +448,13 @@ func FetchBookingById(c *fiber.Ctx) error {
 			NeededHours:                  neededHours,
 			WillNeedPatrolServices:       willNeedPatrolServices,
 			IsMulitpleDays: bookings.IsMulitpleDays{
-				Status:   isMulitpleDaysStatus,
-				FromDate: &fromDate,
-				ToDate:   &toDate,
-				DateTime: &dateTime,
+				ArrivalTime:           &arrivalTime,
+				ArrivalTimeForEachDay: &arrivalTimeForEachDay,
+				EndTimeForEachDay:     &endTimeForEachDay,
+				Status:                isMulitpleDaysStatus,
+				FromDate:              &fromDate,
+				ToDate:                &toDate,
+				DateTime:              &dateTime,
 			},
 			Site: bookings.SiteAddress{
 				SiteAddress: onsiteSiteAddress,
@@ -463,9 +498,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 		CancelReason:                           &cancelReason,
 		CancelOn:                               &cancelTime,
 		RequiredHour:                           &durationTime,
-		RemainingDistanceInKm:                  booking.RemainingDistanceInKm,
-		Heading:                                booking.Heading,
-		GuardCurrentLocation:                   (*bookings.GuardCurrentLocation)(booking.GuardCurrentLocation),
+		GuardCurrentLocation:                   &leaderGuardCurrentLocation,
 		GuardLocationToPickupLocationPolylines: ConvertEntityPolylinesToOnsiteProtectionPolylines(booking.GuardLocationToPickupLocationPolylines),
 		StreamChannelIds: &bookings.StreamChannelIds{
 			CustomerAdminChannelId: customerAdminChannelId,

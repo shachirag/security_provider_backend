@@ -8,9 +8,7 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/bookings/onsiteProtection"
 	"security_provider_backend/entity"
-	stripedetailsHandler "security_provider_backend/handlers/customer/stripeHandler"
 	"security_provider_backend/utils"
-	"security_provider_backend/utils/websocket"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -144,116 +142,266 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		data.Price.DurationPrice = nil
 	}
 
+	var arrivalTime *time.Time
+	if data.Location.IsMulitpleDays.ArrivalTime != nil {
+		parsedArrivalTime, err := time.Parse(time.TimeOnly, *data.Location.IsMulitpleDays.ArrivalTime)
+		if err != nil {
+			return c.Status(400).JSON(onsiteProtection.AddBookingResDto{
+				Status:  false,
+				Message: fmt.Sprintf("Invalid arrivalTime format: %v", err),
+			})
+		}
+		arrivalTime = &parsedArrivalTime
+	}
+
+	var arrivalTimeForEachDay *time.Time
+	if data.Location.IsMulitpleDays.ArrivalTimeForEachDay != nil {
+		parsedArrivalTimeForEachDay, err := time.Parse(time.TimeOnly, *data.Location.IsMulitpleDays.ArrivalTimeForEachDay)
+		if err != nil {
+			return c.Status(400).JSON(onsiteProtection.AddBookingResDto{
+				Status:  false,
+				Message: fmt.Sprintf("Invalid arrivalTimeForEachDay format: %v", err),
+			})
+		}
+		arrivalTimeForEachDay = &parsedArrivalTimeForEachDay
+	}
+
+	var endTimeForEachDay *time.Time
+	if data.Location.IsMulitpleDays.EndTimeForEachDay != nil {
+		parsedEndTimeForEachDay, err := time.Parse(time.TimeOnly, *data.Location.IsMulitpleDays.EndTimeForEachDay)
+		if err != nil {
+			return c.Status(400).JSON(onsiteProtection.AddBookingResDto{
+				Status:  false,
+				Message: fmt.Sprintf("Invalid EndTimeForEachDay format: %v", err),
+			})
+		}
+		endTimeForEachDay = &parsedEndTimeForEachDay
+	}
+
 	otp := utils.Generate4DigitOtp()
 
-	id := primitive.NewObjectID()
-	bookingEntity = entity.BookingEntity{
-		Id:         id,
-		GuardType:  data.GuardType,
-		Type:       "Onsite Protection",
-		BookingId:  bookingId,
-		Reason:     data.Purpose,
-		CustomerId: customerID,
-		Otp:        otp,
-		DateTime:   &dateTime,
-		Price: entity.Price{
-			DurationPrice: &entity.DurationPrice{
-				DurationInHour: durationInHour,
-				Price:          durationPrice,
-			},
-			DistancePrice: &entity.DistancePrice{
-				DistanceInKm: distanceInKm,
-				Price:        distancePrice,
-			},
-			PatrolServicePrice: data.Price.PatrolServicePrice,
-			SubTotal:           data.Price.SubTotal,
-			MichTax:            data.Price.MichTax,
-			FedTax:             data.Price.FedTax,
-			TotalTaxes:         data.Price.TotalTaxes,
-			TotalAmount:        data.Price.TotalAmount,
-		},
-		OnSiteLocation: &entity.OnSiteLocation{
-			DressCode: entity.DressCode{
-				Image: data.Location.DressCode.Image,
-				Name:  data.Location.DressCode.Name,
-			},
-			NoOfVehicles: data.Location.NoOfVehicles,
-			NoOfSUVs:     data.Location.NoOfSUVs,
-			NoOfLuvs:     data.Location.NoOfLuvs,
-			NoOfGuards:   data.Location.NoOfGuards,
-			VehiclesType: data.Location.VehicleType,
-			BusinessInformation: entity.BusinessInformation{
-				Name:  data.Location.BusinessInformation.Name,
-				Email: data.Location.BusinessInformation.Email,
-				Business: entity.BusinessBookingEntity{
-					Name: data.Location.BusinessInformation.Business.Name,
-					// Price: data.Location.BusinessInformation.Business.Price,
+	var bookingEntities []entity.BookingEntity
+	if data.Location.IsMulitpleDays.Status {
+		for day := fromDate; !day.After(toDate); day = day.Add(24 * time.Hour) {
+			bookingIdWithSuffix := fmt.Sprintf("%s-%d", bookingId, int(day.Sub(fromDate).Hours()/24)+1)
+
+			bookingEntity = entity.BookingEntity{
+				Id:             primitive.NewObjectID(),
+				GuardType:      data.GuardType,
+				Type:           "Onsite Protection",
+				BookingId:      bookingId,
+				BookingGroupId: &bookingIdWithSuffix,
+				Reason:         data.Purpose,
+				CustomerId:     customerID,
+				Otp:            otp,
+				DateTime:       &dateTime,
+				Price: entity.Price{
+					DurationPrice: &entity.DurationPrice{
+						DurationInHour: durationInHour,
+						Price:          durationPrice,
+					},
+					DistancePrice: &entity.DistancePrice{
+						DistanceInKm: distanceInKm,
+						Price:        distancePrice,
+					},
+					PatrolServicePrice: data.Price.PatrolServicePrice,
+					SubTotal:           data.Price.SubTotal,
+					MichTax:            data.Price.MichTax,
+					FedTax:             data.Price.FedTax,
+					TotalTaxes:         data.Price.TotalTaxes,
+					TotalAmount:        data.Price.TotalAmount,
 				},
-				ContactInformation: entity.ContactInformation{
-					FirstName: data.Location.BusinessInformation.ContactInformation.FirstName,
-					LastName:  data.Location.BusinessInformation.ContactInformation.LastName,
-					Email:     data.Location.BusinessInformation.ContactInformation.Email,
-					PhoneNumber: entity.PhoneNumber{
-						DialCode:    data.Location.BusinessInformation.ContactInformation.PhoneNumber.DialCode,
-						Number:      data.Location.BusinessInformation.ContactInformation.PhoneNumber.Number,
-						CountryCode: data.Location.BusinessInformation.ContactInformation.PhoneNumber.CountryCode,
+				OnSiteLocation: &entity.OnSiteLocation{
+					DressCode: entity.DressCode{
+						Image: data.Location.DressCode.Image,
+						Name:  data.Location.DressCode.Name,
+					},
+					NoOfVehicles: data.Location.NoOfVehicles,
+					NoOfSUVs:     data.Location.NoOfSUVs,
+					NoOfLuvs:     data.Location.NoOfLuvs,
+					NoOfGuards:   data.Location.NoOfGuards,
+					VehiclesType: data.Location.VehicleType,
+					BusinessInformation: entity.BusinessInformation{
+						Name:  data.Location.BusinessInformation.Name,
+						Email: data.Location.BusinessInformation.Email,
+						Business: entity.BusinessBookingEntity{
+							Name: data.Location.BusinessInformation.Business.Name,
+							// Price: data.Location.BusinessInformation.Business.Price,
+						},
+						ContactInformation: entity.ContactInformation{
+							FirstName: data.Location.BusinessInformation.ContactInformation.FirstName,
+							LastName:  data.Location.BusinessInformation.ContactInformation.LastName,
+							Email:     data.Location.BusinessInformation.ContactInformation.Email,
+							PhoneNumber: entity.PhoneNumber{
+								DialCode:    data.Location.BusinessInformation.ContactInformation.PhoneNumber.DialCode,
+								Number:      data.Location.BusinessInformation.ContactInformation.PhoneNumber.Number,
+								CountryCode: data.Location.BusinessInformation.ContactInformation.PhoneNumber.CountryCode,
+							},
+						},
+					},
+					GuardsRoleAndResponsiblities: data.Location.GuardsRoleAndResponsiblities,
+					NeededHours:                  data.Location.NeededHours,
+					WillNeedPatrolServices:       data.Location.WillNeedPatrolServices,
+					IsMulitpleDays: entity.IsMulitpleDays{
+						Status:                data.Location.IsMulitpleDays.Status,
+						ArrivalTime:           arrivalTime,
+						ArrivalTimeForEachDay: arrivalTimeForEachDay,
+						EndTimeForEachDay:     endTimeForEachDay,
+						FromDate:              &fromDate,
+						ToDate:                &toDate,
+					},
+					PolyLines: []entity.PolyLines{
+						{
+							Id:       primitive.NewObjectID(),
+							Status:   true,
+							PolyLine: polylines,
+						},
+					},
+					WillGuardLeaveProperty: entity.WillGuardLeaveProperty{
+						Status:         data.Location.WillGuardLeaveProperty.Status,
+						OtherLocations: &otherLocationAddress,
+					},
+					Site: entity.Site{
+						Coordinates: []float64{data.Location.Site.SiteLng, data.Location.Site.SiteLat},
+						Type:        "Point",
+						SiteAddress: data.Location.Site.SiteAddress,
+					},
+					DistanceInKm:   data.Location.DistanceInKm,
+					DurationInMint: data.Location.DurationInMint,
+				},
+				PaymentStatus:               "initiated",
+				Status:                      "pending",
+				OngoingStatus:               "pending",
+				GuardNearByNotificationSent: false,
+				CreatedAt:                   time.Now().UTC(),
+				UpdatedAt:                   time.Now().UTC(),
+			}
+			bookingEntities = append(bookingEntities, bookingEntity)
+		}
+	} else {
+		bookingEntity = entity.BookingEntity{
+			Id:         primitive.NewObjectID(),
+			GuardType:  data.GuardType,
+			Type:       "Onsite Protection",
+			BookingId:  bookingId,
+			Reason:     data.Purpose,
+			CustomerId: customerID,
+			Otp:        otp,
+			DateTime:   &dateTime,
+			Price: entity.Price{
+				DurationPrice: &entity.DurationPrice{
+					DurationInHour: durationInHour,
+					Price:          durationPrice,
+				},
+				DistancePrice: &entity.DistancePrice{
+					DistanceInKm: distanceInKm,
+					Price:        distancePrice,
+				},
+				PatrolServicePrice: data.Price.PatrolServicePrice,
+				SubTotal:           data.Price.SubTotal,
+				MichTax:            data.Price.MichTax,
+				FedTax:             data.Price.FedTax,
+				TotalTaxes:         data.Price.TotalTaxes,
+				TotalAmount:        data.Price.TotalAmount,
+			},
+			OnSiteLocation: &entity.OnSiteLocation{
+				DressCode: entity.DressCode{
+					Image: data.Location.DressCode.Image,
+					Name:  data.Location.DressCode.Name,
+				},
+				NoOfVehicles: data.Location.NoOfVehicles,
+				NoOfSUVs:     data.Location.NoOfSUVs,
+				NoOfLuvs:     data.Location.NoOfLuvs,
+				NoOfGuards:   data.Location.NoOfGuards,
+				VehiclesType: data.Location.VehicleType,
+				BusinessInformation: entity.BusinessInformation{
+					Name:  data.Location.BusinessInformation.Name,
+					Email: data.Location.BusinessInformation.Email,
+					Business: entity.BusinessBookingEntity{
+						Name: data.Location.BusinessInformation.Business.Name,
+						// Price: data.Location.BusinessInformation.Business.Price,
+					},
+					ContactInformation: entity.ContactInformation{
+						FirstName: data.Location.BusinessInformation.ContactInformation.FirstName,
+						LastName:  data.Location.BusinessInformation.ContactInformation.LastName,
+						Email:     data.Location.BusinessInformation.ContactInformation.Email,
+						PhoneNumber: entity.PhoneNumber{
+							DialCode:    data.Location.BusinessInformation.ContactInformation.PhoneNumber.DialCode,
+							Number:      data.Location.BusinessInformation.ContactInformation.PhoneNumber.Number,
+							CountryCode: data.Location.BusinessInformation.ContactInformation.PhoneNumber.CountryCode,
+						},
 					},
 				},
-			},
-			GuardsRoleAndResponsiblities: data.Location.GuardsRoleAndResponsiblities,
-			NeededHours:                  data.Location.NeededHours,
-			WillNeedPatrolServices:       data.Location.WillNeedPatrolServices,
-			IsMulitpleDays: entity.IsMulitpleDays{
-				Status:   data.Location.IsMulitpleDays.Status,
-				FromDate: &fromDate,
-				ToDate:   &toDate,
-			},
-			PolyLines: []entity.PolyLines{
-				{
-					Id:       primitive.NewObjectID(),
-					Status:   true,
-					PolyLine: polylines,
+				GuardsRoleAndResponsiblities: data.Location.GuardsRoleAndResponsiblities,
+				NeededHours:                  data.Location.NeededHours,
+				WillNeedPatrolServices:       data.Location.WillNeedPatrolServices,
+				IsMulitpleDays: entity.IsMulitpleDays{
+					Status:                data.Location.IsMulitpleDays.Status,
+					ArrivalTime:           arrivalTime,
+					ArrivalTimeForEachDay: arrivalTimeForEachDay,
+					EndTimeForEachDay:     endTimeForEachDay,
+					FromDate:              &fromDate,
+					ToDate:                &toDate,
 				},
+				PolyLines: []entity.PolyLines{
+					{
+						Id:       primitive.NewObjectID(),
+						Status:   true,
+						PolyLine: polylines,
+					},
+				},
+				WillGuardLeaveProperty: entity.WillGuardLeaveProperty{
+					Status:         data.Location.WillGuardLeaveProperty.Status,
+					OtherLocations: &otherLocationAddress,
+				},
+				Site: entity.Site{
+					Coordinates: []float64{data.Location.Site.SiteLng, data.Location.Site.SiteLat},
+					Type:        "Point",
+					SiteAddress: data.Location.Site.SiteAddress,
+				},
+				DistanceInKm:   data.Location.DistanceInKm,
+				DurationInMint: data.Location.DurationInMint,
 			},
-			WillGuardLeaveProperty: entity.WillGuardLeaveProperty{
-				Status:         data.Location.WillGuardLeaveProperty.Status,
-				OtherLocations: &otherLocationAddress,
-			},
-			Site: entity.Site{
-				Coordinates: []float64{data.Location.Site.SiteLng, data.Location.Site.SiteLat},
-				Type:        "Point",
-				SiteAddress: data.Location.Site.SiteAddress,
-			},
-			DistanceInKm:   data.Location.DistanceInKm,
-			DurationInMint: data.Location.DurationInMint,
-		},
-		PaymentStatus:               "initiated",
-		Status:                      "pending",
-		OngoingStatus:               "pending",
-		GuardNearByNotificationSent: false,
-		CreatedAt:                   time.Now().UTC(),
-		UpdatedAt:                   time.Now().UTC(),
+			PaymentStatus:               "initiated",
+			Status:                      "pending",
+			OngoingStatus:               "pending",
+			GuardNearByNotificationSent: false,
+			CreatedAt:                   time.Now().UTC(),
+			UpdatedAt:                   time.Now().UTC(),
+		}
+		bookingEntities = append(bookingEntities, bookingEntity)
 	}
 
-	paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user)
+	// paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user)
+	// if err != nil {
+	// 	return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
+	// 		Status:  false,
+	// 		Message: "Failed to create payment intent: " + err.Error(),
+	// 	})
+	// }
+
+	// for i := range bookingEntities {
+	// 	bookingEntities[i].PaymentIntentId = paymentIntentId
+	// }
+
+	var bookings []interface{}
+	for _, booking := range bookingEntities {
+		bookings = append(bookings, booking)
+	}
+
+	_, err = bookingColl.InsertMany(ctx, bookings)
 	if err != nil {
 		return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
 			Status:  false,
-			Message: "Failed to create payment intent: " + err.Error(),
+			Message: "Failed to add bookings: " + err.Error(),
 		})
 	}
 
-	bookingEntity.PaymentIntentId = paymentIntentId
-
-	_, err = bookingColl.InsertOne(ctx, bookingEntity)
-	if err != nil {
-		return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
-			Status:  false,
-			Message: "Failed to add route: " + err.Error(),
-		})
-	}
-
-	websocket.SendWebsocketBookingData(id, true, false, false)
+	// for i, booking := range bookingEntities {
+	// 	if i == 0 {
+	// 		websocket.SendWebsocketBookingData(booking.Id, true, false, false)
+	// 	}
+	// }
 
 	return c.Status(200).JSON(onsiteProtection.AddBookingResDto{
 		Status:  true,

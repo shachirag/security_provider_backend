@@ -7,6 +7,8 @@ import (
 func GetGuardCurrentLocationDto(data websockets.SendGuardLocationClientToServer) *websockets.SendGuardLocationServerToClient {
 
 	guardLocationObj := websockets.SendGuardLocationServerToClient{
+		GuardId:               data.Body.Payload.GuardId,
+		GuardRole:             data.Body.Payload.GuardRole,
 		Coordinates:           []float64{data.Body.Payload.Location.Longitude, data.Body.Payload.Location.Latitude},
 		Type:                  "Point",
 		RemainingDistanceInKm: data.Body.Payload.RemainingDistanceInKm,

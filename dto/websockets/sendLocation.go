@@ -13,11 +13,13 @@ type SendGuardLocationClientToServerBody struct {
 }
 
 type SendGuardLocationClientToServerPayload struct {
-	BookingId             primitive.ObjectID   `json:"bookingId" bson:"bookingId"`
-	RemainingDistanceInKm float64              `json:"remainingDistanceInKm" bson:"remainingDistanceInKm"`
-	Heading               float64              `json:"heading" bson:"heading"`
-	Location              GuardCurrentLocation `json:"location" bson:"location"`
-	DestinationStatus     string               `json:"destinationStatus" bson:"destinationStatus"`
+	GuardId               primitive.ObjectID    `json:"guardId" bson:"guardId"`
+	GuardRole             string                `json:"guardRole" bson:"guardRole"`
+	BookingId             primitive.ObjectID    `json:"bookingId" bson:"bookingId"`
+	RemainingDistanceInKm *float64              `json:"remainingDistanceInKm" bson:"remainingDistanceInKm"`
+	Heading               *float64              `json:"heading" bson:"heading"`
+	Location              *GuardCurrentLocation `json:"location" bson:"location"`
+	DestinationStatus     *string               `json:"destinationStatus" bson:"destinationStatus"`
 }
 
 type GuardCurrentLocation struct {
@@ -26,9 +28,11 @@ type GuardCurrentLocation struct {
 }
 
 type SendGuardLocationServerToClient struct {
-	Coordinates           []float64 `json:"coordinates" bson:"coordinates"`
-	Type                  string    `json:"type" bson:"type"`
-	RemainingDistanceInKm float64   `json:"remainingDistanceInKm" bson:"remainingDistanceInKm"`
-	Heading               float64   `json:"heading" bson:"heading"`
-	DestinationStatus     string    `json:"destinationStatus" bson:"destinationStatus"`
+	GuardId               primitive.ObjectID `json:"guardId" bson:"guardId"`
+	GuardRole             string             `json:"guardRole" bson:"guardRole"`
+	Coordinates           []float64          `json:"coordinates" bson:"coordinates"`
+	Type                  string             `json:"type" bson:"type"`
+	RemainingDistanceInKm *float64           `json:"remainingDistanceInKm" bson:"remainingDistanceInKm"`
+	Heading               *float64           `json:"heading" bson:"heading"`
+	DestinationStatus     *string            `json:"destinationStatus" bson:"destinationStatus"`
 }

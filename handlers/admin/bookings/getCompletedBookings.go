@@ -111,12 +111,21 @@ func FetchCompletedBookingsWithPagination(c *fiber.Ctx) error {
 			}
 		}
 
+		var isMultileDays *bool
+		if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
+			isMultileDays = &booking.OnSiteLocation.IsMulitpleDays.Status
+		} else {
+			isMultileDays = nil
+		}
+
 		appointmentRes := bookings.GetBookingRes{
-			Id:          booking.Id,
-			BookingId:   booking.BookingId,
-			CompletedOn: booking.CompletedBookingDateTime,
-			Status:      booking.Status,
-			Customer:    bookings.Customer{},
+			Id:             booking.Id,
+			BookingId:      booking.BookingId,
+			BookingGroupId: booking.BookingGroupId,
+			CompletedOn:    booking.CompletedBookingDateTime,
+			Status:         booking.Status,
+			IsMultipleDays: isMultileDays,
+			Customer:       bookings.Customer{},
 			VehicleInformation: &bookings.VehicleInformation{
 				Id:          mainVehicle.Id,
 				AssetNumber: mainVehicle.AssetNumber,
