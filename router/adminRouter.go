@@ -74,7 +74,8 @@ func AdminSetupsRoutes(app *fiber.App) {
 	bookings.Get("/admin-unread-counts", bookingsHandler.FetchAdminUnreadCounts)
 	bookings.Get("/get-emergency-toasts", bookingsHandler.GetAllActiveEmergencyToasts)
 	bookings.Get("/get-available-guardsVehicles", bookingsHandler.GetAvailableGuardsVehicles)
-	bookings.Put("/change-booking-status", adminAuthentication.ChangeBookingStatus)
+	bookings.Get("/remove-main-guard", bookingsHandler.GetRemoveMainGuardGuardsVehicles)
+	bookings.Put("/change-booking-status", bookingsHandler.ChangeBookingStatus)
 	bookings.Get("/get-guard-customer", bookingsHandler.GetGuardCustomerByBookingOd)
 	bookings.Post("/add-new-route", bookingsHandler.AddNewRoute)
 
@@ -84,5 +85,5 @@ func AdminSetupsRoutes(app *fiber.App) {
 	packages.Put("/update-package/:id", packageHandlers.UpdatePackage)
 	packages.Get("/add-package/:id", packageHandlers.GetPackegeByID)
 	packages.Get("/get-packages", packageHandlers.FetchPackagePagination)
-	packages.Delete("/delete-package", packageHandlers.DeletePackege)
+	packages.Delete("/delete-package/:id", packageHandlers.DeletePackege)
 }

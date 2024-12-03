@@ -83,9 +83,9 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 	var securityRideDropAddress string
 	var securityRideDropCoordinates []float64
 	var onsiteSiteAddress string
-	var arrivalTime time.Time
-	var arrivalTimeForEachDay time.Time
-	var endTimeForEachDay time.Time
+	// var arrivalTime time.Time
+	// var arrivalTimeForEachDay time.Time
+	// var endTimeForEachDay time.Time
 	var onsiteSiteCoordinates []float64
 	var onsiteSiteWillGuardLeavePropertyStatus bool
 	var onsiteSiteWillGuardOtherLocation []bookings.OtherLocationsRes
@@ -98,9 +98,9 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 	switch booking.Type {
 	case "Onsite Protection":
 		if booking.OnSiteLocation != nil {
-			arrivalTime = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTime
-			arrivalTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay
-			endTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay
+			// arrivalTime = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTime
+			// arrivalTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay
+			// endTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay
 			onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
 			onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
 			onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
@@ -368,9 +368,9 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			NeededHours:                  neededHours,
 			WillNeedPatrolServices:       willNeedPatrolServices,
 			IsMulitpleDays: bookings.IsMulitpleDays{
-				ArrivalTime:           &arrivalTime,
-				ArrivalTimeForEachDay: &arrivalTimeForEachDay,
-				EndTimeForEachDay:     &endTimeForEachDay,
+				ArrivalTime:           booking.OnSiteLocation.IsMulitpleDays.ArrivalTime,
+				ArrivalTimeForEachDay: booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay,
+				EndTimeForEachDay:     booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay,
 				Status:                isMulitpleDaysStatus,
 				FromDate:              &fromDate,
 				ToDate:                &toDate,

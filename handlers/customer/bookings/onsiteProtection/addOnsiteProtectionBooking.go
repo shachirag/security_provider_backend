@@ -9,6 +9,7 @@ import (
 	"security_provider_backend/dto/customer/bookings/onsiteProtection"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils"
+	"security_provider_backend/utils/websocket"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -397,11 +398,11 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	// for i, booking := range bookingEntities {
-	// 	if i == 0 {
-	// 		websocket.SendWebsocketBookingData(booking.Id, true, false, false)
-	// 	}
-	// }
+	for i, booking := range bookingEntities {
+		if i == 0 {
+			websocket.SendWebsocketBookingData(booking.Id, true, false, false)
+		}
+	}
 
 	return c.Status(200).JSON(onsiteProtection.AddBookingResDto{
 		Status:  true,

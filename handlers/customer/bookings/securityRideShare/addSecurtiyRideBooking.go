@@ -7,7 +7,6 @@ import (
 	"security_provider_backend/dto/customer/bookings/securityRideShare"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils"
-	"security_provider_backend/utils/websocket"
 	"strconv"
 	"time"
 
@@ -244,7 +243,7 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	websocket.SendWebsocketBookingData(id, true, false, false)
+	// websocket.SendWebsocketBookingData(id, true, false, false)
 
 	return c.Status(200).JSON(securityRideShare.AddBookingResDto{
 		Status:  true,

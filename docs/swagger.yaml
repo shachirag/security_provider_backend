@@ -587,6 +587,17 @@ definitions:
       status:
         type: boolean
     type: object
+  bookings.GetRemoveGuardsResDto:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/bookings.RemoveGuardsRes'
+        type: array
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   bookings.GetUpdateEmergencyToastResDto:
     properties:
       message:
@@ -766,6 +777,19 @@ definitions:
         type: number
       lng:
         type: number
+    type: object
+  bookings.RemoveGuardsRes:
+    properties:
+      avgRating:
+        type: number
+      firstName:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      lastName:
+        type: string
     type: object
   bookings.SecurityGuardDetails:
     properties:
@@ -4190,6 +4214,25 @@ paths:
           schema:
             $ref: '#/definitions/bookings.BookingRes'
       summary: Fetch appointments
+      tags:
+      - admin bookings
+  /admin/bookings/remove-main-guard:
+    get:
+      description: Get Sales Agents
+      parameters:
+      - description: main guard ID
+        in: query
+        name: mainGuardId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/bookings.GetRemoveGuardsResDto'
+      summary: Get Sales Agents
       tags:
       - admin bookings
   /admin/bookings/update-emergency-status:

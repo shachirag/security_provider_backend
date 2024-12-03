@@ -49,18 +49,16 @@ func UpdatePackage(c *fiber.Ctx) error {
 	}
 
 	updateFields := bson.M{
-		"$set": bson.M{
-			"name":                 data.Name,
-			"guardsAllotted":       data.GuardsAllotted,
-			"timeAllotted":         data.TimeAllotted,
-			"armedType.subType":    data.ArmedType.SubType,
-			"armedType.price":      data.ArmedType.Price,
-			"armedType.overTime":   data.ArmedType.OverTime,
-			"unarmedType.subType":  data.UnarmedType.SubType,
-			"unarmedType.price":    data.UnarmedType.Price,
-			"unarmedType.overTime": data.UnarmedType.OverTime,
-			"updatedAt":            time.Now().UTC(),
-		},
+		"name":                 data.Name,
+		"guardsAllotted":       data.GuardsAllotted,
+		"timeAllotted":         data.TimeAllotted,
+		"armedType.subType":    data.ArmedType.SubType,
+		"armedType.price":      data.ArmedType.Price,
+		"armedType.overTime":   data.ArmedType.OverTime,
+		"unarmedType.subType":  data.UnarmedType.SubType,
+		"unarmedType.price":    data.UnarmedType.Price,
+		"unarmedType.overTime": data.UnarmedType.OverTime,
+		"updatedAt":            time.Now().UTC(),
 	}
 
 	update := bson.M{"$set": updateFields}

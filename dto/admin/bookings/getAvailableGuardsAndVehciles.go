@@ -29,3 +29,17 @@ type AvailableVehicles struct {
 	CarNumber string             `json:"carNumber" bson:"carNumber"`
 	Image     string             `json:"image" bson:"image"`
 }
+
+type GetRemoveGuardsResDto struct {
+	Status  bool                      `json:"status"`
+	Message string                    `json:"message"`
+	Data    []RemoveGuardsRes `json:"data"`
+}
+
+type RemoveGuardsRes struct {
+	Id        primitive.ObjectID `json:"id" bson:"id"`
+	FirstName string             `json:"firstName" bson:"firstName"`
+	LastName  string             `json:"lastName" bson:"lastName"`
+	Image     string             `json:"image" bson:"image"`
+	AvgRating float64            `json:"avgRating" bson:"avgRating"`
+}

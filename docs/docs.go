@@ -509,6 +509,35 @@ const docTemplate = `{
                 }
             }
         },
+        "/admin/bookings/remove-main-guard": {
+            "get": {
+                "description": "Get Sales Agents",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin bookings"
+                ],
+                "summary": "Get Sales Agents",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "main guard ID",
+                        "name": "mainGuardId",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/bookings.GetRemoveGuardsResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/admin/bookings/update-emergency-status": {
             "put": {
                 "description": "Update admin",
@@ -4810,6 +4839,23 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.GetRemoveGuardsResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.RemoveGuardsRes"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "bookings.GetUpdateEmergencyToastResDto": {
             "type": "object",
             "properties": {
@@ -5084,6 +5130,26 @@ const docTemplate = `{
                 },
                 "lng": {
                     "type": "number"
+                }
+            }
+        },
+        "bookings.RemoveGuardsRes": {
+            "type": "object",
+            "properties": {
+                "avgRating": {
+                    "type": "number"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
                 }
             }
         },

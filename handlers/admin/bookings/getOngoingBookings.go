@@ -146,15 +146,15 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		var willNeedPatrolServices bool
 		var neededHours int64
 		var isMulitpleDaysStatus bool
-		var arrivalTime time.Time
-		var arrivalTimeForEachDay time.Time
-		var endTimeForEachDay time.Time
+		// var arrivalTime time.Time
+		// var arrivalTimeForEachDay time.Time
+		// var endTimeForEachDay time.Time
 		switch booking.Type {
 		case "Onsite Protection":
 			if booking.OnSiteLocation != nil {
-				arrivalTime = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTime
-				arrivalTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay
-				endTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay
+				// arrivalTime = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTime
+				// arrivalTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay
+				// endTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay
 				onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
 				onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
 				onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
@@ -391,9 +391,9 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 				NeededHours:                  neededHours,
 				WillNeedPatrolServices:       willNeedPatrolServices,
 				IsMulitpleDays: bookings.IsMulitpleDays{
-					ArrivalTime:           &arrivalTime,
-					ArrivalTimeForEachDay: &arrivalTimeForEachDay,
-					EndTimeForEachDay:     &endTimeForEachDay,
+					ArrivalTime:           booking.OnSiteLocation.IsMulitpleDays.ArrivalTime,
+					ArrivalTimeForEachDay: booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay,
+					EndTimeForEachDay:     booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay,
 					Status:                isMulitpleDaysStatus,
 					FromDate:              &fromDate,
 					ToDate:                &toDate,
