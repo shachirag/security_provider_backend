@@ -325,6 +325,7 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 			VehicleInformation: &bookings.VehicleInformation{
 				Id:          mainVehicle.Id,
 				AssetNumber: mainVehicle.AssetNumber,
+				Name:        mainVehicle.Name,
 				Image:       mainVehicle.Image,
 				Role:        mainVehicle.Role,
 			},

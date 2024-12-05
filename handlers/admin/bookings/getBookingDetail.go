@@ -1,7 +1,6 @@
 package bookingsHandler
 
 import (
-	"fmt"
 	"security_provider_backend/database"
 	bookings "security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
@@ -86,6 +85,8 @@ func FetchBookingById(c *fiber.Ctx) error {
 				Id:          vehicle.Id,
 				AssetNumber: vehicle.AssetNumber,
 				Role:        vehicle.Role,
+				Image:       vehicle.Image,
+				Name:        vehicle.Name,
 			})
 		}
 	}
@@ -142,6 +143,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 		cancelBy = booking.CancelBy.Type
 	}
 
+	// security ride share
 	var securityRideShareDressCode string
 	var securityRideShareDressImage string
 	var securityRideShareVehicleType string
@@ -149,7 +151,9 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var securityRidePickupCoordinates []float64
 	var securityRideDropAddress string
 	var securityRideDropCoordinates []float64
+	var securityRidePolylines []bookings.PolyLines
 
+	// onsite protection
 	var dressName string
 	var dressImage string
 	var noOfGuards int64
@@ -165,18 +169,27 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var contactEmail string
 	var contactFirstName string
 	var contactLastName string
-	// var businessPrice float64
 	var businessType string
 	var guardsRoleAndResponsiblities string
 	var willNeedPatrolServices bool
 	var neededHours int64
 	var isMulitpleDaysStatus bool
-	// var arrivalTime time.Time
-	// var arrivalTimeForEachDay time.Time
-	// var endTimeForEachDay time.Time
+	var onsiteSiteAddress string
+	var onsiteSiteCoordinates []float64
+	var onsiteSiteWillGuardLeavePropertyStatus bool
+	var onsiteSiteWillGuardOtherLocation []bookings.OtherLocationsRes
+	if booking.OnSiteLocation != nil && booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations != nil {
+		onsiteSiteWillGuardOtherLocation = ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(*booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations)
+	}
+	var onsiteLocationLocations []bookings.OtherLocationsRes
+	var onsitePolylines []bookings.PolyLines
+	var arrivalTime *time.Time
+	var arrivalTimeForEachDay *time.Time
+	var endTimeForEachDay *time.Time
+
+	// entourage
 	var isMoreThanOneLocationEntourage bool
 	var entourageMoreLocations []bookings.MoreLocations
-
 	var businessNameEntourage string
 	var businessEmailEntourage string
 	var contactDialCodeEntourage string
@@ -188,26 +201,14 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var businessTypeEntourage string
 	var dressCodeNameEntourage string
 	var dressCodeImageEntourage string
-
-	var onsiteSiteAddress string
-	var onsiteSiteCoordinates []float64
-	var onsiteSiteWillGuardLeavePropertyStatus bool
-	var onsiteSiteWillGuardOtherLocation []bookings.OtherLocationsRes
-	if booking.OnSiteLocation != nil && booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations != nil {
-		onsiteSiteWillGuardOtherLocation = ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(*booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations)
-	}
-	var onsiteLocationLocations []bookings.OtherLocationsRes
 	var entouragePolylines []bookings.PolyLines
-	var onsitePolylines []bookings.PolyLines
-	var securityRidePolylines []bookings.PolyLines
+
 	switch booking.Type {
 	case "Onsite Protection":
-		// fmt.Println("205")
 		if booking.OnSiteLocation != nil {
-			// arrivalTime = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTime
-			// fmt.Println("209")
-			// arrivalTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay
-			// endTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay
+			arrivalTime = booking.OnSiteLocation.IsMulitpleDays.ArrivalTime
+			arrivalTimeForEachDay = booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay
+			endTimeForEachDay = booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay
 			onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
 			onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
 			onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
@@ -220,7 +221,6 @@ func FetchBookingById(c *fiber.Ctx) error {
 			noOfLuvs = booking.OnSiteLocation.NoOfLuvs
 			noOfSuvs = booking.OnSiteLocation.NoOfSUVs
 			vehiclesType = booking.OnSiteLocation.VehiclesType
-			fmt.Println("223")
 			businessName = booking.OnSiteLocation.BusinessInformation.Name
 			businessEmail = booking.OnSiteLocation.BusinessInformation.Email
 			contactDialCode = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.DialCode
@@ -230,14 +230,10 @@ func FetchBookingById(c *fiber.Ctx) error {
 			contactFirstName = booking.OnSiteLocation.BusinessInformation.ContactInformation.FirstName
 			contactLastName = booking.OnSiteLocation.BusinessInformation.ContactInformation.LastName
 			businessType = booking.OnSiteLocation.BusinessInformation.Business.Name
-			// businessPrice = booking.OnSiteLocation.BusinessInformation.Business.Price
-			fmt.Println("234")
 			guardsRoleAndResponsiblities = booking.OnSiteLocation.GuardsRoleAndResponsiblities
 			willNeedPatrolServices = booking.OnSiteLocation.WillNeedPatrolServices
 			neededHours = booking.OnSiteLocation.NeededHours
 			isMulitpleDaysStatus = booking.OnSiteLocation.IsMulitpleDays.Status
-			fmt.Println("239")
-			fmt.Println("239")
 			for _, polyLine := range booking.OnSiteLocation.PolyLines {
 				if polyLine.Status {
 					for _, line := range polyLine.PolyLine {
@@ -285,7 +281,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 			contactEmailEntourage = booking.Entourage.BusinessInformation.ContactInformation.Email
 			contactFirstNameEntourage = booking.Entourage.BusinessInformation.ContactInformation.FirstName
 			contactLastNameEntourage = booking.Entourage.BusinessInformation.ContactInformation.LastName
-			businessType = booking.Entourage.BusinessInformation.Business.Name
+			businessTypeEntourage = booking.Entourage.BusinessInformation.Business.Name
 			for _, polyLine := range booking.Entourage.PolyLines {
 				if polyLine.Status {
 					for _, line := range polyLine.PolyLine {
@@ -306,17 +302,16 @@ func FetchBookingById(c *fiber.Ctx) error {
 			Message: "Invalid Booking Type",
 		})
 	}
-	fmt.Println("308")
 	var durationTime int64
 	if booking.Price.DurationPrice != nil {
 		durationTime = booking.Price.DurationPrice.DurationInHour
 	}
-	fmt.Println("313")
+
 	var adminLocationUnreadCounts int32
 	if booking.StreamChannelIds != nil && booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts != nil {
 		adminLocationUnreadCounts = *booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts
 	}
-	fmt.Println("318")
+
 	customerAdminChannelId := ""
 	guardAdminChannelId := ""
 	customerGuardChannelId := ""
@@ -355,10 +350,9 @@ func FetchBookingById(c *fiber.Ctx) error {
 	if booking.OnSiteLocation != nil && booking.DateTime != nil {
 		dateTime = *booking.DateTime
 	}
-	fmt.Println("357")
+
 	var leaderGuardCurrentLocation []bookings.GuardCurrentLocation
 	if booking.GuardCurrentLocation != nil {
-		fmt.Println("360")
 		for _, guard := range *booking.GuardCurrentLocation {
 			leaderGuardCurrentLocation = append(leaderGuardCurrentLocation, bookings.GuardCurrentLocation{
 				GuardId:                      guard.GuardId,
@@ -371,7 +365,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 			})
 		}
 	}
-	fmt.Println("372")
+
 	bookingRes := bookings.GetBookingDetailResDto{
 		Id:              booking.Id,
 		Type:            booking.Type,
@@ -435,7 +429,6 @@ func FetchBookingById(c *fiber.Ctx) error {
 				Email: businessEmail,
 				Business: bookings.BusinessBookingDto{
 					Type: businessType,
-					// Price: businessPrice,
 				},
 				ContactInformation: bookings.ContactInformation{
 					FirstName: contactFirstName,
@@ -452,9 +445,9 @@ func FetchBookingById(c *fiber.Ctx) error {
 			NeededHours:                  neededHours,
 			WillNeedPatrolServices:       willNeedPatrolServices,
 			IsMulitpleDays: bookings.IsMulitpleDays{
-				ArrivalTime:           booking.OnSiteLocation.IsMulitpleDays.ArrivalTime,
-				ArrivalTimeForEachDay: booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay,
-				EndTimeForEachDay:     booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay,
+				ArrivalTime:           arrivalTime,
+				ArrivalTimeForEachDay: arrivalTimeForEachDay,
+				EndTimeForEachDay:     endTimeForEachDay,
 				Status:                isMulitpleDaysStatus,
 				FromDate:              &fromDate,
 				ToDate:                &toDate,
@@ -484,7 +477,6 @@ func FetchBookingById(c *fiber.Ctx) error {
 				Email: businessEmailEntourage,
 				Business: bookings.BusinessBookingDto{
 					Type: businessTypeEntourage,
-					// Price: businessPrice,
 				},
 				ContactInformation: bookings.ContactInformation{
 					FirstName: contactFirstNameEntourage,

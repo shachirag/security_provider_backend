@@ -5235,6 +5235,12 @@
                 "id": {
                     "type": "string"
                 },
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
                 "role": {
                     "type": "string"
                 }
@@ -5250,6 +5256,9 @@
                     "type": "string"
                 },
                 "image": {
+                    "type": "string"
+                },
+                "name": {
                     "type": "string"
                 },
                 "role": {
@@ -6030,7 +6039,7 @@
             "type": "object",
             "properties": {
                 "addionalCharges": {
-                    "type": "string"
+                    "type": "number"
                 },
                 "needCompanyVehicle": {
                     "type": "boolean"
@@ -6202,7 +6211,7 @@
                 "lng": {
                     "type": "number"
                 },
-                "stayTimeInHrs": {
+                "stayTimeInMinutes": {
                     "type": "integer"
                 }
             }

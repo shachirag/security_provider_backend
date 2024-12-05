@@ -5242,6 +5242,12 @@ const docTemplate = `{
                 "id": {
                     "type": "string"
                 },
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
                 "role": {
                     "type": "string"
                 }
@@ -5257,6 +5263,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "image": {
+                    "type": "string"
+                },
+                "name": {
                     "type": "string"
                 },
                 "role": {
@@ -6037,7 +6046,7 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "addionalCharges": {
-                    "type": "string"
+                    "type": "number"
                 },
                 "needCompanyVehicle": {
                     "type": "boolean"
@@ -6209,7 +6218,7 @@ const docTemplate = `{
                 "lng": {
                     "type": "number"
                 },
-                "stayTimeInHrs": {
+                "stayTimeInMinutes": {
                     "type": "integer"
                 }
             }

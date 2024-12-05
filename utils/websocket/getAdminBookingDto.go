@@ -420,6 +420,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			Id:          mainVehicle.Id,
 			AssetNumber: mainVehicle.AssetNumber,
 			Image:       mainVehicle.Image,
+			Name:        mainVehicle.Name,
 			Role:        mainVehicle.Role,
 		}
 	}

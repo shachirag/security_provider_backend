@@ -95,7 +95,7 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 			Coordinates:       []float64{location.Lng, location.Lat},
 			Address:           location.Address,
 			Type:              "Point",
-			StayTimeInMinutes: location.StayTimeInHrs,
+			StayTimeInMinutes: location.StayTimeInMinutes,
 		})
 	}
 

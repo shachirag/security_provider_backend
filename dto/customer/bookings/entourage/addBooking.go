@@ -48,10 +48,10 @@ type PhoneNumber struct {
 }
 
 type MoreLocations struct {
-	Lat           float64 `json:"lat"`
-	Lng           float64 `json:"lng"`
-	Address       string  `json:"address"`
-	StayTimeInHrs int64   `json:"stayTimeInHrs"`
+	Lat               float64 `json:"lat"`
+	Lng               float64 `json:"lng"`
+	Address           string  `json:"address"`
+	StayTimeInMinutes int64   `json:"stayTimeInMinutes"`
 }
 
 type PolyLine struct {
@@ -77,9 +77,9 @@ type Package struct {
 }
 
 type CompanyVehicle struct {
-	NeedCompanyVehicle bool    `json:"needCompanyVehicle"`
-	VehicleName        *string `json:"vehicleName"`
-	AddionalCharges    *string `json:"addionalCharges"`
+	NeedCompanyVehicle bool     `json:"needCompanyVehicle"`
+	VehicleName        *string  `json:"vehicleName"`
+	AddionalCharges    *float64 `json:"addionalCharges"`
 }
 
 type AddBookingResDto struct {

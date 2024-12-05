@@ -849,6 +849,10 @@ definitions:
         type: string
       id:
         type: string
+      image:
+        type: string
+      name:
+        type: string
       role:
         type: string
     type: object
@@ -859,6 +863,8 @@ definitions:
       id:
         type: string
       image:
+        type: string
+      name:
         type: string
       role:
         type: string
@@ -1363,7 +1369,7 @@ definitions:
   entourage.CompanyVehicle:
     properties:
       addionalCharges:
-        type: string
+        type: number
       needCompanyVehicle:
         type: boolean
       vehicleName:
@@ -1474,7 +1480,7 @@ definitions:
         type: number
       lng:
         type: number
-      stayTimeInHrs:
+      stayTimeInMinutes:
         type: integer
     type: object
   entourage.Package:

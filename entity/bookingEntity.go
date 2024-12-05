@@ -188,9 +188,9 @@ type Package struct {
 }
 
 type CompanyVehicle struct {
-	NeedCompanyVehicle bool    `json:"needCompanyVehicle" bson:"needCompanyVehicle"`
-	VehicleName        *string `json:"vehicleName,omitempty" bson:"vehicleName,omitempty"`
-	AddionalCharges    *string `json:"addionalCharges,omitempty" bson:"addionalCharges,omitempty"`
+	NeedCompanyVehicle bool     `json:"needCompanyVehicle" bson:"needCompanyVehicle"`
+	VehicleName        *string  `json:"vehicleName,omitempty" bson:"vehicleName,omitempty"`
+	AddionalCharges    *float64 `json:"addionalCharges,omitempty" bson:"addionalCharges,omitempty"`
 }
 
 type MoreLocations struct {
