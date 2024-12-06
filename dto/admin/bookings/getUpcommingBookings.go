@@ -15,6 +15,7 @@ type BookingRes struct {
 type GetBookingRes struct {
 	Id                                     primitive.ObjectID                        `json:"id" bson:"id"`
 	BookingId                              string                                    `json:"bookingId" bson:"bookingId"`
+	IsNeedMultipleGuard                    bool                                     `json:"isNeedMultipleGuard,omitempty" bson:"isNeedMultipleGuard,omitempty"`
 	BookingGroupId                         *string                                   `json:"bookingGroupId,omitempty" bson:"bookingGroupId,omitempty"`
 	Type                                   string                                    `json:"type" bson:"type"`
 	GuardType                              string                                    `json:"guardType" bson:"guardType"`

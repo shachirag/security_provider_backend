@@ -49,6 +49,7 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 		bookingDto := GetAdminBookingDto(bookingId, isAcceptRoute)
 		if bookingDto == nil {
 			return
+
 		}
 		dataMap := map[string]interface{}{
 			"action":  "booking-event",
@@ -142,9 +143,6 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 	} else if len(customerOrGuardIds) > 0 {
 		filter = bson.M{"roleId": bson.M{"$in": customerOrGuardIds}}
 	}
-
-	// abc, _ := json.Marshal(filter)
-	// fmt.Println(string(abc))
 
 	cur, err := database.GetCollection("websocketConnection").Find(ctx, filter)
 	if err == nil {

@@ -70,16 +70,28 @@ func FetchPendingBookingsWithPagination(c *fiber.Ctx) error {
 			subType = *booking.SubType
 		}
 
+		var isNeedMultipleGuard bool
+		if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
+			if booking.OnSiteLocation.NoOfGuards > 1 {
+				isNeedMultipleGuard = true
+			}
+		} else if booking.Type == "Entourage" {
+			isNeedMultipleGuard = true
+		} else if booking.Type == "Security Ride Share" {
+			isNeedMultipleGuard = false
+		}
+
 		bookingData = append(bookingData, bookings.GetBookingRes{
-			Id:              booking.Id,
-			BookingId:       booking.BookingId,
-			Type:            booking.Type,
-			GuardType:       booking.GuardType,
-			SubType:         &subType,
-			Status:          booking.Status,
-			BookingDateTime: &booking.CreatedAt,
-			TotalAmount:     &booking.Price.TotalAmount,
-			Customer:        bookings.Customer{},
+			Id:                  booking.Id,
+			BookingId:           booking.BookingId,
+			Type:                booking.Type,
+			IsNeedMultipleGuard: isNeedMultipleGuard,
+			GuardType:           booking.GuardType,
+			SubType:             &subType,
+			Status:              booking.Status,
+			BookingDateTime:     &booking.CreatedAt,
+			TotalAmount:         &booking.Price.TotalAmount,
+			Customer:            bookings.Customer{},
 		})
 	}
 

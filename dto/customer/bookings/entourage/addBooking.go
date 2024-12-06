@@ -1,5 +1,7 @@
 package entourage
 
+import "go.mongodb.org/mongo-driver/bson/primitive"
+
 type AddBookingReqDto struct {
 	UserID    string         `json:"userId"`
 	GuardType string         `json:"guardType"`
@@ -69,11 +71,12 @@ type EntouragePrice struct {
 }
 
 type Package struct {
-	Name             string         `json:"name"`
-	NoOfGuards       int64          `json:"noOfGuards"`
-	AllotedTimeInHrs int64          `json:"allotedTimeInHrs"`
-	PackageCharge    float64        `json:"packageCharge"`
-	CompanyVehicle   CompanyVehicle `json:"companyVehicle"`
+	Id               primitive.ObjectID `json:"id"`
+	Name             string             `json:"name"`
+	NoOfGuards       int64              `json:"noOfGuards"`
+	AllotedTimeInHrs int64              `json:"allotedTimeInHrs"`
+	PackageCharge    float64            `json:"packageCharge"`
+	CompanyVehicle   CompanyVehicle     `json:"companyVehicle"`
 }
 
 type CompanyVehicle struct {

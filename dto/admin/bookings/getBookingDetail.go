@@ -15,6 +15,8 @@ type BookingDetailResDto struct {
 type GetBookingDetailResDto struct {
 	Id                        primitive.ObjectID         `json:"id" bson:"_id"`
 	Type                      string                     `json:"type" bson:"type"`
+	IsNeedMultipleGuard       bool                       `json:"isNeedMultipleGuard" bson:"isNeedMultipleGuard"`
+	BookingId                 string                     `json:"bookingId" bson:"bookingId"`
 	GuardType                 string                     `json:"guardType" bson:"guardType"`
 	SubType                   *string                    `json:"subType,omitempty" bson:"subType,omitempty"`
 	TotalAmount               float64                    `json:"totalAmount" bson:"totalAmount"`
@@ -46,11 +48,19 @@ type GetBookingDetailResDto struct {
 }
 
 type Entourage struct {
-	DressCode             DressCode           `json:"dressCode" bson:"dressCode"`
+	// DressCode             DressCode           `json:"dressCode" bson:"dressCode"`
+	Package               Package             `json:"package" bson:"package"`
 	IsMoreThanOneLocation bool                `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
 	PolyLines             []PolyLines         `json:"polyLines" bson:"polyLines"`
 	MoreLocations         []MoreLocations     `json:"moreLocations" bson:"moreLocations"`
 	BusinessInformation   BusinessInformation `json:"businessInformation" bson:"businessInformation"`
+}
+
+type Package struct {
+	NoOfGuards       int64   `json:"noOfGuards" bson:"noOfGuards"`
+	AllotedTimeInHrs int64   `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
+	VehicleType      *string `json:"vehicleType" bson:"vehicleType"`
+	Name             string  `json:"name" bson:"name"`
 }
 
 type MoreLocations struct {
@@ -138,7 +148,7 @@ type OnSiteLocation struct {
 	NoOfGuards                   int64                     `json:"noOfGuards" bson:"noOfGuards"`
 	NoOfVehicles                 *int64                    `json:"noOfVehicles,omitempty" bson:"noOfVehicles,omitempty"`
 	NoOfSUVs                     *int64                    `json:"noOfSUVs,omitempty" bson:"noOfSUVs,omitempty"`
-	NoOfLuvs                     *int64                    `json:"noOfLuvs,omitempty" bson:"noOfLuvs,omitempty"`
+	NoOfLuvs                     *int64                    `json:"noOfLUVs,omitempty" bson:"noOfLUVs,omitempty"`
 	VehicleType                  string                    `json:"vehicleType" bson:"vehicleType"`
 	BusinessInformation          BusinessInformation       `json:"businessInformation" bson:"businessInformation"`
 	GuardsRoleAndResponsiblities string                    `json:"guardsRoleAndResponsiblities" bson:"guardsRoleAndResponsiblities"`

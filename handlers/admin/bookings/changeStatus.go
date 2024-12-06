@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/adminAuth"
+	middleware "security_provider_backend/dto/middleware"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils"
 	"time"
@@ -39,13 +40,13 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 	)
 
 	bookingId := c.Query("bookingId")
-	adminId := c.Query("adminId")
-	adminDataId, err := primitive.ObjectIDFromHex(adminId)
+	// adminId := c.Query("adminId")
+	// adminDataId, err := primitive.ObjectIDFromHex(adminId)
 
-	// adminData := middleware.GetMiddlewareData(c)
+	adminData := middleware.GetMiddlewareData(c)
 	status := c.Query("status")
 
-	err = c.BodyParser(&data)
+	err := c.BodyParser(&data)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
 			Status:  false,
@@ -107,8 +108,8 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 			"$set": bson.M{
 				"status":          status,
 				"cancelBy.reason": data.CancelReason,
-				// "cancelBy.id":     adminData.Id,
-				"cancelBy.id":       adminDataId,
+				"cancelBy.id":     adminData.Id,
+				// "cancelBy.id":       adminDataId,
 				"cancelBy.type":     "admin",
 				"cancelBy.cancelOn": time.Now().UTC(),
 				"updatedAt":         time.Now().UTC(),
@@ -178,8 +179,8 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 			})
 		}
 
-		// guardAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(bookingId, guardId.Hex(), adminData.Id.Hex(), "Guard-Admin Channel")
-		guardAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(bookingId, guardId.Hex(), adminDataId.Hex(), "Guard-Admin Channel")
+		guardAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(bookingId, guardId.Hex(), adminData.Id.Hex(), "Guard-Admin Channel")
+		// guardAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(bookingId, guardId.Hex(), adminDataId.Hex(), "Guard-Admin Channel")
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
 				Status:  false,
@@ -194,8 +195,8 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 			})
 		}
 
-		// customerAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(bookingId, firstBooking.CustomerId.Hex(), adminData.Id.Hex(), "Customer-Admin Channel")
-		customerAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(bookingId, firstBooking.CustomerId.Hex(), adminDataId.Hex(), "Customer-Admin Channel")
+		customerAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(bookingId, firstBooking.CustomerId.Hex(), adminData.Id.Hex(), "Customer-Admin Channel")
+		// customerAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(bookingId, firstBooking.CustomerId.Hex(), adminDataId.Hex(), "Customer-Admin Channel")
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
 				Status:  false,

@@ -199,8 +199,8 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var contactFirstNameEntourage string
 	var contactLastNameEntourage string
 	var businessTypeEntourage string
-	var dressCodeNameEntourage string
-	var dressCodeImageEntourage string
+	// var dressCodeNameEntourage string
+	// var dressCodeImageEntourage string
 	var entouragePolylines []bookings.PolyLines
 
 	switch booking.Type {
@@ -271,8 +271,8 @@ func FetchBookingById(c *fiber.Ctx) error {
 		}
 	case "Entourage":
 		if booking.Entourage != nil {
-			dressCodeNameEntourage = booking.Entourage.DressCode.Name
-			dressCodeImageEntourage = booking.Entourage.DressCode.Image
+			// dressCodeNameEntourage = booking.Entourage.DressCode.Name
+			// dressCodeImageEntourage = booking.Entourage.DressCode.Image
 			businessNameEntourage = booking.Entourage.BusinessInformation.Name
 			businessEmailEntourage = booking.Entourage.BusinessInformation.Email
 			contactDialCodeEntourage = booking.Entourage.BusinessInformation.ContactInformation.PhoneNumber.DialCode
@@ -282,6 +282,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 			contactFirstNameEntourage = booking.Entourage.BusinessInformation.ContactInformation.FirstName
 			contactLastNameEntourage = booking.Entourage.BusinessInformation.ContactInformation.LastName
 			businessTypeEntourage = booking.Entourage.BusinessInformation.Business.Name
+
 			for _, polyLine := range booking.Entourage.PolyLines {
 				if polyLine.Status {
 					for _, line := range polyLine.PolyLine {
@@ -335,6 +336,17 @@ func FetchBookingById(c *fiber.Ctx) error {
 		guardUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.GuardUnreadCounts
 	}
 
+	var isNeedMultipleGuard bool
+	if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
+		if booking.OnSiteLocation.NoOfGuards > 1 {
+			isNeedMultipleGuard = true
+		}
+	} else if booking.Type == "Entourage" {
+		isNeedMultipleGuard = true
+	} else if booking.Type == "Security Ride Share" {
+		isNeedMultipleGuard = false
+	}
+
 	var fromDate time.Time
 	var toDate time.Time
 	var dateTime time.Time
@@ -366,15 +378,28 @@ func FetchBookingById(c *fiber.Ctx) error {
 		}
 	}
 
+	var noOfGuardsEntourage int64
+	var allotedTimeInHrs int64
+	var packageName string
+	var vehicleTypeEntourage *string
+	if booking.Price.Entourage != nil {
+		noOfGuardsEntourage = booking.Price.Entourage.Package.GuardsAssigned
+		packageName = booking.Price.Entourage.Package.Name
+		allotedTimeInHrs = booking.Price.Entourage.Package.AllotedTimeInHrs
+		vehicleTypeEntourage = booking.Price.Entourage.CompanyVehicle.VehicleName
+	}
+
 	bookingRes := bookings.GetBookingDetailResDto{
-		Id:              booking.Id,
-		Type:            booking.Type,
-		GuardType:       booking.GuardType,
-		TotalAmount:     booking.Price.TotalAmount,
-		SubType:         booking.SubType,
-		BookingDateTime: booking.DateTime,
-		Purpose:         booking.Reason,
-		SecurityGuard:   &guardInfo,
+		Id:                  booking.Id,
+		Type:                booking.Type,
+		IsNeedMultipleGuard: isNeedMultipleGuard,
+		BookingId:           booking.BookingId,
+		GuardType:           booking.GuardType,
+		TotalAmount:         booking.Price.TotalAmount,
+		SubType:             booking.SubType,
+		BookingDateTime:     booking.DateTime,
+		Purpose:             booking.Reason,
+		SecurityGuard:       &guardInfo,
 		// GuardLastLocationUpdatedTime: booking.GuardLastLocationUpdatedTime,
 		Customer: bookings.CustomerInfo{
 			Id:    customer.Id,
@@ -465,9 +490,15 @@ func FetchBookingById(c *fiber.Ctx) error {
 			Polylines: onsitePolylines,
 		},
 		Entourage: &bookings.Entourage{
-			DressCode: bookings.DressCode{
-				Name:  dressCodeNameEntourage,
-				Image: dressCodeImageEntourage,
+			// DressCode: bookings.DressCode{
+			// 	Name:  dressCodeNameEntourage,
+			// 	Image: dressCodeImageEntourage,
+			// },
+			Package: bookings.Package{
+				NoOfGuards:       noOfGuardsEntourage,
+				Name:             packageName,
+				AllotedTimeInHrs: allotedTimeInHrs,
+				VehicleType:      vehicleTypeEntourage,
 			},
 			PolyLines:             entouragePolylines,
 			IsMoreThanOneLocation: isMoreThanOneLocationEntourage,

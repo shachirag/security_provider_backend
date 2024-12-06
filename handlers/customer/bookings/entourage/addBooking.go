@@ -119,6 +119,7 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 			TotalAmount: data.Price.TotalAmount,
 			Entourage: &entity.EntouragePrice{
 				Package: entity.Package{
+					Id:               data.Price.Package.Id,
 					Name:             data.Price.Package.Name,
 					AllotedTimeInHrs: data.Price.Package.AllotedTimeInHrs,
 					GuardsAssigned:   data.Price.Package.NoOfGuards,
@@ -132,10 +133,10 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 			},
 		},
 		Entourage: &entity.Entourage{
-			DressCode: entity.DressCode{
-				Name:  data.Entourage.DressCode.Name,
-				Image: data.Entourage.DressCode.Image,
-			},
+			// DressCode: entity.DressCode{
+			// 	Name:  data.Entourage.DressCode.Name,
+			// 	Image: data.Entourage.DressCode.Image,
+			// },
 			IsMoreThanOneLocation: data.Entourage.IsMoreThanOneLocation,
 			PolyLines: []entity.PolyLines{
 				{

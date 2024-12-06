@@ -4561,9 +4561,6 @@ const docTemplate = `{
                 "businessInformation": {
                     "$ref": "#/definitions/bookings.BusinessInformation"
                 },
-                "dressCode": {
-                    "$ref": "#/definitions/bookings.DressCode"
-                },
                 "isMoreThanOneLocation": {
                     "type": "boolean"
                 },
@@ -4572,6 +4569,14 @@ const docTemplate = `{
                     "items": {
                         "$ref": "#/definitions/bookings.MoreLocations"
                     }
+                },
+                "package": {
+                    "description": "DressCode             DressCode           ` + "`" + `json:\"dressCode\" bson:\"dressCode\"` + "`" + `",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/bookings.Package"
+                        }
+                    ]
                 },
                 "polyLines": {
                     "type": "array",
@@ -4610,6 +4615,9 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "bookingDateTime": {
+                    "type": "string"
+                },
+                "bookingId": {
                     "type": "string"
                 },
                 "cancelBy": {
@@ -4665,6 +4673,9 @@ const docTemplate = `{
                 },
                 "id": {
                     "type": "string"
+                },
+                "isNeedMultipleGuard": {
+                    "type": "boolean"
                 },
                 "location": {
                     "$ref": "#/definitions/bookings.SecurityRideShareLocation"
@@ -4782,6 +4793,9 @@ const docTemplate = `{
                 "isMultipleDays": {
                     "type": "boolean"
                 },
+                "isNeedMultipleGuard": {
+                    "type": "boolean"
+                },
                 "location": {
                     "$ref": "#/definitions/bookings.SecurityRideShareLocation"
                 },
@@ -4843,10 +4857,7 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "data": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/bookings.RemoveGuardsRes"
-                    }
+                    "$ref": "#/definitions/bookings.AvailableGuardsVehiclesRes"
                 },
                 "message": {
                     "type": "string"
@@ -5045,7 +5056,7 @@ const docTemplate = `{
                 "noOfGuards": {
                     "type": "integer"
                 },
-                "noOfLuvs": {
+                "noOfLUVs": {
                     "type": "integer"
                 },
                 "noOfSUVs": {
@@ -5091,6 +5102,23 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.Package": {
+            "type": "object",
+            "properties": {
+                "allotedTimeInHrs": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "noOfGuards": {
+                    "type": "integer"
+                },
+                "vehicleType": {
+                    "type": "string"
+                }
+            }
+        },
         "bookings.PhoneNumber": {
             "type": "object",
             "properties": {
@@ -5130,26 +5158,6 @@ const docTemplate = `{
                 },
                 "lng": {
                     "type": "number"
-                }
-            }
-        },
-        "bookings.RemoveGuardsRes": {
-            "type": "object",
-            "properties": {
-                "avgRating": {
-                    "type": "number"
-                },
-                "firstName": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "string"
-                },
-                "image": {
-                    "type": "string"
-                },
-                "lastName": {
-                    "type": "string"
                 }
             }
         },
@@ -6231,6 +6239,9 @@ const docTemplate = `{
                 },
                 "companyVehicle": {
                     "$ref": "#/definitions/entourage.CompanyVehicle"
+                },
+                "id": {
+                    "type": "string"
                 },
                 "name": {
                     "type": "string"

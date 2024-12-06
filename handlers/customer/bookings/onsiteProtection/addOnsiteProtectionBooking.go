@@ -2,7 +2,6 @@ package onsiteProtection
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"time"
 
@@ -44,9 +43,6 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 			Message: err.Error(),
 		})
 	}
-
-	abc, _ := json.Marshal(data)
-	fmt.Println(string(abc))
 
 	customerID, err := primitive.ObjectIDFromHex(data.UserID)
 	if err != nil {

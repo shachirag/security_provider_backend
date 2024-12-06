@@ -69,8 +69,8 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 	var contactFirstNameEntourage string
 	var contactLastNameEntourage string
 	var businessTypeEntourage string
-	var dressCodeNameEntourage string
-	var dressCodeImageEntourage string
+	// var dressCodeNameEntourage string
+	// var dressCodeImageEntourage string
 
 	var isMoreThanOneLocationEntourage bool
 	var entourageMoreLocations []bookings.MoreLocations
@@ -83,9 +83,9 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 	var securityRideDropAddress string
 	var securityRideDropCoordinates []float64
 	var onsiteSiteAddress string
-	// var arrivalTime time.Time
-	// var arrivalTimeForEachDay time.Time
-	// var endTimeForEachDay time.Time
+	var arrivalTime *time.Time
+	var arrivalTimeForEachDay *time.Time
+	var endTimeForEachDay *time.Time
 	var onsiteSiteCoordinates []float64
 	var onsiteSiteWillGuardLeavePropertyStatus bool
 	var onsiteSiteWillGuardOtherLocation []bookings.OtherLocationsRes
@@ -98,9 +98,9 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 	switch booking.Type {
 	case "Onsite Protection":
 		if booking.OnSiteLocation != nil {
-			// arrivalTime = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTime
-			// arrivalTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay
-			// endTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay
+			arrivalTime = booking.OnSiteLocation.IsMulitpleDays.ArrivalTime
+			arrivalTimeForEachDay = booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay
+			endTimeForEachDay = booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay
 			onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
 			onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
 			onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
@@ -167,17 +167,17 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		}
 	case "Entourage":
 		if booking.Entourage != nil {
-			dressCodeNameEntourage = booking.Entourage.DressCode.Name
-			dressCodeImageEntourage = booking.Entourage.DressCode.Image
-			businessName = booking.OnSiteLocation.BusinessInformation.Name
-			businessEmail = booking.OnSiteLocation.BusinessInformation.Email
-			contactDialCode = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.DialCode
-			contactNumber = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.Number
-			contactCountryCode = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.CountryCode
-			contactEmail = booking.OnSiteLocation.BusinessInformation.ContactInformation.Email
-			contactFirstName = booking.OnSiteLocation.BusinessInformation.ContactInformation.FirstName
-			contactLastName = booking.OnSiteLocation.BusinessInformation.ContactInformation.LastName
-			businessType = booking.OnSiteLocation.BusinessInformation.Business.Name
+			// dressCodeNameEntourage = booking.Entourage.DressCode.Name
+			// dressCodeImageEntourage = booking.Entourage.DressCode.Image
+			businessNameEntourage = booking.Entourage.BusinessInformation.Name
+			businessEmailEntourage = booking.Entourage.BusinessInformation.Email
+			contactDialCodeEntourage = booking.Entourage.BusinessInformation.ContactInformation.PhoneNumber.DialCode
+			contactNumberEntourage = booking.Entourage.BusinessInformation.ContactInformation.PhoneNumber.Number
+			contactCountryCodeEntourage = booking.Entourage.BusinessInformation.ContactInformation.PhoneNumber.CountryCode
+			contactEmailEntourage = booking.Entourage.BusinessInformation.ContactInformation.Email
+			contactFirstNameEntourage = booking.Entourage.BusinessInformation.ContactInformation.FirstName
+			contactLastNameEntourage = booking.Entourage.BusinessInformation.ContactInformation.LastName
+			businessTypeEntourage = booking.Entourage.BusinessInformation.Business.Name
 			for _, polyLine := range booking.Entourage.PolyLines {
 				if polyLine.Status {
 					for _, line := range polyLine.PolyLine {
@@ -255,6 +255,16 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		}
 	}
 
+	var noOfGuardsEntourage int64
+	var allotedTimeInHrs int64
+	var packageName string
+	var vehicleTypeEntourage *string
+	if booking.Price.Entourage != nil {
+		noOfGuardsEntourage = booking.Price.Entourage.Package.GuardsAssigned
+		packageName = booking.Price.Entourage.Package.Name
+		allotedTimeInHrs = booking.Price.Entourage.Package.AllotedTimeInHrs
+		vehicleTypeEntourage = booking.Price.Entourage.CompanyVehicle.VehicleName
+	}
 	bookinObj := bookings.GetBookingRes{
 		Id:             booking.Id,
 		BookingId:      booking.BookingId,
@@ -310,9 +320,15 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			Polylines: securityRidePolylines,
 		},
 		Entourage: &bookings.Entourage{
-			DressCode: bookings.DressCode{
-				Name:  dressCodeNameEntourage,
-				Image: dressCodeImageEntourage,
+			// DressCode: bookings.DressCode{
+			// 	Name:  dressCodeNameEntourage,
+			// 	Image: dressCodeImageEntourage,
+			// },
+			Package: bookings.Package{
+				NoOfGuards:       noOfGuardsEntourage,
+				Name:             packageName,
+				AllotedTimeInHrs: allotedTimeInHrs,
+				VehicleType:      vehicleTypeEntourage,
 			},
 			PolyLines:             entouragePolylines,
 			IsMoreThanOneLocation: isMoreThanOneLocationEntourage,
@@ -368,9 +384,9 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			NeededHours:                  neededHours,
 			WillNeedPatrolServices:       willNeedPatrolServices,
 			IsMulitpleDays: bookings.IsMulitpleDays{
-				ArrivalTime:           booking.OnSiteLocation.IsMulitpleDays.ArrivalTime,
-				ArrivalTimeForEachDay: booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay,
-				EndTimeForEachDay:     booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay,
+				ArrivalTime:           arrivalTime,
+				ArrivalTimeForEachDay: arrivalTimeForEachDay,
+				EndTimeForEachDay:     endTimeForEachDay,
 				Status:                isMulitpleDaysStatus,
 				FromDate:              &fromDate,
 				ToDate:                &toDate,

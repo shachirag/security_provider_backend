@@ -104,8 +104,8 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		var contactFirstNameEntourage string
 		var contactLastNameEntourage string
 		var businessTypeEntourage string
-		var dressCodeNameEntourage string
-		var dressCodeImageEntourage string
+		// var dressCodeNameEntourage string
+		// var dressCodeImageEntourage string
 		var entouragePolylines []bookings.PolyLines
 
 		var securityRideShareDressCode string
@@ -221,8 +221,8 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 			}
 		case "Entourage":
 			if booking.Entourage != nil {
-				dressCodeNameEntourage = booking.Entourage.DressCode.Name
-				dressCodeImageEntourage = booking.Entourage.DressCode.Image
+				// dressCodeNameEntourage = booking.Entourage.DressCode.Name
+				// dressCodeImageEntourage = booking.Entourage.DressCode.Image
 				businessNameEntourage = booking.Entourage.BusinessInformation.Name
 				businessEmailEntourage = booking.Entourage.BusinessInformation.Email
 				contactDialCodeEntourage = booking.Entourage.BusinessInformation.ContactInformation.PhoneNumber.DialCode
@@ -310,6 +310,17 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 					Heading:                      guard.Heading,
 				})
 			}
+		}
+
+		var noOfGuardsEntourage int64
+		var packageName string
+		var allottedInHrs int64
+		var vehicleTypeEntourage *string
+		if booking.Price.Entourage != nil {
+			noOfGuardsEntourage = booking.Price.Entourage.Package.GuardsAssigned
+			packageName = booking.Price.Entourage.Package.Name
+			allottedInHrs = booking.Price.Entourage.Package.AllotedTimeInHrs
+			vehicleTypeEntourage = booking.Price.Entourage.CompanyVehicle.VehicleName
 		}
 
 		bookingData = append(bookingData, bookings.GetBookingRes{
@@ -412,9 +423,15 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 				Polylines: onsitePolylines,
 			},
 			Entourage: &bookings.Entourage{
-				DressCode: bookings.DressCode{
-					Name:  dressCodeNameEntourage,
-					Image: dressCodeImageEntourage,
+				// DressCode: bookings.DressCode{
+				// 	Name:  dressCodeNameEntourage,
+				// 	Image: dressCodeImageEntourage,
+				// },
+				Package: bookings.Package{
+					NoOfGuards:       noOfGuardsEntourage,
+					Name:             packageName,
+					AllotedTimeInHrs: allottedInHrs,
+					VehicleType:      vehicleTypeEntourage,
 				},
 				PolyLines:             entouragePolylines,
 				IsMoreThanOneLocation: isMoreThanOneLocationEntourage,

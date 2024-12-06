@@ -7,6 +7,7 @@ import (
 	"security_provider_backend/dto/customer/bookings/securityRideShare"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils"
+	"security_provider_backend/utils/websocket"
 	"strconv"
 	"time"
 
@@ -158,7 +159,10 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		CustomerId:    customerID,
 		Location: &entity.Locations{
 			VehiclesType: data.Locations.VehiclesType,
-			DressCode:    entity.DressCode(data.Locations.DressCode),
+			DressCode: entity.DressCode{
+				Name:  data.Locations.DressCode.Name,
+				Image: data.Locations.DressCode.Image,
+			},
 			PickUp: entity.PickUp{
 				Coordinates:   []float64{originLongitude, originLatitude},
 				Type:          "Point",
@@ -213,28 +217,6 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 
 	// bookingEntity.PaymentIntentId = paymentIntentId
 
-	// originLat := originLatitude
-	// originLong := originLongitude
-	// destLat := destinationLatitude
-	// destLong := destinationLongitude
-
-	// polyline, err := calculatePolyline(originLat, originLong, destLat, destLong)
-	// if err != nil {
-	// 	return c.Status(fiber.StatusInternalServerError).JSON(securityRideShare.AddBookingResDto{
-	// 		Status:  false,
-	// 		Message: "error calculating polylines",
-	// 	})
-	// }
-
-	// if polyline == nil {
-	// 	return c.Status(fiber.StatusInternalServerError).JSON(securityRideShare.AddBookingResDto{
-	// 		Status:  false,
-	// 		Message: "error polylines nil",
-	// 	})
-	// }
-
-	// bookingEntity.PolyLines = &polyline
-
 	_, err = bookingColl.InsertOne(ctx, bookingEntity)
 	if err != nil {
 		return c.Status(500).JSON(securityRideShare.AddBookingResDto{
@@ -242,8 +224,9 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 			Message: "Failed to add route: " + err.Error(),
 		})
 	}
+	fmt.Println("inserted successfully", id)
 
-	// websocket.SendWebsocketBookingData(id, true, false, false)
+	websocket.SendWebsocketBookingData(id, true, false, false)
 
 	return c.Status(200).JSON(securityRideShare.AddBookingResDto{
 		Status:  true,

@@ -24,6 +24,7 @@ func GetRemoveMainGuardGuardsVehicles(c *fiber.Ctx) error {
 	)
 
 	mainGuardId := c.Query("mainGuardId")
+	mainVehicleId := c.Query("mainVehicleId")
 
 	mainGuardObjID, err := primitive.ObjectIDFromHex(mainGuardId)
 	if err != nil {
@@ -33,14 +34,22 @@ func GetRemoveMainGuardGuardsVehicles(c *fiber.Ctx) error {
 		})
 	}
 
-	filter := bson.M{
+	mainVehicleObjID, err := primitive.ObjectIDFromHex(mainVehicleId)
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(bookings.GuardCustomerResDto{
+			Status:  false,
+			Message: "Invalid main vehicle ID",
+		})
+	}
+
+	guardilter := bson.M{
 		"isDeleted":   false,
 		"isAvailable": true,
-		"_id":         bson.M{"$ne": mainGuardObjID}, 
+		"_id":         bson.M{"$ne": mainGuardObjID},
 	}
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
 
-	cursor, err := securityGuardColl.Find(ctx, filter, sortOptions)
+	cursor, err := securityGuardColl.Find(ctx, guardilter, sortOptions)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetRemoveGuardsResDto{
 			Status:  false,
@@ -49,7 +58,7 @@ func GetRemoveMainGuardGuardsVehicles(c *fiber.Ctx) error {
 	}
 	defer cursor.Close(ctx)
 
-	var securityGuardData []bookings.RemoveGuardsRes
+	var securityGuardData []bookings.AvailableGuards
 	for cursor.Next(ctx) {
 		var securityGuard entity.SecurityGuardEntity
 		if err := cursor.Decode(&securityGuard); err != nil {
@@ -58,7 +67,7 @@ func GetRemoveMainGuardGuardsVehicles(c *fiber.Ctx) error {
 				Message: "Failed to decode securityGuard data: " + err.Error(),
 			})
 		}
-		securityGuardData = append(securityGuardData, bookings.RemoveGuardsRes{
+		securityGuardData = append(securityGuardData, bookings.AvailableGuards{
 			Id:        securityGuard.Id,
 			FirstName: securityGuard.FirstName,
 			LastName:  securityGuard.LastName,
@@ -67,14 +76,52 @@ func GetRemoveMainGuardGuardsVehicles(c *fiber.Ctx) error {
 		})
 	}
 
+	vehicleFilter := bson.M{
+		"isDeleted":   false,
+		"isAvailable": true,
+		"_id":         bson.M{"$ne": mainVehicleObjID},
+	}
+	vehicleCursor, err := database.GetCollection("vehicle").Find(ctx, vehicleFilter, sortOptions)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetAvailableGuardsVehiclesResDto{
+			Status:  false,
+			Message: "Failed to fetch vehicle data: " + err.Error(),
+		})
+	}
+	defer vehicleCursor.Close(ctx)
+
+	var vehicleData []bookings.AvailableVehicles
+	for vehicleCursor.Next(ctx) {
+		var vehicle entity.VehicleEntity
+		if err := vehicleCursor.Decode(&vehicle); err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetAvailableGuardsVehiclesResDto{
+				Status:  false,
+				Message: "Failed to decode vehicle data: " + err.Error(),
+			})
+		}
+		vehicleData = append(vehicleData, bookings.AvailableVehicles{
+			Id:        vehicle.Id,
+			CarName:   vehicle.Car.Model,
+			CarNumber: vehicle.Car.AssetNumber,
+			Image:     vehicle.Car.Image,
+		})
+	}
+
 	response := bookings.GetRemoveGuardsResDto{
 		Status:  true,
 		Message: "Successfully fetched available Security Guards data.",
-		Data:    securityGuardData,
+		Data: bookings.AvailableGuardsVehiclesRes{
+			AvailableGuards:   securityGuardData,
+			AvailableVehicles: vehicleData,
+		},
 	}
 
 	if len(securityGuardData) == 0 {
-		response.Data = []bookings.RemoveGuardsRes{}
+		response.Data.AvailableGuards = []bookings.AvailableGuards{}
+	}
+
+	if len(securityGuardData) == 0 {
+		response.Data.AvailableVehicles = []bookings.AvailableVehicles{}
 	}
 
 	return c.Status(fiber.StatusOK).JSON(response)
