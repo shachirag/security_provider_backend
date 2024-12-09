@@ -93,6 +93,12 @@ func FetchPendingBookingsWithPagination(c *fiber.Ctx) error {
 			if booking.Location != nil {
 				address = booking.Location.PickUp.PickupAddress
 			}
+		case "Entourage":
+			if booking.Entourage != nil {
+				if len(booking.Entourage.MoreLocations) > 0 && booking.Entourage.MoreLocations != nil {
+					address = booking.Entourage.MoreLocations[0].Address
+				}
+			}
 		default:
 			address = "Unknown"
 		}
