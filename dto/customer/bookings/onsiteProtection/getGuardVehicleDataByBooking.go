@@ -18,6 +18,7 @@ type GetGuardDataByBookingRes struct {
 	VehicleInformation        VehicleInformation         `json:"vehicleInformation" bson:"vehicleInformation"`
 	SecurityRideShareLocation *SecurityRideShareLocation `json:"location,omitempty" bson:"location,omitempty"`
 	OnSiteLocation            *OnSiteLocation            `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	Entourage                 *Entourage                 `json:"entourage,omitempty" bson:"entourage,omitempty"`
 	Polylines                 []Polylines                `json:"polylines" bson:"polylines"`
 	Otp                       string                     `json:"otp" bson:"otp"`
 	Type                      string                     `json:"type" bson:"type"`

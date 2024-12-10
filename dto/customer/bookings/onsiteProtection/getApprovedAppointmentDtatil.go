@@ -17,6 +17,7 @@ type GetBookingDetailResDto struct {
 	TotalAmount                      float64                          `json:"totalAmount" bson:"totalAmount"`
 	SecurityRideShareLocation        *SecurityRideShareLocation       `json:"location,omitempty" bson:"location,omitempty"`
 	OnSiteLocation                   *OnSiteLocation                  `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	Entourage                        *Entourage                       `json:"entourage,omitempty" bson:"entourage,omitempty"`
 	SecurityGuard                    []SecurityGuardDetails           `json:"securityGuard" bson:"securityGuard"`
 	Vehicle                          []Vehicle                        `json:"vehicle" bson:"vehicle"`
 	SubType                          *string                          `json:"subType,omitempty" bson:"subType,omitempt"`
@@ -81,6 +82,17 @@ type Drop struct {
 	DropAddress string    `json:"dropAddress"`
 }
 
+type Entourage struct {
+	MoreLocations []MoreLocations `json:"moreLocations" bson:"moreLocations"`
+}
+
+type MoreLocations struct {
+	Coordinates       []float64 `json:"coordinates" bson:"coordinates"`
+	Type              string    `json:"type" bson:"type"`
+	Address           string    `json:"address" bson:"siteAddress"`
+	StayTimeInMinutes int64     `json:"stayTimeInMinutes" bson:"stayTimeInMinutes"`
+}
+
 type OnSiteLocation struct {
 	Site                   SiteAddress               `json:"site" bson:"site"`
 	WillGuardLeaveProperty WillGuardLeavePropertyRes `json:"willGuardLeaveProperty" bson:"willGuardLeaveProperty"`
@@ -101,6 +113,13 @@ type OtherLocationsRes struct {
 	Coordinates []float64 `json:"coordinates" bson:"coordinates"`
 	Type        string    `json:"type" vson:"type"`
 	Address     string    `json:"address" vson:"siteAddress"`
+}
+
+type MoreLocationsRes struct {
+	Coordinates       []float64 `json:"coordinates" bson:"coordinates"`
+	Type              string    `json:"type" bson:"type"`
+	Address           string    `json:"address" bson:"siteAddress"`
+	StayTimeInMinutes int64     `json:"stayTimeInMinutes" bson:"stayTimeInMinutes"`
 }
 
 type SecurityGuardDetails struct {

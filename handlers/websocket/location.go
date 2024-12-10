@@ -1,6 +1,8 @@
 package websocket
 
 import (
+	"encoding/json"
+	"fmt"
 	"math"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/websockets"
@@ -21,6 +23,9 @@ func WebsocketLocation(c *fiber.Ctx) error {
 	if err := c.BodyParser(&data); err != nil {
 		return c.Status(fiber.StatusBadRequest).SendString("Failed to parse body")
 	}
+
+	abc, _ := json.Marshal(data)
+	fmt.Println(string(abc))
 
 	filter := bson.M{"_id": data.Body.Payload.BookingId}
 
@@ -50,6 +55,28 @@ func WebsocketLocation(c *fiber.Ctx) error {
 		GuardLastLocationUpdatedTime: Ptr(time.Now().UTC()),
 	}
 
+	checkFilter := bson.M{
+		"_id":                data.Body.Payload.BookingId,
+		"guardCurrentLocation": bson.M{"$exists": true},
+	}
+	
+	count, err := database.GetCollection("booking").CountDocuments(ctx, checkFilter)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).SendString("Failed to check guard location existence")
+	}
+	
+	if count == 0 {
+		initUpdate := bson.M{
+			"$set": bson.M{
+				"guardCurrentLocation": []entity.GuardCurrentLocation{newLocation},
+			},
+		}
+		_, err := database.GetCollection("booking").UpdateOne(ctx, filter, initUpdate)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).SendString("Failed to initialize guard location")
+		}
+	}
+
 	update := bson.M{
 		"$set": bson.M{
 			"guardCurrentLocation.$[elem]": newLocation,
@@ -61,6 +88,7 @@ func WebsocketLocation(c *fiber.Ctx) error {
 		},
 	})
 
+	
 	result, err := database.GetCollection("booking").UpdateOne(ctx, filter, update, arrayFilters)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).SendString("Failed to update guard location")
@@ -74,12 +102,11 @@ func WebsocketLocation(c *fiber.Ctx) error {
 		}
 		_, err := database.GetCollection("booking").UpdateOne(ctx, filter, addUpdate)
 		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).SendString("Failed to add new guard location")
+			return c.Status(fiber.StatusInternalServerError).SendString("Failed to add new guard location" + err.Error())
 		}
 	}
 
 	if data.Body.Payload.GuardRole == "leader" {
-		// Update ongoingStatus if the guard is a leader
 		_, err = database.GetCollection("booking").UpdateOne(ctx, filter, bson.M{
 			"$set": bson.M{"ongoingStatus": data.Body.Payload.DestinationStatus},
 		})
@@ -90,7 +117,6 @@ func WebsocketLocation(c *fiber.Ctx) error {
 
 	websocket.SendWebsocketGuardCurrentLocationData(data, booking.CustomerId)
 
-	// Calculate distance and send notification if guard is nearby
 	var pickupLocation []float64
 	if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
 		pickupLocation = booking.OnSiteLocation.Site.Coordinates
@@ -133,6 +159,7 @@ func WebsocketLocation(c *fiber.Ctx) error {
 					"$set": bson.M{"guardNearByNotificationSent": true},
 				})
 				if err != nil {
+					fmt.Println("Failed to update notification flag" + err.Error())
 					return c.Status(fiber.StatusInternalServerError).SendString("Failed to update notification flag")
 				}
 			}

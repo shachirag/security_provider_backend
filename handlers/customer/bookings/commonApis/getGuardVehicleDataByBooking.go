@@ -101,6 +101,7 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 	var onsiteSiteCoordinates []float64
 	var onsiteSiteWillGuardLeavePropertyStatus bool
 	var onsiteSiteWillGuardOtherLocation []onsiteProtection.OtherLocationsRes
+	var entouragerageLocation []onsiteProtection.MoreLocations
 	if booking.OnSiteLocation != nil && booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations != nil {
 		onsiteSiteWillGuardOtherLocation = ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(*booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations)
 	}
@@ -143,6 +144,21 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 		securityRidePickupCoordinates = booking.Location.PickUp.Coordinates
 		securityRideDropAddress = booking.Location.Drop.DropAddress
 		securityRideDropCoordinates = booking.Location.Drop.Coordinates
+	case "Entourage":
+		if booking.Entourage != nil {
+			for _, polyLine := range booking.Entourage.PolyLines {
+				if polyLine.Status {
+					for _, line := range polyLine.PolyLine {
+						polyline := onsiteProtection.Polylines{
+							Lat: line.Lat,
+							Lng: line.Lng,
+						}
+						polylines = append(polylines, polyline)
+					}
+				}
+			}
+			entouragerageLocation = ConvertEntityMoreLocationsToEntourageOtherLocations(booking.Entourage.MoreLocations)
+		}
 	default:
 		return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.BookingCustomerResDto{
 			Status:  false,
@@ -219,6 +235,9 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 				Type:        "Point",
 				Coordinates: securityRideDropCoordinates,
 			},
+		},
+		Entourage: &onsiteProtection.Entourage{
+			MoreLocations: entouragerageLocation,
 		},
 		OnSiteLocation: &onsiteProtection.OnSiteLocation{
 			Site: onsiteProtection.SiteAddress{

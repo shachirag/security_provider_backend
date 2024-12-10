@@ -2692,6 +2692,13 @@ definitions:
       price:
         type: number
     type: object
+  onsiteProtection.Entourage:
+    properties:
+      moreLocations:
+        items:
+          $ref: '#/definitions/onsiteProtection.MoreLocations'
+        type: array
+    type: object
   onsiteProtection.GetApprovedBookingsPaginationRes:
     properties:
       data:
@@ -2758,6 +2765,8 @@ definitions:
         $ref: '#/definitions/onsiteProtection.CustomerGuardChannelUnreadCounts'
       customerPhoneNumber:
         $ref: '#/definitions/onsiteProtection.PhoneNumber'
+      entourage:
+        $ref: '#/definitions/onsiteProtection.Entourage'
       guardAdminChannelUnreadCounts:
         $ref: '#/definitions/onsiteProtection.GuardAdminChannelUnreadCounts'
       guardType:
@@ -2837,6 +2846,8 @@ definitions:
         $ref: '#/definitions/onsiteProtection.CustomerGuardChannelUnreadCounts'
       customerPhoneNumber:
         $ref: '#/definitions/onsiteProtection.PhoneNumber'
+      entourage:
+        $ref: '#/definitions/onsiteProtection.Entourage'
       guardCurrentLocation:
         $ref: '#/definitions/onsiteProtection.GuardCurrentLocation'
       guardInformation:
@@ -2991,6 +3002,19 @@ definitions:
         $ref: '#/definitions/onsiteProtection.WillGuardLeaveProperty'
       willNeedPatrolServices:
         type: boolean
+    type: object
+  onsiteProtection.MoreLocations:
+    properties:
+      address:
+        type: string
+      coordinates:
+        items:
+          type: number
+        type: array
+      stayTimeInMinutes:
+        type: integer
+      type:
+        type: string
     type: object
   onsiteProtection.OnSiteLocation:
     properties:

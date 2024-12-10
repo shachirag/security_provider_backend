@@ -142,6 +142,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var onsiteSiteCoordinates []float64
 	var onsiteSiteWillGuardLeavePropertyStatus bool
 	var onsiteSiteWillGuardOtherLocation []onsiteProtection.OtherLocationsRes
+	var entourageLocation []onsiteProtection.MoreLocations
 	if booking.OnSiteLocation != nil && booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations != nil {
 		onsiteSiteWillGuardOtherLocation = ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(*booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations)
 	}
@@ -160,6 +161,10 @@ func FetchBookingById(c *fiber.Ctx) error {
 			securityRidePickupCoordinates = booking.Location.PickUp.Coordinates
 			securityRideDropAddress = booking.Location.Drop.DropAddress
 			securityRideDropCoordinates = booking.Location.Drop.Coordinates
+		}
+	case "Entourage":
+		if booking.Entourage != nil {
+			entourageLocation = ConvertEntityMoreLocationsToEntourageOtherLocations(booking.Entourage.MoreLocations)
 		}
 	default:
 		return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.BookingDetailResDto{
@@ -226,6 +231,9 @@ func FetchBookingById(c *fiber.Ctx) error {
 				OtherLocations: &onsiteLocationLocations,
 			},
 		},
+		Entourage: &onsiteProtection.Entourage{
+			MoreLocations: entourageLocation,
+		},
 		StreamChannelIds: &onsiteProtection.StreamChannelIds{
 			CustomerAdminChannelId: customerAdminChannelId,
 			GuardAdminChannelId:    guardAdminChannelId,
@@ -276,4 +284,20 @@ func ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(entityLoc []ent
 		}
 	}
 	return onsiteLocs
+}
+
+func ConvertEntityMoreLocationsToEntourageOtherLocations(entityLoc []entity.MoreLocations) []onsiteProtection.MoreLocations {
+	if entityLoc == nil {
+		return nil
+	}
+	entourageLocs := make([]onsiteProtection.MoreLocations, len(entityLoc))
+	for i, loc := range entityLoc {
+		entourageLocs[i] = onsiteProtection.MoreLocations{
+			Type:              "Point",
+			Coordinates:       loc.Coordinates,
+			Address:           loc.Address,
+			StayTimeInMinutes: loc.StayTimeInMinutes,
+		}
+	}
+	return entourageLocs
 }

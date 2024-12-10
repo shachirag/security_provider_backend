@@ -8133,6 +8133,17 @@ const docTemplate = `{
                 }
             }
         },
+        "onsiteProtection.Entourage": {
+            "type": "object",
+            "properties": {
+                "moreLocations": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/onsiteProtection.MoreLocations"
+                    }
+                }
+            }
+        },
         "onsiteProtection.GetApprovedBookingsPaginationRes": {
             "type": "object",
             "properties": {
@@ -8232,6 +8243,9 @@ const docTemplate = `{
                 },
                 "customerPhoneNumber": {
                     "$ref": "#/definitions/onsiteProtection.PhoneNumber"
+                },
+                "entourage": {
+                    "$ref": "#/definitions/onsiteProtection.Entourage"
                 },
                 "guardAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/onsiteProtection.GuardAdminChannelUnreadCounts"
@@ -8352,6 +8366,9 @@ const docTemplate = `{
                 },
                 "customerPhoneNumber": {
                     "$ref": "#/definitions/onsiteProtection.PhoneNumber"
+                },
+                "entourage": {
+                    "$ref": "#/definitions/onsiteProtection.Entourage"
                 },
                 "guardCurrentLocation": {
                     "$ref": "#/definitions/onsiteProtection.GuardCurrentLocation"
@@ -8583,6 +8600,26 @@ const docTemplate = `{
                 },
                 "willNeedPatrolServices": {
                     "type": "boolean"
+                }
+            }
+        },
+        "onsiteProtection.MoreLocations": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string"
+                },
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "stayTimeInMinutes": {
+                    "type": "integer"
+                },
+                "type": {
+                    "type": "string"
                 }
             }
         },
