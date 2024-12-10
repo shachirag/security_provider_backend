@@ -79,6 +79,21 @@ func UpdatePackage(c *fiber.Ctx) error {
 		if err != nil {
 			return nil, err
 		}
+
+		// bookingFilter := bson.M{
+		// 	"type":   "Entourage",
+		// 	"status": "pending",
+		// }
+
+		// bookingUpdate := bson.M{
+		// 	"$set": bson.M{},
+		// }
+
+		// _, err = database.GetCollection("booking").UpdateMany(sessCtx, bookingFilter, bookingUpdate)
+		// if err != nil && err != mongo.ErrNoDocuments {
+		// 	return nil, err
+		// }
+
 		return nil, nil
 	}
 

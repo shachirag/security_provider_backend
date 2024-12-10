@@ -6020,6 +6020,32 @@ paths:
       summary: Get bookings by datewise
       tags:
       - guard bookings
+  /guard/bookings/get-entourage-booking/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Fetch appointments detatl
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: booking ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardBookings.EntourageBookingDetailResDto'
+      summary: Fetch appointments detatl
+      tags:
+      - guard bookings
   /guard/bookings/get-entourage-bookings:
     get:
       description: Get bookings

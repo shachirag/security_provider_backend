@@ -23,7 +23,7 @@ import (
 // @Param id path string true "booking ID"
 // @Produce json
 // @Success 200 {object} guardBookings.EntourageBookingDetailResDto
-// @Router /guard/bookings/get-onsite-booking/{id} [get]
+// @Router /guard/bookings/get-entourage-booking/{id} [get]
 func FetchEntourageBookingById(c *fiber.Ctx) error {
 
 	var booking entity.BookingEntity

@@ -3233,6 +3233,45 @@ const docTemplate = `{
                 }
             }
         },
+        "/guard/bookings/get-entourage-booking/{id}": {
+            "get": {
+                "description": "Fetch appointments detatl",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard bookings"
+                ],
+                "summary": "Fetch appointments detatl",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "booking ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardBookings.EntourageBookingDetailResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/bookings/get-entourage-bookings": {
             "get": {
                 "description": "Get bookings",
