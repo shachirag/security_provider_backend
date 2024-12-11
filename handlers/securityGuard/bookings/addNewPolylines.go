@@ -5,6 +5,7 @@ import (
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils/websocket"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -87,7 +88,7 @@ func AddNewPolylines(c *fiber.Ctx) error {
 		})
 	}
 
-	// websocket.SendWebsocketPolylineData(data.BookingId, booking.CustomerId)
+	websocket.SendWebsocketPolylineData(data.BookingId, booking.CustomerId)
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.PolylinesResDto{
 		Status:  true,
