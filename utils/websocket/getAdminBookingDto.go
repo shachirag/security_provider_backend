@@ -493,10 +493,19 @@ func ConvertEntityPolylinesToOnsiteProtectionPolylines(entityPolylines *[]entity
 	}
 	var polylines []bookings.GuardLocationToPickupLocationPolylines
 	for _, polyline := range *entityPolylines {
+		var bookingPolylines []bookings.Polylines
+		for _, p := range polyline.Polylines {
+			bookingPolylines = append(bookingPolylines, bookings.Polylines{
+				Lat: p.Lat,
+				Lng: p.Lng,
+			})
+		}
 		polylines = append(polylines, bookings.GuardLocationToPickupLocationPolylines{
-			Lat: polyline.Lat,
-			Lng: polyline.Lng,
+			GuardId:   polyline.GuardId,
+			GuardRole: polyline.GuardRole,
+			Polylines: bookingPolylines,
 		})
+
 	}
 	return &polylines
 }

@@ -78,7 +78,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 			}
 		}
 		for _, guard := range booking.GuardVechileInformation.Guards {
-		
+
 			guardInfo = append(guardInfo, onsiteProtection.SecurityGuardDetails{
 				Id:        guard.Id,
 				Image:     guard.Image,

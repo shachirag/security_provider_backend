@@ -305,10 +305,14 @@ func ConvertEntityPolylinesToOnsiteProtectionPolylines(entityPolylines *[]entity
 	}
 	var polylines []onsiteProtection.GuardLocationToPickupLocationPolylines
 	for _, polyline := range *entityPolylines {
-		polylines = append(polylines, onsiteProtection.GuardLocationToPickupLocationPolylines{
-			Lat: polyline.Lat,
-			Lng: polyline.Lng,
-		})
+		if polyline.GuardRole == "leader" {
+			for _, polyline := range polyline.Polylines {
+				polylines = append(polylines, onsiteProtection.GuardLocationToPickupLocationPolylines{
+					Lat: polyline.Lat,
+					Lng: polyline.Lng,
+				})
+			}
+		}
 	}
 	return &polylines
 }

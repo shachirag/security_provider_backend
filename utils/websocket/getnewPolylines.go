@@ -25,10 +25,14 @@ func GetNewPolylinesDto(bookingId primitive.ObjectID) *websockets.NewPolylinesSe
 	var newPolylines []websockets.GuardLocationToPickupLocationPolylines
 	if booking.GuardLocationToPickupLocationPolylines != nil {
 		for _, polyline := range *booking.GuardLocationToPickupLocationPolylines {
-			newPolylines = append(newPolylines, websockets.GuardLocationToPickupLocationPolylines{
-				Lat: polyline.Lat,
-				Lng: polyline.Lng,
-			})
+			if polyline.GuardRole == "leader" {
+				for _, polyline := range polyline.Polylines {
+					newPolylines = append(newPolylines, websockets.GuardLocationToPickupLocationPolylines{
+						Lat: polyline.Lat,
+						Lng: polyline.Lng,
+					})
+				}
+			}
 		}
 	}
 

@@ -93,6 +93,12 @@ type StreamChannelIds struct {
 }
 
 type GuardLocationToPickupLocationPolylines struct {
+	GuardId   primitive.ObjectID `json:"guardId" bson:"guardId"`
+	GuardRole string             `json:"guardRole" bson:"guardRole"`
+	Polylines []Polylines        `json:"polylines" bson:"polylines"`
+}
+
+type Polylines struct {
 	Lat float64 `json:"lat" bson:"lat"`
 	Lng float64 `json:"lng" bson:"lng"`
 }

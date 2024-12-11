@@ -4997,11 +4997,17 @@ const docTemplate = `{
         "bookings.GuardLocationToPickupLocationPolylines": {
             "type": "object",
             "properties": {
-                "lat": {
-                    "type": "number"
+                "guardId": {
+                    "type": "string"
                 },
-                "lng": {
-                    "type": "number"
+                "guardRole": {
+                    "type": "string"
+                },
+                "polylines": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.Polylines"
+                    }
                 }
             }
         },
@@ -5190,6 +5196,17 @@ const docTemplate = `{
             }
         },
         "bookings.PolyLines": {
+            "type": "object",
+            "properties": {
+                "lat": {
+                    "type": "number"
+                },
+                "lng": {
+                    "type": "number"
+                }
+            }
+        },
+        "bookings.Polylines": {
             "type": "object",
             "properties": {
                 "lat": {

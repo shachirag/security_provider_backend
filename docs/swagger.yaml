@@ -663,10 +663,14 @@ definitions:
     type: object
   bookings.GuardLocationToPickupLocationPolylines:
     properties:
-      lat:
-        type: number
-      lng:
-        type: number
+      guardId:
+        type: string
+      guardRole:
+        type: string
+      polylines:
+        items:
+          $ref: '#/definitions/bookings.Polylines'
+        type: array
     type: object
   bookings.GuardRes:
     properties:
@@ -789,6 +793,13 @@ definitions:
         type: string
     type: object
   bookings.PolyLines:
+    properties:
+      lat:
+        type: number
+      lng:
+        type: number
+    type: object
+  bookings.Polylines:
     properties:
       lat:
         type: number
