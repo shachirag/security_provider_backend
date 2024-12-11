@@ -6979,6 +6979,9 @@ const docTemplate = `{
         "guardBookings.GetCustomerDataByBookingIdRes": {
             "type": "object",
             "properties": {
+                "IsMainGuard": {
+                    "type": "boolean"
+                },
                 "adminNumber": {
                     "$ref": "#/definitions/guardBookings.PhoneNumber"
                 },
@@ -6996,6 +6999,9 @@ const docTemplate = `{
                 },
                 "emergency": {
                     "$ref": "#/definitions/guardBookings.EmergencyData"
+                },
+                "entourage": {
+                    "$ref": "#/definitions/guardBookings.Entourage"
                 },
                 "guardAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/guardBookings.GuardAdminChannelUnreadCounts"

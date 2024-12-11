@@ -6972,6 +6972,9 @@
         "guardBookings.GetCustomerDataByBookingIdRes": {
             "type": "object",
             "properties": {
+                "IsMainGuard": {
+                    "type": "boolean"
+                },
                 "adminNumber": {
                     "$ref": "#/definitions/guardBookings.PhoneNumber"
                 },
@@ -6989,6 +6992,9 @@
                 },
                 "emergency": {
                     "$ref": "#/definitions/guardBookings.EmergencyData"
+                },
+                "entourage": {
+                    "$ref": "#/definitions/guardBookings.Entourage"
                 },
                 "guardAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/guardBookings.GuardAdminChannelUnreadCounts"

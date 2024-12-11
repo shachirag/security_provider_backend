@@ -19,6 +19,8 @@ type GetCustomerDataByBookingIdRes struct {
 	PhoneNumber                      PhoneNumber                      `json:"phoneNumber" bson:"phoneNumber"`
 	SecurityRideShareLocation        *SecurityRideShareLocation       `json:"location,omitempty" bson:"location,omitempty"`
 	OnSiteLocation                   *OnSiteLocation                  `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	Entourage                        *Entourage                       `json:"entourage,omitempty" bson:"entourage,omitempty"`
+	IsMainGuard                      bool                             `json:"IsMainGuard" bson:"IsMainGuard"`
 	Polylines                        []Polylines                      `json:"polylines" bson:"polylines"`
 	StreamChannelIds                 *StreamChannelIds                `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 	GuardPhoneNumber                 PhoneNumber                      `json:"guardPhoneNumber" bson:"guardPhoneNumber"`

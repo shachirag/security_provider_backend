@@ -105,6 +105,7 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 	}
 	var onsiteLocationLocations []guardBookings.OtherLocationsRes
 	var polylines []guardBookings.Polylines
+	var entouragerageLocation []guardBookings.MoreLocations
 	switch booking.Type {
 	case "Onsite Protection":
 		if booking.OnSiteLocation != nil {
@@ -142,6 +143,21 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		securityRidePickupCoordinates = booking.Location.PickUp.Coordinates
 		securityRideDropAddress = booking.Location.Drop.DropAddress
 		securityRideDropCoordinates = booking.Location.Drop.Coordinates
+	case "Entourage":
+		if booking.Entourage != nil {
+			for _, polyLine := range booking.Entourage.PolyLines {
+				if polyLine.Status {
+					for _, line := range polyLine.PolyLine {
+						polyline := guardBookings.Polylines{
+							Lat: line.Lat,
+							Lng: line.Lng,
+						}
+						polylines = append(polylines, polyline)
+					}
+				}
+			}
+			entouragerageLocation = ConvertEntityMoreLocationsToEntourageOtherLocations(booking.Entourage.MoreLocations)
+		}
 	default:
 		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.BookingGuardResDto{
 			Status:  false,
@@ -168,6 +184,15 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		customerUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.CustomerUnreadCounts
 		guardUnreadCountsInGuardAdminChannel = booking.StreamChannelIds.GuardAdminChannel.GuardUnreadCounts
 		guardUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.GuardUnreadCounts
+	}
+
+	var isMainGuard bool
+	if booking.GuardCurrentLocation != nil {
+		for _, guard := range *booking.GuardCurrentLocation {
+			if guard.GuardRole == "leader" {
+				isMainGuard = true
+			}
+		}
 	}
 
 	var assitStatus string
@@ -233,6 +258,9 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 				OtherLocations: &onsiteLocationLocations,
 			},
 		},
+		Entourage: &guardBookings.Entourage{
+			MoreLocations: entouragerageLocation,
+		},
 		Polylines: polylines,
 		StreamChannelIds: &guardBookings.StreamChannelIds{
 			CustomerAdminChannelId: customerAdminChannelId,
@@ -266,7 +294,8 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 			TotalMinutes:       totalMinutes,
 			LastTimerStartTime: lastTimerStartTime,
 		},
-		Emergency: activeEmergency,
+		Emergency:   activeEmergency,
+		IsMainGuard: isMainGuard,
 	}
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.BookingGuardResDto{
@@ -289,4 +318,20 @@ func ConvertEntityOtherLocationsToOnsiteProtectionOtherLocations(entityLoc []ent
 		}
 	}
 	return onsiteLocs
+}
+
+func ConvertEntityMoreLocationsToEntourageOtherLocations(entityLoc []entity.MoreLocations) []guardBookings.MoreLocations {
+	if entityLoc == nil {
+		return nil
+	}
+	entourageLocs := make([]guardBookings.MoreLocations, len(entityLoc))
+	for i, loc := range entityLoc {
+		entourageLocs[i] = guardBookings.MoreLocations{
+			Type:              "Point",
+			Coordinates:       loc.Coordinates,
+			Address:           loc.Address,
+			StayTimeInMinutes: loc.StayTimeInMinutes,
+		}
+	}
+	return entourageLocs
 }

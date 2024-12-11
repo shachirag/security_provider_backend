@@ -1943,6 +1943,8 @@ definitions:
     type: object
   guardBookings.GetCustomerDataByBookingIdRes:
     properties:
+      IsMainGuard:
+        type: boolean
       adminNumber:
         $ref: '#/definitions/guardBookings.PhoneNumber'
       assist:
@@ -1955,6 +1957,8 @@ definitions:
         type: string
       emergency:
         $ref: '#/definitions/guardBookings.EmergencyData'
+      entourage:
+        $ref: '#/definitions/guardBookings.Entourage'
       guardAdminChannelUnreadCounts:
         $ref: '#/definitions/guardBookings.GuardAdminChannelUnreadCounts'
       guardPhoneNumber:
