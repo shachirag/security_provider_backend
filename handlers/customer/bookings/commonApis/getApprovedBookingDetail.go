@@ -1,6 +1,7 @@
 package commonApis
 
 import (
+	"fmt"
 	"security_provider_backend/database"
 	onsiteProtection "security_provider_backend/dto/customer/bookings/onsiteProtection"
 	middleware "security_provider_backend/dto/middleware"
@@ -75,6 +76,9 @@ func FetchBookingById(c *fiber.Ctx) error {
 				guardId = guard.Id
 				break
 			}
+		}
+		for _, guard := range booking.GuardVechileInformation.Guards {
+		
 			guardInfo = append(guardInfo, onsiteProtection.SecurityGuardDetails{
 				Id:        guard.Id,
 				Image:     guard.Image,
@@ -93,6 +97,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 			vehicleInfo = append(vehicleInfo, onsiteProtection.Vehicle{
 				Id:          vehicle.Id,
 				AssetNumber: vehicle.AssetNumber,
+				Image:       vehicle.Image,
 				Role:        vehicle.Role,
 			})
 		}
@@ -199,6 +204,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 		guardUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.GuardUnreadCounts
 	}
 
+	fmt.Println(guardInfo)
 	bookingRes := onsiteProtection.GetBookingDetailResDto{
 		Id:            booking.Id,
 		Type:          booking.Type,
