@@ -89,6 +89,7 @@ func AddNewPolylines(c *fiber.Ctx) error {
 	}
 
 	websocket.SendWebsocketPolylineData(data.BookingId, booking.CustomerId)
+	websocket.SendWebsocketBookingData(data.BookingId, true, false, false)
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.PolylinesResDto{
 		Status:  true,
