@@ -187,11 +187,10 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 	}
 
 	isMainGuard := false
-	for i := range booking.GuardVechileInformation.Guards {
-		if booking.GuardVechileInformation.Guards[i].Role == "leader" {
+	for _, guard := range booking.GuardVechileInformation.Guards {
+		if guard.Role == "leader" && guard.Id == guardData.Id {
 			isMainGuard = true
-		} else {
-			isMainGuard = false
+			break
 		}
 	}
 
