@@ -187,12 +187,12 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 	}
 
 	var isMainGuard bool
-		for _, guard := range booking.GuardVechileInformation.Guards {
-			if guard.Role == "leader" {
-				isMainGuard = true
-			}
+	for _, guard := range booking.GuardVechileInformation.Guards {
+		if guard.Role == "leader" {
+			isMainGuard = true
+			break
 		}
-	
+	}
 
 	var assitStatus string
 	var totalMinutes int64
