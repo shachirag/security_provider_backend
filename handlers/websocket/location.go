@@ -14,7 +14,6 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo"
-	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
 func WebsocketLocation(c *fiber.Ctx) error {
@@ -55,54 +54,34 @@ func WebsocketLocation(c *fiber.Ctx) error {
 		GuardLastLocationUpdatedTime: Ptr(time.Now().UTC()),
 	}
 
-	checkFilter := bson.M{
-		"_id":                data.Body.Payload.BookingId,
-		"guardCurrentLocation": bson.M{"$exists": true},
-	}
-	
-	count, err := database.GetCollection("booking").CountDocuments(ctx, checkFilter)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).SendString("Failed to check guard location existence")
-	}
-	
-	if count == 0 {
-		initUpdate := bson.M{
-			"$set": bson.M{
-				"guardCurrentLocation": []entity.GuardCurrentLocation{newLocation},
-			},
-		}
-		_, err := database.GetCollection("booking").UpdateOne(ctx, filter, initUpdate)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).SendString("Failed to initialize guard location")
-		}
+	// Check if guardId exists
+	bookingFilter := bson.M{
+		"_id": data.Body.Payload.BookingId,
+		"guardCurrentLocation.guardId": data.Body.Payload.GuardId,
 	}
 
 	update := bson.M{
 		"$set": bson.M{
-			"guardCurrentLocation.$[elem]": newLocation,
+			"guardCurrentLocation.$": newLocation,
 		},
 	}
-	arrayFilters := options.Update().SetArrayFilters(options.ArrayFilters{
-		Filters: []interface{}{
-			bson.M{"elem.guardId": data.Body.Payload.GuardId},
-		},
-	})
 
-	
-	result, err := database.GetCollection("booking").UpdateOne(ctx, filter, update, arrayFilters)
+	result, err := database.GetCollection("booking").UpdateOne(ctx, bookingFilter, update)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).SendString("Failed to update guard location")
 	}
 
+	// If guardId not found, insert new location
 	if result.MatchedCount == 0 {
-		addUpdate := bson.M{
+		insertFilter := bson.M{"_id": data.Body.Payload.BookingId}
+		insertUpdate := bson.M{
 			"$addToSet": bson.M{
 				"guardCurrentLocation": newLocation,
 			},
 		}
-		_, err := database.GetCollection("booking").UpdateOne(ctx, filter, addUpdate)
+		_, err = database.GetCollection("booking").UpdateOne(ctx, insertFilter, insertUpdate)
 		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).SendString("Failed to add new guard location" + err.Error())
+			return c.Status(fiber.StatusInternalServerError).SendString("Failed to insert new guard location")
 		}
 	}
 
@@ -170,7 +149,7 @@ func WebsocketLocation(c *fiber.Ctx) error {
 }
 
 func CalculateDistance(lat1, lon1, lat2, lon2 float64) float64 {
-	const R = 6371e3 // Earth's radius in meters
+	const R = 6371e3
 
 	phi1 := lat1 * math.Pi / 180
 	phi2 := lat2 * math.Pi / 180
