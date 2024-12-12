@@ -57,6 +57,7 @@ func FetchTimerPriceBookingById(c *fiber.Ctx) error {
 	var securityRideDropCoordinates []float64
 	var onsiteSiteAddress string
 	var onsiteSiteCoordinates []float64
+	var entourageLocation []onsiteProtection.MoreLocations
 	var onsiteSiteWillGuardLeavePropertyStatus bool
 	var onsiteSiteWillGuardOtherLocation []onsiteProtection.OtherLocationsRes
 	if booking.OnSiteLocation != nil && booking.OnSiteLocation.WillGuardLeaveProperty.OtherLocations != nil {
@@ -77,6 +78,12 @@ func FetchTimerPriceBookingById(c *fiber.Ctx) error {
 			securityRidePickupCoordinates = booking.Location.PickUp.Coordinates
 			securityRideDropAddress = booking.Location.Drop.DropAddress
 			securityRideDropCoordinates = booking.Location.Drop.Coordinates
+		}
+	case "Entourage":
+		if booking.Entourage != nil {
+			if booking.Entourage != nil {
+				entourageLocation = ConvertEntityMoreLocationsToEntourageOtherLocations(booking.Entourage.MoreLocations)
+			}
 		}
 	default:
 		return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.TimerPriceBookingDetailResDto{
@@ -137,6 +144,9 @@ func FetchTimerPriceBookingById(c *fiber.Ctx) error {
 				Status:         onsiteSiteWillGuardLeavePropertyStatus,
 				OtherLocations: &onsiteLocationLocations,
 			},
+		},
+		Entourage: &onsiteProtection.Entourage{
+			MoreLocations: entourageLocation,
 		},
 		DurationInHour: &durationTime,
 		DistanceInKm:   distanceInKm,

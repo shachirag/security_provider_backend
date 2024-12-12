@@ -154,6 +154,7 @@ type GetTimerPriceBookingDetailResDto struct {
 	TotalAmount               float64                    `json:"totalAmount" bson:"totalAmount"`
 	SecurityRideShareLocation *SecurityRideShareLocation `json:"location,omitempty" bson:"location,omitempty"`
 	OnSiteLocation            *OnSiteLocation            `json:"onSiteLocation,omitempty" bson:"onSiteLocation,omitempty"`
+	Entourage                 *Entourage                 `json:"entourage,omitempty" bson:"entourage,omitempty"`
 	SubType                   *string                    `json:"subType,omitempty" bson:"subType,omitempt"`
 	DurationInHour            *int64                     `json:"durationInHour,omitempty" bson:"durationInHour,omitempty"`
 	DistanceInKm              float64                    `json:"distanceInKm" bson:"distanceInKm"`

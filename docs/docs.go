@@ -8447,6 +8447,9 @@ const docTemplate = `{
                 "durationInHour": {
                     "type": "integer"
                 },
+                "entourage": {
+                    "$ref": "#/definitions/onsiteProtection.Entourage"
+                },
                 "id": {
                     "type": "string"
                 },

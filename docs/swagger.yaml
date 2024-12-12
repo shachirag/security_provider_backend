@@ -2901,6 +2901,8 @@ definitions:
         type: number
       durationInHour:
         type: integer
+      entourage:
+        $ref: '#/definitions/onsiteProtection.Entourage'
       id:
         type: string
       location:

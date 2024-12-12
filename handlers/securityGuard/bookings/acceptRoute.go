@@ -130,6 +130,31 @@ func AcceptRoute(c *fiber.Ctx) error {
 				},
 			}
 		}
+	case "Entourage":
+		if booking.Entourage != nil {
+			_, err := bookingColl.UpdateMany(ctx, filter, bson.M{"$set": bson.M{"entourage.polyLines.$[].status": false}})
+			if err != nil {
+				return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.AcceptRouteResDto{
+					Status:  false,
+					Message: "Failed to update existing polylines status: " + err.Error(),
+				})
+			}
+
+			polyLineFilter = bson.M{
+				"entourage.polyLines": bson.M{
+					"$elemMatch": bson.M{
+						"id": data.PolyLineId,
+					},
+				},
+			}
+
+			update = bson.M{
+				"$set": bson.M{
+					"entourage.polyLines.$.status": true,
+				},
+			}
+
+		}
 	}
 
 	updateRes, err := bookingColl.UpdateOne(ctx, polyLineFilter, update)
