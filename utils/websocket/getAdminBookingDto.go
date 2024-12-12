@@ -265,6 +265,31 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		allotedTimeInHrs = booking.Price.Entourage.Package.AllotedTimeInHrs
 		vehicleTypeEntourage = booking.Price.Entourage.CompanyVehicle.VehicleName
 	}
+
+	var vehicleInfo []bookings.AllVehicles
+	var guardInfo []bookings.AllGuards
+	if booking.GuardVechileInformation != nil {
+		for _, guard := range booking.GuardVechileInformation.Guards {
+			guardInfo = append(guardInfo, bookings.AllGuards{
+				Id:        guard.Id,
+				Image:     guard.Image,
+				FirstName: guard.FirstName,
+				LastName:  guard.LastName,
+				Role:      guard.Role,
+			})
+		}
+
+		for _, vehicle := range booking.GuardVechileInformation.Vehicles {
+			vehicleInfo = append(vehicleInfo, bookings.AllVehicles{
+				Id:          vehicle.Id,
+				AssetNumber: vehicle.AssetNumber,
+				Role:        vehicle.Role,
+				Image:       vehicle.Image,
+				Name:        vehicle.Name,
+			})
+		}
+	}
+
 	bookinObj := bookings.GetBookingRes{
 		Id:             booking.Id,
 		BookingId:      booking.BookingId,
@@ -276,6 +301,8 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			Id:   customer.Id,
 			Name: customer.Name,
 		},
+		AllGuards:       &guardInfo,
+		AllVehicles:     &vehicleInfo,
 		Status:          booking.Status,
 		TotalAmount:     &booking.Price.TotalAmount,
 		BookingDateTime: booking.DateTime,
@@ -410,6 +437,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 
 	var leaderGuard *entity.Guards
 	if booking.GuardVechileInformation != nil {
+
 		for _, guard := range booking.GuardVechileInformation.Guards {
 			if guard.Role == "leader" {
 				leaderGuard = &guard

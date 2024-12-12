@@ -15,12 +15,14 @@ type BookingRes struct {
 type GetBookingRes struct {
 	Id                                     primitive.ObjectID                        `json:"id" bson:"id"`
 	BookingId                              string                                    `json:"bookingId" bson:"bookingId"`
-	IsNeedMultipleGuard                    bool                                     `json:"isNeedMultipleGuard,omitempty" bson:"isNeedMultipleGuard,omitempty"`
+	IsNeedMultipleGuard                    bool                                      `json:"isNeedMultipleGuard,omitempty" bson:"isNeedMultipleGuard,omitempty"`
 	BookingGroupId                         *string                                   `json:"bookingGroupId,omitempty" bson:"bookingGroupId,omitempty"`
 	Type                                   string                                    `json:"type" bson:"type"`
 	GuardType                              string                                    `json:"guardType" bson:"guardType"`
 	GuardInformation                       *GuardInformation                         `json:"guardInformation,omitempty" bson:"guardInformation,omitempty"`
 	VehicleInformation                     *VehicleInformation                       `json:"vehicleInformation,omitempty" bson:"vehicleInformation,omitempty"`
+	AllGuards                              *[]AllGuards                              `json:"allGuards,omitempty" bson:"allGuards,omitempty"`
+	AllVehicles                            *[]AllVehicles                            `json:"allVehicles,omitempty" bson:"allVehicles,omitempty"`
 	IsMultipleDays                         *bool                                     `json:"isMultipleDays,omitempty" bson:"isMultipleDays,omitempty"`
 	BookingDateTime                        *time.Time                                `json:"bookingDateTime,omitempty" bson:"bookingDateTime,omitempty"`
 	BookingFromDateTime                    *time.Time                                `json:"bookingFromDateTime,omitempty" bson:"bookingFromDateTime,omitempty"`
@@ -63,7 +65,23 @@ type GuardInformation struct {
 	Role      string             `json:"role" bson:"role"`
 }
 
+type AllGuards struct {
+	Id        primitive.ObjectID `json:"id" bson:"id"`
+	FirstName string             `json:"firstName" bson:"firstName"`
+	LastName  string             `json:"lastName" bson:"lastName"`
+	Image     string             `json:"image" bson:"image"`
+	Role      string             `json:"role" bson:"role"`
+}
+
 type VehicleInformation struct {
+	Id          primitive.ObjectID `json:"id" bson:"id"`
+	AssetNumber string             `json:"assetNumber" bson:"assetNumber"`
+	Image       string             `json:"image" bson:"image"`
+	Name        string             `json:"name" bson:"name"`
+	Role        string             `json:"role" bson:"role"`
+}
+
+type AllVehicles struct {
 	Id          primitive.ObjectID `json:"id" bson:"id"`
 	AssetNumber string             `json:"assetNumber" bson:"assetNumber"`
 	Image       string             `json:"image" bson:"image"`
