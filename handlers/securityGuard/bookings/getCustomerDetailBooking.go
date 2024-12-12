@@ -186,11 +186,12 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		guardUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.GuardUnreadCounts
 	}
 
-	var isMainGuard bool
-	for _, guard := range booking.GuardVechileInformation.Guards {
-		if guard.Role == "leader" {
+	isMainGuard := false
+	for i := range booking.GuardVechileInformation.Guards {
+		if booking.GuardVechileInformation.Guards[i].Role == "leader" {
 			isMainGuard = true
-			break
+		} else {
+			isMainGuard = false
 		}
 	}
 
