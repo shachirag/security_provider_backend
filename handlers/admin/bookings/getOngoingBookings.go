@@ -1,6 +1,8 @@
 package bookingsHandler
 
 import (
+	"encoding/json"
+	"fmt"
 	"security_provider_backend/database"
 	bookings "security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
@@ -145,6 +147,9 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		var guardsRoleAndResponsiblities string
 		var willNeedPatrolServices bool
 		var neededHours int64
+		var arrivalTime *time.Time
+		var arrivalTimeForEachDay *time.Time
+		var endTimeForEachDay *time.Time
 		var isMulitpleDaysStatus bool
 		// var arrivalTime time.Time
 		// var arrivalTimeForEachDay time.Time
@@ -152,9 +157,9 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		switch booking.Type {
 		case "Onsite Protection":
 			if booking.OnSiteLocation != nil {
-				// arrivalTime = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTime
-				// arrivalTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay
-				// endTimeForEachDay = *booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay
+				arrivalTime = booking.OnSiteLocation.IsMulitpleDays.ArrivalTime
+				arrivalTimeForEachDay = booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay
+				endTimeForEachDay = booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay
 				onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
 				onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
 				onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
@@ -231,7 +236,7 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 				contactEmailEntourage = booking.Entourage.BusinessInformation.ContactInformation.Email
 				contactFirstNameEntourage = booking.Entourage.BusinessInformation.ContactInformation.FirstName
 				contactLastNameEntourage = booking.Entourage.BusinessInformation.ContactInformation.LastName
-				businessType = booking.Entourage.BusinessInformation.Business.Name
+				businessTypeEntourage = booking.Entourage.BusinessInformation.Business.Name
 				for _, polyLine := range booking.Entourage.PolyLines {
 					if polyLine.Status {
 						for _, line := range polyLine.PolyLine {
@@ -323,6 +328,8 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 			vehicleTypeEntourage = booking.Price.Entourage.CompanyVehicle.VehicleName
 		}
 
+		abc, _ := json.Marshal(booking)
+		fmt.Println(string(abc))
 		bookingData = append(bookingData, bookings.GetBookingRes{
 			Id:             booking.Id,
 			BookingId:      booking.BookingId,
@@ -403,9 +410,9 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 				NeededHours:                  neededHours,
 				WillNeedPatrolServices:       willNeedPatrolServices,
 				IsMulitpleDays: bookings.IsMulitpleDays{
-					ArrivalTime:           booking.OnSiteLocation.IsMulitpleDays.ArrivalTime,
-					ArrivalTimeForEachDay: booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay,
-					EndTimeForEachDay:     booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay,
+					ArrivalTime:           arrivalTime,
+					ArrivalTimeForEachDay: arrivalTimeForEachDay,
+					EndTimeForEachDay:     endTimeForEachDay,
 					Status:                isMulitpleDaysStatus,
 					FromDate:              &fromDate,
 					ToDate:                &toDate,
