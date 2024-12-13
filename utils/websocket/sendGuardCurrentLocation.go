@@ -17,10 +17,6 @@ func SendWebsocketGuardCurrentLocationData(data websockets.SendGuardLocationClie
 		return
 	}
 
-	if data.Body.Payload.GuardRole != "leader" {
-		return
-	}
-
 	guardLocationDto := GetGuardCurrentLocationDto(data)
 
 	if guardLocationDto == nil {
