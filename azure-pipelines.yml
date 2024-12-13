@@ -1,5 +1,5 @@
 trigger:
-  - dev
+  - chiragNewEntouragePackageWork
 
 pool:
   vmImage: ubuntu-latest
