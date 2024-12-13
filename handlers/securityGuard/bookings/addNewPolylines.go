@@ -1,6 +1,8 @@
 package guardBookingHandler
 
 import (
+	"context"
+	"fmt"
 	"security_provider_backend/database"
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
@@ -15,16 +17,15 @@ import (
 // @Description Add new polylines
 // @Tags guard bookings
 // @Accept application/json
-//
-//	@Param Authorization header	string true	"Authentication header"
-//
+// @Param Authorization header string true "Authentication header"
 // @Param guard body guardBookings.SendPolylinesReqDto true "Review data"
 // @Produce json
 // @Success 200 {object} guardBookings.PolylinesResDto
 // @Router /guard/bookings/add-new-polylines [post]
 func AddNewPolylines(c *fiber.Ctx) error {
-	var data guardBookings.SendPolylinesReqDto
+	ctx := context.Background()
 
+	var data guardBookings.SendPolylinesReqDto
 	if err := c.BodyParser(&data); err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PolylinesResDto{
 			Status:  false,
@@ -46,9 +47,9 @@ func AddNewPolylines(c *fiber.Ctx) error {
 	}
 
 	guardRoleForBooking := ""
-	for _, booking := range booking.GuardVechileInformation.Guards {
-		if booking.Id == guardData.Id {
-			guardRoleForBooking = booking.Role
+	for _, guard := range booking.GuardVechileInformation.Guards {
+		if guard.Id == guardData.Id {
+			guardRoleForBooking = guard.Role
 			break
 		}
 	}
@@ -68,24 +69,46 @@ func AddNewPolylines(c *fiber.Ctx) error {
 		})
 	}
 
-	newPolyline := entity.GuardLocationToPickupLocationPolylines{
-		GuardId:   guardData.Id,
-		GuardRole: guardRoleForBooking,
-		Polylines: polyLines,
-	}
-
 	update := bson.M{
-		"$addToSet": bson.M{
-			"guardLocationToPickupLocationPolylines": newPolyline,
+		"$set": bson.M{
+			"guardLocationToPickupLocationPolylines.$.polylines": polyLines,
 		},
 	}
 
-	_, err = database.GetCollection("booking").UpdateOne(ctx, filter, update)
+	updateFilter := bson.M{
+		"_id": data.BookingId,
+		"guardLocationToPickupLocationPolylines.guardId": guardData.Id,
+	}
+
+	result, err := database.GetCollection("booking").UpdateOne(ctx, updateFilter, update)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PolylinesResDto{
 			Status:  false,
-			Message: "failed to update polylines",
+			Message: "Failed to update polylines: " + err.Error(),
 		})
+	}
+
+	if result.MatchedCount == 0 {
+		fmt.Println("92")
+		newPolyline := entity.GuardLocationToPickupLocationPolylines{
+			GuardId:   guardData.Id,
+			GuardRole: guardRoleForBooking,
+			Polylines: polyLines,
+		}
+
+		insertUpdate := bson.M{
+			"$addToSet": bson.M{
+				"guardLocationToPickupLocationPolylines": newPolyline,
+			},
+		}
+
+		_, err = database.GetCollection("booking").UpdateOne(ctx, filter, insertUpdate)
+		if err != nil {
+			return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PolylinesResDto{
+				Status:  false,
+				Message: "Failed to insert new polylines: " + err.Error(),
+			})
+		}
 	}
 
 	websocket.SendWebsocketPolylineData(data.BookingId, booking.CustomerId)
