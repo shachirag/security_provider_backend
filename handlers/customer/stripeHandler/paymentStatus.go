@@ -103,7 +103,7 @@ func updatePaymentStatusNew(status string, bookingId string) error {
 		"$set": bson.M{"paymentStatus": status},
 	}
 
-	_, err := database.GetCollection("booking").UpdateOne(ctx, filter, update)
+	_, err := database.GetCollection("booking").UpdateMany(ctx, filter, update)
 	if err != nil {
 		return err
 	}

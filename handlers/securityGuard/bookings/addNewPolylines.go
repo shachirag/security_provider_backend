@@ -2,7 +2,6 @@ package guardBookingHandler
 
 import (
 	"context"
-	"fmt"
 	"security_provider_backend/database"
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
@@ -89,7 +88,6 @@ func AddNewPolylines(c *fiber.Ctx) error {
 	}
 
 	if result.MatchedCount == 0 {
-		fmt.Println("92")
 		newPolyline := entity.GuardLocationToPickupLocationPolylines{
 			GuardId:   guardData.Id,
 			GuardRole: guardRoleForBooking,

@@ -12,6 +12,7 @@ type AdminEntity struct {
 	LastName                  string             `json:"lastName" bson:"lastName"`
 	Email                     string             `json:"email" bson:"email"`
 	Image                     string             `json:"image" bson:"image"`
+	IsDeleted                 bool               `json:"isDeleted" bson:"isDeleted"`
 	Password                  string             `json:"password" bson:"password"`
 	PhoneNumber               PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
 	TotalUnreadCounts         int64              `json:"totalUnreadCounts" bson:"totalUnreadCounts"`
