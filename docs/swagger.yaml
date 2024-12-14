@@ -203,6 +203,32 @@ definitions:
       status:
         type: string
     type: object
+  bookings.AllGuards:
+    properties:
+      firstName:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      lastName:
+        type: string
+      role:
+        type: string
+    type: object
+  bookings.AllVehicles:
+    properties:
+      assetNumber:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      name:
+        type: string
+      role:
+        type: string
+    type: object
   bookings.AvailableGuards:
     properties:
       avgRating:
@@ -513,6 +539,14 @@ definitions:
       alAllActiveEmergencyToastsReslActiveEmergencyToastsRes:
         items:
           $ref: '#/definitions/bookings.AllActiveEmergencyToastsRes'
+        type: array
+      allGuards:
+        items:
+          $ref: '#/definitions/bookings.AllGuards'
+        type: array
+      allVehicles:
+        items:
+          $ref: '#/definitions/bookings.AllVehicles'
         type: array
       bookingDateTime:
         type: string
@@ -955,6 +989,20 @@ definitions:
       status:
         type: boolean
     type: object
+  commonApis.EndMainTimerOrStartExtraTimeReqDto:
+    properties:
+      stopExtraTimer:
+        $ref: '#/definitions/commonApis.StopExtraTimer'
+      type:
+        type: string
+    type: object
+  commonApis.EndMainTimerOrStartExtraTimeResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   commonApis.EntouragePackages:
     properties:
       armedType:
@@ -1061,6 +1109,11 @@ definitions:
         type: string
       status:
         type: boolean
+    type: object
+  commonApis.StopExtraTimer:
+    properties:
+      extraTimeInMinutes:
+        type: integer
     type: object
   commonApis.UnarmedType:
     properties:
@@ -1349,6 +1402,8 @@ definitions:
         type: string
       entourage:
         $ref: '#/definitions/entourage.Entourage'
+      guardOverTimePrice:
+        type: number
       guardType:
         type: string
       price:
@@ -1793,6 +1848,20 @@ definitions:
       status:
         type: boolean
     type: object
+  guardBookings.BookingTimerMain:
+    properties:
+      extraTimer:
+        allOf:
+        - $ref: '#/definitions/guardBookings.ExtraTimer'
+        description: TotalAllotedHoursInHrs            int64       `json:"totalAllotedHoursInHrs"
+          bson:"totalAllotedHoursInHrs"`
+      isCustomerGivePermissionToEndTrip:
+        type: boolean
+      startTime:
+        type: string
+      status:
+        type: string
+    type: object
   guardBookings.Bookings:
     properties:
       amount:
@@ -1943,6 +2012,17 @@ definitions:
       status:
         type: boolean
     type: object
+  guardBookings.ExtraTimer:
+    properties:
+      extraTimeInMinutes:
+        type: integer
+      paymemtStatus:
+        type: string
+      status:
+        type: string
+      totalPriceAfterExtraTime:
+        type: number
+    type: object
   guardBookings.GenrateOtpResDto:
     properties:
       message:
@@ -1960,6 +2040,8 @@ definitions:
         $ref: '#/definitions/guardBookings.PhoneNumber'
       assist:
         $ref: '#/definitions/guardBookings.AssistData'
+      bookingTimerMain:
+        $ref: '#/definitions/guardBookings.BookingTimerMain'
       customerAdminChannelUnreadCounts:
         $ref: '#/definitions/guardBookings.CustomerAdminChannelUnreadCounts'
       customerGuardChannelUnreadCounts:
@@ -2143,6 +2225,8 @@ definitions:
         type: string
       bookingFromDateTime:
         type: string
+      bookingTimerMain:
+        $ref: '#/definitions/guardBookings.BookingTimerMain'
       bookingToDateTime:
         type: string
       customer:
@@ -2539,6 +2623,8 @@ definitions:
     type: object
   onsiteProtection.AddBookingReqDto:
     properties:
+      guardOverTimePrice:
+        type: number
       guardType:
         type: string
       location:
@@ -2618,6 +2704,20 @@ definitions:
         type: string
       status:
         type: boolean
+    type: object
+  onsiteProtection.BookingTimerMain:
+    properties:
+      extraTimer:
+        allOf:
+        - $ref: '#/definitions/onsiteProtection.ExtraTimer'
+        description: TotalAllotedHoursInHrs            int64       `json:"totalAllotedHoursInHrs"
+          bson:"totalAllotedHoursInHrs"`
+      isCustomerGivePermissionToEndTrip:
+        type: boolean
+      startTime:
+        type: string
+      status:
+        type: string
     type: object
   onsiteProtection.BookingsPaginationResponse:
     properties:
@@ -2714,6 +2814,17 @@ definitions:
           $ref: '#/definitions/onsiteProtection.MoreLocations'
         type: array
     type: object
+  onsiteProtection.ExtraTimer:
+    properties:
+      extraTimeInMinutes:
+        type: integer
+      paymemtStatus:
+        type: string
+      status:
+        type: string
+      totalPriceAfterExtraTime:
+        type: number
+    type: object
   onsiteProtection.GetApprovedBookingsPaginationRes:
     properties:
       data:
@@ -2733,6 +2844,8 @@ definitions:
         type: string
       bookingId:
         type: string
+      bookingTimerMain:
+        $ref: '#/definitions/onsiteProtection.BookingTimerMain'
       bookingToDateTime:
         type: string
       customerAdminChannelUnreadCounts:
@@ -2855,6 +2968,8 @@ definitions:
         $ref: '#/definitions/onsiteProtection.PhoneNumber'
       assist:
         $ref: '#/definitions/onsiteProtection.AssistData'
+      bookingTimerMain:
+        $ref: '#/definitions/onsiteProtection.BookingTimerMain'
       customerAdminChannelUnreadCounts:
         $ref: '#/definitions/onsiteProtection.CustomerAdminChannelUnreadCounts'
       customerGuardChannelUnreadCounts:
@@ -3649,6 +3764,8 @@ definitions:
     properties:
       dateTime:
         type: string
+      guardOverTimePrice:
+        type: number
       guardType:
         type: string
       locations:
@@ -6001,6 +6118,28 @@ paths:
       summary: Verify timer OTP
       tags:
       - guard bookings
+  /guard/bookings/endMainTimerOrStartExtraTime:
+    put:
+      consumes:
+      - application/json
+      description: endMainTimerOrStartExtraTime
+      parameters:
+      - description: Verify 4 digit OTP
+        in: body
+        name: guard
+        required: true
+        schema:
+          $ref: '#/definitions/commonApis.EndMainTimerOrStartExtraTimeReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/commonApis.EndMainTimerOrStartExtraTimeResDto'
+      summary: endMainTimerOrStartExtraTime
+      tags:
+      - customer bookings
   /guard/bookings/get-booking-status:
     get:
       consumes:

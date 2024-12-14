@@ -3141,6 +3141,40 @@ const docTemplate = `{
                 }
             }
         },
+        "/guard/bookings/endMainTimerOrStartExtraTime": {
+            "put": {
+                "description": "endMainTimerOrStartExtraTime",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer bookings"
+                ],
+                "summary": "endMainTimerOrStartExtraTime",
+                "parameters": [
+                    {
+                        "description": "Verify 4 digit OTP",
+                        "name": "guard",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/commonApis.EndMainTimerOrStartExtraTimeReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/commonApis.EndMainTimerOrStartExtraTimeResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/bookings/get-booking-status": {
             "get": {
                 "description": "Fetch booking status",
@@ -4292,6 +4326,46 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.AllGuards": {
+            "type": "object",
+            "properties": {
+                "firstName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "role": {
+                    "type": "string"
+                }
+            }
+        },
+        "bookings.AllVehicles": {
+            "type": "object",
+            "properties": {
+                "assetNumber": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "role": {
+                    "type": "string"
+                }
+            }
+        },
         "bookings.AvailableGuards": {
             "type": "object",
             "properties": {
@@ -4767,6 +4841,18 @@ const docTemplate = `{
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/bookings.AllActiveEmergencyToastsRes"
+                    }
+                },
+                "allGuards": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.AllGuards"
+                    }
+                },
+                "allVehicles": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.AllVehicles"
                     }
                 },
                 "bookingDateTime": {
@@ -5447,6 +5533,28 @@ const docTemplate = `{
                 }
             }
         },
+        "commonApis.EndMainTimerOrStartExtraTimeReqDto": {
+            "type": "object",
+            "properties": {
+                "stopExtraTimer": {
+                    "$ref": "#/definitions/commonApis.StopExtraTimer"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "commonApis.EndMainTimerOrStartExtraTimeResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "commonApis.EntouragePackages": {
             "type": "object",
             "properties": {
@@ -5608,6 +5716,14 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "commonApis.StopExtraTimer": {
+            "type": "object",
+            "properties": {
+                "extraTimeInMinutes": {
+                    "type": "integer"
                 }
             }
         },
@@ -6055,6 +6171,9 @@ const docTemplate = `{
                 },
                 "entourage": {
                     "$ref": "#/definitions/entourage.Entourage"
+                },
+                "guardOverTimePrice": {
+                    "type": "number"
                 },
                 "guardType": {
                     "type": "string"
@@ -6746,6 +6865,28 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.BookingTimerMain": {
+            "type": "object",
+            "properties": {
+                "extraTimer": {
+                    "description": "TotalAllotedHoursInHrs            int64       ` + "`" + `json:\"totalAllotedHoursInHrs\" bson:\"totalAllotedHoursInHrs\"` + "`" + `",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/guardBookings.ExtraTimer"
+                        }
+                    ]
+                },
+                "isCustomerGivePermissionToEndTrip": {
+                    "type": "boolean"
+                },
+                "startTime": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
         "guardBookings.Bookings": {
             "type": "object",
             "properties": {
@@ -6979,6 +7120,23 @@ const docTemplate = `{
                 }
             }
         },
+        "guardBookings.ExtraTimer": {
+            "type": "object",
+            "properties": {
+                "extraTimeInMinutes": {
+                    "type": "integer"
+                },
+                "paymemtStatus": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "totalPriceAfterExtraTime": {
+                    "type": "number"
+                }
+            }
+        },
         "guardBookings.GenrateOtpResDto": {
             "type": "object",
             "properties": {
@@ -7004,6 +7162,9 @@ const docTemplate = `{
                 },
                 "assist": {
                     "$ref": "#/definitions/guardBookings.AssistData"
+                },
+                "bookingTimerMain": {
+                    "$ref": "#/definitions/guardBookings.BookingTimerMain"
                 },
                 "customerAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/guardBookings.CustomerAdminChannelUnreadCounts"
@@ -7282,6 +7443,9 @@ const docTemplate = `{
                 },
                 "bookingFromDateTime": {
                     "type": "string"
+                },
+                "bookingTimerMain": {
+                    "$ref": "#/definitions/guardBookings.BookingTimerMain"
                 },
                 "bookingToDateTime": {
                     "type": "string"
@@ -7895,6 +8059,9 @@ const docTemplate = `{
         "onsiteProtection.AddBookingReqDto": {
             "type": "object",
             "properties": {
+                "guardOverTimePrice": {
+                    "type": "number"
+                },
                 "guardType": {
                     "type": "string"
                 },
@@ -8016,6 +8183,28 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "onsiteProtection.BookingTimerMain": {
+            "type": "object",
+            "properties": {
+                "extraTimer": {
+                    "description": "TotalAllotedHoursInHrs            int64       ` + "`" + `json:\"totalAllotedHoursInHrs\" bson:\"totalAllotedHoursInHrs\"` + "`" + `",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/onsiteProtection.ExtraTimer"
+                        }
+                    ]
+                },
+                "isCustomerGivePermissionToEndTrip": {
+                    "type": "boolean"
+                },
+                "startTime": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
                 }
             }
         },
@@ -8167,6 +8356,23 @@ const docTemplate = `{
                 }
             }
         },
+        "onsiteProtection.ExtraTimer": {
+            "type": "object",
+            "properties": {
+                "extraTimeInMinutes": {
+                    "type": "integer"
+                },
+                "paymemtStatus": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "totalPriceAfterExtraTime": {
+                    "type": "number"
+                }
+            }
+        },
         "onsiteProtection.GetApprovedBookingsPaginationRes": {
             "type": "object",
             "properties": {
@@ -8195,6 +8401,9 @@ const docTemplate = `{
                 },
                 "bookingId": {
                     "type": "string"
+                },
+                "bookingTimerMain": {
+                    "$ref": "#/definitions/onsiteProtection.BookingTimerMain"
                 },
                 "bookingToDateTime": {
                     "type": "string"
@@ -8380,6 +8589,9 @@ const docTemplate = `{
                 },
                 "assist": {
                     "$ref": "#/definitions/onsiteProtection.AssistData"
+                },
+                "bookingTimerMain": {
+                    "$ref": "#/definitions/onsiteProtection.BookingTimerMain"
                 },
                 "customerAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/onsiteProtection.CustomerAdminChannelUnreadCounts"
@@ -9601,6 +9813,9 @@ const docTemplate = `{
             "properties": {
                 "dateTime": {
                     "type": "string"
+                },
+                "guardOverTimePrice": {
+                    "type": "number"
                 },
                 "guardType": {
                     "type": "string"

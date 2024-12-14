@@ -1,0 +1,133 @@
+package commonApis
+
+import (
+	"security_provider_backend/database"
+	commonApis "security_provider_backend/dto/customer/bookings/commonApis"
+	middleware "security_provider_backend/dto/middleware"
+	"security_provider_backend/entity"
+	"time"
+
+	"github.com/gofiber/fiber/v2"
+	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/mongo"
+)
+
+// @Summary endMainTimerOrStartExtraTime
+// @Description endMainTimerOrStartExtraTime
+// @Tags customer bookings
+// @Accept application/json
+// @Param guard body commonApis.EndMainTimerOrStartExtraTimeReqDto true "Verify 4 digit OTP"
+// @Produce json
+// @Success 200 {object} commonApis.EndMainTimerOrStartExtraTimeResDto
+// @Router /guard/bookings/endMainTimerOrStartExtraTime [put]
+func EndMainTimerOrStartExtraTime(c *fiber.Ctx) error {
+
+	var (
+		bookingColl = database.GetCollection("booking")
+		data        commonApis.EndMainTimerOrStartExtraTimeReqDto
+		booking     entity.BookingEntity
+	)
+
+	err := c.BodyParser(&data)
+	if err != nil {
+		return c.Status(500).JSON(commonApis.EndMainTimerOrStartExtraTimeResDto{
+			Status:  false,
+			Message: err.Error(),
+		})
+	}
+
+	customerData := middleware.GetMiddlewareData(c)
+
+	filter := bson.M{
+		"status":     "ongoing",
+		"customerId": customerData.Id,
+	}
+
+	err = bookingColl.FindOne(ctx, filter).Decode(&booking)
+	if err != nil {
+		if err == mongo.ErrNoDocuments {
+			return c.Status(400).JSON(commonApis.EndMainTimerOrStartExtraTimeResDto{
+				Status:  false,
+				Message: "Booking not found",
+			})
+		}
+
+		return c.Status(500).JSON(commonApis.EndMainTimerOrStartExtraTimeResDto{
+			Status:  false,
+			Message: "Internal server error, while fetching the booking: " + err.Error(),
+		})
+	}
+
+	var update bson.M
+
+	switch data.Type {
+	case "endMainTime":
+		update = bson.M{
+			"$set": bson.M{
+				"bookingTimerMain.status":                            "ended",
+				"bookingTimerMain.isCustomerGivePermissionToEndTrip": true,
+			},
+		}
+
+	case "startExtraTimer":
+		if booking.BookingTimerMain.Status != "ended" {
+			return c.Status(400).JSON(commonApis.EndMainTimerOrStartExtraTimeResDto{
+				Status:  false,
+				Message: "Main timer must be ended before starting extra time",
+			})
+		}
+		update = bson.M{
+			"$set": bson.M{
+				"bookingTimerMain.extraTimer": bson.M{
+					"extraTimeInMinutes":       0,
+					"status":                   "started",
+					"startTime":                time.Now().UTC(),
+					"totalPriceAfterExtraTime": 0,
+				},
+				"bookingTimerMain.isCustomerGivePermissionToEndTrip": false,
+				"bookingTimerMain.status":                            "ended",
+			},
+		}
+
+	case "endExtraTimer":
+		if data.StopExtraTimer == nil {
+			return c.Status(400).JSON(commonApis.EndMainTimerOrStartExtraTimeResDto{
+				Status:  false,
+				Message: "StopExtraTimer details are required to end extra time",
+			})
+		}
+		extraTimeInHours := float64(data.StopExtraTimer.ExtraTimeInMinutes) / 60
+
+		totalPrice := extraTimeInHours * booking.GuardOverTimePrice
+		update = bson.M{
+			"$set": bson.M{
+				"bookingTimerMain.extraTimer": bson.M{
+					"extraTimeInMinutes":       data.StopExtraTimer.ExtraTimeInMinutes,
+					"totalPriceAfterExtraTime": totalPrice,
+					"status":                   "ended",
+					"endTime":                  time.Now().UTC(),
+				},
+				"bookingTimerMain.isCustomerGivePermissionToEndTrip": true,
+			},
+		}
+
+	default:
+		return c.Status(400).JSON(commonApis.EndMainTimerOrStartExtraTimeResDto{
+			Status:  false,
+			Message: "Invalid type provided",
+		})
+	}
+
+	_, err = bookingColl.UpdateOne(ctx, filter, update)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(commonApis.EndMainTimerOrStartExtraTimeResDto{
+			Status:  false,
+			Message: "Failed to update booking: " + err.Error(),
+		})
+	}
+
+	return c.Status(200).JSON(commonApis.EndMainTimerOrStartExtraTimeResDto{
+		Status:  true,
+		Message: "Operation completed successfully",
+	})
+}

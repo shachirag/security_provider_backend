@@ -77,6 +77,7 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	bookings.Get("/get-approved-booking-detail/:id", commonApis.FetchBookingById)
 	bookings.Post("/add-review", commonApis.AddGuardReview)
 	bookings.Get("/get-booking-status", commonApis.CheckBookingStatus)
+	bookings.Put("/endMainTimerOrStartExtraTime", commonApis.EndMainTimerOrStartExtraTime)
 	bookings.Get("/get-notifications", commonApis.GetAllNotifications)
 
 	//google apis

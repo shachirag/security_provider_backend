@@ -3,12 +3,13 @@ package entourage
 import "go.mongodb.org/mongo-driver/bson/primitive"
 
 type AddBookingReqDto struct {
-	UserID    string         `json:"userId"`
-	GuardType string         `json:"guardType"`
-	Purpose   string         `json:"purpose"`
-	DateTime  string         `json:"dateTime"`
-	Entourage Entourage      `json:"entourage"`
-	Price     EntouragePrice `json:"price"`
+	UserID             string         `json:"userId"`
+	GuardType          string         `json:"guardType"`
+	GuardOverTimePrice float64        `json:"guardOverTimePrice"`
+	Purpose            string         `json:"purpose"`
+	DateTime           string         `json:"dateTime"`
+	Entourage          Entourage      `json:"entourage"`
+	Price              EntouragePrice `json:"price"`
 }
 
 type Entourage struct {

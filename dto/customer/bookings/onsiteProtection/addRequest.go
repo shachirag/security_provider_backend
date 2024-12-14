@@ -1,11 +1,12 @@
 package onsiteProtection
 
 type AddBookingReqDto struct {
-	UserID    string   `json:"userId"`
-	GuardType string   `json:"guardType"`
-	Purpose   string   `json:"purpose"`
-	Location  Location `json:"location"`
-	Price     Price    `json:"price"`
+	UserID             string   `json:"userId"`
+	GuardType          string   `json:"guardType"`
+	GuardOverTimePrice float64  `json:"guardOverTimePrice" bson:"guardOverTimePrice"`
+	Purpose            string   `json:"purpose"`
+	Location           Location `json:"location"`
+	Price              Price    `json:"price"`
 }
 
 type Site struct {

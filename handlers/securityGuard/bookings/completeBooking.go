@@ -54,6 +54,20 @@ func CompleteBooking(c *fiber.Ctx) error {
 		})
 	}
 
+	if booking.BookingTimerMain != nil && booking.BookingTimerMain.Status == "started" {
+		return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PickupDetailResDto{
+			Status:  false,
+			Message: "Cannot end the trip because the customer timer is still running. Please ask the customer to stop the timer.",
+		})
+	}
+
+	if booking.BookingTimerMain != nil && booking.BookingTimerMain.ExtraTimer != nil && booking.BookingTimerMain.ExtraTimer.Status == "started" {
+		return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PickupDetailResDto{
+			Status:  false,
+			Message: "Cannot end the trip because the extra timer is still running. Please ask the customer to stop the extra timer.",
+		})
+	}
+
 	guardIds := []primitive.ObjectID{}
 	for _, guard := range booking.GuardVechileInformation.Guards {
 		guardIds = append(guardIds, guard.Id)

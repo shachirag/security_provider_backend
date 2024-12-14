@@ -1,13 +1,14 @@
 package securityRideShare
 
 type AddBookingReqDto struct {
-	UserID    string    `json:"userId"`
-	GuardType string    `json:"guardType"`
-	Purpose   string    `json:"purpose"`
-	DateTime  string    `json:"dateTime"`
-	SubType   string    `json:"subType"`
-	Price     Price     `json:"price"`
-	Locations Locations `json:"locations"`
+	UserID             string    `json:"userId"`
+	GuardType          string    `json:"guardType"`
+	GuardOverTimePrice float64   `json:"guardOverTimePrice" bson:"guardOverTimePrice"`
+	Purpose            string    `json:"purpose"`
+	DateTime           string    `json:"dateTime"`
+	SubType            string    `json:"subType"`
+	Price              Price     `json:"price"`
+	Locations          Locations `json:"locations"`
 }
 type DurationPrice struct {
 	DurationInHour int64   `json:"durationInHour"`

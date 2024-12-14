@@ -4,6 +4,7 @@ import (
 	"security_provider_backend/database"
 	onsiteProtection "security_provider_backend/dto/customer/bookings/onsiteProtection"
 	middleware "security_provider_backend/dto/middleware"
+	"time"
 
 	"security_provider_backend/entity"
 
@@ -188,6 +189,26 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 		totalMinutes = booking.Assist.TotalMinutes
 	}
 
+	var bookingTimerMainIsCustomerGivePermissionToEndTrip bool
+	var bookingTimerMainStartTime time.Time
+	var bookingTimerMainStatus string
+	var bookingTimerMainExtraTimeInMinutes int64
+	var bookingTimerMainExtraTimeStatus string
+	var bookingTimerMainExtraTimePaymemtStatus string
+	var bookingTimerMainExtraTimeTotalPriceAfterExtraTime float64
+	if booking.BookingTimerMain != nil {
+		bookingTimerMainIsCustomerGivePermissionToEndTrip = booking.BookingTimerMain.IsCustomerGivePermissionToEndTrip
+		bookingTimerMainStartTime = booking.BookingTimerMain.StartTime
+		bookingTimerMainStatus = booking.BookingTimerMain.Status
+	}
+
+	if booking.BookingTimerMain != nil && booking.BookingTimerMain.ExtraTimer != nil {
+		bookingTimerMainExtraTimeInMinutes = booking.BookingTimerMain.ExtraTimer.ExtraTimeInMinutes
+		bookingTimerMainExtraTimeStatus = booking.BookingTimerMain.ExtraTimer.Status
+		bookingTimerMainExtraTimePaymemtStatus = booking.BookingTimerMain.ExtraTimer.PaymemtStatus
+		bookingTimerMainExtraTimeTotalPriceAfterExtraTime = booking.BookingTimerMain.ExtraTimer.TotalPriceAfterExtraTime
+	}
+
 	var lastTimerStartTime string
 	if booking.Assist != nil && len(booking.Assist.Timer) > 0 {
 		lastTimerStartTime = booking.Assist.Timer[len(booking.Assist.Timer)-1].StartTime.String()
@@ -289,6 +310,17 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 			TotalMinutes:       totalMinutes,
 			PaymentStatus:      paymentStatus,
 			LastTimerStartTime: lastTimerStartTime,
+		},
+		BookingTimerMain: &onsiteProtection.BookingTimerMain{
+			IsCustomerGivePermissionToEndTrip: bookingTimerMainIsCustomerGivePermissionToEndTrip,
+			StartTime:                         bookingTimerMainStartTime,
+			Status:                            bookingTimerMainStatus,
+			ExtraTimer: &onsiteProtection.ExtraTimer{
+				Status:                   bookingTimerMainExtraTimeStatus,
+				PaymemtStatus:            bookingTimerMainExtraTimePaymemtStatus,
+				ExtraTimeInMinutes:       bookingTimerMainExtraTimeInMinutes,
+				TotalPriceAfterExtraTime: bookingTimerMainExtraTimeTotalPriceAfterExtraTime,
+			},
 		},
 	}
 

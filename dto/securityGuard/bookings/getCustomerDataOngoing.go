@@ -1,6 +1,8 @@
 package guardBookings
 
 import (
+	"time"
+
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
@@ -30,6 +32,22 @@ type GetCustomerDataByBookingIdRes struct {
 	CustomerAdminChannelUnreadCounts CustomerAdminChannelUnreadCounts `json:"customerAdminChannelUnreadCounts" bson:"customerAdminChannelUnreadCounts"`
 	Assist                           *AssistData                      `json:"assist,omitempty" bson:"assist,omitempty"`
 	Emergency                        *EmergencyData                   `json:"emergency,omitempty" bson:"emergency,omitempty"`
+	BookingTimerMain                 *BookingTimerMain                `json:"bookingTimerMain,omitempty" bson:"bookingTimerMain,omitempty"`
+}
+
+type BookingTimerMain struct {
+	IsCustomerGivePermissionToEndTrip bool      `json:"isCustomerGivePermissionToEndTrip" bson:"isCustomerGivePermissionToEndTrip"`
+	StartTime                         time.Time `json:"startTime" bson:"startTime"`
+	Status                            string    `json:"status" bson:"status"`
+	// TotalAllotedHoursInHrs            int64       `json:"totalAllotedHoursInHrs" bson:"totalAllotedHoursInHrs"`
+	ExtraTimer *ExtraTimer `json:"extraTimer,omitempty" bson:"extraTimer,omitempty"`
+}
+
+type ExtraTimer struct {
+	ExtraTimeInMinutes       int64   `json:"extraTimeInMinutes" bson:"extraTimeInMinutes"`
+	Status                   string  `json:"status" bson:"status"`
+	PaymemtStatus            string  `json:"paymemtStatus" bson:"paymemtStatus"`
+	TotalPriceAfterExtraTime float64 `json:"totalPriceAfterExtraTime" bson:"totalPriceAfterExtraTime"`
 }
 
 type EmergencyData struct {

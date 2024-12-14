@@ -56,7 +56,7 @@ func WebsocketLocation(c *fiber.Ctx) error {
 
 	// Check if guardId exists
 	bookingFilter := bson.M{
-		"_id": data.Body.Payload.BookingId,
+		"_id":                          data.Body.Payload.BookingId,
 		"guardCurrentLocation.guardId": data.Body.Payload.GuardId,
 	}
 
@@ -138,9 +138,49 @@ func WebsocketLocation(c *fiber.Ctx) error {
 					"$set": bson.M{"guardNearByNotificationSent": true},
 				})
 				if err != nil {
-					fmt.Println("Failed to update notification flag" + err.Error())
 					return c.Status(fiber.StatusInternalServerError).SendString("Failed to update notification flag")
 				}
+			}
+		}
+	}
+
+	var destinationCoordinates []float64
+	if booking.Type == "Security Ride Share" && booking.SubType != nil && *booking.SubType == "Single Ride" && booking.Location != nil {
+		destinationCoordinates = booking.Location.Drop.Coordinates
+	}
+
+	if destinationCoordinates != nil {
+		distanceToDestination := CalculateDistance(
+			data.Body.Payload.Location.Latitude,
+			data.Body.Payload.Location.Longitude,
+			destinationCoordinates[1],
+			destinationCoordinates[0],
+		)
+
+		if distanceToDestination <= 0.5 && !booking.GuardNearDestinationNotificationSent {
+			title := "Near Destination"
+			body := "You are within 500 meters of your destination. Would you like to extend the booking or end it?"
+
+			notifData := map[string]string{
+				"type":        "near-destination",
+				"bookingId":   data.Body.Payload.BookingId.Hex(),
+				"bookingType": booking.Type,
+			}
+
+			utils.SendNotificationToUser(
+				customer.DeviceInfo.Token,
+				customer.DeviceInfo.Type,
+				title,
+				body,
+				notifData,
+				booking.CustomerId,
+			)
+
+			_, err := database.GetCollection("booking").UpdateOne(ctx, filter, bson.M{
+				"$set": bson.M{"guardNearDestinationNotificationSent": true},
+			})
+			if err != nil {
+				return c.Status(fiber.StatusInternalServerError).SendString("Failed to update notification flag")
 			}
 		}
 	}

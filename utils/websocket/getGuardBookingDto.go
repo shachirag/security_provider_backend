@@ -4,6 +4,7 @@ import (
 	"security_provider_backend/database"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 	"security_provider_backend/entity"
+	"time"
 
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -78,6 +79,26 @@ func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *guard
 		}
 	}
 
+	var bookingTimerMainIsCustomerGivePermissionToEndTrip bool
+	var bookingTimerMainStartTime time.Time
+	var bookingTimerMainStatus string
+	var bookingTimerMainExtraTimeInMinutes int64
+	var bookingTimerMainExtraTimeStatus string
+	var bookingTimerMainExtraTimePaymemtStatus string
+	var bookingTimerMainExtraTimeTotalPriceAfterExtraTime float64
+	if booking.BookingTimerMain != nil {
+		bookingTimerMainIsCustomerGivePermissionToEndTrip = booking.BookingTimerMain.IsCustomerGivePermissionToEndTrip
+		bookingTimerMainStartTime = booking.BookingTimerMain.StartTime
+		bookingTimerMainStatus = booking.BookingTimerMain.Status
+	}
+
+	if booking.BookingTimerMain != nil && booking.BookingTimerMain.ExtraTimer != nil {
+		bookingTimerMainExtraTimeInMinutes = booking.BookingTimerMain.ExtraTimer.ExtraTimeInMinutes
+		bookingTimerMainExtraTimeStatus = booking.BookingTimerMain.ExtraTimer.Status
+		bookingTimerMainExtraTimePaymemtStatus = booking.BookingTimerMain.ExtraTimer.PaymemtStatus
+		bookingTimerMainExtraTimeTotalPriceAfterExtraTime = booking.BookingTimerMain.ExtraTimer.TotalPriceAfterExtraTime
+	}
+
 	bookinObj := guardBookings.GetSecurityGuardBookingRes{
 		Id:            booking.Id,
 		Type:          booking.Type,
@@ -116,6 +137,17 @@ func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *guard
 			LastTimerStartTime: lastTimerStartTime,
 		},
 		Emergency: emergencyData,
+		BookingTimerMain: &guardBookings.BookingTimerMain{
+			IsCustomerGivePermissionToEndTrip: bookingTimerMainIsCustomerGivePermissionToEndTrip,
+			StartTime:                         bookingTimerMainStartTime,
+			Status:                            bookingTimerMainStatus,
+			ExtraTimer: &guardBookings.ExtraTimer{
+				Status:                   bookingTimerMainExtraTimeStatus,
+				PaymemtStatus:            bookingTimerMainExtraTimePaymemtStatus,
+				ExtraTimeInMinutes:       bookingTimerMainExtraTimeInMinutes,
+				TotalPriceAfterExtraTime: bookingTimerMainExtraTimeTotalPriceAfterExtraTime,
+			},
+		},
 	}
 
 	return &bookinObj

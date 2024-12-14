@@ -84,6 +84,16 @@ func VerifyOtpForBooking(c *fiber.Ctx) error {
 		},
 	}
 
+	if booking.Type == "Onsite Protection" || booking.Type == "Entourage" || booking.Type == "Security Ride Share" {
+		timerMain := entity.BookingTimerMain{
+			StartTime: time.Now().UTC(),
+			Status:    "started",
+			// TotalAllotedHoursInHrs:            8,
+			IsCustomerGivePermissionToEndTrip: false,
+		}
+		update["$set"].(bson.M)["bookingTimerMain"] = timerMain
+	}
+
 	_, err = bookingColl.UpdateOne(ctx, filter, update)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{

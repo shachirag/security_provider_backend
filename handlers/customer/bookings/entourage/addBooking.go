@@ -103,14 +103,15 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 
 	id := primitive.NewObjectID()
 	bookingEntity = entity.BookingEntity{
-		Id:         id,
-		GuardType:  data.GuardType,
-		Type:       "Entourage",
-		BookingId:  bookingId,
-		Reason:     data.Purpose,
-		CustomerId: customerID,
-		Otp:        otp,
-		DateTime:   &dateTime,
+		Id:                 id,
+		GuardType:          data.GuardType,
+		Type:               "Entourage",
+		GuardOverTimePrice: data.GuardOverTimePrice,
+		BookingId:          bookingId,
+		Reason:             data.Purpose,
+		CustomerId:         customerID,
+		Otp:                otp,
+		DateTime:           &dateTime,
 		Price: entity.Price{
 			SubTotal:    data.Price.SubTotal,
 			MichTax:     data.Price.MichTax,
@@ -164,12 +165,13 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 			},
 			MoreLocations: moreLocations,
 		},
-		PaymentStatus:               "initiated",
-		Status:                      "pending",
-		OngoingStatus:               "pending",
-		GuardNearByNotificationSent: false,
-		CreatedAt:                   time.Now().UTC(),
-		UpdatedAt:                   time.Now().UTC(),
+		PaymentStatus:                        "initiated",
+		Status:                               "pending",
+		OngoingStatus:                        "pending",
+		GuardNearByNotificationSent:          false,
+		GuardNearDestinationNotificationSent: false,
+		CreatedAt:                            time.Now().UTC(),
+		UpdatedAt:                            time.Now().UTC(),
 	}
 
 	// paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user)

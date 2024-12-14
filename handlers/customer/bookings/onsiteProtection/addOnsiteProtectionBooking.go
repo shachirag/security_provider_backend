@@ -187,15 +187,16 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 			bookingIdWithSuffix := fmt.Sprintf("%s-%d", bookingId, int(day.Sub(fromDate).Hours()/24)+1)
 
 			bookingEntity = entity.BookingEntity{
-				Id:             primitive.NewObjectID(),
-				GuardType:      data.GuardType,
-				Type:           "Onsite Protection",
-				BookingId:      bookingId,
-				BookingGroupId: &bookingIdWithSuffix,
-				Reason:         data.Purpose,
-				CustomerId:     customerID,
-				Otp:            otp,
-				DateTime:       &dateTime,
+				Id:                 primitive.NewObjectID(),
+				GuardType:          data.GuardType,
+				Type:               "Onsite Protection",
+				BookingId:          bookingId,
+				GuardOverTimePrice: data.GuardOverTimePrice,
+				BookingGroupId:     &bookingIdWithSuffix,
+				Reason:             data.Purpose,
+				CustomerId:         customerID,
+				Otp:                otp,
+				DateTime:           &dateTime,
 				Price: entity.Price{
 					DurationPrice: &entity.DurationPrice{
 						DurationInHour: durationInHour,
@@ -270,12 +271,13 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 					DistanceInKm:   data.Location.DistanceInKm,
 					DurationInMint: data.Location.DurationInMint,
 				},
-				PaymentStatus:               "initiated",
-				Status:                      "pending",
-				OngoingStatus:               "pending",
-				GuardNearByNotificationSent: false,
-				CreatedAt:                   time.Now().UTC(),
-				UpdatedAt:                   time.Now().UTC(),
+				PaymentStatus:                        "initiated",
+				Status:                               "pending",
+				OngoingStatus:                        "pending",
+				GuardNearByNotificationSent:          false,
+				GuardNearDestinationNotificationSent: false,
+				CreatedAt:                            time.Now().UTC(),
+				UpdatedAt:                            time.Now().UTC(),
 			}
 			bookingEntities = append(bookingEntities, bookingEntity)
 		}

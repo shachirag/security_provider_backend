@@ -4,6 +4,7 @@ import (
 	"security_provider_backend/database"
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
+	"time"
 
 	"security_provider_backend/entity"
 
@@ -223,6 +224,26 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		}
 	}
 
+	var bookingTimerMainIsCustomerGivePermissionToEndTrip bool
+	var bookingTimerMainStartTime time.Time
+	var bookingTimerMainStatus string
+	var bookingTimerMainExtraTimeInMinutes int64
+	var bookingTimerMainExtraTimeStatus string
+	var bookingTimerMainExtraTimePaymemtStatus string
+	var bookingTimerMainExtraTimeTotalPriceAfterExtraTime float64
+	if booking.BookingTimerMain != nil {
+		bookingTimerMainIsCustomerGivePermissionToEndTrip = booking.BookingTimerMain.IsCustomerGivePermissionToEndTrip
+		bookingTimerMainStartTime = booking.BookingTimerMain.StartTime
+		bookingTimerMainStatus = booking.BookingTimerMain.Status
+	}
+
+	if booking.BookingTimerMain != nil && booking.BookingTimerMain.ExtraTimer != nil {
+		bookingTimerMainExtraTimeInMinutes = booking.BookingTimerMain.ExtraTimer.ExtraTimeInMinutes
+		bookingTimerMainExtraTimeStatus = booking.BookingTimerMain.ExtraTimer.Status
+		bookingTimerMainExtraTimePaymemtStatus = booking.BookingTimerMain.ExtraTimer.PaymemtStatus
+		bookingTimerMainExtraTimeTotalPriceAfterExtraTime = booking.BookingTimerMain.ExtraTimer.TotalPriceAfterExtraTime
+	}
+
 	customerRes := guardBookings.GetCustomerDataByBookingIdRes{
 		Id:         booking.Id,
 		CustomerId: booking.CustomerId,
@@ -295,6 +316,17 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		},
 		Emergency:   activeEmergency,
 		IsMainGuard: isMainGuard,
+		BookingTimerMain: &guardBookings.BookingTimerMain{
+			IsCustomerGivePermissionToEndTrip: bookingTimerMainIsCustomerGivePermissionToEndTrip,
+			StartTime:                         bookingTimerMainStartTime,
+			Status:                            bookingTimerMainStatus,
+			ExtraTimer: &guardBookings.ExtraTimer{
+				Status:                   bookingTimerMainExtraTimeStatus,
+				PaymemtStatus:            bookingTimerMainExtraTimePaymemtStatus,
+				ExtraTimeInMinutes:       bookingTimerMainExtraTimeInMinutes,
+				TotalPriceAfterExtraTime: bookingTimerMainExtraTimeTotalPriceAfterExtraTime,
+			},
+		},
 	}
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.BookingGuardResDto{

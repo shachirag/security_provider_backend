@@ -17,6 +17,7 @@ type BookingEntity struct {
 	BookingGroupId                         *string                                   `json:"bookingGroupId,omitempty" bson:"bookingGroupId,omitempty"`
 	Price                                  Price                                     `json:"price" bson:"price"`
 	GuardType                              string                                    `json:"guardType" bson:"guardType"`
+	GuardOverTimePrice                     float64                                   `json:"guardOverTimePrice" bson:"guardOverTimePrice"`
 	DateTime                               *time.Time                                `json:"dateTime,omitempty" bson:"dateTime,omitempty"`
 	Otp                                    string                                    `json:"otp" bson:"otp"`
 	GuardVechileInformation                *GuardVechileInformation                  `json:"guardVechileInformation,omitempty" bson:"guardVechileInformation,omitempty"`
@@ -34,8 +35,25 @@ type BookingEntity struct {
 	GuardCurrentLocation                   *[]GuardCurrentLocation                   `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
 	StreamChannelIds                       *StreamChannelIds                         `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 	GuardNearByNotificationSent            bool                                      `json:"guardNearByNotificationSent" bson:"guardNearByNotificationSent"`
+	GuardNearDestinationNotificationSent   bool                                      `json:"guardNearDestinationNotificationSent" bson:"guardNearDestinationNotificationSent"`
 	Assist                                 *Assist                                   `json:"assist,omitempty" bson:"assist,omitempty"`
 	Emergency                              *[]Emergency                              `json:"emergency,omitempty" bson:"emergency,omitempty"`
+	BookingTimerMain                       *BookingTimerMain                         `json:"bookingTimerMain,omitempty" bson:"bookingTimerMain,omitempty"`
+}
+
+type BookingTimerMain struct {
+	IsCustomerGivePermissionToEndTrip bool      `json:"isCustomerGivePermissionToEndTrip" bson:"isCustomerGivePermissionToEndTrip"`
+	StartTime                         time.Time `json:"startTime" bson:"startTime"`
+	Status                            string    `json:"status" bson:"status"`
+	// TotalAllotedHoursInHrs            int64       `json:"totalAllotedHoursInHrs" bson:"totalAllotedHoursInHrs"`
+	ExtraTimer *ExtraTimer `json:"extraTimer,omitempty" bson:"extraTimer,omitempty"`
+}
+
+type ExtraTimer struct {
+	ExtraTimeInMinutes       int64   `json:"extraTimeInMinutes" bson:"extraTimeInMinutes"`
+	Status                   string  `json:"status" bson:"status"`
+	PaymemtStatus            string  `json:"paymemtStatus" bson:"paymemtStatus"`
+	TotalPriceAfterExtraTime float64 `json:"totalPriceAfterExtraTime" bson:"totalPriceAfterExtraTime"`
 }
 
 type DressCode struct {

@@ -149,14 +149,15 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 	otp := utils.Generate4DigitOtp()
 	id := primitive.NewObjectID()
 	bookingEntity = entity.BookingEntity{
-		Id:            id,
-		GuardType:     data.GuardType,
-		Type:          "Security Ride Share",
-		SubType:       &data.SubType,
-		BookingId:     bookingId,
-		Otp:           otp,
-		PaymentStatus: "initiated",
-		CustomerId:    customerID,
+		Id:                 id,
+		GuardType:          data.GuardType,
+		Type:               "Security Ride Share",
+		GuardOverTimePrice: data.GuardOverTimePrice,
+		SubType:            &data.SubType,
+		BookingId:          bookingId,
+		Otp:                otp,
+		PaymentStatus:      "initiated",
+		CustomerId:         customerID,
 		Location: &entity.Locations{
 			VehiclesType: data.Locations.VehiclesType,
 			DressCode: entity.DressCode{
@@ -198,13 +199,14 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 			TotalTaxes:  data.Price.TotalTaxes,
 			TotalAmount: data.Price.TotalAmount,
 		},
-		GuardNearByNotificationSent: false,
-		Reason:                      data.Purpose,
-		DateTime:                    &dateTime,
-		Status:                      "pending",
-		OngoingStatus:               "pending",
-		CreatedAt:                   time.Now().UTC(),
-		UpdatedAt:                   time.Now().UTC(),
+		GuardNearByNotificationSent:          false,
+		GuardNearDestinationNotificationSent: false,
+		Reason:                               data.Purpose,
+		DateTime:                             &dateTime,
+		Status:                               "pending",
+		OngoingStatus:                        "pending",
+		CreatedAt:                            time.Now().UTC(),
+		UpdatedAt:                            time.Now().UTC(),
 	}
 
 	// paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user)

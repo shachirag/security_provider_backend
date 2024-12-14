@@ -3134,6 +3134,40 @@
                 }
             }
         },
+        "/guard/bookings/endMainTimerOrStartExtraTime": {
+            "put": {
+                "description": "endMainTimerOrStartExtraTime",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer bookings"
+                ],
+                "summary": "endMainTimerOrStartExtraTime",
+                "parameters": [
+                    {
+                        "description": "Verify 4 digit OTP",
+                        "name": "guard",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/commonApis.EndMainTimerOrStartExtraTimeReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/commonApis.EndMainTimerOrStartExtraTimeResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/bookings/get-booking-status": {
             "get": {
                 "description": "Fetch booking status",
@@ -4285,6 +4319,46 @@
                 }
             }
         },
+        "bookings.AllGuards": {
+            "type": "object",
+            "properties": {
+                "firstName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "role": {
+                    "type": "string"
+                }
+            }
+        },
+        "bookings.AllVehicles": {
+            "type": "object",
+            "properties": {
+                "assetNumber": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "role": {
+                    "type": "string"
+                }
+            }
+        },
         "bookings.AvailableGuards": {
             "type": "object",
             "properties": {
@@ -4760,6 +4834,18 @@
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/bookings.AllActiveEmergencyToastsRes"
+                    }
+                },
+                "allGuards": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.AllGuards"
+                    }
+                },
+                "allVehicles": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookings.AllVehicles"
                     }
                 },
                 "bookingDateTime": {
@@ -5440,6 +5526,28 @@
                 }
             }
         },
+        "commonApis.EndMainTimerOrStartExtraTimeReqDto": {
+            "type": "object",
+            "properties": {
+                "stopExtraTimer": {
+                    "$ref": "#/definitions/commonApis.StopExtraTimer"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "commonApis.EndMainTimerOrStartExtraTimeResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "commonApis.EntouragePackages": {
             "type": "object",
             "properties": {
@@ -5601,6 +5709,14 @@
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "commonApis.StopExtraTimer": {
+            "type": "object",
+            "properties": {
+                "extraTimeInMinutes": {
+                    "type": "integer"
                 }
             }
         },
@@ -6048,6 +6164,9 @@
                 },
                 "entourage": {
                     "$ref": "#/definitions/entourage.Entourage"
+                },
+                "guardOverTimePrice": {
+                    "type": "number"
                 },
                 "guardType": {
                     "type": "string"
@@ -6739,6 +6858,28 @@
                 }
             }
         },
+        "guardBookings.BookingTimerMain": {
+            "type": "object",
+            "properties": {
+                "extraTimer": {
+                    "description": "TotalAllotedHoursInHrs            int64       `json:\"totalAllotedHoursInHrs\" bson:\"totalAllotedHoursInHrs\"`",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/guardBookings.ExtraTimer"
+                        }
+                    ]
+                },
+                "isCustomerGivePermissionToEndTrip": {
+                    "type": "boolean"
+                },
+                "startTime": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
         "guardBookings.Bookings": {
             "type": "object",
             "properties": {
@@ -6972,6 +7113,23 @@
                 }
             }
         },
+        "guardBookings.ExtraTimer": {
+            "type": "object",
+            "properties": {
+                "extraTimeInMinutes": {
+                    "type": "integer"
+                },
+                "paymemtStatus": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "totalPriceAfterExtraTime": {
+                    "type": "number"
+                }
+            }
+        },
         "guardBookings.GenrateOtpResDto": {
             "type": "object",
             "properties": {
@@ -6997,6 +7155,9 @@
                 },
                 "assist": {
                     "$ref": "#/definitions/guardBookings.AssistData"
+                },
+                "bookingTimerMain": {
+                    "$ref": "#/definitions/guardBookings.BookingTimerMain"
                 },
                 "customerAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/guardBookings.CustomerAdminChannelUnreadCounts"
@@ -7275,6 +7436,9 @@
                 },
                 "bookingFromDateTime": {
                     "type": "string"
+                },
+                "bookingTimerMain": {
+                    "$ref": "#/definitions/guardBookings.BookingTimerMain"
                 },
                 "bookingToDateTime": {
                     "type": "string"
@@ -7888,6 +8052,9 @@
         "onsiteProtection.AddBookingReqDto": {
             "type": "object",
             "properties": {
+                "guardOverTimePrice": {
+                    "type": "number"
+                },
                 "guardType": {
                     "type": "string"
                 },
@@ -8009,6 +8176,28 @@
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "onsiteProtection.BookingTimerMain": {
+            "type": "object",
+            "properties": {
+                "extraTimer": {
+                    "description": "TotalAllotedHoursInHrs            int64       `json:\"totalAllotedHoursInHrs\" bson:\"totalAllotedHoursInHrs\"`",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/onsiteProtection.ExtraTimer"
+                        }
+                    ]
+                },
+                "isCustomerGivePermissionToEndTrip": {
+                    "type": "boolean"
+                },
+                "startTime": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
                 }
             }
         },
@@ -8160,6 +8349,23 @@
                 }
             }
         },
+        "onsiteProtection.ExtraTimer": {
+            "type": "object",
+            "properties": {
+                "extraTimeInMinutes": {
+                    "type": "integer"
+                },
+                "paymemtStatus": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "totalPriceAfterExtraTime": {
+                    "type": "number"
+                }
+            }
+        },
         "onsiteProtection.GetApprovedBookingsPaginationRes": {
             "type": "object",
             "properties": {
@@ -8188,6 +8394,9 @@
                 },
                 "bookingId": {
                     "type": "string"
+                },
+                "bookingTimerMain": {
+                    "$ref": "#/definitions/onsiteProtection.BookingTimerMain"
                 },
                 "bookingToDateTime": {
                     "type": "string"
@@ -8373,6 +8582,9 @@
                 },
                 "assist": {
                     "$ref": "#/definitions/onsiteProtection.AssistData"
+                },
+                "bookingTimerMain": {
+                    "$ref": "#/definitions/onsiteProtection.BookingTimerMain"
                 },
                 "customerAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/onsiteProtection.CustomerAdminChannelUnreadCounts"
@@ -9594,6 +9806,9 @@
             "properties": {
                 "dateTime": {
                     "type": "string"
+                },
+                "guardOverTimePrice": {
+                    "type": "number"
                 },
                 "guardType": {
                     "type": "string"
