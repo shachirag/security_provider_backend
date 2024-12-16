@@ -2719,6 +2719,18 @@ definitions:
       status:
         type: string
     type: object
+  onsiteProtection.BookingTimerMainRemaining:
+    properties:
+      extraTimer:
+        allOf:
+        - $ref: '#/definitions/onsiteProtection.ExtraTimerRemaining'
+        description: TotalAllotedHoursInHrs            int64       `json:"totalAllotedHoursInHrs"
+          bson:"totalAllotedHoursInHrs"`
+      startTime:
+        type: string
+      status:
+        type: string
+    type: object
   onsiteProtection.BookingsPaginationResponse:
     properties:
       bookings:
@@ -2815,6 +2827,17 @@ definitions:
         type: array
     type: object
   onsiteProtection.ExtraTimer:
+    properties:
+      extraTimeInMinutes:
+        type: integer
+      paymemtStatus:
+        type: string
+      status:
+        type: string
+      totalPriceAfterExtraTime:
+        type: number
+    type: object
+  onsiteProtection.ExtraTimerRemaining:
     properties:
       extraTimeInMinutes:
         type: integer
@@ -3012,6 +3035,8 @@ definitions:
     properties:
       assistDetail:
         $ref: '#/definitions/onsiteProtection.AssistDetail'
+      bookingTimerMain:
+        $ref: '#/definitions/onsiteProtection.BookingTimerMainRemaining'
       distanceInKm:
         type: number
       durationInHour:

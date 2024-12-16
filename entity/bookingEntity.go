@@ -44,16 +44,19 @@ type BookingEntity struct {
 type BookingTimerMain struct {
 	IsCustomerGivePermissionToEndTrip bool      `json:"isCustomerGivePermissionToEndTrip" bson:"isCustomerGivePermissionToEndTrip"`
 	StartTime                         time.Time `json:"startTime" bson:"startTime"`
+	EndTime                           time.Time `json:"endTime" bson:"endTime"`
 	Status                            string    `json:"status" bson:"status"`
 	// TotalAllotedHoursInHrs            int64       `json:"totalAllotedHoursInHrs" bson:"totalAllotedHoursInHrs"`
 	ExtraTimer *ExtraTimer `json:"extraTimer,omitempty" bson:"extraTimer,omitempty"`
 }
 
 type ExtraTimer struct {
-	ExtraTimeInMinutes       int64   `json:"extraTimeInMinutes" bson:"extraTimeInMinutes"`
-	Status                   string  `json:"status" bson:"status"`
-	PaymemtStatus            string  `json:"paymemtStatus" bson:"paymemtStatus"`
-	TotalPriceAfterExtraTime float64 `json:"totalPriceAfterExtraTime" bson:"totalPriceAfterExtraTime"`
+	StartTime                time.Time `json:"startTime" bson:"startTime"`
+	EndTime                  time.Time `json:"endTime" bson:"endTime"`
+	ExtraTimeInMinutes       int64     `json:"extraTimeInMinutes" bson:"extraTimeInMinutes"`
+	Status                   string    `json:"status" bson:"status"`
+	PaymemtStatus            string    `json:"paymemtStatus" bson:"paymemtStatus"`
+	TotalPriceAfterExtraTime float64   `json:"totalPriceAfterExtraTime" bson:"totalPriceAfterExtraTime"`
 }
 
 type DressCode struct {

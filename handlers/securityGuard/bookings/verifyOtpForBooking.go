@@ -84,7 +84,7 @@ func VerifyOtpForBooking(c *fiber.Ctx) error {
 		},
 	}
 
-	if booking.Type == "Onsite Protection" || booking.Type == "Entourage" || booking.Type == "Security Ride Share" {
+	if booking.Type == "Onsite Protection" || booking.Type == "Entourage" {
 		timerMain := entity.BookingTimerMain{
 			StartTime: time.Now().UTC(),
 			Status:    "started",

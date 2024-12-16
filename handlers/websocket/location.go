@@ -159,7 +159,8 @@ func WebsocketLocation(c *fiber.Ctx) error {
 
 		if distanceToDestination <= 0.5 && !booking.GuardNearDestinationNotificationSent {
 			title := "Near Destination"
-			body := "You are within 500 meters of your destination. Would you like to extend the booking or end it?"
+			// body := "You are within 500 meters of your destination. Would you like to extend the booking or end it?"
+			body := "You are within 500 meters of your destination."
 
 			notifData := map[string]string{
 				"type":        "near-destination",

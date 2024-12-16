@@ -66,6 +66,7 @@ func EndMainTimerOrStartExtraTime(c *fiber.Ctx) error {
 			"$set": bson.M{
 				"bookingTimerMain.status":                            "ended",
 				"bookingTimerMain.isCustomerGivePermissionToEndTrip": true,
+				"bookingTimerMain.endTime":                           time.Now().UTC(),
 			},
 		}
 

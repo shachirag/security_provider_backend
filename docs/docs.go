@@ -8208,6 +8208,25 @@ const docTemplate = `{
                 }
             }
         },
+        "onsiteProtection.BookingTimerMainRemaining": {
+            "type": "object",
+            "properties": {
+                "extraTimer": {
+                    "description": "TotalAllotedHoursInHrs            int64       ` + "`" + `json:\"totalAllotedHoursInHrs\" bson:\"totalAllotedHoursInHrs\"` + "`" + `",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/onsiteProtection.ExtraTimerRemaining"
+                        }
+                    ]
+                },
+                "startTime": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
         "onsiteProtection.BookingsPaginationResponse": {
             "type": "object",
             "properties": {
@@ -8357,6 +8376,23 @@ const docTemplate = `{
             }
         },
         "onsiteProtection.ExtraTimer": {
+            "type": "object",
+            "properties": {
+                "extraTimeInMinutes": {
+                    "type": "integer"
+                },
+                "paymemtStatus": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "totalPriceAfterExtraTime": {
+                    "type": "number"
+                }
+            }
+        },
+        "onsiteProtection.ExtraTimerRemaining": {
             "type": "object",
             "properties": {
                 "extraTimeInMinutes": {
@@ -8652,6 +8688,9 @@ const docTemplate = `{
             "properties": {
                 "assistDetail": {
                     "$ref": "#/definitions/onsiteProtection.AssistDetail"
+                },
+                "bookingTimerMain": {
+                    "$ref": "#/definitions/onsiteProtection.BookingTimerMainRemaining"
                 },
                 "distanceInKm": {
                     "type": "number"

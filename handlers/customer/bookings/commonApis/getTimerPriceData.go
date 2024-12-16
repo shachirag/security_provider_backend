@@ -3,6 +3,7 @@ package commonApis
 import (
 	"security_provider_backend/database"
 	onsiteProtection "security_provider_backend/dto/customer/bookings/onsiteProtection"
+	"time"
 
 	"security_provider_backend/entity"
 
@@ -117,6 +118,24 @@ func FetchTimerPriceBookingById(c *fiber.Ctx) error {
 		totalMinutes = booking.Assist.TotalMinutes
 	}
 
+	var bookingTimerMainStartTime time.Time
+	var bookingTimerMainStatus string
+	var bookingTimerMainExtraTimeInMinutes int64
+	var bookingTimerMainExtraTimeStatus string
+	var bookingTimerMainExtraTimePaymemtStatus string
+	var bookingTimerMainExtraTimeTotalPriceAfterExtraTime float64
+	if booking.BookingTimerMain != nil {
+		bookingTimerMainStartTime = booking.BookingTimerMain.StartTime
+		bookingTimerMainStatus = booking.BookingTimerMain.Status
+	}
+
+	if booking.BookingTimerMain != nil && booking.BookingTimerMain.ExtraTimer != nil {
+		bookingTimerMainExtraTimeInMinutes = booking.BookingTimerMain.ExtraTimer.ExtraTimeInMinutes
+		bookingTimerMainExtraTimeStatus = booking.BookingTimerMain.ExtraTimer.Status
+		bookingTimerMainExtraTimePaymemtStatus = booking.BookingTimerMain.ExtraTimer.PaymemtStatus
+		bookingTimerMainExtraTimeTotalPriceAfterExtraTime = booking.BookingTimerMain.ExtraTimer.TotalPriceAfterExtraTime
+	}
+
 	bookingRes := onsiteProtection.GetTimerPriceBookingDetailResDto{
 		Id:          booking.Id,
 		Type:        booking.Type,
@@ -155,6 +174,16 @@ func FetchTimerPriceBookingById(c *fiber.Ctx) error {
 			TotalPrice:     totalCost,
 			TotalMinutes:   totalMinutes,
 			PricePerMinute: timerPricePerMinute,
+		},
+		BookingTimerMain: &onsiteProtection.BookingTimerMainRemaining{
+			StartTime: bookingTimerMainStartTime,
+			Status:    bookingTimerMainStatus,
+			ExtraTimer: &onsiteProtection.ExtraTimerRemaining{
+				Status:                   bookingTimerMainExtraTimeStatus,
+				PaymemtStatus:            bookingTimerMainExtraTimePaymemtStatus,
+				ExtraTimeInMinutes:       bookingTimerMainExtraTimeInMinutes,
+				TotalPriceAfterExtraTime: bookingTimerMainExtraTimeTotalPriceAfterExtraTime,
+			},
 		},
 	}
 

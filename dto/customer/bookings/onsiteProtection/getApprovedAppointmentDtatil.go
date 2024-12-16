@@ -1,6 +1,8 @@
 package onsiteProtection
 
 import (
+	"time"
+
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
@@ -160,6 +162,21 @@ type GetTimerPriceBookingDetailResDto struct {
 	DistanceInKm              float64                    `json:"distanceInKm" bson:"distanceInKm"`
 	TotalPrice                float64                    `json:"totalPrice" bson:"totalPrice"`
 	Assist                    *AssistDetail              `json:"assistDetail,omitempty" bson:"assistDetail,omitempty"`
+	BookingTimerMain          *BookingTimerMainRemaining `json:"bookingTimerMain,omitempty" bson:"bookingTimerMain,omitempty"`
+}
+
+type BookingTimerMainRemaining struct {
+	StartTime                         time.Time `json:"startTime" bson:"startTime"`
+	Status                            string    `json:"status" bson:"status"`
+	// TotalAllotedHoursInHrs            int64       `json:"totalAllotedHoursInHrs" bson:"totalAllotedHoursInHrs"`
+	ExtraTimer *ExtraTimerRemaining `json:"extraTimer,omitempty" bson:"extraTimer,omitempty"`
+}
+
+type ExtraTimerRemaining struct {
+	ExtraTimeInMinutes       int64   `json:"extraTimeInMinutes" bson:"extraTimeInMinutes"`
+	Status                   string  `json:"status" bson:"status"`
+	PaymemtStatus            string  `json:"paymemtStatus" bson:"paymemtStatus"`
+	TotalPriceAfterExtraTime float64 `json:"totalPriceAfterExtraTime" bson:"totalPriceAfterExtraTime"`
 }
 
 type AssistDetail struct {

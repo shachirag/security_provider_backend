@@ -65,6 +65,10 @@ func UpdateTimePayment(c *fiber.Ctx) error {
 		},
 	}
 
+	if booking.BookingTimerMain != nil && booking.BookingTimerMain.ExtraTimer != nil {
+		update["$set"].(bson.M)["bookingTimerMain.extraTimer.paymemtStatus"] = "success"
+	}
+
 	_, err = database.GetCollection("booking").UpdateOne(ctx, bson.M{"_id": bookingObjIdID}, update)
 	if err != nil {
 		return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
