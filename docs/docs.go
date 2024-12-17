@@ -7081,6 +7081,9 @@ const docTemplate = `{
         "guardBookings.Entourage": {
             "type": "object",
             "properties": {
+                "allottedHours": {
+                    "type": "integer"
+                },
                 "moreLocations": {
                     "type": "array",
                     "items": {
@@ -7655,6 +7658,9 @@ const docTemplate = `{
         "guardBookings.OnSiteLocation": {
             "type": "object",
             "properties": {
+                "neededHours": {
+                    "type": "integer"
+                },
                 "site": {
                     "$ref": "#/definitions/guardBookings.Site"
                 },
@@ -8367,6 +8373,9 @@ const docTemplate = `{
         "onsiteProtection.Entourage": {
             "type": "object",
             "properties": {
+                "allotedHours": {
+                    "type": "integer"
+                },
                 "moreLocations": {
                     "type": "array",
                     "items": {
@@ -8903,6 +8912,9 @@ const docTemplate = `{
         "onsiteProtection.OnSiteLocation": {
             "type": "object",
             "properties": {
+                "neededHours": {
+                    "type": "integer"
+                },
                 "site": {
                     "$ref": "#/definitions/onsiteProtection.SiteAddress"
                 },

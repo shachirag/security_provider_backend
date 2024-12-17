@@ -54,6 +54,7 @@ type GuardDetails struct {
 }
 
 type OnSiteLocation struct {
+	NeededHours            int64                     `json:"neededHours" bson:"neededHours"`
 	Site                   Site                      `json:"site" bson:"site"`
 	WillGuardLeaveProperty WillGuardLeavePropertyRes `json:"willGuardLeaveProperty" bson:"willGuardLeaveProperty"`
 }

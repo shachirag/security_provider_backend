@@ -85,7 +85,8 @@ type Drop struct {
 }
 
 type Entourage struct {
-	MoreLocations []MoreLocations `json:"moreLocations" bson:"moreLocations"`
+	MoreLocations    []MoreLocations `json:"moreLocations" bson:"moreLocations"`
+	AllotedTimeInHrs int64           `json:"allotedHours" bson:"allotedHours"`
 }
 
 type MoreLocations struct {
@@ -96,6 +97,7 @@ type MoreLocations struct {
 }
 
 type OnSiteLocation struct {
+	NeededHours            int64                     `json:"neededHours" bson:"neededHours"`
 	Site                   SiteAddress               `json:"site" bson:"site"`
 	WillGuardLeaveProperty WillGuardLeavePropertyRes `json:"willGuardLeaveProperty" bson:"willGuardLeaveProperty"`
 }
@@ -166,8 +168,8 @@ type GetTimerPriceBookingDetailResDto struct {
 }
 
 type BookingTimerMainRemaining struct {
-	StartTime                         time.Time `json:"startTime" bson:"startTime"`
-	Status                            string    `json:"status" bson:"status"`
+	StartTime time.Time `json:"startTime" bson:"startTime"`
+	Status    string    `json:"status" bson:"status"`
 	// TotalAllotedHoursInHrs            int64       `json:"totalAllotedHoursInHrs" bson:"totalAllotedHoursInHrs"`
 	ExtraTimer *ExtraTimerRemaining `json:"extraTimer,omitempty" bson:"extraTimer,omitempty"`
 }

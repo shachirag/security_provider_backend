@@ -7074,6 +7074,9 @@
         "guardBookings.Entourage": {
             "type": "object",
             "properties": {
+                "allottedHours": {
+                    "type": "integer"
+                },
                 "moreLocations": {
                     "type": "array",
                     "items": {
@@ -7648,6 +7651,9 @@
         "guardBookings.OnSiteLocation": {
             "type": "object",
             "properties": {
+                "neededHours": {
+                    "type": "integer"
+                },
                 "site": {
                     "$ref": "#/definitions/guardBookings.Site"
                 },
@@ -8360,6 +8366,9 @@
         "onsiteProtection.Entourage": {
             "type": "object",
             "properties": {
+                "allotedHours": {
+                    "type": "integer"
+                },
                 "moreLocations": {
                     "type": "array",
                     "items": {
@@ -8896,6 +8905,9 @@
         "onsiteProtection.OnSiteLocation": {
             "type": "object",
             "properties": {
+                "neededHours": {
+                    "type": "integer"
+                },
                 "site": {
                     "$ref": "#/definitions/onsiteProtection.SiteAddress"
                 },

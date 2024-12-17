@@ -98,6 +98,7 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 	var securityRideDropAddress string
 	var securityRideDropCoordinates []float64
 	var onsiteSiteAddress string
+	var onsiteSiteNeededHours int64
 	var onsiteSiteCoordinates []float64
 	var onsiteSiteWillGuardLeavePropertyStatus bool
 	var onsiteSiteWillGuardOtherLocation []guardBookings.OtherLocationsRes
@@ -107,6 +108,7 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 	var onsiteLocationLocations []guardBookings.OtherLocationsRes
 	var polylines []guardBookings.Polylines
 	var entouragerageLocation []guardBookings.MoreLocations
+	var entourageAllottedHours int64
 	switch booking.Type {
 	case "Onsite Protection":
 		if booking.OnSiteLocation != nil {
@@ -123,6 +125,7 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 			}
 		}
 		onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
+		onsiteSiteNeededHours = booking.OnSiteLocation.NeededHours
 		onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
 		onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
 		onsiteLocationLocations = onsiteSiteWillGuardOtherLocation
@@ -164,6 +167,10 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 			Status:  false,
 			Message: "Invalid booking type",
 		})
+	}
+
+	if booking.Price.Entourage != nil {
+		entourageAllottedHours = booking.Price.Entourage.Package.AllotedTimeInHrs
 	}
 
 	customerAdminChannelId := ""
@@ -268,6 +275,7 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 			},
 		},
 		OnSiteLocation: &guardBookings.OnSiteLocation{
+			NeededHours: onsiteSiteNeededHours,
 			Site: guardBookings.Site{
 				SiteAddress: onsiteSiteAddress,
 				Type:        "Point",
@@ -280,6 +288,7 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		},
 		Entourage: &guardBookings.Entourage{
 			MoreLocations: entouragerageLocation,
+			AllottedHours: entourageAllottedHours,
 		},
 		Polylines: polylines,
 		StreamChannelIds: &guardBookings.StreamChannelIds{
