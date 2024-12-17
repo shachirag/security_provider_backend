@@ -5,6 +5,7 @@ import (
 	commonApis "security_provider_backend/dto/customer/bookings/commonApis"
 	middleware "security_provider_backend/dto/middleware"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils/websocket"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -59,9 +60,10 @@ func EndMainTimerOrStartExtraTime(c *fiber.Ctx) error {
 	}
 
 	var update bson.M
-
+	var isExtraTimeOrEnded bool
 	switch data.Type {
 	case "endMainTime":
+		isExtraTimeOrEnded = false
 		update = bson.M{
 			"$set": bson.M{
 				"bookingTimerMain.status":                            "ended",
@@ -77,6 +79,7 @@ func EndMainTimerOrStartExtraTime(c *fiber.Ctx) error {
 				Message: "Main timer must be ended before starting extra time",
 			})
 		}
+		isExtraTimeOrEnded = true
 		update = bson.M{
 			"$set": bson.M{
 				"bookingTimerMain.extraTimer": bson.M{
@@ -97,6 +100,7 @@ func EndMainTimerOrStartExtraTime(c *fiber.Ctx) error {
 				Message: "StopExtraTimer details are required to end extra time",
 			})
 		}
+		isExtraTimeOrEnded = true
 		extraTimeInHours := float64(data.StopExtraTimer.ExtraTimeInMinutes) / 60
 
 		totalPrice := extraTimeInHours * booking.GuardOverTimePrice
@@ -126,6 +130,8 @@ func EndMainTimerOrStartExtraTime(c *fiber.Ctx) error {
 			Message: "Failed to update booking: " + err.Error(),
 		})
 	}
+
+	websocket.SendWebsocketBookingData(booking.Id, false, true, false, false, isExtraTimeOrEnded)
 
 	return c.Status(200).JSON(commonApis.EndMainTimerOrStartExtraTimeResDto{
 		Status:  true,

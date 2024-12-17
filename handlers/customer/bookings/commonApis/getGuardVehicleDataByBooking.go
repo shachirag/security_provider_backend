@@ -202,6 +202,8 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 	var bookingTimerMainExtraTimeInMinutes int64
 	var bookingTimerMainExtraTimeStatus string
 	var bookingTimerMainExtraTimePaymemtStatus string
+	var extraTimeStartTime time.Time
+	var extraTimerEndTime time.Time
 	var bookingTimerMainExtraTimeTotalPriceAfterExtraTime float64
 	if booking.BookingTimerMain != nil {
 		bookingTimerMainIsCustomerGivePermissionToEndTrip = booking.BookingTimerMain.IsCustomerGivePermissionToEndTrip
@@ -213,6 +215,9 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 		bookingTimerMainExtraTimeInMinutes = booking.BookingTimerMain.ExtraTimer.ExtraTimeInMinutes
 		bookingTimerMainExtraTimeStatus = booking.BookingTimerMain.ExtraTimer.Status
 		bookingTimerMainExtraTimePaymemtStatus = booking.BookingTimerMain.ExtraTimer.PaymemtStatus
+		// bookingTimerMainExtraTimeTotalPriceAfterExtraTime = booking.BookingTimerMain.ExtraTimer.TotalPriceAfterExtraTime
+		extraTimeStartTime = booking.BookingTimerMain.ExtraTimer.StartTime
+		extraTimerEndTime = booking.BookingTimerMain.ExtraTimer.EndTime
 		bookingTimerMainExtraTimeTotalPriceAfterExtraTime = booking.BookingTimerMain.ExtraTimer.TotalPriceAfterExtraTime
 	}
 
@@ -327,6 +332,8 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 			ExtraTimer: &onsiteProtection.ExtraTimer{
 				Status:                   bookingTimerMainExtraTimeStatus,
 				PaymemtStatus:            bookingTimerMainExtraTimePaymemtStatus,
+				StartTime:                extraTimeStartTime,
+				EndTime:                  extraTimerEndTime,
 				ExtraTimeInMinutes:       bookingTimerMainExtraTimeInMinutes,
 				TotalPriceAfterExtraTime: bookingTimerMainExtraTimeTotalPriceAfterExtraTime,
 			},

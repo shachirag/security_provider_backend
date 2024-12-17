@@ -22,6 +22,7 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 	isSendToGuard := false
 	isSendToCustomer := false
 	isAcceptRoute := false
+	isOverTime := false
 
 	if len(params) > 0 {
 		isSendToAdmin = params[0]
@@ -34,6 +35,10 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 	}
 	if len(params) > 3 {
 		isAcceptRoute = params[3]
+	}
+
+	if len(params) > 4 {
+		isOverTime = params[4]
 	}
 
 	if bookingId.IsZero() || (!isSendToAdmin && !isSendToGuard && !isSendToCustomer) {
@@ -77,7 +82,7 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 
 	}
 	if isSendToGuard {
-		bookingDto := GetGuardBookingDto(bookingId, isAcceptRoute)
+		bookingDto := GetGuardBookingDto(bookingId, isAcceptRoute, isOverTime)
 		if bookingDto == nil {
 			return
 		}

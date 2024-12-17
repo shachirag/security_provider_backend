@@ -7119,10 +7119,16 @@
         "guardBookings.ExtraTimer": {
             "type": "object",
             "properties": {
+                "endTime": {
+                    "type": "string"
+                },
                 "extraTimeInMinutes": {
                     "type": "integer"
                 },
                 "paymemtStatus": {
+                    "type": "string"
+                },
+                "startTime": {
                     "type": "string"
                 },
                 "status": {
@@ -8380,10 +8386,16 @@
         "onsiteProtection.ExtraTimer": {
             "type": "object",
             "properties": {
+                "endTime": {
+                    "type": "string"
+                },
                 "extraTimeInMinutes": {
                     "type": "integer"
                 },
                 "paymemtStatus": {
+                    "type": "string"
+                },
+                "startTime": {
                     "type": "string"
                 },
                 "status": {

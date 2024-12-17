@@ -2016,9 +2016,13 @@ definitions:
     type: object
   guardBookings.ExtraTimer:
     properties:
+      endTime:
+        type: string
       extraTimeInMinutes:
         type: integer
       paymemtStatus:
+        type: string
+      startTime:
         type: string
       status:
         type: string
@@ -2834,9 +2838,13 @@ definitions:
     type: object
   onsiteProtection.ExtraTimer:
     properties:
+      endTime:
+        type: string
       extraTimeInMinutes:
         type: integer
       paymemtStatus:
+        type: string
+      startTime:
         type: string
       status:
         type: string

@@ -44,10 +44,12 @@ type BookingTimerMain struct {
 }
 
 type ExtraTimer struct {
-	ExtraTimeInMinutes       int64   `json:"extraTimeInMinutes" bson:"extraTimeInMinutes"`
-	Status                   string  `json:"status" bson:"status"`
-	PaymemtStatus            string  `json:"paymemtStatus" bson:"paymemtStatus"`
-	TotalPriceAfterExtraTime float64 `json:"totalPriceAfterExtraTime" bson:"totalPriceAfterExtraTime"`
+	ExtraTimeInMinutes       int64     `json:"extraTimeInMinutes" bson:"extraTimeInMinutes"`
+	StartTime                time.Time `json:"startTime" bson:"startTime"`
+	EndTime                  time.Time `json:"endTime" bson:"endTime"`
+	Status                   string    `json:"status" bson:"status"`
+	PaymemtStatus            string    `json:"paymemtStatus" bson:"paymemtStatus"`
+	TotalPriceAfterExtraTime float64   `json:"totalPriceAfterExtraTime" bson:"totalPriceAfterExtraTime"`
 }
 
 type AssistData struct {

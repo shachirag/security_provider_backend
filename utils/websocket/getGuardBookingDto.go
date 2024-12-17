@@ -10,7 +10,7 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
-func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *guardBookings.GetSecurityGuardBookingRes {
+func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool, isOverTime bool) *guardBookings.GetSecurityGuardBookingRes {
 
 	var booking entity.BookingEntity
 
@@ -104,6 +104,7 @@ func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *guard
 		Type:          booking.Type,
 		GuardType:     booking.GuardType,
 		IsAcceptRoute: isAcceptRoute,
+		IsOverTime:    isOverTime,
 		Customer: guardBookings.CustomerData{
 			Id:    customer.Id,
 			Name:  customer.Name,

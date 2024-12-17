@@ -7126,10 +7126,16 @@ const docTemplate = `{
         "guardBookings.ExtraTimer": {
             "type": "object",
             "properties": {
+                "endTime": {
+                    "type": "string"
+                },
                 "extraTimeInMinutes": {
                     "type": "integer"
                 },
                 "paymemtStatus": {
+                    "type": "string"
+                },
+                "startTime": {
                     "type": "string"
                 },
                 "status": {
@@ -8387,10 +8393,16 @@ const docTemplate = `{
         "onsiteProtection.ExtraTimer": {
             "type": "object",
             "properties": {
+                "endTime": {
+                    "type": "string"
+                },
                 "extraTimeInMinutes": {
                     "type": "integer"
                 },
                 "paymemtStatus": {
+                    "type": "string"
+                },
+                "startTime": {
                     "type": "string"
                 },
                 "status": {

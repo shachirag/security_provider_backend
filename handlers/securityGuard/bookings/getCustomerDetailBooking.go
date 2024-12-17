@@ -238,6 +238,8 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 	var bookingTimerMainExtraTimeStatus string
 	var bookingTimerMainExtraTimePaymemtStatus string
 	var bookingTimerMainExtraTimeTotalPriceAfterExtraTime float64
+	var extraTimeStartTime time.Time
+	var extraTimerEndTime time.Time
 	if booking.BookingTimerMain != nil {
 		bookingTimerMainIsCustomerGivePermissionToEndTrip = booking.BookingTimerMain.IsCustomerGivePermissionToEndTrip
 		bookingTimerMainStartTime = booking.BookingTimerMain.StartTime
@@ -249,6 +251,8 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 		bookingTimerMainExtraTimeStatus = booking.BookingTimerMain.ExtraTimer.Status
 		bookingTimerMainExtraTimePaymemtStatus = booking.BookingTimerMain.ExtraTimer.PaymemtStatus
 		bookingTimerMainExtraTimeTotalPriceAfterExtraTime = booking.BookingTimerMain.ExtraTimer.TotalPriceAfterExtraTime
+		extraTimeStartTime = booking.BookingTimerMain.ExtraTimer.StartTime
+		extraTimerEndTime = booking.BookingTimerMain.ExtraTimer.EndTime
 	}
 
 	customerRes := guardBookings.GetCustomerDataByBookingIdRes{
@@ -334,6 +338,8 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 				PaymemtStatus:            bookingTimerMainExtraTimePaymemtStatus,
 				ExtraTimeInMinutes:       bookingTimerMainExtraTimeInMinutes,
 				TotalPriceAfterExtraTime: bookingTimerMainExtraTimeTotalPriceAfterExtraTime,
+				StartTime:                extraTimeStartTime,
+				EndTime:                  extraTimerEndTime,
 			},
 		},
 	}

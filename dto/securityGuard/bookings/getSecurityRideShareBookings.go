@@ -32,6 +32,7 @@ type GetSecurityGuardBookingRes struct {
 	Assist                           *Assist                          `json:"assist" bson:"assist"`
 	Emergency                        *Emergency                       `json:"emergency" bson:"emergency"`
 	BookingTimerMain                 *BookingTimerMain                `json:"bookingTimerMain,omitempty" bson:"bookingTimerMain,omitempty"`
+	IsOverTime                       bool                             `json:"isOverTime,omitempty" bson:"isOverTime,omitempty"`
 }
 
 type Assist struct {
