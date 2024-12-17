@@ -87,6 +87,7 @@ func EndMainTimerOrStartExtraTime(c *fiber.Ctx) error {
 					"status":                   "started",
 					"startTime":                time.Now().UTC(),
 					"totalPriceAfterExtraTime": 0,
+					"paymentStatus":            "pending",
 				},
 				"bookingTimerMain.isCustomerGivePermissionToEndTrip": false,
 				"bookingTimerMain.status":                            "ended",
