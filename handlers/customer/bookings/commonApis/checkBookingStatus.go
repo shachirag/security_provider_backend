@@ -53,12 +53,12 @@ func CheckBookingStatus(c *fiber.Ctx) error {
 		})
 	}
 
-	paymentStatusFilter := bson.M{
+	paymentStatusAssistFilter := bson.M{
 		"customerId":           customerData.Id,
 		"assist.paymentStatus": "pending",
 	}
 
-	cursor, err = database.GetCollection("booking").Find(ctx, paymentStatusFilter)
+	cursor, err = database.GetCollection("booking").Find(ctx, paymentStatusAssistFilter)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(commonApis.CheckBookinStatusRes{
 			Status:  false,
@@ -76,6 +76,38 @@ func CheckBookingStatus(c *fiber.Ctx) error {
 
 	if len(bookings) > 0 {
 		paymentStatus := bookings[0].Assist.PaymentStatus
+		return c.Status(fiber.StatusOK).JSON(commonApis.CheckBookinStatusRes{
+			Status:        true,
+			Message:       "Your previous payment is still pending. Please clear it before proceeding.",
+			PaymentStatus: &paymentStatus,
+			BookingId:     &bookings[0].Id,
+		})
+	}
+
+	paymentStatusExtraFilter := bson.M{
+		"customerId": customerData.Id,
+		"bookingTimerMain.extraTimer.paymentStatus": "pending",
+	}
+
+	cursor, err = database.GetCollection("booking").Find(ctx, paymentStatusExtraFilter)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(commonApis.CheckBookinStatusRes{
+			Status:  false,
+			Message: "Failed to fetch bookings",
+		})
+	}
+	defer cursor.Close(ctx)
+
+	if err := cursor.All(ctx, &bookings); err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(commonApis.CheckBookinStatusRes{
+			Status:  false,
+			Message: "Failed to decode bookings",
+		})
+	}
+
+	if len(bookings) > 0 {
+		paymentStatus := "pending"
+
 		return c.Status(fiber.StatusOK).JSON(commonApis.CheckBookinStatusRes{
 			Status:        true,
 			Message:       "Your previous payment is still pending. Please clear it before proceeding.",

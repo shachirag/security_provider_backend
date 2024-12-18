@@ -7486,6 +7486,9 @@ const docTemplate = `{
                 "isMultipleDays": {
                     "type": "boolean"
                 },
+                "isOverTime": {
+                    "type": "boolean"
+                },
                 "status": {
                     "type": "string"
                 },

@@ -59,14 +59,14 @@ func UpdateTimePayment(c *fiber.Ctx) error {
 	// 	})
 	// }
 
-	update := bson.M{
-		"$set": bson.M{
-			"assist.paymentStatus": "success",
-		},
+	update := bson.M{}
+
+	if booking.Assist != nil {
+		update["$set"].(bson.M)["assist.paymentStatus"] = "success"
 	}
 
 	if booking.BookingTimerMain != nil && booking.BookingTimerMain.ExtraTimer != nil {
-		update["$set"].(bson.M)["bookingTimerMain.extraTimer.paymemtStatus"] = "success"
+		update["$set"].(bson.M)["bookingTimerMain.extraTimer.paymentStatus"] = "success"
 	}
 
 	_, err = database.GetCollection("booking").UpdateOne(ctx, bson.M{"_id": bookingObjIdID}, update)

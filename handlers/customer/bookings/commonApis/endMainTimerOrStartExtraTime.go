@@ -82,15 +82,13 @@ func EndMainTimerOrStartExtraTime(c *fiber.Ctx) error {
 		isExtraTimeOrEnded = true
 		update = bson.M{
 			"$set": bson.M{
-				"bookingTimerMain.extraTimer": bson.M{
-					"extraTimeInMinutes":       0,
-					"status":                   "started",
-					"startTime":                time.Now().UTC(),
-					"totalPriceAfterExtraTime": 0,
-					"paymentStatus":            "pending",
-				},
-				"bookingTimerMain.isCustomerGivePermissionToEndTrip": false,
-				"bookingTimerMain.status":                            "ended",
+				"bookingTimerMain.extraTimer.status":                   "started",
+				"bookingTimerMain.extraTimer.extraTimeInMinutes":       0,
+				"bookingTimerMain.extraTimer.startTime":                time.Now().UTC(),
+				"bookingTimerMain.extraTimer.totalPriceAfterExtraTime": 0,
+				"bookingTimerMain.extraTimer.paymentStatus":            "pending",
+				"bookingTimerMain.isCustomerGivePermissionToEndTrip":   false,
+				"bookingTimerMain.status":                              "ended",
 			},
 		}
 
@@ -105,15 +103,16 @@ func EndMainTimerOrStartExtraTime(c *fiber.Ctx) error {
 		extraTimeInHours := float64(data.StopExtraTimer.ExtraTimeInMinutes) / 60
 
 		totalPrice := extraTimeInHours * booking.GuardOverTimePrice
+		if totalPrice < 1 {
+			totalPrice = 1
+		}
 		update = bson.M{
 			"$set": bson.M{
-				"bookingTimerMain.extraTimer": bson.M{
-					"extraTimeInMinutes":       data.StopExtraTimer.ExtraTimeInMinutes,
-					"totalPriceAfterExtraTime": totalPrice,
-					"status":                   "ended",
-					"endTime":                  time.Now().UTC(),
-				},
-				"bookingTimerMain.isCustomerGivePermissionToEndTrip": true,
+				"bookingTimerMain.extraTimer.extraTimeInMinutes":       data.StopExtraTimer.ExtraTimeInMinutes,
+				"bookingTimerMain.extraTimer.totalPriceAfterExtraTime": totalPrice,
+				"bookingTimerMain.extraTimer.status":                   "ended",
+				"bookingTimerMain.extraTimer.endTime":                  time.Now().UTC(),
+				"bookingTimerMain.isCustomerGivePermissionToEndTrip":   true,
 			},
 		}
 
