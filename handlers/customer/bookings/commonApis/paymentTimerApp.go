@@ -59,7 +59,7 @@ func UpdateTimePayment(c *fiber.Ctx) error {
 	// 	})
 	// }
 
-	update := bson.M{}
+	update := bson.M{"$set": bson.M{}}
 
 	if booking.Assist != nil {
 		update["$set"].(bson.M)["assist.paymentStatus"] = "success"
