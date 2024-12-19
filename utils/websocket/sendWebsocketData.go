@@ -156,6 +156,9 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 		err = cur.All(ctx, &websocketConnectionEntities)
 		if err == nil && len(websocketConnectionEntities) > 0 {
 			for _, ws := range websocketConnectionEntities {
+				// if isSendToGuard{
+
+				// }
 				dataBytes := []byte{}
 				if ws.Role == "admin" {
 					dataBytes = adminByteArray

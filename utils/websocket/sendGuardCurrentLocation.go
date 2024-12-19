@@ -51,6 +51,11 @@ func SendWebsocketGuardCurrentLocationData(data websockets.SendGuardLocationClie
 		err = cur.All(ctx, &websocketConnectionEntities)
 		if err == nil && len(websocketConnectionEntities) > 0 {
 			for _, ws := range websocketConnectionEntities {
+				if ws.RoleId == customerId {
+					if data.Body.Payload.GuardRole != "leader" {
+						continue
+					}
+				}
 				err := sendConnectionIDToAPIGateway(ws.ConnectionId, &dataBytes)
 				if err != nil {
 					fmt.Println(err)

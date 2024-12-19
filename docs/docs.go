@@ -9609,10 +9609,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "vehicleInformation": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/securityGuard.VehicleInformation"
-                    }
+                    "$ref": "#/definitions/securityGuard.VehicleInformation"
                 }
             }
         },

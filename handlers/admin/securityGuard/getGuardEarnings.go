@@ -118,17 +118,16 @@ func FetchGuardCompletedBookings(c *fiber.Ctx) error {
 
 		customerIDs = append(customerIDs, booking.CustomerId)
 
-		var vehicleInfo []securityGuard.VehicleInformation
+		var mainVehicle *entity.Vehicles
 		if booking.GuardVechileInformation != nil {
 			for _, vehicle := range booking.GuardVechileInformation.Vehicles {
-				vehicleInfo = append(vehicleInfo, securityGuard.VehicleInformation{
-					Id:          vehicle.Id,
-					AssetNumber: vehicle.AssetNumber,
-					Image:       vehicle.Image,
-					Role:        vehicle.Role,
-				})
+				if vehicle.Role == "main" {
+					mainVehicle = &vehicle
+					break
+				}
 			}
 		}
+
 		totalEarnings = totalEarnings + booking.Price.TotalAmount
 
 		var CompletedBookingDateTime time.Time
@@ -137,13 +136,18 @@ func FetchGuardCompletedBookings(c *fiber.Ctx) error {
 		}
 
 		bookingData = append(bookingData, securityGuard.CompletedBookings{
-			Id:                 booking.Id,
-			BookingId:          booking.BookingId,
-			Status:             booking.Status,
-			CompletedOn:        CompletedBookingDateTime,
-			Earnings:           booking.Price.TotalAmount,
-			VehicleInformation: vehicleInfo,
-			Customer:           securityGuard.Customer{},
+			Id:          booking.Id,
+			BookingId:   booking.BookingId,
+			Status:      booking.Status,
+			CompletedOn: CompletedBookingDateTime,
+			Earnings:    booking.Price.TotalAmount,
+			VehicleInformation: securityGuard.VehicleInformation{
+				Id:          mainVehicle.Id,
+				AssetNumber: mainVehicle.AssetNumber,
+				Image:       mainVehicle.Image,
+				Role:        mainVehicle.Role,
+			},
+			Customer: securityGuard.Customer{},
 		})
 	}
 

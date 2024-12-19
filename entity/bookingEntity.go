@@ -254,7 +254,7 @@ type Site struct {
 }
 
 type Locations struct {
-	VehiclesType   string      `json:"vehiclesType" bson:"vehiclesType"`
+	VehiclesType   string      `json:"vehicleType" bson:"vehicleType"`
 	DressCode      DressCode   `json:"dressCode" bson:"dressCode"`
 	PickUp         PickUp      `json:"pickUp" bson:"pickUp"`
 	Drop           Drop        `json:"drop" bson:"drop"`
