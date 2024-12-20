@@ -33,6 +33,18 @@ type GetSecurityGuardBookingRes struct {
 	Emergency                        *Emergency                       `json:"emergency" bson:"emergency"`
 	BookingTimerMain                 *BookingTimerMain                `json:"bookingTimerMain,omitempty" bson:"bookingTimerMain,omitempty"`
 	IsOverTime                       bool                             `json:"isOverTime,omitempty" bson:"isOverTime,omitempty"`
+	SecurityGuardDetails             *[]SecurityGuardDetails          `json:"securityGuardDetails,omitempty" bson:"securityGuardDetails,omitempty"`
+	IsSendNormalGuardSocket          bool                             `json:"isSendNormalGuardSocket,omitempty" bson:"isSendNormalGuardSocket,omitempty"`
+}
+
+type SecurityGuardDetails struct {
+	Id          primitive.ObjectID `json:"id" bson:"id"`
+	Image       string             `json:"image" bson:"image"`
+	Email       string             `json:"email" bson:"email"`
+	FirstName   string             `json:"firstName" bson:"firstName"`
+	LastName    string             `json:"lastName" bson:"lastName"`
+	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
+	Role        string             `json:"role" bson:"role"`
 }
 
 type Assist struct {

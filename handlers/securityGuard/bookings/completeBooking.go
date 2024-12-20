@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"security_provider_backend/database"
+	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils"
@@ -52,6 +53,18 @@ func CompleteBooking(c *fiber.Ctx) error {
 			Status:  false,
 			Message: "Error by finding admin " + err.Error(),
 		})
+	}
+
+	guardData := middleware.GetMiddlewareData(c)
+
+	isNormalGuardSendSocket := false
+	if booking.GuardVechileInformation != nil {
+		for _, guard := range booking.GuardVechileInformation.Guards {
+			if guard.Role == "normal" && guardData.Id == guard.Id {
+				isNormalGuardSendSocket = true
+				break
+			}
+		}
 	}
 
 	if (booking.Type == "Onsite Protection" || booking.Type == "Entourage") && booking.BookingTimerMain != nil && booking.BookingTimerMain.Status == "started" {
@@ -158,7 +171,7 @@ func CompleteBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	websocket.SendWebsocketBookingData(bookingObjID, true, false, true)
+	websocket.SendWebsocketBookingData(bookingObjID, true, true, true, false, false, isNormalGuardSendSocket, true)
 
 	var user entity.CustomerEntity
 	err = database.GetCollection("customer").FindOne(ctx, bson.M{"_id": booking.CustomerId}).Decode(&user)

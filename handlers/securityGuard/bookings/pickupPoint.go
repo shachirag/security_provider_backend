@@ -1,6 +1,7 @@
 package guardBookingHandler
 
 import (
+	"fmt"
 	"security_provider_backend/database"
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
@@ -55,6 +56,16 @@ func GetPickUpPoint(c *fiber.Ctx) error {
 			Status:  false,
 			Message: "guard comes nil",
 		})
+	}
+
+	isNormalGuardSendSocket := false
+	if booking.GuardVechileInformation != nil {
+		for _, guard := range booking.GuardVechileInformation.Guards {
+			if guard.Role == "normal" && guardData.Id == guard.Id {
+				isNormalGuardSendSocket = true
+				break
+			}
+		}
 	}
 
 	var customer entity.CustomerEntity
@@ -179,8 +190,8 @@ func GetPickUpPoint(c *fiber.Ctx) error {
 
 		utils.SendNotificationToUser(customer.DeviceInfo.Token, customer.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
 	}
-
-	websocket.SendWebsocketBookingData(bookingObjID, true, false, true)
+	fmt.Println("isNormalGuardSendSocket", isNormalGuardSendSocket)
+	websocket.SendWebsocketBookingData(bookingObjID, true, true, true, false, false, isNormalGuardSendSocket, true)
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.PickupPointResData{
 		Status:  true,

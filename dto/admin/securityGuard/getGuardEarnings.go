@@ -37,7 +37,7 @@ type VehicleInformation struct {
 	Id          primitive.ObjectID `json:"id" bson:"id"`
 	AssetNumber string             `json:"assetNumber" bson:"assetNumber"`
 	Image       string             `json:"image" bson:"image"`
-	Role        string             `json:"image" bson:"role"`
+	Role        string             `json:"role" bson:"role"`
 }
 
 type Customer struct {

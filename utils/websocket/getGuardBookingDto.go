@@ -10,7 +10,7 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
-func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool, isOverTime bool) *guardBookings.GetSecurityGuardBookingRes {
+func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool, isOverTime bool, isSendNormalGuardSocket bool) *guardBookings.GetSecurityGuardBookingRes {
 
 	var booking entity.BookingEntity
 
@@ -99,6 +99,25 @@ func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool, isOver
 		bookingTimerMainExtraTimeTotalPriceAfterExtraTime = booking.BookingTimerMain.ExtraTimer.TotalPriceAfterExtraTime
 	}
 
+	var guardInfo []guardBookings.SecurityGuardDetails
+	if booking.GuardVechileInformation != nil {
+		for _, guard := range booking.GuardVechileInformation.Guards {
+			guardInfo = append(guardInfo, guardBookings.SecurityGuardDetails{
+				Id:        guard.Id,
+				Image:     guard.Image,
+				FirstName: guard.FirstName,
+				LastName:  guard.LastName,
+				Email:     guard.Email,
+				Role:      guard.Role,
+				PhoneNumber: guardBookings.PhoneNumber{
+					DialCode:    guard.PhoneNumber.DialCode,
+					Number:      guard.PhoneNumber.Number,
+					CountryCode: guard.PhoneNumber.CountryCode,
+				},
+			})
+		}
+	}
+
 	bookinObj := guardBookings.GetSecurityGuardBookingRes{
 		Id:            booking.Id,
 		Type:          booking.Type,
@@ -110,15 +129,17 @@ func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool, isOver
 			Name:  customer.Name,
 			Image: customer.Image,
 		},
-		Status:          booking.Status,
-		TotalAmount:     booking.Price.TotalAmount,
-		BookingDateTime: booking.DateTime,
-		SubType:         booking.SubType,
+		SecurityGuardDetails: &guardInfo,
+		Status:               booking.Status,
+		TotalAmount:          booking.Price.TotalAmount,
+		BookingDateTime:      booking.DateTime,
+		SubType:              booking.SubType,
 		StreamChannelIds: &guardBookings.StreamChannelIds{
 			CustomerAdminChannelId: customerAdminChannelId,
 			GuardAdminChannelId:    guardAdminChannelId,
 			CustomerGuardChannelId: customerGuardChannelId,
 		},
+		IsSendNormalGuardSocket: isSendNormalGuardSocket,
 		GuardAdminChannelUnreadCounts: guardBookings.GuardAdminChannelUnreadCounts{
 			AdminUnreadCounts: adminUnreadCountsInGuardAdminChannel,
 			GuardUnreadCounts: guardUnreadCountsInGuardAdminChannel,
