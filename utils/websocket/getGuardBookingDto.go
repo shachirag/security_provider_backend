@@ -10,7 +10,7 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
-func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool, isOverTime bool, isSendNormalGuardSocket bool) *guardBookings.GetSecurityGuardBookingRes {
+func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool, isOverTime bool) *guardBookings.GetSecurityGuardBookingRes {
 
 	var booking entity.BookingEntity
 
@@ -122,6 +122,7 @@ func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool, isOver
 		Id:            booking.Id,
 		Type:          booking.Type,
 		GuardType:     booking.GuardType,
+		OngoingStatus: booking.OngoingStatus,
 		IsAcceptRoute: isAcceptRoute,
 		IsOverTime:    isOverTime,
 		Customer: guardBookings.CustomerData{
@@ -139,7 +140,7 @@ func GetGuardBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool, isOver
 			GuardAdminChannelId:    guardAdminChannelId,
 			CustomerGuardChannelId: customerGuardChannelId,
 		},
-		IsSendNormalGuardSocket: isSendNormalGuardSocket,
+		// IsSendNormalGuardSocket: isSendNormalGuardSocket,
 		GuardAdminChannelUnreadCounts: guardBookings.GuardAdminChannelUnreadCounts{
 			AdminUnreadCounts: adminUnreadCountsInGuardAdminChannel,
 			GuardUnreadCounts: guardUnreadCountsInGuardAdminChannel,

@@ -1,8 +1,6 @@
 package websocket
 
 import (
-	"encoding/json"
-	"fmt"
 	"math"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/websockets"
@@ -22,9 +20,6 @@ func WebsocketLocation(c *fiber.Ctx) error {
 	if err := c.BodyParser(&data); err != nil {
 		return c.Status(fiber.StatusBadRequest).SendString("Failed to parse body")
 	}
-
-	abc, _ := json.Marshal(data)
-	fmt.Println(string(abc))
 
 	filter := bson.M{"_id": data.Body.Payload.BookingId}
 

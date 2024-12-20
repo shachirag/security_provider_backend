@@ -17,6 +17,7 @@ type GetSecurityGuardBookingRes struct {
 	Type                             string                           `json:"type" bson:"type"`
 	SubType                          *string                          `json:"subType,omitempty" bson:"subType,omitempty"`
 	GuardType                        string                           `json:"guardType" bson:"guardType"`
+	OngoingStatus                    string                           `json:"ongoingStatus" bson:"ongoingStatus"`
 	IsMultipleDays                   *bool                            `json:"isMultipleDays,omitempty" bson:"isMultipleDays,omitempty"`
 	BookingDateTime                  *time.Time                       `json:"bookingDateTime,omitempty" bson:"bookingDateTime,omitempty"`
 	BookingFromDateTime              *time.Time                       `json:"bookingFromDateTime,omitempty" bson:"bookingFromDateTime,omitempty"`
@@ -34,7 +35,7 @@ type GetSecurityGuardBookingRes struct {
 	BookingTimerMain                 *BookingTimerMain                `json:"bookingTimerMain,omitempty" bson:"bookingTimerMain,omitempty"`
 	IsOverTime                       bool                             `json:"isOverTime,omitempty" bson:"isOverTime,omitempty"`
 	SecurityGuardDetails             *[]SecurityGuardDetails          `json:"securityGuardDetails,omitempty" bson:"securityGuardDetails,omitempty"`
-	IsSendNormalGuardSocket          bool                             `json:"isSendNormalGuardSocket,omitempty" bson:"isSendNormalGuardSocket,omitempty"`
+	// IsSendNormalGuardSocket          bool                             `json:"isSendNormalGuardSocket,omitempty" bson:"isSendNormalGuardSocket,omitempty"`
 }
 
 type SecurityGuardDetails struct {

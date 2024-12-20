@@ -36,6 +36,8 @@ func CompleteBooking(c *fiber.Ctx) error {
 		})
 	}
 
+	guardData := middleware.GetMiddlewareData(c)
+
 	bookingObjID, err := primitive.ObjectIDFromHex(bookingId)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PickupDetailResDto{
@@ -55,18 +57,6 @@ func CompleteBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	guardData := middleware.GetMiddlewareData(c)
-
-	isNormalGuardSendSocket := false
-	if booking.GuardVechileInformation != nil {
-		for _, guard := range booking.GuardVechileInformation.Guards {
-			if guard.Role == "normal" && guardData.Id == guard.Id {
-				isNormalGuardSendSocket = true
-				break
-			}
-		}
-	}
-
 	if (booking.Type == "Onsite Protection" || booking.Type == "Entourage") && booking.BookingTimerMain != nil && booking.BookingTimerMain.Status == "started" {
 		return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PickupDetailResDto{
 			Status:  false,
@@ -79,6 +69,15 @@ func CompleteBooking(c *fiber.Ctx) error {
 			Status:  false,
 			Message: "Cannot end the trip because the extra timer is still running. Please ask the customer to stop the extra timer.",
 		})
+	}
+
+	isMainGuard := false
+	if booking.GuardVechileInformation != nil {
+		for _, guard := range booking.GuardVechileInformation.Guards {
+			if guardData.Id == guard.Id && guard.Role == "leader" {
+				isMainGuard = true
+			}
+		}
 	}
 
 	guardIds := []primitive.ObjectID{}
@@ -171,7 +170,8 @@ func CompleteBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	websocket.SendWebsocketBookingData(bookingObjID, true, true, true, false, false, isNormalGuardSendSocket, true)
+	websocket.SendWebsocketBookingData(bookingObjID, true, false, true, false, false)
+	websocket.SendNormalGuardWebsocketData(booking.Id, isMainGuard)
 
 	var user entity.CustomerEntity
 	err = database.GetCollection("customer").FindOne(ctx, bson.M{"_id": booking.CustomerId}).Decode(&user)

@@ -58,12 +58,11 @@ func GetPickUpPoint(c *fiber.Ctx) error {
 		})
 	}
 
-	isNormalGuardSendSocket := false
+	isMainGuard := false
 	if booking.GuardVechileInformation != nil {
 		for _, guard := range booking.GuardVechileInformation.Guards {
-			if guard.Role == "normal" && guardData.Id == guard.Id {
-				isNormalGuardSendSocket = true
-				break
+			if guardData.Id == guard.Id && guard.Role == "leader" {
+				isMainGuard = true
 			}
 		}
 	}
@@ -190,8 +189,10 @@ func GetPickUpPoint(c *fiber.Ctx) error {
 
 		utils.SendNotificationToUser(customer.DeviceInfo.Token, customer.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
 	}
-	fmt.Println("isNormalGuardSendSocket", isNormalGuardSendSocket)
-	websocket.SendWebsocketBookingData(bookingObjID, true, true, true, false, false, isNormalGuardSendSocket, true)
+	// fmt.Println("isNormalGuardSendSocket", isNormalGuardSendSocket)
+	fmt.Println("guard email", guardData.Email)
+	websocket.SendWebsocketBookingData(bookingObjID, true, false, true, false, false)
+	websocket.SendNormalGuardWebsocketData(booking.Id, isMainGuard)
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.PickupPointResData{
 		Status:  true,

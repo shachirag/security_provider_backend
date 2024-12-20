@@ -23,8 +23,7 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 	isSendToCustomer := false
 	isAcceptRoute := false
 	isOverTime := false
-	isNormalGuardSocket := false
-	isNormalGuardSocketKey := false
+	// isNormalGuardSocketKey := false
 
 	if len(params) > 0 {
 		isSendToAdmin = params[0]
@@ -43,13 +42,9 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 		isOverTime = params[4]
 	}
 
-	if len(params) > 5 {
-		isNormalGuardSocket = params[5]
-	}
-
-	if len(params) > 6 {
-		isNormalGuardSocketKey = params[6]
-	}
+	// if len(params) > 5 {
+	// 	isNormalGuardSocketKey = params[5]
+	// }
 
 	if bookingId.IsZero() || (!isSendToAdmin && !isSendToGuard && !isSendToCustomer) {
 		return
@@ -81,7 +76,6 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 
 		adminByteArray = adminByteArray1
 
-		// need to check
 		if isSendToGuard && bookingDto.GuardInformation != nil && !bookingDto.GuardInformation.Id.IsZero() {
 			customerOrGuardIds = append(customerOrGuardIds, bookingDto.GuardInformation.Id)
 		}
@@ -92,7 +86,7 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 
 	}
 	if isSendToGuard {
-		bookingDto := GetGuardBookingDto(bookingId, isAcceptRoute, isOverTime, isNormalGuardSocketKey)
+		bookingDto := GetGuardBookingDto(bookingId, isAcceptRoute, isOverTime)
 		if bookingDto == nil {
 			return
 		}
@@ -119,16 +113,19 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 		if isSendToCustomer && !bookingDto.Customer.Id.IsZero() {
 			customerOrGuardIds = append(customerOrGuardIds, bookingDto.Customer.Id)
 		}
-		if isNormalGuardSocket {
-			if bookingDto.SecurityGuardDetails != nil {
-				for _, guard := range *bookingDto.SecurityGuardDetails {
-					if guard.Role == "leader" {
-						continue
-					}
-					customerOrGuardIds = append(customerOrGuardIds, guard.Id)
-				}
-			}
-		}
+
+		// if bookingDto.SecurityGuardDetails != nil {
+		// 	for _, guard := range *bookingDto.SecurityGuardDetails {
+		// 		if guard.Role == "leader" {
+		// 			continue
+		// 		}
+		// 		fmt.Println("128 guard Id", guard.Id)
+		// 		fmt.Println("128 guard first name", guard.FirstName)
+		// 		fmt.Println("129 guard first name", guard.Role)
+		// 		customerOrGuardIds = append(customerOrGuardIds, guard.Id)
+		// 	}
+		// }
+
 	}
 	if isSendToCustomer {
 		bookingDto := GetCustomerBookingDto(bookingId, isAcceptRoute)
@@ -147,7 +144,7 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 		if customerByteArray1 == nil {
 			return
 		}
-		customerByteArray = customerByteArray1
+
 		if isSendToGuard && !bookingDto.SecurityGuard.Id.IsZero() {
 			customerOrGuardIds = append(customerOrGuardIds, bookingDto.SecurityGuard.Id)
 		}
@@ -163,14 +160,15 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 			{"role": "admin"},
 			{"roleId": bson.M{"$in": customerOrGuardIds}},
 		}}
+		// fmt.Println("customerOrGuardIds", customerOrGuardIds)
 	} else if isSendToAdmin {
 		filter = bson.M{"role": "admin"}
 	} else if len(customerOrGuardIds) > 0 {
 		filter = bson.M{"roleId": bson.M{"$in": customerOrGuardIds}}
 	}
 
-	abc, _ := json.Marshal(filter)
-	fmt.Println("filter", string(abc))
+	// abc, _ := json.Marshal(filter)
+	// fmt.Println("filter", string(abc))
 
 	cur, err := database.GetCollection("websocketConnection").Find(ctx, filter)
 	if err == nil {
@@ -187,7 +185,7 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 				} else if ws.Role == "guard" {
 					dataBytes = guardByteArray
 				}
-				fmt.Println("guardByteArray", string(guardByteArray))
+				// fmt.Println("guardByteArray", string(guardByteArray))
 				// fmt.Println("customerByteArray", string(customerByteArray))
 				// fmt.Println("adminByteArray", string(adminByteArray))
 

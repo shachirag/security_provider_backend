@@ -1,7 +1,6 @@
 package guardBookingHandler
 
 import (
-	"fmt"
 	"security_provider_backend/database"
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
@@ -71,12 +70,11 @@ func VerifyOtpForBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	isNormalGuardSendSocket := false
+	isMainGuard := false
 	if booking.GuardVechileInformation != nil {
 		for _, guard := range booking.GuardVechileInformation.Guards {
-			if guard.Role == "normal" && guardData.Id == guard.Id {
-				isNormalGuardSendSocket = true
-				break
+			if guardData.Id == guard.Id && guard.Role == "leader" {
+				isMainGuard = true
 			}
 		}
 	}
@@ -113,8 +111,8 @@ func VerifyOtpForBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	fmt.Println("isNormalGuardSendSocket",isNormalGuardSendSocket)
-	websocket.SendWebsocketBookingData(booking.Id, true, true, true, false, false, isNormalGuardSendSocket, true)
+	websocket.SendWebsocketBookingData(booking.Id, true, false, true, false, false)
+	websocket.SendNormalGuardWebsocketData(booking.Id, isMainGuard)
 
 	return c.Status(200).JSON(guardBookings.VerifyOtpForBookingResDto{
 		Status:  true,
