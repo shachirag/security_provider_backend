@@ -55,17 +55,11 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var vehicleInfo []bookings.VehicleInfo
 	var guardInfo []bookings.SecurityGuardDetails
 	if booking.GuardVechileInformation != nil {
-
+		var leaderGuards []bookings.SecurityGuardDetails
+		var otherGuards []bookings.SecurityGuardDetails
+	
 		for _, guard := range booking.GuardVechileInformation.Guards {
-			if guard.Role == "leader" {
-				guardId = guard.Id
-				break
-			}
-		}
-
-		for _, guard := range booking.GuardVechileInformation.Guards {
-
-			guardInfo = append(guardInfo, bookings.SecurityGuardDetails{
+			guardDetails := bookings.SecurityGuardDetails{
 				Id:        guard.Id,
 				Image:     guard.Image,
 				FirstName: guard.FirstName,
@@ -77,19 +71,40 @@ func FetchBookingById(c *fiber.Ctx) error {
 					Number:      guard.PhoneNumber.Number,
 					CountryCode: guard.PhoneNumber.CountryCode,
 				},
-			})
+			}
+	
+			if guard.Role == "leader" {
+				leaderGuards = append(leaderGuards, guardDetails)
+				guardId = guard.Id
+			} else {
+				otherGuards = append(otherGuards, guardDetails)
+			}
 		}
-
+	
+		guardInfo = append(leaderGuards, otherGuards...)
+	
+		var mainVehicle []bookings.VehicleInfo
+		var otherVehicles []bookings.VehicleInfo
+	
 		for _, vehicle := range booking.GuardVechileInformation.Vehicles {
-			vehicleInfo = append(vehicleInfo, bookings.VehicleInfo{
+			vehicleDetails := bookings.VehicleInfo{
 				Id:          vehicle.Id,
 				AssetNumber: vehicle.AssetNumber,
 				Role:        vehicle.Role,
 				Image:       vehicle.Image,
 				Name:        vehicle.Name,
-			})
+			}
+	
+			if vehicle.Role == "main" {
+				mainVehicle = append(mainVehicle, vehicleDetails)
+			} else {
+				otherVehicles = append(otherVehicles, vehicleDetails)
+			}
 		}
+	
+		vehicleInfo = append(mainVehicle, otherVehicles...)
 	}
+	
 
 	var customerReview entity.CustomerReviewEntity
 
