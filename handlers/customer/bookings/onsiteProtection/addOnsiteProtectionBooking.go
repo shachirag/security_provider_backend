@@ -8,6 +8,7 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/bookings/onsiteProtection"
 	"security_provider_backend/entity"
+	stripedetailsHandler "security_provider_backend/handlers/customer/stripeHandler"
 	"security_provider_backend/utils"
 	"security_provider_backend/utils/websocket"
 
@@ -375,17 +376,17 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		bookingEntities = append(bookingEntities, bookingEntity)
 	}
 
-	// paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user)
-	// if err != nil {
-	// 	return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
-	// 		Status:  false,
-	// 		Message: "Failed to create payment intent: " + err.Error(),
-	// 	})
-	// }
+	paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user, "booking")
+	if err != nil {
+		return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
+			Status:  false,
+			Message: "Failed to create payment intent: " + err.Error(),
+		})
+	}
 
-	// for i := range bookingEntities {
-	// 	bookingEntities[i].PaymentIntentId = paymentIntentId
-	// }
+	for i := range bookingEntities {
+		bookingEntities[i].PaymentIntentId = paymentIntentId
+	}
 
 	var bookings []interface{}
 	for _, booking := range bookingEntities {

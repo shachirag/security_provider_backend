@@ -102,16 +102,17 @@ func WebsocketLocation(c *fiber.Ctx) error {
 		}
 	}
 
-	if pickupLocation != nil {
-		distance := CalculateDistance(
-			data.Body.Payload.Location.Latitude,
-			data.Body.Payload.Location.Longitude,
-			pickupLocation[1],
-			pickupLocation[0],
-		)
+	if data.Body.Payload.GuardRole == "leader" {
+		if pickupLocation != nil {
+			distance := CalculateDistance(
+				data.Body.Payload.Location.Latitude,
+				data.Body.Payload.Location.Longitude,
+				pickupLocation[1],
+				pickupLocation[0],
+			)
 
-		if distance <= 0.1 && !booking.GuardNearByNotificationSent {
-			if data.Body.Payload.GuardRole == "leader" {
+			if distance <= 0.1 && !booking.GuardNearByNotificationSent {
+
 				title := "Guard Nearby"
 				body := "Guard is within 100 meters of the pickup location."
 				notifData := map[string]string{
@@ -137,46 +138,46 @@ func WebsocketLocation(c *fiber.Ctx) error {
 				}
 			}
 		}
-	}
 
-	var destinationCoordinates []float64
-	if booking.Type == "Security Ride Share" && booking.SubType != nil && *booking.SubType == "Single Ride" && booking.Location != nil {
-		destinationCoordinates = booking.Location.Drop.Coordinates
-	}
+		var destinationCoordinates []float64
+		if booking.Type == "Security Ride Share" && booking.SubType != nil && *booking.SubType == "Single Ride" && booking.Location != nil {
+			destinationCoordinates = booking.Location.Drop.Coordinates
+		}
 
-	if destinationCoordinates != nil {
-		distanceToDestination := CalculateDistance(
-			data.Body.Payload.Location.Latitude,
-			data.Body.Payload.Location.Longitude,
-			destinationCoordinates[1],
-			destinationCoordinates[0],
-		)
-
-		if distanceToDestination <= 0.5 && !booking.GuardNearDestinationNotificationSent {
-			title := "Near Destination"
-			// body := "You are within 500 meters of your destination. Would you like to extend the booking or end it?"
-			body := "You are within 500 meters of your destination."
-
-			notifData := map[string]string{
-				"type":        "near-destination",
-				"bookingId":   data.Body.Payload.BookingId.Hex(),
-				"bookingType": booking.Type,
-			}
-
-			utils.SendNotificationToUser(
-				customer.DeviceInfo.Token,
-				customer.DeviceInfo.Type,
-				title,
-				body,
-				notifData,
-				booking.CustomerId,
+		if destinationCoordinates != nil {
+			distanceToDestination := CalculateDistance(
+				data.Body.Payload.Location.Latitude,
+				data.Body.Payload.Location.Longitude,
+				destinationCoordinates[1],
+				destinationCoordinates[0],
 			)
 
-			_, err := database.GetCollection("booking").UpdateOne(ctx, filter, bson.M{
-				"$set": bson.M{"guardNearDestinationNotificationSent": true},
-			})
-			if err != nil {
-				return c.Status(fiber.StatusInternalServerError).SendString("Failed to update notification flag")
+			if distanceToDestination <= 0.5 && !booking.GuardNearDestinationNotificationSent {
+				title := "Near Destination"
+				// body := "You are within 500 meters of your destination. Would you like to extend the booking or end it?"
+				body := "You are within 500 meters of your destination."
+
+				notifData := map[string]string{
+					"type":        "near-destination",
+					"bookingId":   data.Body.Payload.BookingId.Hex(),
+					"bookingType": booking.Type,
+				}
+
+				utils.SendNotificationToUser(
+					customer.DeviceInfo.Token,
+					customer.DeviceInfo.Type,
+					title,
+					body,
+					notifData,
+					booking.CustomerId,
+				)
+
+				_, err := database.GetCollection("booking").UpdateOne(ctx, filter, bson.M{
+					"$set": bson.M{"guardNearDestinationNotificationSent": true},
+				})
+				if err != nil {
+					return c.Status(fiber.StatusInternalServerError).SendString("Failed to update notification flag")
+				}
 			}
 		}
 	}

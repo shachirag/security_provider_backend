@@ -6,6 +6,7 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/bookings/securityRideShare"
 	"security_provider_backend/entity"
+	stripedetailsHandler "security_provider_backend/handlers/customer/stripeHandler"
 	"security_provider_backend/utils"
 	"security_provider_backend/utils/websocket"
 	"strconv"
@@ -209,15 +210,15 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		UpdatedAt:                            time.Now().UTC(),
 	}
 
-	// paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user)
-	// if err != nil {
-	// 	return c.Status(500).JSON(securityRideShare.AddBookingResDto{
-	// 		Status:  false,
-	// 		Message: "Failed to create payment intent: " + err.Error(),
-	// 	})
-	// }
+	paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, data.Price.TotalAmount, user, "booking")
+	if err != nil {
+		return c.Status(500).JSON(securityRideShare.AddBookingResDto{
+			Status:  false,
+			Message: "Failed to create payment intent: " + err.Error(),
+		})
+	}
 
-	// bookingEntity.PaymentIntentId = paymentIntentId
+	bookingEntity.PaymentIntentId = paymentIntentId
 
 	_, err = bookingColl.InsertOne(ctx, bookingEntity)
 	if err != nil {

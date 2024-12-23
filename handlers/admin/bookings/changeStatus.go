@@ -235,7 +235,7 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 	if user.DeviceInfo.Token != "" && user.DeviceInfo.Type != "" {
 		var title, body string
 		notifData := map[string]string{
-			"bookingId":   bookingId,
+			"bookingId":   bookings[0].Id.Hex(),
 			"bookingType": firstBooking.Type,
 		}
 
@@ -273,7 +273,7 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 		guardBody := "Your booking has been confirmed."
 		guardNotifData := map[string]string{
 			"type":        "booking-confirmed",
-			"bookingId":   bookingId,
+			"bookingId":   bookings[0].Id.Hex(),
 			"bookingType": firstBooking.Type,
 		}
 

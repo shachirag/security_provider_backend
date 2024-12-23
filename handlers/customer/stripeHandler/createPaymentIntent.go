@@ -14,6 +14,7 @@ func CreatePaymentIntent(
 	bookingId string,
 	amount float64,
 	user entity.CustomerEntity,
+	intentType string,
 ) (string, error) {
 	var SET_STRIPE_SECRET_KEY = "Set STRIPE_SECRET_KEY environment variable"
 	// var SET_STRIPE_PUBLISHABLE_KEY = "Set STRIPE_PUBLISHABLE_KEY environment variable"
@@ -47,8 +48,6 @@ func CreatePaymentIntent(
 		return "", errors.New(" this user has no default card")
 	}
 
-	address := "USA"
-
 	var piParams = stripe.PaymentIntentParams{
 		PaymentMethod: &defaultCard,
 		Amount:        stripe.Int64(int64(amount * 100)),
@@ -63,13 +62,14 @@ func CreatePaymentIntent(
 		Description: stripe.String(fmt.Sprintf("BookingID: %v", bookingId)),
 		Metadata: map[string]string{
 			"bookingId": bookingId,
+			"type":      intentType,
 		},
-		Shipping: &stripe.ShippingDetailsParams{
-			Name: stripe.String(user.Name),
-			Address: &stripe.AddressParams{
-				Country: &address,
-			},
-		},
+		// Shipping: &stripe.ShippingDetailsParams{
+		// 	Name: stripe.String(user.Name),
+		// 	Address: &stripe.AddressParams{
+		// 		Country: &address,
+		// 	},
+		// },
 	}
 	pi, err := paymentintent.New(&piParams)
 	if err != nil {

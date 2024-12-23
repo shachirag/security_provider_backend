@@ -308,6 +308,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		BookingDateTime: booking.DateTime,
 		SubType:         booking.SubType,
 		OngoingStatus:   &booking.OngoingStatus,
+		BookedOn:        booking.CreatedAt,
 		CompletedOn:     booking.CompletedBookingDateTime,
 		CancelBy:        &cancelby,
 		StreamChannelIds: &bookings.StreamChannelIds{

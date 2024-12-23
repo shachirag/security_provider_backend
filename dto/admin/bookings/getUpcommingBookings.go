@@ -34,6 +34,7 @@ type GetBookingRes struct {
 	Entourage                              *Entourage                                `json:"entourage,omitempty" bson:"entourage,omitempty"`
 	Customer                               Customer                                  `json:"customer" bson:"customer"`
 	SubType                                *string                                   `json:"subType,omitempty" bson:"subType,omitempty"`
+	BookedOn                               time.Time                                 `json:"bookedOn,omitempty" bson:"bookedOn,omitempty"`
 	OngoingStatus                          *string                                   `json:"ongoingStatus,omitempty" bson:"ongoingStatus,omitempty"`
 	CompletedOn                            *time.Time                                `json:"completedOn,omitempty" bson:"completedOn,omitempty"`
 	Status                                 string                                    `json:"status" bson:"status"`

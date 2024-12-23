@@ -4,7 +4,6 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/customerAuth"
 	"security_provider_backend/entity"
-	"security_provider_backend/utils"
 	"strings"
 	"time"
 
@@ -78,7 +77,8 @@ func SignupCustomer(c *fiber.Ctx) error {
 
 	smallEmail := strings.ToLower(data.Email)
 
-	otp := utils.Generate4DigitOtp()
+	// otp := utils.Generate4DigitOtp()
+	otp := "1111"
 
 	otpData := entity.OtpEntity{
 		Id:        primitive.NewObjectID(),
@@ -95,13 +95,13 @@ func SignupCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	_, err = utils.SendEmailForCustomerSighnup(smallEmail, otp)
-	if err != nil {
-		return c.Status(500).JSON(customerAuth.CustomerResponseDto{
-			Status:  false,
-			Message: "Internal server error, while sending email: " + err.Error(),
-		})
-	}
+	// _, err = utils.SendEmailForCustomerSighnup(smallEmail, otp)
+	// if err != nil {
+	// 	return c.Status(500).JSON(customerAuth.CustomerResponseDto{
+	// 		Status:  false,
+	// 		Message: "Internal server error, while sending email: " + err.Error(),
+	// 	})
+	// }
 
 	return c.Status(fiber.StatusOK).JSON(customerAuth.CustomerResponseDto{
 		Status:  true,

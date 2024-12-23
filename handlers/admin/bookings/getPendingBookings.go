@@ -88,8 +88,8 @@ func FetchPendingBookingsWithPagination(c *fiber.Ctx) error {
 			IsNeedMultipleGuard: isNeedMultipleGuard,
 			GuardType:           booking.GuardType,
 			SubType:             &subType,
+			BookedOn:            booking.CreatedAt,
 			Status:              booking.Status,
-			BookingDateTime:     &booking.CreatedAt,
 			TotalAmount:         &booking.Price.TotalAmount,
 			Customer:            bookings.Customer{},
 		})

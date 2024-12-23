@@ -1,6 +1,7 @@
 package stripedetailsHandler
 
 import (
+	"fmt"
 	stripeDetailsDto "security_provider_backend/dto/customer/stripeHandler"
 
 	"github.com/gofiber/fiber/v2"
@@ -38,6 +39,10 @@ func AddCard(c *fiber.Ctx) error {
 	setupIntent.Ephemeralkey = ephemeralKey
 	setupIntent.ClientSecret = clientSecret
 	setupIntent.CustomerId = userDetails.CustomerId
+	fmt.Println("ephemeralKey", ephemeralKey)
+	fmt.Println("clientSecret", clientSecret)
+	fmt.Println("userDetails.CustomerId", userDetails.CustomerId)
+	fmt.Println("Setup intent created successfully")
 
 	return c.Status(fiber.StatusAccepted).JSON(stripeDetailsDto.CardDetailsRes{
 		Status:   true,
