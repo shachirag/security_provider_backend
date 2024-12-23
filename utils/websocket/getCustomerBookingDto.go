@@ -1,6 +1,8 @@
 package websocket
 
 import (
+	"encoding/json"
+	"fmt"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/bookings/onsiteProtection"
 	"security_provider_backend/entity"
@@ -95,6 +97,10 @@ func GetCustomerBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *on
 		bookingTimerMainExtraTimePaymemtStatus = booking.BookingTimerMain.ExtraTimer.PaymemtStatus
 		bookingTimerMainExtraTimeTotalPriceAfterExtraTime = booking.BookingTimerMain.ExtraTimer.TotalPriceAfterExtraTime
 	}
+
+	abc, _ := json.Marshal(booking)
+	fmt.Println(string(abc))
+	fmt.Println(booking)
 
 	bookinObj := onsiteProtection.GetApprovedBookingsRes{
 		Id:              booking.Id,
