@@ -46,8 +46,8 @@ func SendNormalGuardWebsocketData(bookingId primitive.ObjectID, isMainGuard bool
 	}
 
 	filter := bson.M{
-		"roleId": bson.M{
-			"$in": guardIds,
+		"$or": []bson.M{
+			{"roleId": bson.M{"$in": guardIds}},
 		},
 	}
 
