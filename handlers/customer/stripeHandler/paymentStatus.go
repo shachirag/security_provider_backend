@@ -62,21 +62,21 @@ func PaymentIntentStatusWebhookNew(c *fiber.Ctx) error {
 			})
 		}
 
-		if pi.Metadata["type"] == "booking" {
+		// if pi.Metadata["type"] == "booking" {
 			err = updatePaymentStatusNew("failed", pi.Metadata["bookingId"])
 			if err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
 					"message": "Error : " + err.Error(),
 				})
 			}
-		} else if pi.Metadata["type"] == "pendingPayment" {
-			err = updatePaymentAssistMainTimerStatusNew("failed", pi.Metadata["bookingId"])
-			if err != nil {
-				return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
-					"message": "Error : " + err.Error(),
-				})
-			}
-		}
+		// } else if pi.Metadata["type"] == "pendingPayment" {
+		// 	err = updatePaymentAssistMainTimerStatusNew("failed", pi.Metadata["bookingId"])
+		// 	if err != nil {
+		// 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+		// 			"message": "Error : " + err.Error(),
+		// 		})
+		// 	}
+		// }
 
 	case EVENT_PAYMENT_SUCCESS:
 		fmt.Println("Payment success ✅")
@@ -89,21 +89,21 @@ func PaymentIntentStatusWebhookNew(c *fiber.Ctx) error {
 			})
 		}
 
-		if pi.Metadata["type"] == "booking" {
+		// if pi.Metadata["type"] == "booking" {
 			err := updatePaymentStatusNew("success", pi.Metadata["bookingId"])
 			if err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
 					"message": "Error : " + err.Error(),
 				})
 			}
-		} else if pi.Metadata["type"] == "pendingPayment" {
-			err := updatePaymentAssistMainTimerStatusNew("success", pi.Metadata["bookingId"])
-			if err != nil {
-				return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
-					"message": "Error : " + err.Error(),
-				})
-			}
-		}
+		// } else if pi.Metadata["type"] == "pendingPayment" {
+		// 	err := updatePaymentAssistMainTimerStatusNew("success", pi.Metadata["bookingId"])
+		// 	if err != nil {
+		// 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+		// 			"message": "Error : " + err.Error(),
+		// 		})
+		// 	}
+		// }
 
 	default:
 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
