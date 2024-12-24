@@ -77,25 +77,28 @@ func GetPickUpPoint(c *fiber.Ctx) error {
 		})
 	}
 
-	// customerPaymentStatusFilter := bson.M{
-	// 	"customerId":           booking.CustomerId,
-	// 	"assist.paymentStatus": "pending",
-	// }
+	customerPaymentStatusFilter := bson.M{
+		"customerId": booking.CustomerId,
+		"$or": []bson.M{
+			{"assist.paymentStatus": "pending"},
+			{"bookingTimerMain.extraTimer.paymentStatus": "pending"},
+		},
+	}
 
-	// counts, err := database.GetCollection("booking").CountDocuments(ctx, customerPaymentStatusFilter)
-	// if err != nil {
-	// 	return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PickupDetailResDto{
-	// 		Status:  false,
-	// 		Message: "Failed to get customer payment status counts",
-	// 	})
-	// }
+	counts, err := database.GetCollection("booking").CountDocuments(ctx, customerPaymentStatusFilter)
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PickupDetailResDto{
+			Status:  false,
+			Message: "Failed to get customer payment status counts",
+		})
+	}
 
-	// if counts > 0 {
-	// 	return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PickupDetailResDto{
-	// 		Status:  false,
-	// 		Message: "Previous payment is pending from Customer Side.",
-	// 	})
-	// }
+	if counts > 0 {
+		return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PickupDetailResDto{
+			Status:  false,
+			Message: "Previous payment is pending from Customer Side.",
+		})
+	}
 
 	// if booking.GuardVechileInformation != nil {
 	// 	if booking.GuardVechileInformation.GuardId != guardData.Id {

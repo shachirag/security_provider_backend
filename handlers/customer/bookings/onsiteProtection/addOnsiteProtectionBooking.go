@@ -284,14 +284,15 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		}
 	} else {
 		bookingEntity = entity.BookingEntity{
-			Id:         primitive.NewObjectID(),
-			GuardType:  data.GuardType,
-			Type:       "Onsite Protection",
-			BookingId:  bookingId,
-			Reason:     data.Purpose,
-			CustomerId: customerID,
-			Otp:        otp,
-			DateTime:   &dateTime,
+			Id:                 primitive.NewObjectID(),
+			GuardType:          data.GuardType,
+			Type:               "Onsite Protection",
+			BookingId:          bookingId,
+			Reason:             data.Purpose,
+			CustomerId:         customerID,
+			GuardOverTimePrice: data.GuardOverTimePrice,
+			Otp:                otp,
+			DateTime:           &dateTime,
 			Price: entity.Price{
 				DurationPrice: &entity.DurationPrice{
 					DurationInHour: durationInHour,
