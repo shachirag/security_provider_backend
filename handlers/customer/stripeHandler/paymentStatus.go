@@ -172,7 +172,8 @@ func updatePaymentAssistMainTimerStatusNew(status string, bookingId string) erro
 	default:
 		update = bson.M{
 			"$set": bson.M{
-				"paymentStatus": "failed",
+				"bookingTimerMain.extraTimer.paymentStatus": "failed",
+				"assist.paymentStatus":                      "failed",
 			},
 		}
 	}
