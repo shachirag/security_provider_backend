@@ -176,9 +176,9 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 				} else if ws.Role == "guard" {
 					dataBytes = guardByteArray
 				}
-				fmt.Println("guardByteArray", string(guardByteArray))
-				// fmt.Println("customerByteArray", string(customerByteArray))
-				// fmt.Println("adminByteArray", string(adminByteArray))
+				// fmt.Println("guardByteArray", string(guardByteArray))
+				fmt.Println("customerByteArray", string(customerByteArray))
+				fmt.Println("adminByteArray", string(adminByteArray))
 
 				err := sendConnectionIDToAPIGateway(ws.ConnectionId, &dataBytes)
 				if err != nil {

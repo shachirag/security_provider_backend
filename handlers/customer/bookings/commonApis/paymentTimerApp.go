@@ -4,7 +4,7 @@ import (
 	"security_provider_backend/database"
 	onsiteProtection "security_provider_backend/dto/customer/bookings/onsiteProtection"
 	"security_provider_backend/entity"
-
+    stripedetailsHandler "security_provider_backend/handlers/customer/stripeHandler"
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -59,39 +59,39 @@ func UpdateTimePayment(c *fiber.Ctx) error {
 		})
 	}
 
-	// totalCost := 0.0
-	// if booking.Assist != nil {
-	// 	totalCost += booking.Assist.TotalCost
-	// }
-	// if booking.BookingTimerMain != nil && booking.BookingTimerMain.ExtraTimer != nil {
-	// 	totalCost += booking.BookingTimerMain.ExtraTimer.TotalPriceAfterExtraTime
-	// }
-
-	update := bson.M{"$set": bson.M{}}
-
+	totalCost := 0.0
 	if booking.Assist != nil {
-		update["$set"].(bson.M)["assist.paymentStatus"] = "success"
+		totalCost += booking.Assist.TotalCost
 	}
-
 	if booking.BookingTimerMain != nil && booking.BookingTimerMain.ExtraTimer != nil {
-		update["$set"].(bson.M)["bookingTimerMain.extraTimer.paymentStatus"] = "success"
+		totalCost += booking.BookingTimerMain.ExtraTimer.TotalPriceAfterExtraTime
 	}
 
-	_, err = database.GetCollection("booking").UpdateOne(ctx, bson.M{"_id": bookingObjIdID}, update)
-	if err != nil {
-		return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
-			Status:  false,
-			Message: "Failed to update payment: " + err.Error(),
-		})
-	}
+	// update := bson.M{"$set": bson.M{}}
 
-	// _, err = stripedetailsHandler.CreatePaymentIntent(booking.Id.Hex(), totalCost, customer, "pendingPayment")
+	// if booking.Assist != nil {
+	// 	update["$set"].(bson.M)["assist.paymentStatus"] = "success"
+	// }
+
+	// if booking.BookingTimerMain != nil && booking.BookingTimerMain.ExtraTimer != nil {
+	// 	update["$set"].(bson.M)["bookingTimerMain.extraTimer.paymentStatus"] = "success"
+	// }
+
+	// _, err = database.GetCollection("booking").UpdateOne(ctx, bson.M{"_id": bookingObjIdID}, update)
 	// if err != nil {
-	// 	return c.Status(500).JSON(onsiteProtection.UpdateTimerPaymentResDto{
+	// 	return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
 	// 		Status:  false,
-	// 		Message: "Failed to create payment intent: " + err.Error(),
+	// 		Message: "Failed to update payment: " + err.Error(),
 	// 	})
 	// }
+
+	_, err = stripedetailsHandler.CreatePaymentIntent(booking.Id.Hex(), totalCost, customer, "pendingPayment")
+	if err != nil {
+		return c.Status(500).JSON(onsiteProtection.UpdateTimerPaymentResDto{
+			Status:  false,
+			Message: "Failed to create payment intent: " + err.Error(),
+		})
+	}
 
 	return c.Status(fiber.StatusOK).JSON(onsiteProtection.UpdateTimerPaymentResDto{
 		Status:  true,

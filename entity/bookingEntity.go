@@ -31,7 +31,7 @@ type BookingEntity struct {
 	CreatedAt                              time.Time                                 `json:"createdAt" bson:"createdAt"`
 	UpdatedAt                              time.Time                                 `json:"updatedAt" bson:"updatedAt"`
 	GuardLocationToPickupLocationPolylines *[]GuardLocationToPickupLocationPolylines `json:"guardLocationToPickupLocationPolylines,omitempty" bson:"guardLocationToPickupLocationPolylines,omitempty"`
-	PaymentIntentId                        string                                    `json:"paymentIntentId,omitempty" bson:"paymentIntentId,omitempty"`
+	PaymentIntentId                        *string                                   `json:"paymentIntentId,omitempty" bson:"paymentIntentId,omitempty"`
 	GuardCurrentLocation                   *[]GuardCurrentLocation                   `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
 	StreamChannelIds                       *StreamChannelIds                         `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 	GuardNearByNotificationSent            bool                                      `json:"guardNearByNotificationSent" bson:"guardNearByNotificationSent"`
