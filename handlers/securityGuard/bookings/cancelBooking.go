@@ -67,6 +67,15 @@ func CancelBooking(c *fiber.Ctx) error {
 		})
 	}
 
+	isMainGuard := false
+	if booking.GuardVechileInformation != nil {
+		for _, guard := range booking.GuardVechileInformation.Guards {
+			if guardData.Id == guard.Id && guard.Role == "leader" {
+				isMainGuard = true
+			}
+		}
+	}
+
 	update := bson.M{
 		"$set": bson.M{
 			"status":            status,
@@ -104,6 +113,7 @@ func CancelBooking(c *fiber.Ctx) error {
 	}
 
 	websocket.SendWebsocketBookingData(bookingObjID, true, false, true)
+	websocket.SendNormalGuardWebsocketData(bookingObjID, isMainGuard)
 
 	if user.DeviceInfo.Token != "" && user.DeviceInfo.Type != "" {
 		title := "Booking Cancelled"
