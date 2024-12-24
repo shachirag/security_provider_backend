@@ -290,13 +290,25 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		}
 	}
 
+	var isNeedMultipleGuard bool
+	if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
+		if booking.OnSiteLocation.NoOfGuards > 1 {
+			isNeedMultipleGuard = true
+		}
+	} else if booking.Type == "Entourage" {
+		isNeedMultipleGuard = true
+	} else if booking.Type == "Security Ride Share" {
+		isNeedMultipleGuard = false
+	}
+
 	bookinObj := bookings.GetBookingRes{
-		Id:             booking.Id,
-		BookingId:      booking.BookingId,
-		BookingGroupId: booking.BookingGroupId,
-		Type:           booking.Type,
-		GuardType:      booking.GuardType,
-		IsAcceptRoute:  isAcceptRoute,
+		Id:                  booking.Id,
+		BookingId:           booking.BookingId,
+		BookingGroupId:      booking.BookingGroupId,
+		Type:                booking.Type,
+		IsNeedMultipleGuard: isNeedMultipleGuard,
+		GuardType:           booking.GuardType,
+		IsAcceptRoute:       isAcceptRoute,
 		Customer: bookings.Customer{
 			Id:   customer.Id,
 			Name: customer.Name,
