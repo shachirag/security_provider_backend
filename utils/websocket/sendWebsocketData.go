@@ -155,6 +155,7 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 		filter = bson.M{"role": "admin"}
 	} else if len(customerOrGuardIds) > 0 {
 		filter = bson.M{"roleId": bson.M{"$in": customerOrGuardIds}}
+		fmt.Println(customerOrGuardIds)
 	}
 
 	abc, _ := json.Marshal(filter)
@@ -172,16 +173,12 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 					dataBytes = adminByteArray
 				} else if ws.Role == "customer" {
 					dataBytes = customerByteArray
-					fmt.Println("ws.Role", ws.Role)
-					fmt.Println("12345675432customerByteArray", string(customerByteArray))
-
 				} else if ws.Role == "guard" {
 					dataBytes = guardByteArray
 				}
 				fmt.Println("guardByteArray", string(guardByteArray))
-				fmt.Println("customerByteArray", string(customerByteArray))
-				// fmt.Println("dataBytes", string(dataBytes))
-				fmt.Println("adminByteArray", string(adminByteArray))
+				// fmt.Println("customerByteArray", string(customerByteArray))
+				// fmt.Println("adminByteArray", string(adminByteArray))
 
 				err := sendConnectionIDToAPIGateway(ws.ConnectionId, &dataBytes)
 				if err != nil {

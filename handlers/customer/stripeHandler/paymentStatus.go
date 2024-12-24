@@ -28,13 +28,15 @@ func PaymentIntentStatusWebhookNew(c *fiber.Ctx) error {
 		})
 	}
 
+	fmt.Println(secretKey)
+
 	endpointSecret, hasEndpointSecret := os.LookupEnv("STRIPE_PAYMENT_INTENT")
 	if !hasEndpointSecret {
 		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
 			"message": "Set STRIPE_PAYMENT_INTENT environment variable",
 		})
 	}
-
+	fmt.Println(endpointSecret)
 	stripe.Key = secretKey
 
 	var payload = c.Body()
@@ -49,7 +51,7 @@ func PaymentIntentStatusWebhookNew(c *fiber.Ctx) error {
 			"message": "Error verifying webhook signature: " + err.Error(),
 		})
 	}
-
+	fmt.Println("54")
 	switch event.Type {
 	case EVENT_PAYMENT_FAILED:
 		fmt.Println("Payment failed ⛔")
@@ -62,21 +64,21 @@ func PaymentIntentStatusWebhookNew(c *fiber.Ctx) error {
 			})
 		}
 
-		// if pi.Metadata["type"] == "booking" {
+		if pi.Metadata["type"] == "booking" {
 			err = updatePaymentStatusNew("failed", pi.Metadata["bookingId"])
 			if err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
 					"message": "Error : " + err.Error(),
 				})
 			}
-		// } else if pi.Metadata["type"] == "pendingPayment" {
-		// 	err = updatePaymentAssistMainTimerStatusNew("failed", pi.Metadata["bookingId"])
-		// 	if err != nil {
-		// 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
-		// 			"message": "Error : " + err.Error(),
-		// 		})
-		// 	}
-		// }
+		} else if pi.Metadata["type"] == "pendingPayment" {
+			err = updatePaymentAssistMainTimerStatusNew("failed", pi.Metadata["bookingId"])
+			if err != nil {
+				return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+					"message": "Error : " + err.Error(),
+				})
+			}
+		}
 
 	case EVENT_PAYMENT_SUCCESS:
 		fmt.Println("Payment success ✅")
@@ -89,21 +91,21 @@ func PaymentIntentStatusWebhookNew(c *fiber.Ctx) error {
 			})
 		}
 
-		// if pi.Metadata["type"] == "booking" {
+		if pi.Metadata["type"] == "booking" {
 			err := updatePaymentStatusNew("success", pi.Metadata["bookingId"])
 			if err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
 					"message": "Error : " + err.Error(),
 				})
 			}
-		// } else if pi.Metadata["type"] == "pendingPayment" {
-		// 	err := updatePaymentAssistMainTimerStatusNew("success", pi.Metadata["bookingId"])
-		// 	if err != nil {
-		// 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
-		// 			"message": "Error : " + err.Error(),
-		// 		})
-		// 	}
-		// }
+		} else if pi.Metadata["type"] == "pendingPayment" {
+			err := updatePaymentAssistMainTimerStatusNew("success", pi.Metadata["bookingId"])
+			if err != nil {
+				return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+					"message": "Error : " + err.Error(),
+				})
+			}
+		}
 
 	default:
 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
@@ -151,7 +153,7 @@ func updatePaymentAssistMainTimerStatusNew(status string, bookingId string) erro
 	case booking.Assist != nil && booking.BookingTimerMain != nil && booking.BookingTimerMain.ExtraTimer != nil:
 		update = bson.M{
 			"$set": bson.M{
-				"assist.paymentStatus":           status,
+				"assist.paymentStatus":                      status,
 				"bookingTimerMain.extraTimer.paymentStatus": status,
 			},
 		}
