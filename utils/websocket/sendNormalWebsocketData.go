@@ -46,10 +46,11 @@ func SendNormalGuardWebsocketData(bookingId primitive.ObjectID, isMainGuard bool
 	}
 
 	filter := bson.M{
-		"$or": []bson.M{
-			{"roleId": bson.M{"$in": guardIds}},
-		},
+		"roleId": bson.M{"$in": guardIds},
 	}
+
+	abc, _ := json.Marshal(filter)
+	fmt.Println("filter", string(abc))
 
 	cur, err := database.GetCollection("websocketConnection").Find(ctx, filter)
 	if err == nil {
@@ -58,6 +59,7 @@ func SendNormalGuardWebsocketData(bookingId primitive.ObjectID, isMainGuard bool
 		err = cur.All(ctx, &websocketConnectionEntities)
 		if err == nil && len(websocketConnectionEntities) > 0 {
 			for _, ws := range websocketConnectionEntities {
+				fmt.Println("dataBytes", string(dataBytes))
 				err := sendConnectionIDToAPIGateway(ws.ConnectionId, &dataBytes)
 				if err != nil {
 					fmt.Println("websocket failed", err)

@@ -41,7 +41,7 @@ func FetchPendingBookingsWithPagination(c *fiber.Ctx) error {
 
 	filter := bson.M{
 		"status":        "pending",
-		"paymentStatus": "initiated",
+		"paymentStatus": "success",
 		"customerId":    customerData.Id,
 	}
 

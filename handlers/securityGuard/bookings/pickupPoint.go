@@ -191,7 +191,7 @@ func GetPickUpPoint(c *fiber.Ctx) error {
 	}
 	// fmt.Println("isNormalGuardSendSocket", isNormalGuardSendSocket)
 	fmt.Println("guard email", guardData.Email)
-	websocket.SendWebsocketBookingData(bookingObjID, true, false, true, false, false)
+	// websocket.SendWebsocketBookingData(bookingObjID, true, false, true, false, false)
 	websocket.SendNormalGuardWebsocketData(booking.Id, isMainGuard)
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.PickupPointResData{
