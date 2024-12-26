@@ -49,19 +49,7 @@ func FetchCancelledBookingsWithPagination(c *fiber.Ctx) error {
 	}
 
 	if bookingSubType != "" {
-		subTypeExists, err := bookingColl.CountDocuments(ctx, bson.M{"subType": bson.M{"$exists": true}})
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetCompletedBookingsPaginationRes{
-				Status:  false,
-				Message: "Error checking subType existence: " + err.Error(),
-			})
-		}
-
-		if subTypeExists > 0 {
-			filter["subType"] = bookingSubType
-		} else {
-			filter["guardType"] = bookingSubType
-		}
+		filter["guardType"] = bookingSubType
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
@@ -159,7 +147,7 @@ func FetchCancelledBookingsWithPagination(c *fiber.Ctx) error {
 			},
 			CancelBy: &cancelBy,
 		}
-		abc,_:=json.Marshal(appointmentRes)
+		abc, _ := json.Marshal(appointmentRes)
 		fmt.Println(string(abc))
 		response.BookingsRes = append(response.BookingsRes, appointmentRes)
 

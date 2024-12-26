@@ -1,7 +1,6 @@
 package bookingsHandler
 
 import (
-	"fmt"
 	"security_provider_backend/database"
 	bookings "security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
@@ -40,19 +39,7 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 	}
 
 	if bookingSubType != "" {
-		subTypeExists, err := bookingColl.CountDocuments(ctx, bson.M{"subType": bson.M{"$exists": true}})
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetCompletedBookingsPaginationRes{
-				Status:  false,
-				Message: "Error checking subType existence: " + err.Error(),
-			})
-		}
-
-		if subTypeExists > 0 {
-			filter["subType"] = bookingSubType
-		} else {
-			filter["guardType"] = bookingSubType
-		}
+		filter["guardType"] = bookingSubType
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
@@ -77,9 +64,9 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 				Message: "Failed to decode bookings data: " + err.Error(),
 			})
 		}
-		fmt.Println("80")
+
 		customerIDs = append(customerIDs, booking.CustomerId)
-		fmt.Println("82")
+
 		var leaderGuard *entity.Guards
 		if booking.GuardVechileInformation != nil {
 			for _, guard := range booking.GuardVechileInformation.Guards {
@@ -89,7 +76,7 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 				}
 			}
 		}
-		fmt.Println("92")
+
 		var mainVehicle *entity.Vehicles
 		if booking.GuardVechileInformation != nil {
 			for _, vehicle := range booking.GuardVechileInformation.Vehicles {
@@ -99,7 +86,7 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 				}
 			}
 		}
-		fmt.Println("102")
+
 		var adminLocationUnreadCounts int32
 		if booking.StreamChannelIds != nil && booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts != nil {
 			adminLocationUnreadCounts = *booking.StreamChannelIds.GuardAdminChannel.AdminTotalUnreadLocationCounts
@@ -127,7 +114,7 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 			guardUnreadCountsInGuardAdminChannel = booking.StreamChannelIds.GuardAdminChannel.GuardUnreadCounts
 			guardUnreadCountsInCustomerGuardChannel = booking.StreamChannelIds.CustomerGuardChannel.GuardUnreadCounts
 		}
-		fmt.Println("130")
+
 		var bookingDateTime, bookingFromDateTime, bookingToDateTime *time.Time
 		if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
 			if booking.OnSiteLocation.IsMulitpleDays.Status {
@@ -155,14 +142,14 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 				bookingDateTime = nil
 			}
 		}
-		fmt.Println("158")
+
 		var isMultileDays *bool
 		if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
 			isMultileDays = &booking.OnSiteLocation.IsMulitpleDays.Status
 		} else {
 			isMultileDays = nil
 		}
-		fmt.Println("165")
+
 		bookingData = append(bookingData, bookings.GetBookingRes{
 			Id:             booking.Id,
 			BookingId:      booking.BookingId,
@@ -210,7 +197,7 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 			},
 		})
 	}
-	fmt.Println("213")
+
 	var customerDetails map[primitive.ObjectID]entity.CustomerEntity
 	if len(customerIDs) > 0 {
 		customerDetails, err = dataAccess.FetchCustomerDetails(customerIDs)
@@ -221,7 +208,7 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 			})
 		}
 	}
-	fmt.Println("224")
+
 	for i, _ := range bookingData {
 		customer, exists := customerDetails[customerIDs[i]]
 		if exists {
@@ -229,14 +216,14 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 			bookingData[i].Customer.Id = customer.Id
 		}
 	}
-	fmt.Println("232")
+
 	if len(bookingData) == 0 {
 		return c.Status(fiber.StatusOK).JSON(bookings.BookingRes{
 			Status:  false,
 			Message: "No bookings data found.",
 		})
 	}
-	fmt.Println("239")
+
 	return c.Status(fiber.StatusOK).JSON(bookings.BookingRes{
 		Status:  true,
 		Message: "Successfully fetched bookings",
