@@ -3,7 +3,6 @@ package stripedetailsHandler
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"os"
 	"security_provider_backend/database"
 	"security_provider_backend/entity"
@@ -28,15 +27,13 @@ func PaymentIntentStatusWebhookNew(c *fiber.Ctx) error {
 		})
 	}
 
-	fmt.Println(secretKey)
-
 	endpointSecret, hasEndpointSecret := os.LookupEnv("STRIPE_PAYMENT_INTENT")
 	if !hasEndpointSecret {
 		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
 			"message": "Set STRIPE_PAYMENT_INTENT environment variable",
 		})
 	}
-	fmt.Println(endpointSecret)
+
 	stripe.Key = secretKey
 
 	var payload = c.Body()
@@ -46,15 +43,13 @@ func PaymentIntentStatusWebhookNew(c *fiber.Ctx) error {
 		IgnoreAPIVersionMismatch: true,
 	})
 	if err != nil {
-		fmt.Println("45", err)
 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
 			"message": "Error verifying webhook signature: " + err.Error(),
 		})
 	}
-	fmt.Println("54")
 	switch event.Type {
 	case EVENT_PAYMENT_FAILED:
-		fmt.Println("Payment failed ⛔")
+		// fmt.Println("Payment failed ⛔")
 
 		var pi stripe.PaymentIntent
 		err = json.Unmarshal(event.Data.Raw, &pi)
@@ -81,7 +76,7 @@ func PaymentIntentStatusWebhookNew(c *fiber.Ctx) error {
 		}
 
 	case EVENT_PAYMENT_SUCCESS:
-		fmt.Println("Payment success ✅")
+		// fmt.Println("Payment success ✅")
 
 		var pi stripe.PaymentIntent
 		err = json.Unmarshal(event.Data.Raw, &pi)

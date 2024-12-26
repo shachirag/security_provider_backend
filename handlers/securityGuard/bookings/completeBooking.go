@@ -96,10 +96,10 @@ func CompleteBooking(c *fiber.Ctx) error {
 		}
 	}
 
-	vehicleIds := []primitive.ObjectID{}
-	for _, vehicle := range booking.GuardVechileInformation.Vehicles {
-		vehicleIds = append(vehicleIds, vehicle.Id)
-	}
+	// vehicleIds := []primitive.ObjectID{}
+	// for _, vehicle := range booking.GuardVechileInformation.Vehicles {
+	// 	vehicleIds = append(vehicleIds, vehicle.Id)
+	// }
 
 	update := bson.M{
 		"$set": bson.M{
@@ -130,34 +130,34 @@ func CompleteBooking(c *fiber.Ctx) error {
 			return nil, errors.New("no Documents were Modified")
 		}
 
-		if booking.GuardVechileInformation != nil {
+		// if booking.GuardVechileInformation != nil {
 
-			guardUpdate := bson.M{
-				"$set": bson.M{
-					"isAvailable": true,
-				},
-			}
+		// 	guardUpdate := bson.M{
+		// 		"$set": bson.M{
+		// 			"isAvailable": true,
+		// 		},
+		// 	}
 
-			securityGuardFilter := bson.M{"_id": bson.M{"$in": guardIds}}
-			_, err = database.GetCollection("securityGuard").UpdateOne(sessCtx, securityGuardFilter, guardUpdate)
-			if err != nil {
-				return nil, errors.New("failed to update Security Guard")
-			}
+		// 	securityGuardFilter := bson.M{"_id": bson.M{"$in": guardIds}}
+		// 	_, err = database.GetCollection("securityGuard").UpdateOne(sessCtx, securityGuardFilter, guardUpdate)
+		// 	if err != nil {
+		// 		return nil, errors.New("failed to update Security Guard")
+		// 	}
 
-			vehicleUpdate := bson.M{
-				"$set": bson.M{
-					"isAvailable": true,
-				},
-			}
+		// 	vehicleUpdate := bson.M{
+		// 		"$set": bson.M{
+		// 			"isAvailable": true,
+		// 		},
+		// 	}
 
-			if len(vehicleIds) > 0 {
-				vehicleFilter := bson.M{"_id": bson.M{"$in": vehicleIds}}
-				_, err = database.GetCollection("vehicle").UpdateOne(sessCtx, vehicleFilter, vehicleUpdate)
-				if err != nil {
-					return nil, errors.New("failed to update Vehicle")
-				}
-			}
-		}
+		// 	if len(vehicleIds) > 0 {
+		// 		vehicleFilter := bson.M{"_id": bson.M{"$in": vehicleIds}}
+		// 		_, err = database.GetCollection("vehicle").UpdateOne(sessCtx, vehicleFilter, vehicleUpdate)
+		// 		if err != nil {
+		// 			return nil, errors.New("failed to update Vehicle")
+		// 		}
+		// 	}
+		// }
 
 		return nil, nil
 	}

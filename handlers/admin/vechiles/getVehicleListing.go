@@ -39,7 +39,7 @@ func FetchVehicleWithPagination(c *fiber.Ctx) error {
 	filter := bson.M{"isDeleted": false}
 
 	if searchTitle != "" {
-		filter["car.model"] = bson.M{"$regex": searchTitle, "$options": "i"}
+		filter["car.assetNumber"] = bson.M{"$regex": searchTitle, "$options": "i"}
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
