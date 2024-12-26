@@ -35,6 +35,7 @@ func GuardSetupsRoutes(app *fiber.App) {
 	guard.Post("/forgot-password", guardAuthentication.ForgotPassword)
 	guard.Post("/verify-otp", guardAuthentication.VerifyOtp)
 	guard.Put("/reset-password", guardAuthentication.ResetPasswordAfterOtp)
+	guard.Put("/logout", guardAuthentication.LogutGuard)
 
 	profile := guard.Group("/profile")
 	profile.Use(jwt, middlewares.Data)

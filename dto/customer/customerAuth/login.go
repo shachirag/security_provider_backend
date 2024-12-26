@@ -12,6 +12,16 @@ type LoginCustomerReqDto struct {
 	DeviceInfo DeviceInfo `json:"deviceInfo" bson:"deviceInfo"`
 }
 
+type LogoutCustomerResDto struct {
+	Status  bool   `json:"status"`
+	Message string `json:"message"`
+}
+
+type LoginGuardResDto struct {
+	Status  bool   `json:"status"`
+	Message string `json:"message"`
+}
+
 type LoginCustomerResDto struct {
 	Status   bool            `json:"status"`
 	Message  string          `json:"message"`

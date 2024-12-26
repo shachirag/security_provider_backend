@@ -35,6 +35,7 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	customer := app.Group("/customer")
 
 	customer.Post("/login", customerAuthentication.LoginCustomer)
+	customer.Put("/logout", customerAuthentication.LogoutCustomer)
 	customer.Post("/forgot-password", customerAuthentication.ForgotPassword)
 	customer.Post("/verify-otp", customerAuthentication.VerifyOtp)
 	customer.Put("/reset-password", customerAuthentication.ResetPasswordAfterOtp)

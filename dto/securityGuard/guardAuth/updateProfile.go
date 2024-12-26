@@ -13,3 +13,8 @@ type UpdateGuardResDto struct {
 	Status  bool   `json:"status"`
 	Message string `json:"message"`
 }
+
+type LogoutGuardResDto struct {
+	Status  bool   `json:"status"`
+	Message string `json:"message"`
+}

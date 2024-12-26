@@ -2467,6 +2467,38 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/logout": {
+            "put": {
+                "description": "logout customer",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer authorization"
+                ],
+                "summary": "logout customer",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "customer ID",
+                        "name": "id",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.LogoutCustomerResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/profile/change-password": {
             "put": {
                 "description": "change customer Password",
@@ -3692,6 +3724,38 @@ const docTemplate = `{
                 }
             }
         },
+        "/guard/logout": {
+            "put": {
+                "description": "logout guard",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "guard authorization"
+                ],
+                "summary": "logout guard",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "securityGuard ID",
+                        "name": "id",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/guardAuthorization.LogoutGuardResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/profile/change-password": {
             "put": {
                 "description": "change guard Password",
@@ -4855,6 +4919,9 @@ const docTemplate = `{
                         "$ref": "#/definitions/bookings.AllVehicles"
                     }
                 },
+                "bookedOn": {
+                    "type": "string"
+                },
                 "bookingDateTime": {
                     "type": "string"
                 },
@@ -5957,6 +6024,17 @@ const docTemplate = `{
                 }
             }
         },
+        "customerAuth.LogoutCustomerResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "customerAuth.MiscRes": {
             "type": "object",
             "properties": {
@@ -6703,6 +6781,17 @@ const docTemplate = `{
                 },
                 "token": {
                     "type": "string"
+                }
+            }
+        },
+        "guardAuthorization.LogoutGuardResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },
@@ -7489,6 +7578,15 @@ const docTemplate = `{
                 "isOverTime": {
                     "type": "boolean"
                 },
+                "ongoingStatus": {
+                    "type": "string"
+                },
+                "securityGuardDetails": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/guardBookings.SecurityGuardDetails"
+                    }
+                },
                 "status": {
                     "type": "string"
                 },
@@ -7874,6 +7972,32 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "guardBookings.SecurityGuardDetails": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/guardBookings.PhoneNumber"
+                },
+                "role": {
+                    "type": "string"
                 }
             }
         },
@@ -9867,6 +9991,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "image": {
+                    "type": "string"
+                },
+                "role": {
                     "type": "string"
                 }
             }

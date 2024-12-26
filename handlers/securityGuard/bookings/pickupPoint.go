@@ -1,7 +1,6 @@
 package guardBookingHandler
 
 import (
-	"fmt"
 	"security_provider_backend/database"
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
@@ -192,8 +191,7 @@ func GetPickUpPoint(c *fiber.Ctx) error {
 
 		utils.SendNotificationToUser(customer.DeviceInfo.Token, customer.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
 	}
-	// fmt.Println("isNormalGuardSendSocket", isNormalGuardSendSocket)
-	fmt.Println("guard email", guardData.Email)
+
 	websocket.SendWebsocketBookingData(bookingObjID, true, false, true, false, false)
 	websocket.SendNormalGuardWebsocketData(booking.Id, isMainGuard)
 

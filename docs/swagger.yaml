@@ -548,6 +548,8 @@ definitions:
         items:
           $ref: '#/definitions/bookings.AllVehicles'
         type: array
+      bookedOn:
+        type: string
       bookingDateTime:
         type: string
       bookingFromDateTime:
@@ -1263,6 +1265,13 @@ definitions:
       token:
         type: string
     type: object
+  customerAuth.LogoutCustomerResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   customerAuth.MiscRes:
     properties:
       guardsInCustomer:
@@ -1745,6 +1754,13 @@ definitions:
         type: boolean
       token:
         type: string
+    type: object
+  guardAuthorization.LogoutGuardResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
     type: object
   guardAuthorization.PhoneNumber:
     properties:
@@ -2255,6 +2271,12 @@ definitions:
         type: boolean
       isOverTime:
         type: boolean
+      ongoingStatus:
+        type: string
+      securityGuardDetails:
+        items:
+          $ref: '#/definitions/guardBookings.SecurityGuardDetails'
+        type: array
       status:
         type: string
       streamChannelIds:
@@ -2505,6 +2527,23 @@ definitions:
         type: string
       status:
         type: boolean
+    type: object
+  guardBookings.SecurityGuardDetails:
+    properties:
+      email:
+        type: string
+      firstName:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      lastName:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/guardBookings.PhoneNumber'
+      role:
+        type: string
     type: object
   guardBookings.SecurityRideShareBookingDetailResDto:
     properties:
@@ -3799,6 +3838,8 @@ definitions:
       id:
         type: string
       image:
+        type: string
+      role:
         type: string
     type: object
   securityRideShare.AddBookingReqDto:
@@ -5718,6 +5759,27 @@ paths:
       summary: Login customer
       tags:
       - customer authorization
+  /customer/logout:
+    put:
+      consumes:
+      - application/json
+      description: logout customer
+      parameters:
+      - description: customer ID
+        in: query
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/customerAuth.LogoutCustomerResDto'
+      summary: logout customer
+      tags:
+      - customer authorization
   /customer/profile/change-password:
     put:
       consumes:
@@ -6518,6 +6580,27 @@ paths:
           schema:
             $ref: '#/definitions/guardAuthorization.LoginGuardResDto'
       summary: send 6 digit otp for Login guard
+      tags:
+      - guard authorization
+  /guard/logout:
+    put:
+      consumes:
+      - application/json
+      description: logout guard
+      parameters:
+      - description: securityGuard ID
+        in: query
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/guardAuthorization.LogoutGuardResDto'
+      summary: logout guard
       tags:
       - guard authorization
   /guard/profile/change-password:

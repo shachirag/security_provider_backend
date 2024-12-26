@@ -115,6 +115,14 @@ func CancelBooking(c *fiber.Ctx) error {
 	websocket.SendWebsocketBookingData(bookingObjID, true, false, true)
 	websocket.SendNormalGuardWebsocketData(bookingObjID, isMainGuard)
 
+	err = FreezeRelatedChannels(&booking)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
+			Status:  false,
+			Message: "Error freezing chat channels: " + err.Error(),
+		})
+	}
+
 	if user.DeviceInfo.Token != "" && user.DeviceInfo.Type != "" {
 		title := "Booking Cancelled"
 		body := fmt.Sprintf("Your booking has been cancelled; Reason: %v.", data.CancelReason)
@@ -127,14 +135,6 @@ func CancelBooking(c *fiber.Ctx) error {
 		}
 
 		utils.SendNotificationToUser(user.DeviceInfo.Token, user.DeviceInfo.Type, title, body, notifData, booking.CustomerId)
-	}
-
-	err = FreezeRelatedChannels(&booking)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
-			Status:  false,
-			Message: "Error freezing chat channels: " + err.Error(),
-		})
 	}
 
 	response := guardBookings.CancelBookingResDto{
