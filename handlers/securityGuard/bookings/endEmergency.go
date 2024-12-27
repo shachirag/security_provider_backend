@@ -1,6 +1,8 @@
 package guardBookingHandler
 
 import (
+	"encoding/json"
+	"fmt"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/bookings"
 	middleware "security_provider_backend/dto/middleware"
@@ -11,6 +13,7 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo"
+	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
 // @Summary Update admin
@@ -68,14 +71,21 @@ func EndEmergency(c *fiber.Ctx) error {
 		})
 	}
 
+	abc, _ := json.Marshal(filter)
+	fmt.Println(string(abc))
+
 	update := bson.M{
 		"$set": bson.M{
-			"emergency.$.isAlertActive": false,
-			"updatedAt":                 time.Now().UTC(),
+			"emergency.$[elem].isAlertActive": false, 
+			"updatedAt":                       time.Now().UTC(),
 		},
 	}
 
-	updateRes, err := bookingColl.UpdateOne(ctx, filter, update)
+	arrayFilters := []interface{}{
+		bson.M{"elem.isAlertActive": true}, 
+	}
+
+	updateRes, err := bookingColl.UpdateOne(ctx, filter, update, options.Update().SetArrayFilters(options.ArrayFilters{Filters: arrayFilters}))
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(bookings.GetUpdateEmergencyToastResDto{
 			Status:  false,
