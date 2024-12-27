@@ -76,6 +76,15 @@ func AcceptRoute(c *fiber.Ctx) error {
 		})
 	}
 
+	isMainGuard := false
+	if booking.GuardVechileInformation != nil {
+		for _, guard := range booking.GuardVechileInformation.Guards {
+			if guardData.Id == guard.Id && guard.Role == "leader" {
+				isMainGuard = true
+			}
+		}
+	}
+
 	update := bson.M{}
 	polyLineFilter := bson.M{}
 
@@ -173,6 +182,7 @@ func AcceptRoute(c *fiber.Ctx) error {
 	}
 
 	websocket.SendWebsocketBookingData(booking.Id, true, false, true, true)
+	websocket.SendNormalGuardWebsocketData(booking.Id, isMainGuard)
 
 	return c.Status(fiber.StatusOK).JSON(guardBookings.AcceptRouteResDto{
 		Status:  true,
