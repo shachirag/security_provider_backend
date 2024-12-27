@@ -1,8 +1,6 @@
 package bookingsHandler
 
 import (
-	"encoding/json"
-	"fmt"
 	"math"
 	"security_provider_backend/database"
 	bookings "security_provider_backend/dto/admin/bookings"
@@ -147,12 +145,11 @@ func FetchCancelledBookingsWithPagination(c *fiber.Ctx) error {
 			},
 			CancelBy: &cancelBy,
 		}
-		abc, _ := json.Marshal(appointmentRes)
-		fmt.Println(string(abc))
+
 		response.BookingsRes = append(response.BookingsRes, appointmentRes)
 
 	}
-	fmt.Println("165")
+
 	var customerDetails map[primitive.ObjectID]entity.CustomerEntity
 	if len(customerIds) > 0 {
 		customerDetails, err = dataAccess.FetchCustomerDetails(customerIds)

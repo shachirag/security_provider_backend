@@ -16,6 +16,7 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
@@ -166,6 +167,8 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 			bookingIDs = append(bookingIDs, booking.Id)
 		}
 
+		var bulkOps []mongo.WriteModel
+
 		for _, bookingID := range bookingIDs {
 			customerGuardChannelId, err := getStreamChatHandler.CreateStreamGroup(
 				bookingID.Hex(),
@@ -214,11 +217,17 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 				},
 			}
 
-			_, err = bookingColl.UpdateOne(ctx, bson.M{"_id": bookingID}, channelUpdate)
+			bulkOps = append(bulkOps, mongo.NewUpdateOneModel().
+				SetFilter(bson.M{"_id": bookingID}).
+				SetUpdate(channelUpdate))
+		}
+
+		if len(bulkOps) > 0 {
+			_, err := bookingColl.BulkWrite(ctx, bulkOps, options.BulkWrite().SetOrdered(false))
 			if err != nil {
 				return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
 					Status:  false,
-					Message: "Failed to update booking with channel IDs for booking: " + bookingID.Hex(),
+					Message: "Failed to update bookings with channel IDs",
 				})
 			}
 		}

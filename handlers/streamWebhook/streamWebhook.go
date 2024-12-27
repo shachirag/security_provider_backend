@@ -129,10 +129,8 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 		case "Customer-Guard Channel":
 			switch member.User.Role {
 			case "guard":
-				fmt.Println("132")
 				update = bson.M{"$set": bson.M{"streamChannelIds.customerGuardChannel.guardUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 			case "user":
-				fmt.Println("135")
 				update = bson.M{"$set": bson.M{"streamChannelIds.customerGuardChannel.customerUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 			}
 		case "Customer-Admin Channel":
@@ -169,10 +167,6 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 				}
 			}
 
-			abc, _ := json.Marshal(update)
-			fmt.Println(string(abc))
-			abd, _ := json.Marshal(update)
-			fmt.Println(string(abd))
 			_, err := database.GetCollection("booking").UpdateOne(sessCtx, filter, update)
 			if err != nil {
 				return nil, fmt.Errorf("failed to update unread counts in booking document: %w", err)
@@ -186,7 +180,6 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 			return fmt.Errorf("failed to end session")
 		}
 	}
-	fmt.Println("189")
 	websocket.SendWebsocketBookingData(bookingData.Id, true, true, true)
 
 	return nil

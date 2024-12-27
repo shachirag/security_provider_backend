@@ -2,7 +2,6 @@ package guardBookingHandler
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 	"time"
 
@@ -21,7 +20,6 @@ func GetUnreadChannels(c *fiber.Ctx) error {
 
 	client, err := stream.NewClient("3x5rf2a9ftja", "gzdzcybrtrnt4ksqggd3vypn8dhfksamcs97zznweu2r4z3fjb2eaqwv87k5hrqj")
 	if err != nil {
-		fmt.Println("Error initializing GetStream client:", err)
 		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{
 			"status":  false,
 			"message": "Failed to initialize GetStream client",
@@ -29,9 +27,8 @@ func GetUnreadChannels(c *fiber.Ctx) error {
 	}
 
 	var unreadChannels []string
-	limit := 1000 // Adjust the limit as needed (maximum is usually 100)
-	offset := 0   // Starting point for pagination
-
+	limit := 1000
+	offset := 0
 	for {
 		queryOptions := stream.QueryOption{
 			Filter: map[string]interface{}{
@@ -47,22 +44,18 @@ func GetUnreadChannels(c *fiber.Ctx) error {
 
 		channelsResponse, err := client.QueryChannels(context.Background(), &queryOptions)
 		if err != nil {
-			fmt.Println("Error fetching channels:", err)
 			return c.Status(http.StatusInternalServerError).JSON(fiber.Map{
 				"status":  false,
 				"message": "Failed to fetch channels: " + err.Error(),
 			})
 		}
 
-		// Exit if there are no more channels to process
 		if len(channelsResponse.Channels) == 0 {
 			break
 		}
 
 		for _, channel := range channelsResponse.Channels {
-			fmt.Printf("Channel ID: %s, Members: %+v\n", channel.ID, channel.Members) // Debugging output
 
-			// Check if the user is a member of the channel
 			for _, member := range channel.Members {
 				if member.User.ID == userID {
 					unreadChannels = append(unreadChannels, channel.ID)
@@ -71,7 +64,6 @@ func GetUnreadChannels(c *fiber.Ctx) error {
 			}
 		}
 
-		// Update the offset for the next iteration
 		offset += limit
 	}
 
@@ -98,28 +90,23 @@ func DeleteChannels(c *fiber.Ctx) error {
 
 	client, err := stream.NewClient("3x5rf2a9ftja", "gzdzcybrtrnt4ksqggd3vypn8dhfksamcs97zznweu2r4z3fjb2eaqwv87k5hrqj")
 	if err != nil {
-		fmt.Println("Error initializing GetStream client:", err)
 		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
 			"status":  false,
 			"message": "Failed to initialize GetStream client",
 		})
 	}
 
-	// Deleting channels
 	task, err := client.DeleteChannels(context.Background(), channelIDs, false)
 	if err != nil {
-		fmt.Println("Error deleting channels:", err)
 		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
 			"status":  false,
 			"message": "Failed to delete channels: " + err.Error(),
 		})
 	}
 
-	// Wait for the task to complete
 	for {
 		response, err := client.GetTask(context.Background(), task.TaskID)
 		if err != nil {
-			fmt.Println("Error fetching task status:", err)
 			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
 				"status":  false,
 				"message": "Failed to get task status",

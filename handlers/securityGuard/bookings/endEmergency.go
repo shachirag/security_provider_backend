@@ -1,8 +1,6 @@
 package guardBookingHandler
 
 import (
-	"encoding/json"
-	"fmt"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/bookings"
 	middleware "security_provider_backend/dto/middleware"
@@ -71,18 +69,15 @@ func EndEmergency(c *fiber.Ctx) error {
 		})
 	}
 
-	abc, _ := json.Marshal(filter)
-	fmt.Println(string(abc))
-
 	update := bson.M{
 		"$set": bson.M{
-			"emergency.$[elem].isAlertActive": false, 
+			"emergency.$[elem].isAlertActive": false,
 			"updatedAt":                       time.Now().UTC(),
 		},
 	}
 
 	arrayFilters := []interface{}{
-		bson.M{"elem.isAlertActive": true}, 
+		bson.M{"elem.isAlertActive": true},
 	}
 
 	updateRes, err := bookingColl.UpdateOne(ctx, filter, update, options.Update().SetArrayFilters(options.ArrayFilters{Filters: arrayFilters}))
