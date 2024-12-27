@@ -40,8 +40,6 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 	)
 
 	bookingId := c.Query("bookingId")
-	// adminId := c.Query("adminId")
-	// adminDataId, err := primitive.ObjectIDFromHex(adminId)
 
 	adminData := middleware.GetMiddlewareData(c)
 	status := c.Query("status")
@@ -66,7 +64,6 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 	defer cursor.Close(ctx)
 
 	var bookings []entity.BookingEntity
-
 	for cursor.Next(ctx) {
 		var booking entity.BookingEntity
 		if err := cursor.Decode(&booking); err != nil {
@@ -164,67 +161,66 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 			}
 		}
 
-		customerGuardChannelId, err := getStreamChatHandler.CreateStreamGroup(bookingId, guardId.Hex(), firstBooking.CustomerId.Hex(), "Customer-Guard Channel")
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
-				Status:  false,
-				Message: "Failed to create Customer-Guard channel" + err.Error(),
-			})
+		var bookingIDs []primitive.ObjectID
+		for _, booking := range bookings {
+			bookingIDs = append(bookingIDs, booking.Id)
 		}
 
-		if customerGuardChannelId == nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
-				Status:  false,
-				Message: "Failed to create Customer-Guard channel",
-			})
-		}
+		for _, bookingID := range bookingIDs {
+			customerGuardChannelId, err := getStreamChatHandler.CreateStreamGroup(
+				bookingID.Hex(),
+				guardId.Hex(),
+				firstBooking.CustomerId.Hex(),
+				"Customer-Guard Channel",
+			)
+			if err != nil || customerGuardChannelId == nil {
+				return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
+					Status:  false,
+					Message: "Failed to create Customer-Guard channel for booking: " + bookingID.Hex(),
+				})
+			}
 
-		guardAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(bookingId, guardId.Hex(), adminData.Id.Hex(), "Guard-Admin Channel")
-		// guardAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(bookingId, guardId.Hex(), adminDataId.Hex(), "Guard-Admin Channel")
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
-				Status:  false,
-				Message: "Failed to create Guard-Admin channel" + err.Error(),
-			})
-		}
+			guardAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(
+				bookingID.Hex(),
+				guardId.Hex(),
+				adminData.Id.Hex(),
+				"Guard-Admin Channel",
+			)
+			if err != nil || guardAdminChannelId == nil {
+				return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
+					Status:  false,
+					Message: "Failed to create Guard-Admin channel for booking: " + bookingID.Hex(),
+				})
+			}
 
-		if guardAdminChannelId == nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
-				Status:  false,
-				Message: "Failed to create Guard-Admin channel",
-			})
-		}
+			customerAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(
+				bookingID.Hex(),
+				firstBooking.CustomerId.Hex(),
+				adminData.Id.Hex(),
+				"Customer-Admin Channel",
+			)
+			if err != nil || customerAdminChannelId == nil {
+				return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
+					Status:  false,
+					Message: "Failed to create Customer-Admin channel for booking: " + bookingID.Hex(),
+				})
+			}
 
-		customerAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(bookingId, firstBooking.CustomerId.Hex(), adminData.Id.Hex(), "Customer-Admin Channel")
-		// customerAdminChannelId, err := getStreamChatHandler.CreateStreamGroup(bookingId, firstBooking.CustomerId.Hex(), adminDataId.Hex(), "Customer-Admin Channel")
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
-				Status:  false,
-				Message: "Failed to create Customer-Admin channel" + err.Error(),
-			})
-		}
+			channelUpdate := bson.M{
+				"$set": bson.M{
+					"streamChannelIds.customerAdminChannel.customerAdminChannelId": customerAdminChannelId,
+					"streamChannelIds.customerGuardChannel.customerGuardChannelId": customerGuardChannelId,
+					"streamChannelIds.guardAdminChannel.guardAdminChannelId":       guardAdminChannelId,
+				},
+			}
 
-		if customerAdminChannelId == nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
-				Status:  false,
-				Message: "Failed to create Customer-Admin channel",
-			})
-		}
-
-		channelUpdate := bson.M{
-			"$set": bson.M{
-				"streamChannelIds.customerAdminChannel.customerAdminChannelId": customerAdminChannelId,
-				"streamChannelIds.customerGuardChannel.customerGuardChannelId": customerGuardChannelId,
-				"streamChannelIds.guardAdminChannel.guardAdminChannelId":       guardAdminChannelId,
-			},
-		}
-
-		_, err = bookingColl.UpdateMany(ctx, filter, channelUpdate)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
-				Status:  false,
-				Message: "Failed to update booking with channel IDs: " + err.Error(),
-			})
+			_, err = bookingColl.UpdateOne(ctx, bson.M{"_id": bookingID}, channelUpdate)
+			if err != nil {
+				return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.StatusResDto{
+					Status:  false,
+					Message: "Failed to update booking with channel IDs for booking: " + bookingID.Hex(),
+				})
+			}
 		}
 	}
 

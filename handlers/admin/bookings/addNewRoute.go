@@ -118,6 +118,22 @@ func AddNewRoute(c *fiber.Ctx) error {
 				},
 			}
 		}
+	case "Entourage":
+		if booking.Entourage != nil {
+			update = bson.M{
+				"$addToSet": bson.M{
+					"entourage.polyLines": bson.M{
+						"$each": []entity.PolyLines{
+							{
+								Id:       polyLineId,
+								Status:   false,
+								PolyLine: newPolyLines,
+							},
+						},
+					},
+				},
+			}
+		}
 	}
 
 	updateRes, err := bookingColl.UpdateOne(ctx, filter, update)
