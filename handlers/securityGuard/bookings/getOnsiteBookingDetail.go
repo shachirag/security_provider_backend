@@ -58,31 +58,48 @@ func FetchOnsiteBookingById(c *fiber.Ctx) error {
 	var guardInfo []guardBookings.GuardDetails
 	guardId := primitive.ObjectID{}
 	if booking.GuardVechileInformation != nil {
+		var leaderGuards []guardBookings.GuardDetails
+		var otherGuards []guardBookings.GuardDetails
+
 		for _, guard := range booking.GuardVechileInformation.Guards {
-			if guard.Role == "leader" {
-				guardId = guard.Id
-				break
-			}
-		}
-		for _, guard := range booking.GuardVechileInformation.Guards {
-			guardInfo = append(guardInfo, guardBookings.GuardDetails{
+			guardDetails := guardBookings.GuardDetails{
 				Id:        guard.Id,
 				Image:     guard.Image,
 				FirstName: guard.FirstName,
 				LastName:  guard.LastName,
 				Role:      guard.Role,
-			})
+			}
+
+			if guard.Role == "leader" {
+				leaderGuards = append(leaderGuards, guardDetails)
+				guardId = guard.Id
+			} else {
+				otherGuards = append(otherGuards, guardDetails)
+			}
 		}
 
+		guardInfo = append(leaderGuards, otherGuards...)
+
+		var mainVehicle []guardBookings.VehicleDetails
+		var otherVehicles []guardBookings.VehicleDetails
+
 		for _, vehicle := range booking.GuardVechileInformation.Vehicles {
-			vehicleInfo = append(vehicleInfo, guardBookings.VehicleDetails{
+			vehicleDetails := guardBookings.VehicleDetails{
 				Id:        vehicle.Id,
-				CarNumber: vehicle.AssetNumber,
 				Name:      vehicle.Name,
-				Image:     vehicle.Image,
 				Role:      vehicle.Role,
-			})
+				CarNumber: vehicle.AssetNumber,
+				Image:     vehicle.Image,
+			}
+
+			if vehicle.Role == "main" {
+				mainVehicle = append(mainVehicle, vehicleDetails)
+			} else {
+				otherVehicles = append(otherVehicles, vehicleDetails)
+			}
 		}
+
+		vehicleInfo = append(mainVehicle, otherVehicles...)
 	}
 
 	adminFilter := bson.M{}

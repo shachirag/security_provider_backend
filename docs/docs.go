@@ -8229,6 +8229,26 @@ const docTemplate = `{
                 }
             }
         },
+        "onsiteProtection.AdminDetails": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/onsiteProtection.PhoneNumber"
+                }
+            }
+        },
         "onsiteProtection.ApprovedPaginationResponse": {
             "type": "object",
             "properties": {
@@ -8645,8 +8665,8 @@ const docTemplate = `{
         "onsiteProtection.GetBookingDetailResDto": {
             "type": "object",
             "properties": {
-                "adminNumber": {
-                    "$ref": "#/definitions/onsiteProtection.PhoneNumber"
+                "adminDetails": {
+                    "$ref": "#/definitions/onsiteProtection.AdminDetails"
                 },
                 "cancelReason": {
                     "type": "string"

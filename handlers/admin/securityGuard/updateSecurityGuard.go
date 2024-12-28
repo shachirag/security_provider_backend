@@ -100,6 +100,12 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 	}
 
 	idProofsFormFiles := form.File["idProofs"]
+	if len(idProofsFormFiles) == 0 {
+		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.AddSecurityGuardResDto{
+			Status:  false,
+			Message: "No idProofs uploaded",
+		})
+	}
 
 	newIdProofsURLs := make([]string, 0)
 	for _, formFile := range idProofsFormFiles {
@@ -202,6 +208,10 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 }
 
 func updateQualificationsData(data securityGuard.UpdateSecurityGuardReqDto, form *multipart.Form) ([]entity.Qualifications, error) {
+	if len(data.QualificationName) == 0 {
+		return nil, errors.New("No qualification names provided")
+	}
+	
 	qualifications := make([]entity.Qualifications, len(data.QualificationName))
 
 	for addQualificationIndex := 0; addQualificationIndex < len(data.QualificationName); addQualificationIndex++ {

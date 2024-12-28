@@ -27,10 +27,18 @@ type GetBookingDetailResDto struct {
 	Review                           *Review                          `json:"review" bson:"review"`
 	StreamChannelIds                 *StreamChannelIds                `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 	CustomerPhoneNumber              PhoneNumber                      `json:"customerPhoneNumber" bson:"customerPhoneNumber"`
-	AdminNumber                      PhoneNumber                      `json:"adminNumber" bson:"adminNumber"`
+	AdminDetails                     AdminDetails                     `json:"adminDetails" bson:"adminDetails"`
 	CustomerAdminChannelUnreadCounts CustomerAdminChannelUnreadCounts `json:"customerAdminChannelUnreadCounts" bson:"customerAdminChannelUnreadCounts"`
 	CustomerGuardChannelUnreadCounts CustomerGuardChannelUnreadCounts `json:"customerGuardChannelUnreadCounts" bson:"customerGuardChannelUnreadCounts"`
 	GuardAdminChannelUnreadCounts    GuardAdminChannelUnreadCounts    `json:"guardAdminChannelUnreadCounts" bson:"guardAdminChannelUnreadCounts"`
+}
+
+type AdminDetails struct {
+	FirstName   string      `json:"firstName" bson:"firstName"`
+	LastName    string      `json:"lastName" bson:"lastName"`
+	Image       string      `json:"image" bson:"image"`
+	Email       string      `json:"email" bson:"email"`
+	PhoneNumber PhoneNumber `json:"phoneNumber" bson:"phoneNumber"`
 }
 
 type StreamChannelIds struct {

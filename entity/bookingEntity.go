@@ -55,7 +55,7 @@ type ExtraTimer struct {
 	EndTime                  time.Time `json:"endTime" bson:"endTime"`
 	ExtraTimeInMinutes       int64     `json:"extraTimeInMinutes" bson:"extraTimeInMinutes"`
 	Status                   string    `json:"status" bson:"status"`
-	PaymemtStatus            string    `json:"paymemtStatus" bson:"paymemtStatus"`
+	PaymemtStatus            string    `json:"paymentStatus" bson:"paymentStatus"`
 	TotalPriceAfterExtraTime float64   `json:"totalPriceAfterExtraTime" bson:"totalPriceAfterExtraTime"`
 }
 

@@ -69,16 +69,13 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var vehicleInfo []onsiteProtection.Vehicle
 	var guardInfo []onsiteProtection.SecurityGuardDetails
 	guardId := primitive.ObjectID{}
-	if booking.GuardVechileInformation != nil {
-		for _, guard := range booking.GuardVechileInformation.Guards {
-			if guard.Role == "leader" {
-				guardId = guard.Id
-				break
-			}
-		}
-		for _, guard := range booking.GuardVechileInformation.Guards {
 
-			guardInfo = append(guardInfo, onsiteProtection.SecurityGuardDetails{
+	if booking.GuardVechileInformation != nil {
+		var leaderGuards []onsiteProtection.SecurityGuardDetails
+		var otherGuards []onsiteProtection.SecurityGuardDetails
+
+		for _, guard := range booking.GuardVechileInformation.Guards {
+			guardDetails := onsiteProtection.SecurityGuardDetails{
 				Id:        guard.Id,
 				Image:     guard.Image,
 				FirstName: guard.FirstName,
@@ -89,17 +86,37 @@ func FetchBookingById(c *fiber.Ctx) error {
 					Number:      guard.PhoneNumber.Number,
 					CountryCode: guard.PhoneNumber.CountryCode,
 				},
-			})
+			}
+
+			if guard.Role == "leader" {
+				leaderGuards = append(leaderGuards, guardDetails)
+				guardId = guard.Id
+			} else {
+				otherGuards = append(otherGuards, guardDetails)
+			}
 		}
 
+		guardInfo = append(leaderGuards, otherGuards...)
+
+		var mainVehicle []onsiteProtection.Vehicle
+		var otherVehicles []onsiteProtection.Vehicle
+
 		for _, vehicle := range booking.GuardVechileInformation.Vehicles {
-			vehicleInfo = append(vehicleInfo, onsiteProtection.Vehicle{
+			vehicleDetails := onsiteProtection.Vehicle{
 				Id:          vehicle.Id,
 				AssetNumber: vehicle.AssetNumber,
-				Image:       vehicle.Image,
 				Role:        vehicle.Role,
-			})
+				Image:       vehicle.Image,
+			}
+
+			if vehicle.Role == "main" {
+				mainVehicle = append(mainVehicle, vehicleDetails)
+			} else {
+				otherVehicles = append(otherVehicles, vehicleDetails)
+			}
 		}
+
+		vehicleInfo = append(mainVehicle, otherVehicles...)
 	}
 
 	adminFilter := bson.M{}
@@ -261,10 +278,16 @@ func FetchBookingById(c *fiber.Ctx) error {
 			Number:      customer.PhoneNumber.Number,
 			CountryCode: customer.PhoneNumber.CountryCode,
 		},
-		AdminNumber: onsiteProtection.PhoneNumber{
-			DialCode:    admin.PhoneNumber.DialCode,
-			Number:      admin.PhoneNumber.Number,
-			CountryCode: admin.PhoneNumber.CountryCode,
+		AdminDetails: onsiteProtection.AdminDetails{
+			FirstName: admin.FirstName,
+			LastName:  admin.LastName,
+			Email:     admin.Email,
+			Image:     admin.Image,
+			PhoneNumber: onsiteProtection.PhoneNumber{
+				DialCode:    admin.PhoneNumber.DialCode,
+				Number:      admin.PhoneNumber.Number,
+				CountryCode: admin.PhoneNumber.CountryCode,
+			},
 		},
 	}
 
