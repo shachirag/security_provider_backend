@@ -100,10 +100,10 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 	}
 
 	idProofsFormFiles := form.File["idProofs"]
-	if len(idProofsFormFiles) == 0 {
-		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.AddSecurityGuardResDto{
+	if len(data.OldIdProofs) == 0 && len(idProofsFormFiles) == 0 {
+		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.UpdateSecurityGuardResDto{
 			Status:  false,
-			Message: "No idProofs uploaded",
+			Message: "At least one ID proof is required",
 		})
 	}
 
@@ -136,8 +136,8 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 		"lastName":  data.LastName,
 		"address":   data.Address,
 		"phoneNumber": bson.M{
-			"dialCode":    data.DialCode,
-			"countryCode": data.CountryCode,
+			// "dialCode":    data.DialCode,
+			// "countryCode": data.CountryCode,
 			"number":      data.Number,
 		},
 		"qualifications": qualifications,
@@ -175,12 +175,12 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 
 		bookingGuardUpdate := bson.M{
 			"$set": bson.M{
-				"guardVechileInformation.guards.$.firstName":               data.FirstName,
-				"guardVechileInformation.guards.$.lastName":                data.LastName,
-				"guardVechileInformation.guards.$.phoneNumber.dialCode":    data.DialCode,
+				"guardVechileInformation.guards.$.firstName": data.FirstName,
+				"guardVechileInformation.guards.$.lastName":  data.LastName,
+				// "guardVechileInformation.guards.$.phoneNumber.dialCode":    data.DialCode,
 				"guardVechileInformation.guards.$.phoneNumber.number":      data.Number,
-				"guardVechileInformation.guards.$.phoneNumber.countryCode": data.CountryCode,
-				"guardVechileInformation.guards.$.image":                   imageURL,
+				// "guardVechileInformation.guards.$.phoneNumber.countryCode": data.CountryCode,
+				"guardVechileInformation.guards.$.image": imageURL,
 			},
 		}
 
@@ -211,7 +211,7 @@ func updateQualificationsData(data securityGuard.UpdateSecurityGuardReqDto, form
 	if len(data.QualificationName) == 0 {
 		return nil, errors.New("No qualification names provided")
 	}
-	
+
 	qualifications := make([]entity.Qualifications, len(data.QualificationName))
 
 	for addQualificationIndex := 0; addQualificationIndex < len(data.QualificationName); addQualificationIndex++ {

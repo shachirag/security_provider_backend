@@ -1,8 +1,6 @@
 package bookingsHandler
 
 import (
-	"encoding/json"
-	"fmt"
 	"security_provider_backend/database"
 	bookings "security_provider_backend/dto/admin/bookings"
 	"security_provider_backend/entity"
@@ -328,8 +326,6 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 			vehicleTypeEntourage = booking.Price.Entourage.CompanyVehicle.VehicleName
 		}
 
-		abc, _ := json.Marshal(booking)
-		fmt.Println(string(abc))
 		bookingData = append(bookingData, bookings.GetBookingRes{
 			Id:             booking.Id,
 			BookingId:      booking.BookingId,

@@ -1400,21 +1400,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "name": "countryCode",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "dialCode",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "email",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
                         "name": "firstName",
                         "in": "formData"
                     },
@@ -1425,6 +1410,7 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
+                        "description": "Email       string ` + "`" + `json:\"email\" form:\"email\" bson:\"email\"` + "`" + `\nDialCode    string ` + "`" + `json:\"dialCode\" form:\"dialCode\" bson:\"dialCode\"` + "`" + `\nCountryCode string ` + "`" + `json:\"countryCode\" form:\"countryCode\" bson:\"countryCode\"` + "`" + `",
                         "name": "number",
                         "in": "formData"
                     },

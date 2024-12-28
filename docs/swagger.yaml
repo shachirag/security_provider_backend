@@ -5069,21 +5069,16 @@ paths:
         name: address
         type: string
       - in: formData
-        name: countryCode
-        type: string
-      - in: formData
-        name: dialCode
-        type: string
-      - in: formData
-        name: email
-        type: string
-      - in: formData
         name: firstName
         type: string
       - in: formData
         name: lastName
         type: string
-      - in: formData
+      - description: |-
+          Email       string `json:"email" form:"email" bson:"email"`
+          DialCode    string `json:"dialCode" form:"dialCode" bson:"dialCode"`
+          CountryCode string `json:"countryCode" form:"countryCode" bson:"countryCode"`
+        in: formData
         name: number
         type: string
       - collectionFormat: csv

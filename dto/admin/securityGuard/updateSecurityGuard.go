@@ -1,12 +1,10 @@
 package securityGuard
 
 type UpdateSecurityGuardReqDto struct {
-	FirstName   string `json:"firstName" form:"firstName" bson:"firstName"`
-	LastName    string `json:"lastName" form:"lastName" bson:"lastName"`
-	Email       string `json:"email" form:"email" bson:"email"`
-	DialCode    string `json:"dialCode" form:"dialCode" bson:"dialCode"`
-	CountryCode string `json:"countryCode" form:"countryCode" bson:"countryCode"`
-	Number      string `json:"number" form:"number" bson:"number"`
+	FirstName string `json:"firstName" form:"firstName" bson:"firstName"`
+	LastName  string `json:"lastName" form:"lastName" bson:"lastName"`
+	// Email       string `json:"email" form:"email" bson:"email"`
+	Number string `json:"number" form:"number" bson:"number"`
 	// Longitude             string   `json:"longitude" bson:"longitude"`
 	// Latitude              string   `json:"latitude" bson:"latitude"`
 	Address               string   `json:"address" form:"address" bson:"address"`
