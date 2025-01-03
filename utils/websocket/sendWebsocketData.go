@@ -197,7 +197,10 @@ func sendConnectionIDToAPIGateway(connectionID string, data *[]byte) error {
 			filter := bson.M{"connectionId": connectionID}
 			database.GetCollection("websocketConnection").DeleteOne(ctx, filter)
 		}
+		fmt.Println("websocket failed line no - 200", err)
 		return err
+
 	}
+
 	return nil
 }
