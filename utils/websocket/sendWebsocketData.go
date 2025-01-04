@@ -191,13 +191,23 @@ func sendConnectionIDToAPIGateway(connectionID string, data *[]byte) error {
 		Data:         *data,
 	}
 
+	var isError bool
+	if !isError {
+		fmt.Println(fmt.Sprintf("connectionID is %s and data is %s and error is %s", connectionID, string(*data), "err"))
+	} else {
+		isError = true
+	}
+
 	_, err := database.GetApiClient().PostToConnection(ctx, input)
 	if err != nil {
 		if strings.Contains(err.Error(), "StatusCode: 410") {
 			filter := bson.M{"connectionId": connectionID}
 			database.GetCollection("websocketConnection").DeleteOne(ctx, filter)
 		}
-		fmt.Println("websocket failed line no - 200", err)
+		if isError {
+			fmt.Println(fmt.Sprintf("connectionID is %s and data is %s and error is %s", connectionID, string(*data), err))
+		}
+
 		return err
 
 	}
