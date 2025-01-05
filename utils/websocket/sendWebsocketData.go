@@ -202,10 +202,10 @@ func sendConnectionIDToAPIGateway(connectionID string, data *[]byte) error {
 			database.GetCollection("websocketConnection").DeleteOne(ctx, filter)
 		}
 
-		fmt.Printf("%s Indian standard time, Error: connectionID: %s, data: %s, error: %v\n", currentTime, connectionID, string(*data), err)
+		fmt.Printf("[%s IST], Error: connectionID: %s, data: %s, error: %v\n", currentTime, connectionID, string(*data), err)
 		return err
 	}
 
-	fmt.Printf("%s Indian standard time Success: connectionID: %s, data: %s\n", currentTime, connectionID, string(*data))
+	fmt.Printf("[%s IST] Success: connectionID: %s, data: %s\n", currentTime, connectionID, string(*data))
 	return nil
 }

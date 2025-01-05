@@ -285,7 +285,7 @@ func updateUnreadCount(sessCtx context.Context, collection string, userID string
 
 	filter := bson.M{"_id": objId}
 	update := bson.M{}
-	fmt.Println("unreadCount", unreadCount)
+	// fmt.Println("unreadCount", unreadCount)
 	if role == "admin" {
 		var admin entity.AdminEntity
 		err = database.GetCollection("admin").FindOne(ctx, bson.M{"_id": objId}).Decode(&admin)
@@ -303,11 +303,11 @@ func updateUnreadCount(sessCtx context.Context, collection string, userID string
 		update["$set"] = bson.M{"totalUnreadCounts": unreadCount}
 	}
 
-	abc, _ := json.Marshal(filter)
-	fmt.Println("filter", string(abc))
+	// abc, _ := json.Marshal(filter)
+	// fmt.Println("filter", string(abc))
 
-	abd, _ := json.Marshal(update)
-	fmt.Println("update", string(abd))
+	// abd, _ := json.Marshal(update)
+	// fmt.Println("update", string(abd))
 
 	updateResult, err := database.GetCollection(collection).UpdateOne(sessCtx, filter, update)
 	if err != nil {
@@ -315,7 +315,7 @@ func updateUnreadCount(sessCtx context.Context, collection string, userID string
 	}
 
 	if updateResult.ModifiedCount > 0 && role == "admin" {
-		fmt.Println("modifiedCounts", updateResult.ModifiedCount)
+		// fmt.Println("modifiedCounts", updateResult.ModifiedCount)
 
 		var admin entity.AdminEntity
 		err = database.GetCollection("admin").FindOne(ctx, bson.M{"_id": objId}).Decode(&admin)
