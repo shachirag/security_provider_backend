@@ -188,7 +188,8 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 
 func sendConnectionIDToAPIGateway(connectionID string, data *[]byte) error {
 	type StatusPayload struct {
-		Status bool `json:"status"`
+		Status        bool `json:"status"`
+		OngoingStatus bool `json:"ongoingStatus"`
 	}
 
 	var payload StatusPayload
