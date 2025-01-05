@@ -187,18 +187,6 @@ func SendWebsocketBookingData(bookingId primitive.ObjectID, params ...bool) {
 }
 
 func sendConnectionIDToAPIGateway(connectionID string, data *[]byte) error {
-	type StatusPayload struct {
-		Status        string `json:"status"`
-		OngoingStatus string `json:"ongoingStatus"`
-		Type          string `json:"type"`
-	}
-
-	var payload StatusPayload
-	if err := json.Unmarshal(*data, &payload); err != nil {
-		fmt.Printf("Error unmarshaling data: %v\n", err)
-		return err
-	}
-
 	input := &apigatewaymanagementapi.PostToConnectionInput{
 		ConnectionId: aws.String(connectionID),
 		Data:         *data,
@@ -214,10 +202,10 @@ func sendConnectionIDToAPIGateway(connectionID string, data *[]byte) error {
 			database.GetCollection("websocketConnection").DeleteOne(ctx, filter)
 		}
 
-		fmt.Printf("[%s IST] Error: connectionID: %s, status: %s, error: %v\n", currentTime, connectionID, payload.Status, err)
+		fmt.Printf("[%s IST], Error: connectionID: %s, data: %s, error: %v\n", currentTime, connectionID, string(*data), err)
 		return err
 	}
 
-	fmt.Printf("[%s IST] Success: connectionID: %s, status: %s\n", currentTime, connectionID, payload.Status)
+	fmt.Printf("%s IST] Success: connectionID: %s, data: %s\n", currentTime, connectionID, string(*data))
 	return nil
 }
