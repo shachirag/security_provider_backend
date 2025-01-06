@@ -83,6 +83,23 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 		})
 	}
 
+	var maxGuards int64
+	if bookings[0].Type == "Onsite Protection" && bookings[0].OnSiteLocation != nil {
+		maxGuards = bookings[0].OnSiteLocation.NoOfGuards
+	} else if bookings[0].Type == "Entourage" && bookings[0].Price.Entourage != nil {
+		maxGuards = bookings[0].Price.Entourage.Package.GuardsAssigned
+	}
+
+	if maxGuards > 0 && data.Guards != nil {
+		assignedGuards := int64(len(*data.Guards))
+		if assignedGuards != maxGuards {
+			return c.Status(fiber.StatusBadRequest).JSON(adminAuth.ChangeAdminPasswordResDto{
+				Status:  false,
+				Message: fmt.Sprintf("You must assign exactly %d guards for this booking. Currently assigned: %d.", maxGuards, assignedGuards),
+			})
+		}
+	}
+
 	guards, err := processGuards(data.Guards)
 	if err != nil {
 		return c.Status(500).JSON(adminAuth.ChangeAdminPasswordResDto{
