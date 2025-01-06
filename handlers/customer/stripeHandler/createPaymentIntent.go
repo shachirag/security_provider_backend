@@ -12,6 +12,7 @@ import (
 
 func CreatePaymentIntent(
 	bookingId string,
+	pendingPaymentTypeBookingId string,
 	amount float64,
 	user entity.CustomerEntity,
 	intentType string,
@@ -48,6 +49,20 @@ func CreatePaymentIntent(
 		return "", errors.New(" this user has no default card")
 	}
 
+	myMap := map[string]string{}
+	if intentType == "booking" {
+		myMap = map[string]string{
+			"bookingId": bookingId,
+			"type":      intentType,
+		}
+	} else if intentType == "pendingPayment" {
+		myMap = map[string]string{
+			"bookingId":       bookingId,
+			"actualBookingId": pendingPaymentTypeBookingId,
+			"type":            intentType,
+		}
+	}
+
 	var piParams = stripe.PaymentIntentParams{
 		PaymentMethod: &defaultCard,
 		Amount:        stripe.Int64(int64(amount * 100)),
@@ -60,10 +75,7 @@ func CreatePaymentIntent(
 			Enabled: stripe.Bool(true),
 		},
 		Description: stripe.String(fmt.Sprintf("BookingID: %v", bookingId)),
-		Metadata: map[string]string{
-			"bookingId": bookingId,
-			"type":      intentType,
-		},
+		Metadata:    myMap,
 		// Shipping: &stripe.ShippingDetailsParams{
 		// 	Name: stripe.String(user.Name),
 		// 	Address: &stripe.AddressParams{

@@ -4,7 +4,8 @@ import (
 	"security_provider_backend/database"
 	onsiteProtection "security_provider_backend/dto/customer/bookings/onsiteProtection"
 	"security_provider_backend/entity"
-    stripedetailsHandler "security_provider_backend/handlers/customer/stripeHandler"
+	stripedetailsHandler "security_provider_backend/handlers/customer/stripeHandler"
+
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -85,7 +86,7 @@ func UpdateTimePayment(c *fiber.Ctx) error {
 	// 	})
 	// }
 
-	_, err = stripedetailsHandler.CreatePaymentIntent(booking.Id.Hex(), totalCost, customer, "pendingPayment")
+	_, err = stripedetailsHandler.CreatePaymentIntent(booking.Id.Hex(), booking.BookingId, totalCost, customer, "pendingPayment")
 	if err != nil {
 		return c.Status(500).JSON(onsiteProtection.UpdateTimerPaymentResDto{
 			Status:  false,
