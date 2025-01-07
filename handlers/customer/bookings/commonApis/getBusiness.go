@@ -41,7 +41,7 @@ func FetchBusiness(c *fiber.Ctx) error {
 	for _, code := range businessEntity.Businesses {
 		businesses = append(businesses, commonApis.Businesses{
 			Name:          code.Name,
-			Price:         code.Price,
+			// Price:         code.Price,
 			SecurityLevel: code.SecurityLevel,
 		})
 	}
