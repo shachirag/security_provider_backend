@@ -24,8 +24,6 @@ import (
 //
 // @Param page query int false "Page no. to fetch the products for 1"
 // @Param perPage query int false "Limit of products to fetch is 15"
-// @Param bookingType query string false "search by type"
-// @Param bookingSubType query string false "search by subType"
 // @Produce json
 // @Success 200 {object} bookings.GetCancelledBookingsPaginationRes
 // @Router /admin/bookings/get-cancelled-bookings [get]
@@ -33,8 +31,8 @@ func FetchCancelledBookingsWithPagination(c *fiber.Ctx) error {
 
 	page, _ := strconv.Atoi(c.Query("page", "1"))
 	limit, _ := strconv.Atoi(c.Query("perPage", "15"))
-	bookingType := c.Query("bookingType")
-	bookingSubType := c.Query("bookingSubType")
+	// bookingType := c.Query("bookingType")
+	// bookingSubType := c.Query("bookingSubType")
 
 	bookingColl := database.GetCollection("booking")
 
@@ -42,13 +40,13 @@ func FetchCancelledBookingsWithPagination(c *fiber.Ctx) error {
 		"status": "rejected",
 	}
 
-	if bookingType != "" {
-		filter["type"] = bookingType
-	}
+	// if bookingType != "" {
+	// 	filter["type"] = bookingType
+	// }
 
-	if bookingSubType != "" {
-		filter["guardType"] = bookingSubType
-	}
+	// if bookingSubType != "" {
+	// 	filter["guardType"] = bookingSubType
+	// }
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
 
@@ -91,21 +89,33 @@ func FetchCancelledBookingsWithPagination(c *fiber.Ctx) error {
 
 		customerIds = append(customerIds, booking.CustomerId)
 
-		var leaderGuard *entity.Guards
+		var mainGuardInfo *bookings.GuardInformation
 		if booking.GuardVechileInformation != nil {
 			for _, guard := range booking.GuardVechileInformation.Guards {
 				if guard.Role == "leader" {
-					leaderGuard = &guard
+					mainGuardInfo = &bookings.GuardInformation{
+						Id:        guard.Id,
+						Image:     guard.Image,
+						FirstName: guard.FirstName,
+						Role:      guard.Role,
+						LastName:  guard.LastName,
+					}
 					break
 				}
 			}
 		}
 
-		var mainVehicle *entity.Vehicles
+		var mainVehicleInfo *bookings.VehicleInformation
 		if booking.GuardVechileInformation != nil {
 			for _, vehicle := range booking.GuardVechileInformation.Vehicles {
 				if vehicle.Role == "main" {
-					mainVehicle = &vehicle
+					mainVehicleInfo = &bookings.VehicleInformation{
+						Id:          vehicle.Id,
+						Image:       vehicle.Image,
+						AssetNumber: vehicle.AssetNumber,
+						Role:        vehicle.Role,
+						Name:        vehicle.Name,
+					}
 					break
 				}
 			}
@@ -124,28 +134,15 @@ func FetchCancelledBookingsWithPagination(c *fiber.Ctx) error {
 		}
 
 		appointmentRes := bookings.GetBookingRes{
-			Id:             booking.Id,
-			BookingId:      booking.BookingId,
-			BookingGroupId: booking.BookingGroupId,
-			Status:         booking.Status,
-			Customer:       bookings.Customer{},
-			IsMultipleDays: isMultileDays,
-			VehicleInformation: &bookings.VehicleInformation{
-				Id:          mainVehicle.Id,
-				AssetNumber: mainVehicle.AssetNumber,
-				Image:       mainVehicle.Image,
-				Role:        mainVehicle.Role,
-			},
-			GuardInformation: &bookings.GuardInformation{
-				Id:        leaderGuard.Id,
-				FirstName: leaderGuard.FirstName,
-				LastName:  leaderGuard.LastName,
-				Image:     leaderGuard.Image,
-				Role:      leaderGuard.Role,
-			},
-			CancelBy: &cancelBy,
+			Id:                 booking.Id,
+			BookingId:          booking.BookingId,
+			BookingGroupId:     booking.BookingGroupId,
+			Status:             booking.Status,
+			IsMultipleDays:     isMultileDays,
+			VehicleInformation: mainVehicleInfo,
+			GuardInformation:   mainGuardInfo,
+			CancelBy:           &cancelBy,
 		}
-
 		response.BookingsRes = append(response.BookingsRes, appointmentRes)
 
 	}

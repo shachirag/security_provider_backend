@@ -67,21 +67,33 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 
 		customerIDs = append(customerIDs, booking.CustomerId)
 
-		var leaderGuard *entity.Guards
+		var mainGuardInfo *bookings.GuardInformation
 		if booking.GuardVechileInformation != nil {
 			for _, guard := range booking.GuardVechileInformation.Guards {
 				if guard.Role == "leader" {
-					leaderGuard = &guard
+					mainGuardInfo = &bookings.GuardInformation{
+						Id:        guard.Id,
+						Image:     guard.Image,
+						FirstName: guard.FirstName,
+						Role:      guard.Role,
+						LastName:  guard.LastName,
+					}
 					break
 				}
 			}
 		}
 
-		var mainVehicle *entity.Vehicles
+		var mainVehicleInfo *bookings.VehicleInformation
 		if booking.GuardVechileInformation != nil {
 			for _, vehicle := range booking.GuardVechileInformation.Vehicles {
 				if vehicle.Role == "main" {
-					mainVehicle = &vehicle
+					mainVehicleInfo = &bookings.VehicleInformation{
+						Id:          vehicle.Id,
+						Image:       vehicle.Image,
+						AssetNumber: vehicle.AssetNumber,
+						Role:        vehicle.Role,
+						Name:        vehicle.Name,
+					}
 					break
 				}
 			}
@@ -151,28 +163,17 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 		}
 
 		bookingData = append(bookingData, bookings.GetBookingRes{
-			Id:             booking.Id,
-			BookingId:      booking.BookingId,
-			BookingGroupId: booking.BookingGroupId,
-			Type:           booking.Type,
-			GuardType:      booking.GuardType,
-			SubType:        booking.SubType,
-			Status:         booking.Status,
-			TotalAmount:    &booking.Price.TotalAmount,
-			Customer:       bookings.Customer{},
-			VehicleInformation: &bookings.VehicleInformation{
-				Id:          mainVehicle.Id,
-				AssetNumber: mainVehicle.AssetNumber,
-				Image:       mainVehicle.Image,
-				Role:        mainVehicle.Role,
-			},
-			GuardInformation: &bookings.GuardInformation{
-				Id:        leaderGuard.Id,
-				FirstName: leaderGuard.FirstName,
-				LastName:  leaderGuard.LastName,
-				Image:     leaderGuard.Image,
-				Role:      leaderGuard.Role,
-			},
+			Id:                 booking.Id,
+			BookingId:          booking.BookingId,
+			BookingGroupId:     booking.BookingGroupId,
+			Type:               booking.Type,
+			GuardType:          booking.GuardType,
+			SubType:            booking.SubType,
+			Status:             booking.Status,
+			TotalAmount:        &booking.Price.TotalAmount,
+			Customer:           bookings.Customer{},
+			VehicleInformation: mainVehicleInfo,
+			GuardInformation:   mainGuardInfo,
 			StreamChannelIds: &bookings.StreamChannelIds{
 				CustomerAdminChannelId: customerAdminChannelId,
 				GuardAdminChannelId:    guardAdminChannelId,

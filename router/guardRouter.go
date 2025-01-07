@@ -21,7 +21,7 @@ func GuardSetupsRoutes(app *fiber.App) {
 	app.Get("/health", handlers.HealthCheck)
 	websocket := app.Group("/websocket")
 	websocket.Post("/connect", websocketHandler.WebsocketConnect)
-	websocket.Post("/disconnect", websocketHandler.WebsocketDisconnect)
+	// websocket.Post("/disconnect", websocketHandler.WebsocketDisconnect)
 	websocket.Post("/location", websocketHandler.WebsocketLocation)
 	websocket.Post("/guard-real-data", websocketHandler.GuardRealTimeData)
 
