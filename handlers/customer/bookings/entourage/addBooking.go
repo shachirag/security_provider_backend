@@ -2,7 +2,6 @@ package entourage
 
 import (
 	"context"
-	"fmt"
 	"time"
 
 	"security_provider_backend/database"
@@ -12,6 +11,7 @@ import (
 	"security_provider_backend/utils"
 	"security_provider_backend/utils/websocket"
 
+	"github.com/aidarkhanov/nanoid"
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -63,15 +63,13 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	currentCount, err := bookingColl.CountDocuments(ctx, bson.M{})
+	bookingId, err := nanoid.Generate(nanoid.DefaultAlphabet, 8)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(entourage.AddBookingResDto{
 			Status:  false,
-			Message: "Failed to count documents in service collection: " + err.Error(),
+			Message: "Failed to generate bookingId",
 		})
 	}
-
-	bookingId := fmt.Sprintf("%06d", currentCount+1)
 
 	var dateTime time.Time
 	dateTime, err = time.Parse(time.DateTime, data.DateTime)
@@ -135,10 +133,6 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 			},
 		},
 		Entourage: &entity.Entourage{
-			// DressCode: entity.DressCode{
-			// 	Name:  data.Entourage.DressCode.Name,
-			// 	Image: data.Entourage.DressCode.Image,
-			// },
 			IsMoreThanOneLocation: data.Entourage.IsMoreThanOneLocation,
 			PolyLines: []entity.PolyLines{
 				{

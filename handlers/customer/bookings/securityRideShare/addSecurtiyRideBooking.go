@@ -11,7 +11,7 @@ import (
 	"security_provider_backend/utils/websocket"
 	"strconv"
 	"time"
-
+	"github.com/aidarkhanov/nanoid"
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -63,15 +63,13 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	currentCount, err := bookingColl.CountDocuments(ctx, bson.M{})
+	bookingId, err := nanoid.Generate(nanoid.DefaultAlphabet, 8)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(securityRideShare.AddBookingResDto{
 			Status:  false,
-			Message: "Failed to count documents in service collection: " + err.Error(),
+			Message: "Failed to generate bookingId",
 		})
 	}
-
-	bookingId := fmt.Sprintf("%06d", currentCount+1)
 
 	var dateTime time.Time
 	if data.DateTime != "" {

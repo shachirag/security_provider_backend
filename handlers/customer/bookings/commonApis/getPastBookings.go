@@ -71,11 +71,17 @@ func GetPastBookings(c *fiber.Ctx) error {
 			distanceInKm = booking.Price.DistancePrice.DistanceInKm
 		}
 
-		var leaderGuard *entity.Guards
+		var mainGuardInfo *commonApis.GuardData
 		if booking.GuardVechileInformation != nil {
 			for _, guard := range booking.GuardVechileInformation.Guards {
 				if guard.Role == "leader" {
-					leaderGuard = &guard
+					mainGuardInfo = &commonApis.GuardData{
+						Id:        guard.Id,
+						Image:     guard.Image,
+						FirstName: guard.FirstName,
+						Role:      guard.Role,
+						LastName:  guard.LastName,
+					}
 					break
 				}
 			}
@@ -126,11 +132,11 @@ func GetPastBookings(c *fiber.Ctx) error {
 			TotalAmount:         booking.Price.TotalAmount,
 			Status:              booking.Status,
 			Guard: commonApis.GuardData{
-				Id:        leaderGuard.Id,
-				FirstName: leaderGuard.FirstName,
-				LastName:  leaderGuard.LastName,
-				Image:     leaderGuard.Image,
-				Role:      leaderGuard.Role,
+				Id:        mainGuardInfo.Id,
+				FirstName: mainGuardInfo.FirstName,
+				LastName:  mainGuardInfo.LastName,
+				Image:     mainGuardInfo.Image,
+				Role:      mainGuardInfo.Role,
 			},
 			GuardType:      &booking.GuardType,
 			DurationInHour: &durationTime,

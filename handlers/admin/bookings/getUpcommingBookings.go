@@ -20,27 +20,25 @@ import (
 //
 //	@Param Authorization header	string true	"Authentication header"
 //
-// @Param bookingType query string false "search by type"
-// @Param bookingSubType query string false "search by subType"
 // @Produce json
 // @Success 200 {object} bookings.BookingRes
 // @Router /admin/bookings/get-upcoming-bookings [get]
 func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 	bookingColl := database.GetCollection("booking")
-	bookingType := c.Query("bookingType")
-	bookingSubType := c.Query("bookingSubType")
+	// bookingType := c.Query("bookingType")
+	// bookingSubType := c.Query("bookingSubType")
 
 	filter := bson.M{
 		"status": "approved",
 	}
 
-	if bookingType != "" {
-		filter["type"] = bookingType
-	}
+	// if bookingType != "" {
+	// 	filter["type"] = bookingType
+	// }
 
-	if bookingSubType != "" {
-		filter["guardType"] = bookingSubType
-	}
+	// if bookingSubType != "" {
+	// 	filter["guardType"] = bookingSubType
+	// }
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
 

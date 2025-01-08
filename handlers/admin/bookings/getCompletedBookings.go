@@ -24,8 +24,6 @@ import (
 //
 // @Param page query int false "Page no. to fetch the products for 1"
 // @Param perPage query int false "Limit of products to fetch is 15"
-// @Param bookingType query string false "search by type"
-// @Param bookingSubType query string false "search by subType"
 // @Produce json
 // @Success 200 {object} bookings.GetCompletedBookingsPaginationRes
 // @Router /admin/bookings/get-completed-bookings [get]
@@ -33,8 +31,8 @@ func FetchCompletedBookingsWithPagination(c *fiber.Ctx) error {
 
 	page, _ := strconv.Atoi(c.Query("page", "1"))
 	limit, _ := strconv.Atoi(c.Query("perPage", "15"))
-	bookingType := c.Query("bookingType")
-	bookingSubType := c.Query("bookingSubType")
+	// bookingType := c.Query("bookingType")
+	// bookingSubType := c.Query("bookingSubType")
 
 	bookingColl := database.GetCollection("booking")
 
@@ -42,13 +40,13 @@ func FetchCompletedBookingsWithPagination(c *fiber.Ctx) error {
 		"status": "completed",
 	}
 
-	if bookingType != "" {
-		filter["type"] = bookingType
-	}
+	// if bookingType != "" {
+	// 	filter["type"] = bookingType
+	// }
 
-	if bookingSubType != "" {
-		filter["guardType"] = bookingSubType
-	}
+	// if bookingSubType != "" {
+	// 	filter["guardType"] = bookingSubType
+	// }
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
 

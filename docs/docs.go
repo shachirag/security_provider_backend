@@ -238,18 +238,6 @@ const docTemplate = `{
                         "description": "Limit of products to fetch is 15",
                         "name": "perPage",
                         "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "description": "search by type",
-                        "name": "bookingType",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "description": "search by subType",
-                        "name": "bookingSubType",
-                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -293,18 +281,6 @@ const docTemplate = `{
                         "type": "integer",
                         "description": "Limit of products to fetch is 15",
                         "name": "perPage",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "description": "search by type",
-                        "name": "bookingType",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "description": "search by subType",
-                        "name": "bookingSubType",
                         "in": "query"
                     }
                 ],
@@ -485,18 +461,6 @@ const docTemplate = `{
                         "name": "Authorization",
                         "in": "header",
                         "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "search by type",
-                        "name": "bookingType",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "description": "search by subType",
-                        "name": "bookingSubType",
-                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -1410,7 +1374,7 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "Email       string ` + "`" + `json:\"email\" form:\"email\" bson:\"email\"` + "`" + `\nDialCode    string ` + "`" + `json:\"dialCode\" form:\"dialCode\" bson:\"dialCode\"` + "`" + `\nCountryCode string ` + "`" + `json:\"countryCode\" form:\"countryCode\" bson:\"countryCode\"` + "`" + `",
+                        "description": "Email       string ` + "`" + `json:\"email\" form:\"email\" bson:\"email\"` + "`" + `",
                         "name": "number",
                         "in": "formData"
                     },
@@ -5510,10 +5474,8 @@ const docTemplate = `{
                 "name": {
                     "type": "string"
                 },
-                "price": {
-                    "type": "number"
-                },
                 "securityLevel": {
+                    "description": "Price         float64 ` + "`" + `json:\"price\"` + "`" + `",
                     "type": "string"
                 }
             }
