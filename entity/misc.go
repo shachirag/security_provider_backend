@@ -62,19 +62,6 @@ type DressCodes struct {
 	Image string `json:"image" bson:"image"`
 }
 
-type EntouragePackageMiscEntity struct {
-	Id                string              `json:"id" bson:"_id"`
-	EntouragePackages []EntouragePackages `json:"entouragePackages" bson:"entouragePackages"`
-}
-
-type EntouragePackages struct {
-	Name                  string  `json:"name" bson:"name"`
-	GuardsAssigned        string  `json:"guardsAssigned" bson:"guardsAssigned"`
-	AllotedTimeInHrs      int64   `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
-	OvertimeChargesPerHrs float64 `json:"overtimeChargesPerHrs" bson:"overtimeChargesPerHrs"`
-	PackageCharge         float64 `json:"packageCharge" bson:"packageCharge"`
-}
-
 type SecurityRideShareMiscEntity struct {
 	Id                         string                         `json:"id" bson:"_id"`
 	SecurityRideShareMisEntity SecurityRideSharePricesDetails `json:"securityRideShare" bson:"securityRideShare"`
@@ -132,9 +119,10 @@ type OnsiteProtectionGuard struct {
 }
 
 type SecurityLevels struct {
-	Name   string  `json:"name" bson:"name"`
-	Price  float64 `json:"price" bson:"price"`
-	Hourly float64 `json:"overTimeHourly" bson:"overTimeHourly"`
+	Name       string  `json:"name" bson:"name"`
+	Price      float64 `json:"price" bson:"price"`
+	Hourly     float64 `json:"overTimeHourly" bson:"overTimeHourly"`
+	TimeHourly float64 `json:"timeHourly" bson:"timeHourly"`
 }
 
 type EntourageMiscEntity struct {

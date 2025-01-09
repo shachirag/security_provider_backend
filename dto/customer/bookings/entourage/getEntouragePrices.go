@@ -34,7 +34,8 @@ type Info struct {
 }
 
 type SecurityLevels struct {
-	Name   string  `json:"name" bson:"name"`
-	Price  float64 `json:"price" bson:"price"`
-	Hourly float64 `json:"overTimeHourly" bson:"overTimeHourly"`
+	Name       string  `json:"name" bson:"name"`
+	Price      float64 `json:"price" bson:"price"`
+	Hourly     float64 `json:"overTimeHourly" bson:"overTimeHourly"`
+	TimeHourly float64 `json:"timeHourly" bson:"timeHourly"`
 }

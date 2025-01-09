@@ -6484,6 +6484,9 @@
                 },
                 "price": {
                     "type": "number"
+                },
+                "timeHourly": {
+                    "type": "number"
                 }
             }
         },

@@ -1600,6 +1600,8 @@ definitions:
         type: number
       price:
         type: number
+      timeHourly:
+        type: number
     type: object
   entourage.Vehicles:
     properties:

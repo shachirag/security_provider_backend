@@ -94,7 +94,7 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 	default:
 		return fmt.Errorf("unknown channel name: %s", channelName)
 	}
-
+	fmt.Println("97")
 	var bookingData entity.BookingEntity
 	err := database.GetCollection("booking").FindOne(ctx, filter).Decode(&bookingData)
 	if err != nil {
@@ -105,6 +105,7 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 	if len(message.Attachments) > 0 && message.Attachments[0].Type == "location" {
 		isLocationAttachment = true
 	}
+	fmt.Println("108")
 
 	for _, member := range members {
 		update := bson.M{}
@@ -113,7 +114,11 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 			if member.User.Role == "guard" {
 				update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.guardUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 			} else if member.User.Role == "admin" {
+				fmt.Println("admin")
+
 				if isLocationAttachment {
+					fmt.Println("118")
+
 					update = bson.M{
 						"$inc": bson.M{
 							"streamChannelIds.guardAdminChannel.adminLocationUnreadCounts": 1,
@@ -123,9 +128,12 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 						},
 					}
 				} else {
+					fmt.Println("131")
 					update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.adminUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 				}
 			}
+	fmt.Println("135")
+
 		case "Customer-Guard Channel":
 			switch member.User.Role {
 			case "guard":
@@ -166,6 +174,10 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 					return nil, err
 				}
 			}
+
+			abc,_:=json.Marshal(update)
+			fmt.Println(string(abc))
+			fmt.Println("130")
 
 			_, err := database.GetCollection("booking").UpdateOne(sessCtx, filter, update)
 			if err != nil {

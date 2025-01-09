@@ -6491,6 +6491,9 @@ const docTemplate = `{
                 },
                 "price": {
                     "type": "number"
+                },
+                "timeHourly": {
+                    "type": "number"
                 }
             }
         },
