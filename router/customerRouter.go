@@ -71,6 +71,7 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	bookings.Get("/get-pending-bookings", commonApis.FetchPendingBookingsWithPagination)
 	bookings.Get("/get-time-price-detail/:id", commonApis.FetchTimerPriceBookingById)
 	bookings.Put("/update-timer-payment/:id", commonApis.UpdateTimePayment)
+	bookings.Post("/send-alerts", commonApis.SendTwoTypeNotification)
 	bookings.Get("/get-approved-bookings", commonApis.FetchApprovedBookingsWithPagination)
 	bookings.Get("/get-guard-data", commonApis.FetchGuardByBooking)
 	bookings.Get("/get-past-bookings", commonApis.GetPastBookings)

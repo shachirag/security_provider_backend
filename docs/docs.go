@@ -2209,6 +2209,47 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/bookings/send-alerts": {
+            "post": {
+                "description": "Sends notification based on the type: \"Supervisor Summons\" or \"PANIC\"",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer booking"
+                ],
+                "summary": "Send Notification based on type",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "Notification data",
+                        "name": "notification",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/commonApis.SendTwoNotificationReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/commonApis.SendTwoNotificationResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/bookings/update-timer-payment/{id}": {
             "get": {
                 "description": "complete payment success",
@@ -5726,6 +5767,28 @@ const docTemplate = `{
                         "$ref": "#/definitions/commonApis.GetPastBookingRes"
                     }
                 },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "commonApis.SendTwoNotificationReqDto": {
+            "type": "object",
+            "properties": {
+                "bookingId": {
+                    "type": "string"
+                },
+                "notificationType": {
+                    "type": "string"
+                }
+            }
+        },
+        "commonApis.SendTwoNotificationResDto": {
+            "type": "object",
+            "properties": {
                 "message": {
                     "type": "string"
                 },

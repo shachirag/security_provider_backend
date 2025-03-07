@@ -1111,6 +1111,20 @@ definitions:
       status:
         type: boolean
     type: object
+  commonApis.SendTwoNotificationReqDto:
+    properties:
+      bookingId:
+        type: string
+      notificationType:
+        type: string
+    type: object
+  commonApis.SendTwoNotificationResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   commonApis.StopExtraTimer:
     properties:
       extraTimeInMinutes:
@@ -5603,6 +5617,34 @@ paths:
           schema:
             $ref: '#/definitions/onsiteProtection.TimerPriceBookingDetailResDto'
       summary: Fetch appointments detatl
+      tags:
+      - customer booking
+  /customer/bookings/send-alerts:
+    post:
+      consumes:
+      - application/json
+      description: 'Sends notification based on the type: "Supervisor Summons" or
+        "PANIC"'
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Notification data
+        in: body
+        name: notification
+        required: true
+        schema:
+          $ref: '#/definitions/commonApis.SendTwoNotificationReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/commonApis.SendTwoNotificationResDto'
+      summary: Send Notification based on type
       tags:
       - customer booking
   /customer/bookings/update-timer-payment/{id}:

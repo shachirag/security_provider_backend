@@ -2,6 +2,7 @@ package onsiteProtection
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"time"
 
@@ -11,6 +12,7 @@ import (
 	stripedetailsHandler "security_provider_backend/handlers/customer/stripeHandler"
 	"security_provider_backend/utils"
 	"security_provider_backend/utils/websocket"
+
 	"github.com/aidarkhanov/nanoid"
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -44,6 +46,9 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 			Message: err.Error(),
 		})
 	}
+
+	abc, _ := json.Marshal(data)
+	fmt.Println(string(abc))
 
 	customerID, err := primitive.ObjectIDFromHex(data.UserID)
 	if err != nil {
