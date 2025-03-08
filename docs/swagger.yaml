@@ -694,6 +694,8 @@ definitions:
         type: string
       lastName:
         type: string
+      phoneNumber:
+        $ref: '#/definitions/bookings.PhoneNumber'
       role:
         type: string
     type: object
@@ -1003,6 +1005,8 @@ definitions:
         type: string
       status:
         type: boolean
+      totalExtraCharges:
+        type: number
     type: object
   commonApis.EntouragePackages:
     properties:
@@ -2741,6 +2745,8 @@ definitions:
         type: string
       status:
         type: string
+      totalCost:
+        type: number
       totalMinutes:
         type: integer
     type: object
@@ -2752,6 +2758,8 @@ definitions:
         type: string
       status:
         type: string
+      totalCost:
+        type: number
       totalMinutes:
         type: integer
     type: object

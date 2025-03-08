@@ -5126,6 +5126,9 @@
                 "lastName": {
                     "type": "string"
                 },
+                "phoneNumber": {
+                    "$ref": "#/definitions/bookings.PhoneNumber"
+                },
                 "role": {
                     "type": "string"
                 }
@@ -5601,6 +5604,9 @@
                 },
                 "status": {
                     "type": "boolean"
+                },
+                "totalExtraCharges": {
+                    "type": "number"
                 }
             }
         },
@@ -8288,6 +8294,9 @@
                 "status": {
                     "type": "string"
                 },
+                "totalCost": {
+                    "type": "number"
+                },
                 "totalMinutes": {
                     "type": "integer"
                 }
@@ -8304,6 +8313,9 @@
                 },
                 "status": {
                     "type": "string"
+                },
+                "totalCost": {
+                    "type": "number"
                 },
                 "totalMinutes": {
                     "type": "integer"

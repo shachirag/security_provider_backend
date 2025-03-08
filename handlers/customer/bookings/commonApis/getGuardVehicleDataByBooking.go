@@ -190,10 +190,12 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 	var assitStatus string
 	var paymentStatus string
 	var totalMinutes int64
+	var assistTimerCost float64
 	if booking.Assist != nil {
 		assitStatus = booking.Assist.Status
 		paymentStatus = booking.Assist.PaymentStatus
 		totalMinutes = booking.Assist.TotalMinutes
+		assistTimerCost = booking.Assist.TotalCost
 	}
 
 	var bookingTimerMainIsCustomerGivePermissionToEndTrip bool
@@ -324,6 +326,7 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 			TotalMinutes:       totalMinutes,
 			PaymentStatus:      paymentStatus,
 			LastTimerStartTime: lastTimerStartTime,
+			TotalCost:          assistTimerCost,
 		},
 		BookingTimerMain: &onsiteProtection.BookingTimerMain{
 			IsCustomerGivePermissionToEndTrip: bookingTimerMainIsCustomerGivePermissionToEndTrip,

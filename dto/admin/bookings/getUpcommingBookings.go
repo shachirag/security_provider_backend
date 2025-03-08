@@ -59,11 +59,12 @@ type Customer struct {
 }
 
 type GuardInformation struct {
-	Id        primitive.ObjectID `json:"id" bson:"id"`
-	FirstName string             `json:"firstName" bson:"firstName"`
-	LastName  string             `json:"lastName" bson:"lastName"`
-	Image     string             `json:"image" bson:"image"`
-	Role      string             `json:"role" bson:"role"`
+	Id          primitive.ObjectID `json:"id" bson:"id"`
+	FirstName   string             `json:"firstName" bson:"firstName"`
+	LastName    string             `json:"lastName" bson:"lastName"`
+	Image       string             `json:"image" bson:"image"`
+	Role        string             `json:"role" bson:"role"`
+	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
 }
 
 type AllGuards struct {

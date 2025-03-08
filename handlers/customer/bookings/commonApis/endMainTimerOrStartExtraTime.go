@@ -61,6 +61,7 @@ func EndMainTimerOrStartExtraTime(c *fiber.Ctx) error {
 
 	var update bson.M
 	var isExtraTimeOrEnded bool
+	var totalPrice float64 = 0
 	switch data.Type {
 	case "endMainTime":
 		isExtraTimeOrEnded = false
@@ -102,7 +103,7 @@ func EndMainTimerOrStartExtraTime(c *fiber.Ctx) error {
 		isExtraTimeOrEnded = true
 		extraTimeInHours := float64(data.StopExtraTimer.ExtraTimeInMinutes) / 60
 
-		totalPrice := extraTimeInHours * booking.GuardOverTimePrice
+		totalPrice = extraTimeInHours * booking.GuardOverTimePrice
 		if totalPrice < 1 {
 			totalPrice = 1
 		}
@@ -133,8 +134,13 @@ func EndMainTimerOrStartExtraTime(c *fiber.Ctx) error {
 
 	websocket.SendWebsocketBookingData(booking.Id, false, true, false, false, isExtraTimeOrEnded)
 
-	return c.Status(200).JSON(commonApis.EndMainTimerOrStartExtraTimeResDto{
+	response := commonApis.EndMainTimerOrStartExtraTimeResDto{
 		Status:  true,
 		Message: "Operation completed successfully",
-	})
+	}
+	if data.Type == "endExtraTimer" {
+		response.TotalExtraCharges = totalPrice
+	}
+
+	return c.Status(200).JSON(response)
 }

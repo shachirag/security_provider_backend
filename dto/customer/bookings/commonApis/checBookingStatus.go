@@ -23,6 +23,7 @@ type StopExtraTimer struct {
 }
 
 type EndMainTimerOrStartExtraTimeResDto struct {
-	Status  bool   `json:"status"`
-	Message string `json:"message"`
+	Status            bool    `json:"status"`
+	Message           string  `json:"message"`
+	TotalExtraCharges float64 `json:"totalExtraCharges"`
 }

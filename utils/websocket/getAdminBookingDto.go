@@ -472,6 +472,11 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			LastName:  leaderGuard.LastName,
 			Image:     leaderGuard.Image,
 			Role:      leaderGuard.Role,
+			PhoneNumber: bookings.PhoneNumber{
+				DialCode:    leaderGuard.PhoneNumber.DialCode,
+				CountryCode: leaderGuard.PhoneNumber.CountryCode,
+				Number:      leaderGuard.PhoneNumber.Number,
+			},
 		}
 		bookinObj.VehicleInformation = &bookings.VehicleInformation{
 			Id:          mainVehicle.Id,

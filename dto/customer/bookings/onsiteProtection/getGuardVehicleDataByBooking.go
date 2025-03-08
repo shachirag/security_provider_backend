@@ -53,10 +53,11 @@ type ExtraTimer struct {
 }
 
 type AssistData struct {
-	Status             string `json:"status" bson:"status"`
-	TotalMinutes       int64  `json:"totalMinutes" bson:"totalMinutes"`
-	PaymentStatus      string `json:"paymentStatus" bson:"paymentStatus"`
-	LastTimerStartTime string `json:"lastTimerStartTime" bson:"lastTimerStartTime"`
+	Status             string  `json:"status" bson:"status"`
+	TotalMinutes       int64   `json:"totalMinutes" bson:"totalMinutes"`
+	PaymentStatus      string  `json:"paymentStatus" bson:"paymentStatus"`
+	TotalCost          float64 `json:"totalCost" bson:"totalCost"`
+	LastTimerStartTime string  `json:"lastTimerStartTime" bson:"lastTimerStartTime"`
 }
 
 type GuardLocationToPickupLocationPolylines struct {

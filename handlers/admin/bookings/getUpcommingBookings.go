@@ -75,6 +75,11 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 						FirstName: guard.FirstName,
 						Role:      guard.Role,
 						LastName:  guard.LastName,
+						PhoneNumber: bookings.PhoneNumber{
+							DialCode:    guard.PhoneNumber.DialCode,
+							CountryCode: guard.PhoneNumber.CountryCode,
+							Number:      guard.PhoneNumber.Number,
+						},
 					}
 					break
 				}

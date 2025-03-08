@@ -66,9 +66,11 @@ func GetCustomerBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *on
 
 	var status string
 	var totalMinutes int64
+	var assistCost float64
 	if booking.Assist != nil {
 		status = booking.Assist.Status
 		totalMinutes = booking.Assist.TotalMinutes
+		assistCost = booking.Assist.TotalCost
 	}
 
 	var lastTimerStartTime string
@@ -130,6 +132,7 @@ func GetCustomerBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *on
 			Status:             status,
 			TotalMinutes:       totalMinutes,
 			LastTimerStartTime: lastTimerStartTime,
+			TotalCost:          assistCost,
 		},
 		BookingTimerMain: &onsiteProtection.BookingTimerMain{
 			IsCustomerGivePermissionToEndTrip: bookingTimerMainIsCustomerGivePermissionToEndTrip,

@@ -5133,6 +5133,9 @@ const docTemplate = `{
                 "lastName": {
                     "type": "string"
                 },
+                "phoneNumber": {
+                    "$ref": "#/definitions/bookings.PhoneNumber"
+                },
                 "role": {
                     "type": "string"
                 }
@@ -5608,6 +5611,9 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
+                },
+                "totalExtraCharges": {
+                    "type": "number"
                 }
             }
         },
@@ -8295,6 +8301,9 @@ const docTemplate = `{
                 "status": {
                     "type": "string"
                 },
+                "totalCost": {
+                    "type": "number"
+                },
                 "totalMinutes": {
                     "type": "integer"
                 }
@@ -8311,6 +8320,9 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "string"
+                },
+                "totalCost": {
+                    "type": "number"
                 },
                 "totalMinutes": {
                     "type": "integer"
