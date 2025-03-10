@@ -131,16 +131,10 @@ func GetPastBookings(c *fiber.Ctx) error {
 			BookingToDateTime:   bookingToDateTime,
 			TotalAmount:         booking.Price.TotalAmount,
 			Status:              booking.Status,
-			Guard: commonApis.GuardData{
-				Id:        mainGuardInfo.Id,
-				FirstName: mainGuardInfo.FirstName,
-				LastName:  mainGuardInfo.LastName,
-				Image:     mainGuardInfo.Image,
-				Role:      mainGuardInfo.Role,
-			},
-			GuardType:      &booking.GuardType,
-			DurationInHour: &durationTime,
-			DistanceInKm:   &distanceInKm,
+			Guard:               mainGuardInfo,
+			GuardType:           &booking.GuardType,
+			DurationInHour:      &durationTime,
+			DistanceInKm:        &distanceInKm,
 		}
 
 		bookingData = append(bookingData, res)

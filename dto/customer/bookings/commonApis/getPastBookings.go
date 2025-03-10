@@ -22,7 +22,7 @@ type GetPastBookingRes struct {
 	BookingToDateTime   *time.Time         `json:"bookingToDateTime,omitempty" bson:"bookingToDateTime,omitempty"`
 	TotalAmount         float64            `json:"totalAmount" bson:"totalAmount"`
 	Status              string             `json:"status" bson:"status"`
-	Guard               GuardData          `json:"guard" bson:"guard"`
+	Guard               *GuardData         `json:"guard,omitempty" bson:"guard,omitempty"`
 	GuardType           *string            `json:"guardType,omitempty" bson:"guardType,omitempty"`
 	DurationInHour      *int64             `json:"durationInHour,omitempty" bson:"durationInHour,omitempty"`
 	DistanceInKm        *float64           `json:"distanceInKm,omitempty" bson:"distanceInKm,omitempty"`
