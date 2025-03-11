@@ -63,12 +63,22 @@ type PolyLine struct {
 }
 
 type EntouragePrice struct {
-	SubTotal    float64 `json:"subTotal"`
-	MichTax     float64 `json:"michTax"`
-	FedTax      float64 `json:"fedTax"`
-	TotalTaxes  float64 `json:"totalTaxes"`
-	TotalAmount float64 `json:"totalAmount"`
-	Package     Package `json:"package"`
+	SubTotal    float64     `json:"subTotal"`
+	MichTax     float64     `json:"michTax"`
+	FedTax      float64     `json:"fedTax"`
+	TotalTaxes  float64     `json:"totalTaxes"`
+	TotalAmount float64     `json:"totalAmount"`
+	Package     *Package    `json:"package"`
+	NonPackage  *NonPackage `json:"nonPackage"`
+}
+
+type NonPackage struct {
+	NoOfGuards       int64  `json:"noOfGuards" bson:"noOfGuards"`
+	VehicleType      string `json:"vehicleType" bson:"vehicleType"`
+	NoOfVehicles     int64  `json:"noOfVehicles" bson:"noOfVehicles"`
+	NoOfSUVs         int64  `json:"noOfSUVs" bson:"noOfSUVs"`
+	NoOfLuvs         int64  `json:"noOfLuvs" bson:"noOfLuvs"`
+	AllotedTimeInHrs float64  `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
 }
 
 type Package struct {

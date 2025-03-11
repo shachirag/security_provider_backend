@@ -94,7 +94,7 @@ type Drop struct {
 
 type Entourage struct {
 	MoreLocations    []MoreLocations `json:"moreLocations" bson:"moreLocations"`
-	AllotedTimeInHrs int64           `json:"allotedHours" bson:"allotedHours"`
+	AllotedTimeInHrs float64           `json:"allotedHours" bson:"allotedHours"`
 }
 
 type MoreLocations struct {

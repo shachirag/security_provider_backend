@@ -31,7 +31,7 @@ type GetEntourageBookingDetailResDto struct {
 }
 
 type Entourage struct {
-	AllottedHours int64           `json:"allottedHours" bson:"allottedHours"`
+	AllottedHours float64           `json:"allottedHours" bson:"allottedHours"`
 	MoreLocations []MoreLocations `json:"moreLocations" bson:"moreLocations"`
 }
 

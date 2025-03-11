@@ -48,17 +48,27 @@ type GetBookingDetailResDto struct {
 }
 
 type Entourage struct {
-	// DressCode             DressCode           `json:"dressCode" bson:"dressCode"`
+	DressCode             DressCode           `json:"dressCode" bson:"dressCode"`
 	Package               Package             `json:"package" bson:"package"`
+	NonPackage            *NonPackage         `json:"nonPackage,omitempty"  bson:"package,omitempty"`
 	IsMoreThanOneLocation bool                `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
 	PolyLines             []PolyLines         `json:"polyLines" bson:"polyLines"`
 	MoreLocations         []MoreLocations     `json:"moreLocations" bson:"moreLocations"`
 	BusinessInformation   BusinessInformation `json:"businessInformation" bson:"businessInformation"`
 }
 
+type NonPackage struct {
+	NoOfVehicles     *int64  `json:"noOfVehicles,omitempty" bson:"noOfVehicles,omitempty"`
+	NoOfSUVs         *int64  `json:"noOfSUVs,omitempty" bson:"noOfSUVs,omitempty"`
+	NoOfLuvs         *int64  `json:"noOfLuvs,omitempty" bson:"noOfLuvs,omitempty"`
+	NoOfGuards       int64   `json:"noOfGuards" bson:"noOfGuards"`
+	VehiclesType     string  `json:"vehiclesType" bson:"vehiclesType"`
+	AllotedTimeInHrs float64 `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
+}
+
 type Package struct {
 	NoOfGuards       int64   `json:"noOfGuards" bson:"noOfGuards"`
-	AllotedTimeInHrs int64   `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
+	AllotedTimeInHrs int64 `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
 	VehicleType      *string `json:"vehicleType" bson:"vehicleType"`
 	Name             string  `json:"name" bson:"name"`
 }

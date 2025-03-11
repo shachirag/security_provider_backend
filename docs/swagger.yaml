@@ -428,16 +428,18 @@ definitions:
     properties:
       businessInformation:
         $ref: '#/definitions/bookings.BusinessInformation'
+      dressCode:
+        $ref: '#/definitions/bookings.DressCode'
       isMoreThanOneLocation:
         type: boolean
       moreLocations:
         items:
           $ref: '#/definitions/bookings.MoreLocations'
         type: array
+      nonPackage:
+        $ref: '#/definitions/bookings.NonPackage'
       package:
-        allOf:
-        - $ref: '#/definitions/bookings.Package'
-        description: DressCode             DressCode           `json:"dressCode" bson:"dressCode"`
+        $ref: '#/definitions/bookings.Package'
       polyLines:
         items:
           $ref: '#/definitions/bookings.PolyLines'
@@ -753,6 +755,21 @@ definitions:
       stayTimeInMinutes:
         type: integer
       type:
+        type: string
+    type: object
+  bookings.NonPackage:
+    properties:
+      allotedTimeInHrs:
+        type: number
+      noOfGuards:
+        type: integer
+      noOfLuvs:
+        type: integer
+      noOfSUVs:
+        type: integer
+      noOfVehicles:
+        type: integer
+      vehiclesType:
         type: string
     type: object
   bookings.OnSiteLocation:
@@ -1526,6 +1543,8 @@ definitions:
         type: number
       michTax:
         type: number
+      nonPackage:
+        $ref: '#/definitions/entourage.NonPackage'
       package:
         $ref: '#/definitions/entourage.Package'
       subTotal:
@@ -1578,6 +1597,21 @@ definitions:
         type: number
       stayTimeInMinutes:
         type: integer
+    type: object
+  entourage.NonPackage:
+    properties:
+      allotedTimeInHrs:
+        type: number
+      noOfGuards:
+        type: integer
+      noOfLuvs:
+        type: integer
+      noOfSUVs:
+        type: integer
+      noOfVehicles:
+        type: integer
+      vehicleType:
+        type: string
     type: object
   entourage.Package:
     properties:
@@ -2023,7 +2057,7 @@ definitions:
   guardBookings.Entourage:
     properties:
       allottedHours:
-        type: integer
+        type: number
       moreLocations:
         items:
           $ref: '#/definitions/guardBookings.MoreLocations'
@@ -2907,7 +2941,7 @@ definitions:
   onsiteProtection.Entourage:
     properties:
       allotedHours:
-        type: integer
+        type: number
       moreLocations:
         items:
           $ref: '#/definitions/onsiteProtection.MoreLocations'

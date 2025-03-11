@@ -86,8 +86,15 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 	var maxGuards int64
 	if bookings[0].Type == "Onsite Protection" && bookings[0].OnSiteLocation != nil {
 		maxGuards = bookings[0].OnSiteLocation.NoOfGuards
-	} else if bookings[0].Type == "Entourage" && bookings[0].Price.Entourage != nil {
-		maxGuards = bookings[0].Price.Entourage.Package.GuardsAssigned
+	} else if bookings[0].Type == "Entourage" {
+		if bookings[0].Price.Entourage != nil {
+			if bookings[0].Price.Entourage.Package != nil {
+				maxGuards = bookings[0].Price.Entourage.Package.GuardsAssigned
+			}
+			if bookings[0].Price.Entourage.NonPackage != nil {
+				maxGuards = bookings[0].Price.Entourage.NonPackage.NoOfGuards
+			}
+		}
 	}
 
 	if maxGuards > 0 && data.Guards != nil {

@@ -4729,6 +4729,9 @@ const docTemplate = `{
                 "businessInformation": {
                     "$ref": "#/definitions/bookings.BusinessInformation"
                 },
+                "dressCode": {
+                    "$ref": "#/definitions/bookings.DressCode"
+                },
                 "isMoreThanOneLocation": {
                     "type": "boolean"
                 },
@@ -4738,13 +4741,11 @@ const docTemplate = `{
                         "$ref": "#/definitions/bookings.MoreLocations"
                     }
                 },
+                "nonPackage": {
+                    "$ref": "#/definitions/bookings.NonPackage"
+                },
                 "package": {
-                    "description": "DressCode             DressCode           ` + "`" + `json:\"dressCode\" bson:\"dressCode\"` + "`" + `",
-                    "allOf": [
-                        {
-                            "$ref": "#/definitions/bookings.Package"
-                        }
-                    ]
+                    "$ref": "#/definitions/bookings.Package"
                 },
                 "polyLines": {
                     "type": "array",
@@ -5223,6 +5224,29 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "bookings.NonPackage": {
+            "type": "object",
+            "properties": {
+                "allotedTimeInHrs": {
+                    "type": "number"
+                },
+                "noOfGuards": {
+                    "type": "integer"
+                },
+                "noOfLuvs": {
+                    "type": "integer"
+                },
+                "noOfSUVs": {
+                    "type": "integer"
+                },
+                "noOfVehicles": {
+                    "type": "integer"
+                },
+                "vehiclesType": {
                     "type": "string"
                 }
             }
@@ -6419,6 +6443,9 @@ const docTemplate = `{
                 "michTax": {
                     "type": "number"
                 },
+                "nonPackage": {
+                    "$ref": "#/definitions/entourage.NonPackage"
+                },
                 "package": {
                     "$ref": "#/definitions/entourage.Package"
                 },
@@ -6498,6 +6525,29 @@ const docTemplate = `{
                 },
                 "stayTimeInMinutes": {
                     "type": "integer"
+                }
+            }
+        },
+        "entourage.NonPackage": {
+            "type": "object",
+            "properties": {
+                "allotedTimeInHrs": {
+                    "type": "number"
+                },
+                "noOfGuards": {
+                    "type": "integer"
+                },
+                "noOfLuvs": {
+                    "type": "integer"
+                },
+                "noOfSUVs": {
+                    "type": "integer"
+                },
+                "noOfVehicles": {
+                    "type": "integer"
+                },
+                "vehicleType": {
+                    "type": "string"
                 }
             }
         },
@@ -7191,7 +7241,7 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "allottedHours": {
-                    "type": "integer"
+                    "type": "number"
                 },
                 "moreLocations": {
                     "type": "array",
@@ -8553,7 +8603,7 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "allotedHours": {
-                    "type": "integer"
+                    "type": "number"
                 },
                 "moreLocations": {
                     "type": "array",

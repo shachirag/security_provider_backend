@@ -260,10 +260,36 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 	var packageName string
 	var vehicleTypeEntourage *string
 	if booking.Price.Entourage != nil {
-		noOfGuardsEntourage = booking.Price.Entourage.Package.GuardsAssigned
-		packageName = booking.Price.Entourage.Package.Name
-		allotedTimeInHrs = booking.Price.Entourage.Package.AllotedTimeInHrs
-		vehicleTypeEntourage = booking.Price.Entourage.CompanyVehicle.VehicleName
+		if booking.Price.Entourage.Package != nil {
+			noOfGuardsEntourage = booking.Price.Entourage.Package.GuardsAssigned
+			packageName = booking.Price.Entourage.Package.Name
+			allotedTimeInHrs = booking.Price.Entourage.Package.AllotedTimeInHrs
+			vehicleTypeEntourage = booking.Price.Entourage.CompanyVehicle.VehicleName
+		}
+	}
+
+	var dressNameNonPackage string
+	var dressImageNonPackage string
+	var noOfGuardsNonPackage int64
+	var vehicleTypeNonPackage string
+	var noOfVehiclesNonPackage *int64
+	var noOfSUVsNonPackage *int64
+	var noOfLuvsNonPackage *int64
+	var allotedTimeInHrsNonPackage float64
+	if booking.Price.Entourage != nil {
+		if booking.Price.Entourage.NonPackage != nil {
+			noOfGuardsNonPackage = booking.Price.Entourage.NonPackage.NoOfGuards
+			vehicleTypeNonPackage = booking.Price.Entourage.NonPackage.VehiclesType
+			noOfVehicles = booking.Price.Entourage.NonPackage.NoOfVehicles
+			noOfSUVsNonPackage = booking.Price.Entourage.NonPackage.NoOfSUVs
+			noOfLuvsNonPackage = booking.Price.Entourage.NonPackage.NoOfLuvs
+			allotedTimeInHrsNonPackage = booking.Price.Entourage.NonPackage.AllotedTimeInHrs
+		}
+	}
+
+	if booking.Entourage != nil {
+		dressNameNonPackage = booking.Entourage.DressCode.Name
+		dressImageNonPackage = booking.Entourage.DressCode.Image
 	}
 
 	var vehicleInfo []bookings.AllVehicles
@@ -360,10 +386,18 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			Polylines: securityRidePolylines,
 		},
 		Entourage: &bookings.Entourage{
-			// DressCode: bookings.DressCode{
-			// 	Name:  dressCodeNameEntourage,
-			// 	Image: dressCodeImageEntourage,
-			// },
+			DressCode: bookings.DressCode{
+				Name:  dressNameNonPackage,
+				Image: dressImageNonPackage,
+			},
+			NonPackage: &bookings.NonPackage{
+				NoOfVehicles:     noOfVehiclesNonPackage,
+				NoOfSUVs:         noOfSUVsNonPackage,
+				NoOfLuvs:         noOfLuvsNonPackage,
+				NoOfGuards:       noOfGuardsNonPackage,
+				VehiclesType:     vehicleTypeNonPackage,
+				AllotedTimeInHrs: allotedTimeInHrsNonPackage,
+			},
 			Package: bookings.Package{
 				NoOfGuards:       noOfGuardsEntourage,
 				Name:             packageName,

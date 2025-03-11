@@ -186,7 +186,7 @@ type OnSiteLocation struct {
 }
 
 type Entourage struct {
-	// DressCode             DressCode                    `json:"dressCode" bson:"dressCode"`
+	DressCode             DressCode                    `json:"dressCode" bson:"dressCode"`
 	BusinessInformation   BusinessInformationEntourage `json:"businessInformation" bson:"businessInformation"`
 	IsMoreThanOneLocation bool                         `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
 	PolyLines             []PolyLines                  `json:"polyLines" bson:"polyLines"`
@@ -201,14 +201,24 @@ type BusinessInformationEntourage struct {
 }
 
 type EntouragePrice struct {
-	Package        Package        `json:"package" bson:"package"`
+	Package        *Package       `json:"package,omitempty" bson:"package"`
+	NonPackage     *NonPackage    `json:"nonPackage,omitempty"  bson:"package,omitempty"`
 	CompanyVehicle CompanyVehicle `json:"companyVehicle" bson:"companyVehicle"`
+}
+
+type NonPackage struct {
+	NoOfVehicles     *int64  `json:"noOfVehicles,omitempty" bson:"noOfVehicles,omitempty"`
+	NoOfSUVs         *int64  `json:"noOfSUVs,omitempty" bson:"noOfSUVs,omitempty"`
+	NoOfLuvs         *int64  `json:"noOfLuvs,omitempty" bson:"noOfLuvs,omitempty"`
+	NoOfGuards       int64   `json:"noOfGuards" bson:"noOfGuards"`
+	VehiclesType     string  `json:"vehiclesType" bson:"vehiclesType"`
+	AllotedTimeInHrs float64 `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
 }
 
 type Package struct {
 	Id               primitive.ObjectID `json:"id" bson:"id"`
 	Name             string             `json:"name" bson:"name"`
-	AllotedTimeInHrs int64              `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
+	AllotedTimeInHrs int64            `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
 	GuardsAssigned   int64              `json:"guardsAssigned" bson:"guardsAssigned"`
 	PackageCharge    float64            `json:"packageCharge" bson:"packageCharge"`
 	// OvertimeChargesPerHour *float64 `json:"overtimeChargesPerHour,omitempty" bson:"overtimeChargesPerHour,omitempty"`

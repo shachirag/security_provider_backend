@@ -109,7 +109,7 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 	}
 	var onsiteLocationLocations []onsiteProtection.OtherLocationsRes
 	var polylines []onsiteProtection.Polylines
-	var entourageAllottedHours int64
+	var entourageAllottedHours float64
 	switch booking.Type {
 	case "Onsite Protection":
 		if booking.OnSiteLocation != nil {
@@ -171,7 +171,13 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 	}
 
 	if booking.Price.Entourage != nil {
-		entourageAllottedHours = booking.Price.Entourage.Package.AllotedTimeInHrs
+		if booking.Price.Entourage.Package != nil {
+			entourageAllottedHours = float64(booking.Price.Entourage.Package.AllotedTimeInHrs)
+		}
+
+		if booking.Price.Entourage.NonPackage != nil {
+			entourageAllottedHours = booking.Price.Entourage.NonPackage.AllotedTimeInHrs
+		}
 	}
 
 	customerAdminChannelId := ""

@@ -98,6 +98,34 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 		})
 	}
 
+	var noOfGuards int64
+	var vehicleType string
+	var noOfVehicles *int64
+	var noOfSUVs *int64
+	var noOfLuvs *int64
+	var allotedTimeInHrsNonPackage float64
+	if data.Price.NonPackage != nil {
+		noOfGuards = data.Price.NonPackage.NoOfGuards
+		vehicleType = data.Price.NonPackage.VehicleType
+		noOfVehicles = &data.Price.NonPackage.NoOfVehicles
+		noOfSUVs = &data.Price.NonPackage.NoOfSUVs
+		noOfLuvs = &data.Price.NonPackage.NoOfLuvs
+		allotedTimeInHrsNonPackage = data.Price.NonPackage.AllotedTimeInHrs
+	}
+
+	var packageId primitive.ObjectID
+	var packageName string
+	var allotedTimeInHrs int64
+	var noOfGuardsPackage int64
+	var packageCharge float64
+	if data.Price.Package != nil {
+		packageId = data.Price.Package.Id
+		packageName = data.Price.Package.Name
+		allotedTimeInHrs = data.Price.Package.AllotedTimeInHrs
+		noOfGuardsPackage = data.Price.Package.NoOfGuards
+		packageCharge = data.Price.Package.PackageCharge
+	}
+
 	otp := utils.Generate4DigitOtp()
 
 	id := primitive.NewObjectID()
@@ -118,12 +146,20 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 			TotalTaxes:  data.Price.TotalTaxes,
 			TotalAmount: data.Price.TotalAmount,
 			Entourage: &entity.EntouragePrice{
-				Package: entity.Package{
-					Id:               data.Price.Package.Id,
-					Name:             data.Price.Package.Name,
-					AllotedTimeInHrs: data.Price.Package.AllotedTimeInHrs,
-					GuardsAssigned:   data.Price.Package.NoOfGuards,
-					PackageCharge:    data.Price.Package.PackageCharge,
+				Package: &entity.Package{
+					Id:               packageId,
+					Name:             packageName,
+					AllotedTimeInHrs: allotedTimeInHrs,
+					GuardsAssigned:   noOfGuardsPackage,
+					PackageCharge:    packageCharge,
+				},
+				NonPackage: &entity.NonPackage{
+					NoOfVehicles:     noOfVehicles,
+					NoOfSUVs:         noOfSUVs,
+					NoOfLuvs:         noOfLuvs,
+					NoOfGuards:       noOfGuards,
+					VehiclesType:     vehicleType,
+					AllotedTimeInHrs: allotedTimeInHrsNonPackage,
 				},
 				CompanyVehicle: entity.CompanyVehicle{
 					NeedCompanyVehicle: data.Price.Package.CompanyVehicle.NeedCompanyVehicle,
