@@ -67,6 +67,24 @@ func CancelBooking(c *fiber.Ctx) error {
 		})
 	}
 
+	if booking.BookingTimerMain != nil && booking.BookingTimerMain.ExtraTimer != nil {
+		if booking.BookingTimerMain.ExtraTimer.Status == "started" {
+			return c.Status(fiber.StatusBadRequest).JSON(guardBookings.CancelBookingResDto{
+				Status:  false,
+				Message: "Booking cannot be cancelled as Extra Timer is already started.",
+			})
+		}
+	}
+
+	if booking.Assist != nil {
+		if booking.Assist.Status == "active" {
+			return c.Status(fiber.StatusBadRequest).JSON(guardBookings.CancelBookingResDto{
+				Status:  false,
+				Message: "Booking cannot be cancelled as assist Timer is already started.",
+			})
+		}
+	}
+
 	isMainGuard := false
 	if booking.GuardVechileInformation != nil {
 		for _, guard := range booking.GuardVechileInformation.Guards {

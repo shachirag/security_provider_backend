@@ -31,7 +31,7 @@ func CreatePaymentIntent(
 	// }
 
 	stripe.Key = secretKey
-
+	fmt.Println(amount)
 	// var ephemeralKeyParams = stripe.EphemeralKeyParams{
 	// 	Customer:      &customerId,
 	// 	StripeVersion: stripe.String("2022-11-15"),

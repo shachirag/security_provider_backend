@@ -86,6 +86,13 @@ func UpdateTimePayment(c *fiber.Ctx) error {
 	// 	})
 	// }
 
+	if totalCost <= 0 {
+		return c.Status(fiber.StatusBadRequest).JSON(onsiteProtection.UpdateTimerPaymentResDto{
+			Status:  false,
+			Message: "Total cost must be greater than zero",
+		})
+	}
+
 	_, err = stripedetailsHandler.CreatePaymentIntent(booking.Id.Hex(), booking.BookingId, totalCost, customer, "pendingPayment")
 	if err != nil {
 		return c.Status(500).JSON(onsiteProtection.UpdateTimerPaymentResDto{
