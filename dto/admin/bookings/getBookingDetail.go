@@ -49,7 +49,7 @@ type GetBookingDetailResDto struct {
 
 type Entourage struct {
 	DressCode             DressCode           `json:"dressCode" bson:"dressCode"`
-	Package               Package             `json:"package" bson:"package"`
+	Package               *Package            `json:"package,omitempty" bson:"package,omitempty"`
 	NonPackage            *NonPackage         `json:"nonPackage,omitempty"  bson:"package,omitempty"`
 	IsMoreThanOneLocation bool                `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
 	PolyLines             []PolyLines         `json:"polyLines" bson:"polyLines"`
@@ -68,7 +68,7 @@ type NonPackage struct {
 
 type Package struct {
 	NoOfGuards       int64   `json:"noOfGuards" bson:"noOfGuards"`
-	AllotedTimeInHrs int64 `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
+	AllotedTimeInHrs int64   `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
 	VehicleType      *string `json:"vehicleType" bson:"vehicleType"`
 	Name             string  `json:"name" bson:"name"`
 }

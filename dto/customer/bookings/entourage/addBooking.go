@@ -73,12 +73,12 @@ type EntouragePrice struct {
 }
 
 type NonPackage struct {
-	NoOfGuards       int64  `json:"noOfGuards" bson:"noOfGuards"`
-	VehicleType      string `json:"vehicleType" bson:"vehicleType"`
-	NoOfVehicles     int64  `json:"noOfVehicles" bson:"noOfVehicles"`
-	NoOfSUVs         int64  `json:"noOfSUVs" bson:"noOfSUVs"`
-	NoOfLuvs         int64  `json:"noOfLuvs" bson:"noOfLuvs"`
-	AllotedTimeInHrs float64  `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
+	NoOfGuards       int64   `json:"noOfGuards" bson:"noOfGuards"`
+	VehicleType      string  `json:"vehicleType" bson:"vehicleType"`
+	NoOfVehicles     *int64  `json:"noOfVehicles" bson:"noOfVehicles"`
+	NoOfSUVs         *int64  `json:"noOfSUVs" bson:"noOfSUVs"`
+	NoOfLuvs         *int64  `json:"noOfLuvs" bson:"noOfLuvs"`
+	AllotedTimeInHrs float64 `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
 }
 
 type Package struct {

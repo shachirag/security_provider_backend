@@ -332,35 +332,28 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 			}
 		}
 
-		var noOfGuardsEntourage int64
-		var packageName string
-		var allottedInHrs int64
-		var vehicleTypeEntourage *string
-		if booking.Price.Entourage != nil {
-			if booking.Price.Entourage.Package != nil {
-				noOfGuardsEntourage = booking.Price.Entourage.Package.GuardsAssigned
-				packageName = booking.Price.Entourage.Package.Name
-				allottedInHrs = booking.Price.Entourage.Package.AllotedTimeInHrs
-				vehicleTypeEntourage = booking.Price.Entourage.CompanyVehicle.VehicleName
-			}
-		}
-
 		var dressNameNonPackage string
 		var dressImageNonPackage string
-		var noOfGuardsNonPackage int64
-		var vehicleTypeNonPackage string
-		var noOfVehiclesNonPackage *int64
-		var noOfSUVsNonPackage *int64
-		var noOfLuvsNonPackage *int64
-		var allotedTimeNonPackage float64
+		var entouragePackage *bookings.Package
+		var entourageNonPackage *bookings.NonPackage
+
 		if booking.Price.Entourage != nil {
-			if booking.Price.Entourage.NonPackage != nil {
-				noOfGuardsNonPackage = booking.Price.Entourage.NonPackage.NoOfGuards
-				vehicleTypeNonPackage = booking.Price.Entourage.NonPackage.VehiclesType
-				noOfVehicles = booking.Price.Entourage.NonPackage.NoOfVehicles
-				noOfSUVsNonPackage = booking.Price.Entourage.NonPackage.NoOfSUVs
-				noOfLuvsNonPackage = booking.Price.Entourage.NonPackage.NoOfLuvs
-				allotedTimeNonPackage = booking.Price.Entourage.NonPackage.AllotedTimeInHrs
+			if booking.Price.Entourage.Package != nil {
+				entouragePackage = &bookings.Package{
+					NoOfGuards:       booking.Price.Entourage.Package.GuardsAssigned,
+					Name:             booking.Price.Entourage.Package.Name,
+					AllotedTimeInHrs: booking.Price.Entourage.Package.AllotedTimeInHrs,
+					VehicleType:      booking.Price.Entourage.CompanyVehicle.VehicleName,
+				}
+			} else if booking.Price.Entourage.NonPackage != nil {
+				entourageNonPackage = &bookings.NonPackage{
+					NoOfGuards:       booking.Price.Entourage.NonPackage.NoOfGuards,
+					VehiclesType:     booking.Price.Entourage.NonPackage.VehiclesType,
+					NoOfVehicles:     booking.Price.Entourage.NonPackage.NoOfVehicles,
+					NoOfSUVs:         booking.Price.Entourage.NonPackage.NoOfSUVs,
+					NoOfLuvs:         booking.Price.Entourage.NonPackage.NoOfLuvs,
+					AllotedTimeInHrs: booking.Price.Entourage.NonPackage.AllotedTimeInHrs,
+				}
 			}
 		}
 
@@ -460,20 +453,8 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 					Name:  dressNameNonPackage,
 					Image: dressImageNonPackage,
 				},
-				Package: bookings.Package{
-					NoOfGuards:       noOfGuardsEntourage,
-					Name:             packageName,
-					AllotedTimeInHrs: allottedInHrs,
-					VehicleType:      vehicleTypeEntourage,
-				},
-				NonPackage: &bookings.NonPackage{
-					NoOfVehicles:     noOfVehiclesNonPackage,
-					NoOfSUVs:         noOfSUVsNonPackage,
-					NoOfLuvs:         noOfLuvsNonPackage,
-					NoOfGuards:       noOfGuardsNonPackage,
-					VehiclesType:     vehicleTypeNonPackage,
-					AllotedTimeInHrs: allotedTimeNonPackage,
-				},
+				Package:               entouragePackage,
+				NonPackage:            entourageNonPackage,
 				PolyLines:             entouragePolylines,
 				IsMoreThanOneLocation: isMoreThanOneLocationEntourage,
 				MoreLocations:         entourageMoreLocations,

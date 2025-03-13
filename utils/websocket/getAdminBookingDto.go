@@ -255,37 +255,31 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 		}
 	}
 
-	var noOfGuardsEntourage int64
-	var allotedTimeInHrs int64
-	var packageName string
-	var vehicleTypeEntourage *string
+	var entouragePackage *bookings.Package
+	var entourageNonPackage *bookings.NonPackage
+
 	if booking.Price.Entourage != nil {
 		if booking.Price.Entourage.Package != nil {
-			noOfGuardsEntourage = booking.Price.Entourage.Package.GuardsAssigned
-			packageName = booking.Price.Entourage.Package.Name
-			allotedTimeInHrs = booking.Price.Entourage.Package.AllotedTimeInHrs
-			vehicleTypeEntourage = booking.Price.Entourage.CompanyVehicle.VehicleName
+			entouragePackage = &bookings.Package{
+				NoOfGuards:       booking.Price.Entourage.Package.GuardsAssigned,
+				Name:             booking.Price.Entourage.Package.Name,
+				AllotedTimeInHrs: booking.Price.Entourage.Package.AllotedTimeInHrs,
+				VehicleType:      booking.Price.Entourage.CompanyVehicle.VehicleName,
+			}
+		} else if booking.Price.Entourage.NonPackage != nil {
+			entourageNonPackage = &bookings.NonPackage{
+				NoOfGuards:       booking.Price.Entourage.NonPackage.NoOfGuards,
+				VehiclesType:     booking.Price.Entourage.NonPackage.VehiclesType,
+				NoOfVehicles:     booking.Price.Entourage.NonPackage.NoOfVehicles,
+				NoOfSUVs:         booking.Price.Entourage.NonPackage.NoOfSUVs,
+				NoOfLuvs:         booking.Price.Entourage.NonPackage.NoOfLuvs,
+				AllotedTimeInHrs: booking.Price.Entourage.NonPackage.AllotedTimeInHrs,
+			}
 		}
 	}
 
 	var dressNameNonPackage string
 	var dressImageNonPackage string
-	var noOfGuardsNonPackage int64
-	var vehicleTypeNonPackage string
-	var noOfVehiclesNonPackage *int64
-	var noOfSUVsNonPackage *int64
-	var noOfLuvsNonPackage *int64
-	var allotedTimeInHrsNonPackage float64
-	if booking.Price.Entourage != nil {
-		if booking.Price.Entourage.NonPackage != nil {
-			noOfGuardsNonPackage = booking.Price.Entourage.NonPackage.NoOfGuards
-			vehicleTypeNonPackage = booking.Price.Entourage.NonPackage.VehiclesType
-			noOfVehicles = booking.Price.Entourage.NonPackage.NoOfVehicles
-			noOfSUVsNonPackage = booking.Price.Entourage.NonPackage.NoOfSUVs
-			noOfLuvsNonPackage = booking.Price.Entourage.NonPackage.NoOfLuvs
-			allotedTimeInHrsNonPackage = booking.Price.Entourage.NonPackage.AllotedTimeInHrs
-		}
-	}
 
 	if booking.Entourage != nil {
 		dressNameNonPackage = booking.Entourage.DressCode.Name
@@ -390,20 +384,8 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 				Name:  dressNameNonPackage,
 				Image: dressImageNonPackage,
 			},
-			NonPackage: &bookings.NonPackage{
-				NoOfVehicles:     noOfVehiclesNonPackage,
-				NoOfSUVs:         noOfSUVsNonPackage,
-				NoOfLuvs:         noOfLuvsNonPackage,
-				NoOfGuards:       noOfGuardsNonPackage,
-				VehiclesType:     vehicleTypeNonPackage,
-				AllotedTimeInHrs: allotedTimeInHrsNonPackage,
-			},
-			Package: bookings.Package{
-				NoOfGuards:       noOfGuardsEntourage,
-				Name:             packageName,
-				AllotedTimeInHrs: allotedTimeInHrs,
-				VehicleType:      vehicleTypeEntourage,
-			},
+			NonPackage:            entourageNonPackage,
+			Package:               entouragePackage,
 			PolyLines:             entouragePolylines,
 			IsMoreThanOneLocation: isMoreThanOneLocationEntourage,
 			MoreLocations:         entourageMoreLocations,

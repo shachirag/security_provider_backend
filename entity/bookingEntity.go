@@ -202,7 +202,7 @@ type BusinessInformationEntourage struct {
 
 type EntouragePrice struct {
 	Package        *Package       `json:"package,omitempty" bson:"package"`
-	NonPackage     *NonPackage    `json:"nonPackage,omitempty"  bson:"package,omitempty"`
+	NonPackage     *NonPackage    `json:"nonPackage,omitempty"  bson:"nonPackage,omitempty"`
 	CompanyVehicle CompanyVehicle `json:"companyVehicle" bson:"companyVehicle"`
 }
 

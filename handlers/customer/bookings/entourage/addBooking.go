@@ -104,26 +104,35 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 	var noOfSUVs *int64
 	var noOfLuvs *int64
 	var allotedTimeInHrsNonPackage float64
-	if data.Price.NonPackage != nil {
-		noOfGuards = data.Price.NonPackage.NoOfGuards
-		vehicleType = data.Price.NonPackage.VehicleType
-		noOfVehicles = &data.Price.NonPackage.NoOfVehicles
-		noOfSUVs = &data.Price.NonPackage.NoOfSUVs
-		noOfLuvs = &data.Price.NonPackage.NoOfLuvs
-		allotedTimeInHrsNonPackage = data.Price.NonPackage.AllotedTimeInHrs
-	}
-
+	var packageDetails *entity.Package
+	var nonPackageDetails *entity.NonPackage
 	var packageId primitive.ObjectID
 	var packageName string
 	var allotedTimeInHrs int64
 	var noOfGuardsPackage int64
 	var packageCharge float64
+	var needCompanyVeicle bool
+	var vehicleNamePackage *string
+	var additionalCharges *float64
 	if data.Price.Package != nil {
-		packageId = data.Price.Package.Id
-		packageName = data.Price.Package.Name
-		allotedTimeInHrs = data.Price.Package.AllotedTimeInHrs
-		noOfGuardsPackage = data.Price.Package.NoOfGuards
-		packageCharge = data.Price.Package.PackageCharge
+		packageDetails = &entity.Package{
+			Id:               packageId,
+			Name:             packageName,
+			AllotedTimeInHrs: allotedTimeInHrs,
+			GuardsAssigned:   noOfGuardsPackage,
+			PackageCharge:    packageCharge,
+		}
+		nonPackageDetails = nil // Explicitly set NonPackage to nil
+	} else if data.Price.NonPackage != nil {
+		packageDetails = nil // Explicitly set Package to nil
+		nonPackageDetails = &entity.NonPackage{
+			NoOfVehicles:     noOfVehicles,
+			NoOfSUVs:         noOfSUVs,
+			NoOfLuvs:         noOfLuvs,
+			NoOfGuards:       noOfGuards,
+			VehiclesType:     vehicleType,
+			AllotedTimeInHrs: allotedTimeInHrsNonPackage,
+		}
 	}
 
 	otp := utils.Generate4DigitOtp()
@@ -146,29 +155,20 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 			TotalTaxes:  data.Price.TotalTaxes,
 			TotalAmount: data.Price.TotalAmount,
 			Entourage: &entity.EntouragePrice{
-				Package: &entity.Package{
-					Id:               packageId,
-					Name:             packageName,
-					AllotedTimeInHrs: allotedTimeInHrs,
-					GuardsAssigned:   noOfGuardsPackage,
-					PackageCharge:    packageCharge,
-				},
-				NonPackage: &entity.NonPackage{
-					NoOfVehicles:     noOfVehicles,
-					NoOfSUVs:         noOfSUVs,
-					NoOfLuvs:         noOfLuvs,
-					NoOfGuards:       noOfGuards,
-					VehiclesType:     vehicleType,
-					AllotedTimeInHrs: allotedTimeInHrsNonPackage,
-				},
+				Package:    packageDetails,
+				NonPackage: nonPackageDetails,
 				CompanyVehicle: entity.CompanyVehicle{
-					NeedCompanyVehicle: data.Price.Package.CompanyVehicle.NeedCompanyVehicle,
-					VehicleName:        data.Price.Package.CompanyVehicle.VehicleName,
-					AddionalCharges:    data.Price.Package.CompanyVehicle.AddionalCharges,
+					NeedCompanyVehicle: needCompanyVeicle,
+					VehicleName:        vehicleNamePackage,
+					AddionalCharges:    additionalCharges,
 				},
 			},
 		},
 		Entourage: &entity.Entourage{
+			DressCode: entity.DressCode{
+				Name:  data.Entourage.DressCode.Name,
+				Image: data.Entourage.DressCode.Image,
+			},
 			IsMoreThanOneLocation: data.Entourage.IsMoreThanOneLocation,
 			PolyLines: []entity.PolyLines{
 				{
