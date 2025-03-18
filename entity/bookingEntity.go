@@ -211,14 +211,14 @@ type NonPackage struct {
 	NoOfSUVs         *int64  `json:"noOfSUVs,omitempty" bson:"noOfSUVs,omitempty"`
 	NoOfLuvs         *int64  `json:"noOfLuvs,omitempty" bson:"noOfLuvs,omitempty"`
 	NoOfGuards       int64   `json:"noOfGuards" bson:"noOfGuards"`
-	VehiclesType     string  `json:"vehiclesType" bson:"vehiclesType"`
+	VehiclesType     string  `json:"vehicleType" bson:"vehicleType"`
 	AllotedTimeInHrs float64 `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
 }
 
 type Package struct {
 	Id               primitive.ObjectID `json:"id" bson:"id"`
 	Name             string             `json:"name" bson:"name"`
-	AllotedTimeInHrs int64            `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
+	AllotedTimeInHrs int64              `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
 	GuardsAssigned   int64              `json:"guardsAssigned" bson:"guardsAssigned"`
 	PackageCharge    float64            `json:"packageCharge" bson:"packageCharge"`
 	// OvertimeChargesPerHour *float64 `json:"overtimeChargesPerHour,omitempty" bson:"overtimeChargesPerHour,omitempty"`

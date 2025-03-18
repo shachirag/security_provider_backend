@@ -98,40 +98,36 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	var noOfGuards int64
-	var vehicleType string
-	var noOfVehicles *int64
-	var noOfSUVs *int64
-	var noOfLuvs *int64
-	var allotedTimeInHrsNonPackage float64
-	var packageDetails *entity.Package
-	var nonPackageDetails *entity.NonPackage
-	var packageId primitive.ObjectID
-	var packageName string
-	var allotedTimeInHrs int64
-	var noOfGuardsPackage int64
-	var packageCharge float64
-	var needCompanyVeicle bool
+	var needCompanyVehicle bool
 	var vehicleNamePackage *string
 	var additionalCharges *float64
 	if data.Price.Package != nil {
+		needCompanyVehicle = data.Price.Package.CompanyVehicle.NeedCompanyVehicle
+		vehicleNamePackage = data.Price.Package.CompanyVehicle.VehicleName
+		additionalCharges = data.Price.Package.CompanyVehicle.AddionalCharges
+	}
+
+	var packageDetails *entity.Package
+	var nonPackageDetails *entity.NonPackage
+
+	if data.Price.Package != nil {
 		packageDetails = &entity.Package{
-			Id:               packageId,
-			Name:             packageName,
-			AllotedTimeInHrs: allotedTimeInHrs,
-			GuardsAssigned:   noOfGuardsPackage,
-			PackageCharge:    packageCharge,
+			Id:               data.Price.Package.Id,
+			Name:             data.Price.Package.Name,
+			AllotedTimeInHrs: data.Price.Package.AllotedTimeInHrs,
+			GuardsAssigned:   data.Price.Package.NoOfGuards,
+			PackageCharge:    data.Price.Package.PackageCharge,
 		}
-		nonPackageDetails = nil // Explicitly set NonPackage to nil
+		nonPackageDetails = nil
 	} else if data.Price.NonPackage != nil {
-		packageDetails = nil // Explicitly set Package to nil
+		packageDetails = nil
 		nonPackageDetails = &entity.NonPackage{
-			NoOfVehicles:     noOfVehicles,
-			NoOfSUVs:         noOfSUVs,
-			NoOfLuvs:         noOfLuvs,
-			NoOfGuards:       noOfGuards,
-			VehiclesType:     vehicleType,
-			AllotedTimeInHrs: allotedTimeInHrsNonPackage,
+			NoOfVehicles:     data.Price.NonPackage.NoOfVehicles,
+			NoOfSUVs:         data.Price.NonPackage.NoOfSUVs,
+			NoOfLuvs:         data.Price.NonPackage.NoOfLuvs,
+			NoOfGuards:       data.Price.NonPackage.NoOfGuards,
+			VehiclesType:     data.Price.NonPackage.VehicleType,
+			AllotedTimeInHrs: data.Price.NonPackage.AllotedTimeInHrs,
 		}
 	}
 
@@ -158,7 +154,7 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 				Package:    packageDetails,
 				NonPackage: nonPackageDetails,
 				CompanyVehicle: entity.CompanyVehicle{
-					NeedCompanyVehicle: needCompanyVeicle,
+					NeedCompanyVehicle: needCompanyVehicle,
 					VehicleName:        vehicleNamePackage,
 					AddionalCharges:    additionalCharges,
 				},
