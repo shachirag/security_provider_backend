@@ -62,7 +62,7 @@ type NonPackage struct {
 	NoOfSUVs         *int64  `json:"noOfSUVs,omitempty" bson:"noOfSUVs,omitempty"`
 	NoOfLuvs         *int64  `json:"noOfLuvs,omitempty" bson:"noOfLuvs,omitempty"`
 	NoOfGuards       int64   `json:"noOfGuards" bson:"noOfGuards"`
-	VehiclesType     string  `json:"vehiclesType" bson:"vehiclesType"`
+	VehiclesType     string  `json:"vehicleType" bson:"vehicleType"`
 	AllotedTimeInHrs float64 `json:"allotedTimeInHrs" bson:"allotedTimeInHrs"`
 }
 
