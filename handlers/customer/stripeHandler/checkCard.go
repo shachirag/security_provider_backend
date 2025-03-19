@@ -3,6 +3,7 @@ package stripedetailsHandler
 import (
 	"context"
 	"errors"
+	"fmt"
 	"time"
 
 	"security_provider_backend/database"
@@ -35,13 +36,18 @@ func CheckCard(c *fiber.Ctx) error {
 			Message: "failed to get user data" + err.Error(),
 		})
 	}
+	fmt.Println("Default Card Expiry:", userDetails.DefaultCard.ExpiryMonth, userDetails.DefaultCard.ExpiryYear)
+	fmt.Println("Is Card Expired:", IsCardExpired(userDetails.DefaultCard.ExpiryMonth, userDetails.DefaultCard.ExpiryYear))
+
 	if userDetails.DefaultCard != nil && !IsCardExpired(userDetails.DefaultCard.ExpiryMonth, userDetails.DefaultCard.ExpiryYear) {
 		setupIntent.CardStatus = "cardAlreadyAdded"
+		fmt.Println("40")
 		return c.Status(fiber.StatusAccepted).JSON(stripeDetailsDto.CardDetailsRes{
 			Status:  true,
 			Message: "Card already exist",
 		})
 	} else {
+		fmt.Println("47")
 		paymentmethodlist, methodIDs, err := ListPaymentMethods(userDetails.CustomerId)
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(stripeDetailsDto.CardDetailsRes{
@@ -113,24 +119,41 @@ func GetUserDetailsByID(userId primitive.ObjectID) (*customerAuth.UserDto, error
 	if err != nil {
 		return nil, errors.New("failed to fetch user details")
 	}
-
+	if user.DefaultCard != nil {
+		fmt.Println(user.DefaultCard.ExpiryYear)
+		fmt.Println(user.DefaultCard.ExpiryMonth)
+		fmt.Println(user.DefaultCard.Id)
+	}
 	userRes := customerAuth.ConvertUserEntityIntoUserDto(user)
 	return &userRes, nil
 }
 
+// func IsCardExpired(expiryMonth int32, expiryYear int32) bool {
+// 	currentTime := time.Now().UTC()
+// 	currentYear := int32(currentTime.Year())
+// 	if expiryYear > currentYear {
+// 		return false
+// 	} else if expiryYear < currentYear {
+// 		return true
+// 	} else {
+// 		currentMonth := int32(currentTime.Month()) + 1
+// 		if expiryMonth > currentMonth {
+// 			return false
+// 		} else {
+// 			return true
+// 		}
+// 	}
+
+// }
+
 func IsCardExpired(expiryMonth int32, expiryYear int32) bool {
-	currentTime := time.Now().UTC()
-	currentYear := int32(currentTime.Year())
-	if expiryYear > currentYear {
-		return false
-	} else if expiryYear < currentYear {
-		return true
-	} else {
-		currentMonth := int32(currentTime.Month()) + 1
-		if expiryMonth > currentMonth {
-			return false
-		} else {
-			return true
-		}
-	}
+    currentYear, currentMonth, _ := time.Now().Date()
+    
+    if int(expiryYear) < currentYear {
+        return true
+    }
+    if int(expiryYear) == currentYear && int(expiryMonth) < int(currentMonth) {
+        return true
+    }
+    return false
 }
