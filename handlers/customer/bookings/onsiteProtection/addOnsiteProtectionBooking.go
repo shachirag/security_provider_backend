@@ -380,7 +380,7 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		bookingEntities = append(bookingEntities, bookingEntity)
 	}
 
-	paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, "", data.Price.TotalAmount, user, "booking")
+	paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, "Onsite Protection", "", data.Price.TotalAmount, user, "booking")
 	if err != nil {
 		return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
 			Status:  false,

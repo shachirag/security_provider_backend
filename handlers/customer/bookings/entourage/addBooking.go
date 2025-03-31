@@ -201,7 +201,7 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 		UpdatedAt:                            time.Now().UTC(),
 	}
 
-	paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, "", data.Price.TotalAmount, user, "booking")
+	paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, "Entourage", "", data.Price.TotalAmount, user, "booking")
 	if err != nil {
 		return c.Status(500).JSON(entourage.AddBookingResDto{
 			Status:  false,

@@ -93,7 +93,7 @@ func UpdateTimePayment(c *fiber.Ctx) error {
 		})
 	}
 
-	_, err = stripedetailsHandler.CreatePaymentIntent(booking.Id.Hex(), booking.BookingId, totalCost, customer, "pendingPayment")
+	_, err = stripedetailsHandler.CreatePaymentIntent(booking.Id.Hex(), booking.Type, booking.BookingId, totalCost, customer, "pendingPayment")
 	if err != nil {
 		return c.Status(500).JSON(onsiteProtection.UpdateTimerPaymentResDto{
 			Status:  false,

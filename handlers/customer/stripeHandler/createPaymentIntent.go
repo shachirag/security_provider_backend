@@ -12,11 +12,11 @@ import (
 
 func CreatePaymentIntent(
 	bookingId string,
+	bookingType string,
 	pendingPaymentTypeBookingId string,
 	amount float64,
 	user entity.CustomerEntity,
 	intentType string,
-	// guardStripeAccountId string,
 ) (string, error) {
 	var SET_STRIPE_SECRET_KEY = "Set STRIPE_SECRET_KEY environment variable"
 	// var SET_STRIPE_PUBLISHABLE_KEY = "Set STRIPE_PUBLISHABLE_KEY environment variable"
@@ -44,7 +44,6 @@ func CreatePaymentIntent(
 
 	var defaultCard string
 	if user.DefaultCard != nil {
-
 		defaultCard = user.DefaultCard.Id
 	} else {
 		return "", errors.New(" this user has no default card")
@@ -53,48 +52,50 @@ func CreatePaymentIntent(
 	myMap := map[string]string{}
 	if intentType == "booking" {
 		myMap = map[string]string{
-			"bookingId": bookingId,
-			"type":      intentType,
+			"bookingId":   bookingId,
+			"bookingType": bookingType,
+			"type":        intentType,
 		}
 	} else if intentType == "pendingPayment" {
 		myMap = map[string]string{
 			"bookingId":       bookingId,
+			"bookingType":     bookingType,
 			"actualBookingId": pendingPaymentTypeBookingId,
 			"type":            intentType,
 		}
 	}
 
-	// totalAmount := int64(amount * 100)
-	// guardAmount := totalAmount * 20 / 100
-	// platformAmount := totalAmount - guardAmount
-
-	var piParams = stripe.PaymentIntentParams{
-		PaymentMethod: &defaultCard,
-		Amount:        stripe.Int64(int64(amount * 100)),
-		Customer:      &user.CustomerId,
-		Currency:      stripe.String(string(stripe.CurrencyUSD)),
-		// PaymentMethodTypes: []*string{stripe.String("card")},
-		Confirm:    stripe.Bool(true),
-		OffSession: stripe.Bool(true),
-		AutomaticPaymentMethods: &stripe.PaymentIntentAutomaticPaymentMethodsParams{
-			Enabled: stripe.Bool(true),
-		},
-		Description: stripe.String(fmt.Sprintf("BookingID: %v", bookingId)),
-		Metadata:    myMap,
-		// Shipping: &stripe.ShippingDetailsParams{
-		// 	Name: stripe.String(user.Name),
-		// 	Address: &stripe.AddressParams{
-		// 		Country: &address,
-		// 	},
-		// },
+	var piParams stripe.PaymentIntentParams
+	if bookingType == "Security Ride Share" {
+		piParams = stripe.PaymentIntentParams{
+			PaymentMethod: &defaultCard,
+			Amount:        stripe.Int64(int64(amount * 100)),
+			Customer:      &user.CustomerId,
+			Currency:      stripe.String(string(stripe.CurrencyUSD)),
+			Confirm:       stripe.Bool(true),
+			OffSession:    stripe.Bool(true),
+			AutomaticPaymentMethods: &stripe.PaymentIntentAutomaticPaymentMethodsParams{
+				Enabled: stripe.Bool(true),
+			},
+			CaptureMethod: stripe.String("manual"),
+			Description:   stripe.String(fmt.Sprintf("BookingID: %v", bookingId)),
+			Metadata:      myMap,
+		}
+	} else {
+		piParams = stripe.PaymentIntentParams{
+			PaymentMethod: &defaultCard,
+			Amount:        stripe.Int64(int64(amount * 100)),
+			Customer:      &user.CustomerId,
+			Currency:      stripe.String(string(stripe.CurrencyUSD)),
+			Confirm:       stripe.Bool(true),
+			OffSession:    stripe.Bool(true),
+			AutomaticPaymentMethods: &stripe.PaymentIntentAutomaticPaymentMethodsParams{
+				Enabled: stripe.Bool(true),
+			},
+			Description: stripe.String(fmt.Sprintf("BookingID: %v", bookingId)+ "jjbkjbhjvghvgfvhjm"),
+			Metadata:    myMap,
+		}
 	}
-
-	// if guardStripeAccountId != "" {
-	// 	piParams.TransferData = &stripe.PaymentIntentTransferDataParams{
-	// 		Amount:      stripe.Int64(guardAmount),
-	// 		Destination: stripe.String(guardStripeAccountId),
-	// 	}
-	// }
 
 	pi, err := paymentintent.New(&piParams)
 	if err != nil {

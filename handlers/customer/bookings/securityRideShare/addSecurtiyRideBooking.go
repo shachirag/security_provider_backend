@@ -209,7 +209,7 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		UpdatedAt:                            time.Now().UTC(),
 	}
 
-	paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, "", data.Price.TotalAmount, user, "booking")
+	paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, "Security Ride Share", "", data.Price.TotalAmount, user, "booking")
 	if err != nil {
 		return c.Status(500).JSON(securityRideShare.AddBookingResDto{
 			Status:  false,

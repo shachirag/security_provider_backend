@@ -3,6 +3,7 @@ package guardBookingHandler
 import (
 	"errors"
 	"fmt"
+	"log"
 	"security_provider_backend/database"
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
@@ -13,6 +14,9 @@ import (
 	"time"
 
 	"github.com/gofiber/fiber/v2"
+	"github.com/stripe/stripe-go/v76"
+	"github.com/stripe/stripe-go/v76/paymentintent"
+	"github.com/stripe/stripe-go/v76/transfer"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
@@ -119,7 +123,7 @@ func CompleteBooking(c *fiber.Ctx) error {
 	}
 	defer session.EndSession(ctx)
 
-	callback := func(sessCtx mongo.SessionContext) (interface{}, error) {
+	callback := func(sessCtx mongo.SessionContext) (any, error) {
 
 		result, err := database.GetCollection("booking").UpdateOne(sessCtx, filter, update)
 		if err != nil {
@@ -168,6 +172,80 @@ func CompleteBooking(c *fiber.Ctx) error {
 			Status:  false,
 			Message: err.Error(),
 		})
+	}
+
+	if booking.Type == "Security Ride Share" {
+		var mainGuardId primitive.ObjectID
+		if booking.GuardVechileInformation != nil {
+			for _, guard := range booking.GuardVechileInformation.Guards {
+				if guard.Role == "leader" {
+					mainGuardId = guard.Id
+					break
+				}
+			}
+		}
+
+		var mainGuardData entity.SecurityGuardEntity
+		err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": mainGuardId}).Decode(&mainGuardData)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
+				Status:  false,
+				Message: "Error by finding security Guard " + err.Error(),
+			})
+		}
+
+		if mainGuardData.StripeDetails == nil || mainGuardData.StripeDetails.StripeCustomerId == "" {
+			return errors.New("security guard does not have a valid Stripe account linked")
+		}
+
+		guardStripeAccountID := mainGuardData.StripeDetails.StripeCustomerId
+		totalAmount := int64(booking.Price.TotalAmount * 100)
+		guardAmount := totalAmount * 20 / 100
+		if booking.PaymentIntentId == nil {
+			return c.Status(fiber.StatusBadRequest).JSON(guardBookings.PickupDetailResDto{
+				Status:  false,
+				Message: "PaymentIntent ID is required",
+			})
+		}
+
+		captureParams := &stripe.PaymentIntentCaptureParams{}
+		_, err = paymentintent.Capture(*booking.PaymentIntentId, captureParams)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
+				Status:  false,
+				Message: "Payment capture failed: " + err.Error(),
+			})
+		}
+		// platformAmount := totalAmount - guardAmount
+
+		transferParams := &stripe.TransferParams{
+			Amount:      stripe.Int64(guardAmount),
+			Currency:    stripe.String(string(stripe.CurrencyUSD)),
+			Destination: stripe.String(guardStripeAccountID),
+		}
+
+		maxRetries := 3
+		for i := 0; i < maxRetries; i++ {
+			tranfer, err := transfer.New(transferParams)
+			if err == nil {
+				break
+			}
+			fmt.Println(tranfer)
+			log.Printf("Guard payout failed (attempt %d/%d): %v", i+1, maxRetries, err)
+		}
+		if err != nil {
+			return errors.New("final attempt failed: Guard payout unsuccessful")
+		}
+
+		// transferParams = &stripe.TransferParams{
+		// 	Amount:      stripe.Int64(platformAmount),
+		// 	Currency:    stripe.String(string(stripe.CurrencyUSD)),
+		// 	Destination: stripe.String(adminStripeAccountID),
+		// }
+		// _, err = transfer.New(transferParams)
+		// if err != nil {
+		// 	log.Println("Admin payout failed:", err)
+		// }
 	}
 
 	websocket.SendWebsocketBookingData(bookingObjID, true, false, true, false, false)
