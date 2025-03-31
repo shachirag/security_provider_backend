@@ -3788,6 +3788,56 @@ const docTemplate = `{
                 }
             }
         },
+        "/guard/profile/get-connected-accounts": {
+            "get": {
+                "description": "Retrieve details of a landlord's connected Stripe account, check onboarding status, and external account status.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "stripe"
+                ],
+                "summary": "add bank account",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Bearer Token",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/stripedetailsHandler.GetSecurityGuardConnectedAccountRes"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid request",
+                        "schema": {
+                            "$ref": "#/definitions/stripedetailsHandler.GetSecurityGuardConnectedAccountRes"
+                        }
+                    },
+                    "402": {
+                        "description": "Issue with fetching guard details or Stripe interaction",
+                        "schema": {
+                            "$ref": "#/definitions/stripedetailsHandler.GetSecurityGuardConnectedAccountRes"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/stripedetailsHandler.GetSecurityGuardConnectedAccountRes"
+                        }
+                    }
+                }
+            }
+        },
         "/guard/profile/get-guard-data": {
             "get": {
                 "description": "Fetch guard By ID",
@@ -5246,7 +5296,7 @@ const docTemplate = `{
                 "noOfVehicles": {
                     "type": "integer"
                 },
-                "vehiclesType": {
+                "vehicleType": {
                     "type": "string"
                 }
             }
@@ -10381,6 +10431,38 @@ const docTemplate = `{
                 },
                 "price": {
                     "type": "number"
+                }
+            }
+        },
+        "stripedetailsHandler.GetSecurityGuardConnectedAccountRes": {
+            "type": "object",
+            "properties": {
+                "accState": {
+                    "type": "string"
+                },
+                "devMessage": {
+                    "type": "string"
+                },
+                "displayMessage": {
+                    "type": "string"
+                },
+                "isAccountAdded": {
+                    "type": "boolean"
+                },
+                "isOnboard": {
+                    "type": "boolean"
+                },
+                "payoutEnabled": {
+                    "type": "boolean"
+                },
+                "response": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                },
+                "url": {
+                    "type": "string"
                 }
             }
         },

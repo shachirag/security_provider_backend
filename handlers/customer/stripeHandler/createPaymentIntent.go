@@ -16,6 +16,7 @@ func CreatePaymentIntent(
 	amount float64,
 	user entity.CustomerEntity,
 	intentType string,
+	// guardStripeAccountId string,
 ) (string, error) {
 	var SET_STRIPE_SECRET_KEY = "Set STRIPE_SECRET_KEY environment variable"
 	// var SET_STRIPE_PUBLISHABLE_KEY = "Set STRIPE_PUBLISHABLE_KEY environment variable"
@@ -63,6 +64,10 @@ func CreatePaymentIntent(
 		}
 	}
 
+	// totalAmount := int64(amount * 100)
+	// guardAmount := totalAmount * 20 / 100
+	// platformAmount := totalAmount - guardAmount
+
 	var piParams = stripe.PaymentIntentParams{
 		PaymentMethod: &defaultCard,
 		Amount:        stripe.Int64(int64(amount * 100)),
@@ -83,6 +88,14 @@ func CreatePaymentIntent(
 		// 	},
 		// },
 	}
+
+	// if guardStripeAccountId != "" {
+	// 	piParams.TransferData = &stripe.PaymentIntentTransferDataParams{
+	// 		Amount:      stripe.Int64(guardAmount),
+	// 		Destination: stripe.String(guardStripeAccountId),
+	// 	}
+	// }
+
 	pi, err := paymentintent.New(&piParams)
 	if err != nil {
 		return "", err

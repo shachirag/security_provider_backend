@@ -3,6 +3,7 @@ package router
 import (
 	"os"
 	"security_provider_backend/handlers"
+	stripedetailsHandler "security_provider_backend/handlers/customer/stripeHandler"
 	guardBookingHandler "security_provider_backend/handlers/securityGuard/bookings"
 	guardAuthentication "security_provider_backend/handlers/securityGuard/guardAuthentication"
 	websocketHandler "security_provider_backend/handlers/websocket"
@@ -36,12 +37,15 @@ func GuardSetupsRoutes(app *fiber.App) {
 	guard.Post("/verify-otp", guardAuthentication.VerifyOtp)
 	guard.Put("/reset-password", guardAuthentication.ResetPasswordAfterOtp)
 	guard.Put("/logout", guardAuthentication.LogutGuard)
+	guard.Get("/reauth", stripedetailsHandler.GuardReauth)
+	guard.Get("/return", stripedetailsHandler.GuardReturn)
 
 	profile := guard.Group("/profile")
 	profile.Use(jwt, middlewares.Data)
 	profile.Put("/change-password", guardAuthentication.ChangeGuardPassword)
 	profile.Get("/get-guard-data", guardAuthentication.FetchGuardById)
 	profile.Put("/update-guard-data", guardAuthentication.UpdateGuard)
+	profile.Get("/get-connected-accounts", stripedetailsHandler.GetGuardConnectedAccountDetails)
 
 	bookings := guard.Group("/bookings")
 	bookings.Use(jwt, middlewares.Data)

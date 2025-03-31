@@ -22,9 +22,23 @@ type SecurityGuardEntity struct {
 	IdProofs          []string           `json:"idProofs" bson:"idProofs"`
 	IsAvailable       bool               `json:"isAvailable" bson:"isAvailable"`
 	DeviceInfo        DeviceInfo         `json:"deviceInfo" bson:"deviceInfo"`
+	StripeDetails     *StripeDetails     `json:"stripeDetails,omitempty" bson:"stripeDetails,omitempty"`
 	CreatedAt         time.Time          `json:"createdAt" bson:"createdAt"`
 	UpdatedAt         time.Time          `json:"updatedAt" bson:"updatedAt"`
 	GetStreamInfo     GetStreamInfo      `json:"getStreamInfo" bson:"getStreamInfo"`
+}
+
+type StripeDetails struct {
+	StripeCustomerId string            `bson:"stripeCustomerId"`
+	ConnectedAccount *ConnectedAccount `bson:"connectedAccount,omitempty"`
+}
+
+type ConnectedAccount struct {
+	DefaultConnectedAccount     string  `bson:"defaultConnectedAccount"`
+	IsOnboard                   bool    `bson:"isOnboard"`
+	ExternalAccountStatus       bool    `bson:"externalAccountStatus"`
+	ExternalAccountChangeReason *string `bson:"externalAccountChangeReason,omitempty"`
+	MccNum                      string  `bson:"mccNum"`
 }
 
 type Qualifications struct {

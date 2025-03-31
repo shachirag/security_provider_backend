@@ -769,7 +769,7 @@ definitions:
         type: integer
       noOfVehicles:
         type: integer
-      vehiclesType:
+      vehicleType:
         type: string
     type: object
   bookings.OnSiteLocation:
@@ -4099,6 +4099,27 @@ definitions:
       price:
         type: number
     type: object
+  stripedetailsHandler.GetSecurityGuardConnectedAccountRes:
+    properties:
+      accState:
+        type: string
+      devMessage:
+        type: string
+      displayMessage:
+        type: string
+      isAccountAdded:
+        type: boolean
+      isOnboard:
+        type: boolean
+      payoutEnabled:
+        type: boolean
+      response:
+        type: string
+      status:
+        type: boolean
+      url:
+        type: string
+    type: object
   vehicle.AddVehicleResDto:
     properties:
       message:
@@ -6696,6 +6717,40 @@ paths:
       summary: Change guard Password
       tags:
       - guard authorization
+  /guard/profile/get-connected-accounts:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve details of a landlord's connected Stripe account, check
+        onboarding status, and external account status.
+      parameters:
+      - description: Bearer Token
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/stripedetailsHandler.GetSecurityGuardConnectedAccountRes'
+        "400":
+          description: Invalid request
+          schema:
+            $ref: '#/definitions/stripedetailsHandler.GetSecurityGuardConnectedAccountRes'
+        "402":
+          description: Issue with fetching guard details or Stripe interaction
+          schema:
+            $ref: '#/definitions/stripedetailsHandler.GetSecurityGuardConnectedAccountRes'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/stripedetailsHandler.GetSecurityGuardConnectedAccountRes'
+      summary: add bank account
+      tags:
+      - stripe
   /guard/profile/get-guard-data:
     get:
       consumes:

@@ -231,6 +231,14 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 		securityGuardData.IdProofs = append(securityGuardData.IdProofs, imageURL)
 	}
 
+	securityGuardData.StripeDetails.StripeCustomerId, err = utils.CreateGuardStripeUser(&securityGuardData)
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.AddSecurityGuardResDto{
+			Status:  false,
+			Message: "Error creating stripe user: " + err.Error(),
+		})
+	}
+
 	_, err = securityGuardColl.InsertOne(ctx, securityGuardData)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.AddSecurityGuardResDto{
