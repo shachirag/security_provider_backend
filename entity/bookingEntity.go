@@ -42,11 +42,11 @@ type BookingEntity struct {
 }
 
 type Payments struct {
-	PaymentIntentId       string  `json:"paymentIntentId" bson:"paymentIntentId"`
-	GuardAmount           float64 `json:"guardAmount" bson:"guardAmount"`
-	TotalAmount           float64 `json:"totalAmount" bson:"totalAmount"`
-	GuardAmountTransferId string  `json:"guardAmountTransferId" bson:"guardAmountTransferId"`
-	TransferCreatedAt     string  `json:"transferCreatedAt" bson:"transferCreatedAt"`
+	PaymentIntentId       string    `json:"paymentIntentId" bson:"paymentIntentId"`
+	GuardAmount           float64   `json:"guardAmount" bson:"guardAmount"`
+	TotalAmount           float64   `json:"totalAmount" bson:"totalAmount"`
+	GuardAmountTransferId string    `json:"guardAmountTransferId" bson:"guardAmountTransferId"`
+	TransferCreatedAt     time.Time `json:"transferCreatedAt" bson:"transferCreatedAt"`
 }
 
 type BookingTimerMain struct {

@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"os"
 	"security_provider_backend/database"
 	middleware "security_provider_backend/dto/middleware"
 	guardBookings "security_provider_backend/dto/securityGuard/bookings"
@@ -204,13 +205,29 @@ func CompleteBooking(c *fiber.Ctx) error {
 		fmt.Println("1204")
 		totalAmount := int64(booking.Price.TotalAmount * 100)
 		guardAmount := totalAmount * 20 / 100
-		captureParams := &stripe.PaymentIntentCaptureParams{}
-		_, err = paymentintent.Capture(booking.Payments.PaymentIntentId, captureParams)
+		fmt.Println(booking.Payments.PaymentIntentId)
+
+		var secretKey, hasSecretKey = os.LookupEnv("STRIPE_SECRET_KEY")
+		if !hasSecretKey {
+			return errors.New("set STRIPE_SECRET_KEY")
+		}
+		stripe.Key = secretKey
+		pi, err := paymentintent.Get(booking.Payments.PaymentIntentId, nil)
 		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
-				Status:  false,
-				Message: "Payment capture failed: " + err.Error(),
-			})
+			return fmt.Errorf("Failed to retrieve PaymentIntent: %w", err)
+		}
+
+		// If the payment has already been captured, skip capturing again
+		if pi.Status == stripe.PaymentIntentStatusSucceeded {
+			fmt.Println("Payment has already been captured. Skipping capture.")
+		} else {
+			// Capture the payment manually if not already captured
+			captureParams := &stripe.PaymentIntentCaptureParams{}
+			_, err := paymentintent.Capture(booking.Payments.PaymentIntentId, captureParams)
+			if err != nil {
+				return fmt.Errorf("Payment capture failed: %w", err)
+			}
+			fmt.Println("Payment captured successfully.")
 		}
 
 		transferParams := &stripe.TransferParams{
@@ -227,6 +244,7 @@ func CompleteBooking(c *fiber.Ctx) error {
 			if err == nil {
 				transferID = tranfer.ID
 				transferCreatedAt = time.Unix(tranfer.Created, 0).UTC()
+				fmt.Println(tranfer)
 				break
 			}
 			fmt.Println(tranfer)
