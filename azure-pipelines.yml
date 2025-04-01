@@ -1,6 +1,5 @@
 trigger:
-  - chiragNewEntouragePackageWork
-
+  - chiragPaymentSplitWork
 pool:
   vmImage: ubuntu-latest
 
