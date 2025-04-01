@@ -3,6 +3,7 @@ package stripedetailsHandler
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"os"
 	"security_provider_backend/database"
 	"security_provider_backend/entity"
@@ -35,6 +36,7 @@ func PaymentIntentStatusWebhookNew(c *fiber.Ctx) error {
 		})
 	}
 
+	fmt.Println(string(c.Request().Body()))
 	stripe.Key = secretKey
 
 	var payload = c.Body()
