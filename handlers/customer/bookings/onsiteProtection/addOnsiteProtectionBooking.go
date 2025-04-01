@@ -389,7 +389,7 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 	}
 
 	for i := range bookingEntities {
-		bookingEntities[i].PaymentIntentId = &paymentIntentId
+		bookingEntities[i].Payments.PaymentIntentId = paymentIntentId
 	}
 
 	var bookings []interface{}

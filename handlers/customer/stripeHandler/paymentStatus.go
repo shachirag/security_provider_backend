@@ -16,6 +16,7 @@ import (
 
 const EVENT_PAYMENT_FAILED = "payment_intent.payment_failed"
 const EVENT_PAYMENT_SUCCESS = "payment_intent.succeeded"
+const EVENT_PAYMENT_AMOUNT_CAPTURED_UPDATED = "payment_intent.amount_capturable_updated"
 
 var ctx = context.Background()
 
@@ -95,6 +96,23 @@ func PaymentIntentStatusWebhookNew(c *fiber.Ctx) error {
 			}
 		} else if pi.Metadata["type"] == "pendingPayment" {
 			err := updatePaymentAssistMainTimerStatusNew("success", pi.Metadata["bookingId"])
+			if err != nil {
+				return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+					"message": "Error : " + err.Error(),
+				})
+			}
+		}
+	case EVENT_PAYMENT_AMOUNT_CAPTURED_UPDATED:
+		var pi stripe.PaymentIntent
+		err = json.Unmarshal(event.Data.Raw, &pi)
+		if err != nil {
+			return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+				"message": "Error parsing webhook JSON: " + err.Error(),
+			})
+		}
+
+		if pi.Metadata["type"] == "booking" && pi.Metadata["bookingType"] == "Security Ride Share" {
+			err = updatePaymentStatusNew("paymentHold", pi.Metadata["bookingId"])
 			if err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
 					"message": "Error : " + err.Error(),

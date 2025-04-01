@@ -217,7 +217,7 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	bookingEntity.PaymentIntentId = &paymentIntentId
+	bookingEntity.Payments.PaymentIntentId = paymentIntentId
 
 	_, err = bookingColl.InsertOne(ctx, bookingEntity)
 	if err != nil {

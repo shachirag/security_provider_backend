@@ -31,7 +31,6 @@ type BookingEntity struct {
 	CreatedAt                              time.Time                                 `json:"createdAt" bson:"createdAt"`
 	UpdatedAt                              time.Time                                 `json:"updatedAt" bson:"updatedAt"`
 	GuardLocationToPickupLocationPolylines *[]GuardLocationToPickupLocationPolylines `json:"guardLocationToPickupLocationPolylines,omitempty" bson:"guardLocationToPickupLocationPolylines,omitempty"`
-	PaymentIntentId                        *string                                   `json:"paymentIntentId,omitempty" bson:"paymentIntentId,omitempty"`
 	GuardCurrentLocation                   *[]GuardCurrentLocation                   `json:"guardCurrentLocation,omitempty" bson:"guardCurrentLocation,omitempty"`
 	StreamChannelIds                       *StreamChannelIds                         `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 	GuardNearByNotificationSent            bool                                      `json:"guardNearByNotificationSent" bson:"guardNearByNotificationSent"`
@@ -39,6 +38,15 @@ type BookingEntity struct {
 	Assist                                 *Assist                                   `json:"assist,omitempty" bson:"assist,omitempty"`
 	Emergency                              *[]Emergency                              `json:"emergency,omitempty" bson:"emergency,omitempty"`
 	BookingTimerMain                       *BookingTimerMain                         `json:"bookingTimerMain,omitempty" bson:"bookingTimerMain,omitempty"`
+	Payments                               *Payments                                 `json:"payments,omitempty" bson:"payments,omitempty"`
+}
+
+type Payments struct {
+	PaymentIntentId       string  `json:"paymentIntentId" bson:"paymentIntentId"`
+	GuardAmount           float64 `json:"guardAmount" bson:"guardAmount"`
+	TotalAmount           float64 `json:"totalAmount" bson:"totalAmount"`
+	GuardAmountTransferId string  `json:"guardAmountTransferId" bson:"guardAmountTransferId"`
+	TransferCreatedAt     string  `json:"transferCreatedAt" bson:"transferCreatedAt"`
 }
 
 type BookingTimerMain struct {

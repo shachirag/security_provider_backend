@@ -78,7 +78,7 @@ func CreatePaymentIntent(
 				Enabled: stripe.Bool(true),
 			},
 			CaptureMethod: stripe.String("manual"),
-			Description:   stripe.String(fmt.Sprintf("BookingID: %v", bookingId)),
+			Description:   stripe.String(fmt.Sprintf("BookingID: %v - Payment on hold: 20%% to guard, 80%% to admin upon completion", bookingId)),
 			Metadata:      myMap,
 		}
 	} else {
@@ -92,7 +92,7 @@ func CreatePaymentIntent(
 			AutomaticPaymentMethods: &stripe.PaymentIntentAutomaticPaymentMethodsParams{
 				Enabled: stripe.Bool(true),
 			},
-			Description: stripe.String(fmt.Sprintf("BookingID: %v", bookingId)+ "jjbkjbhjvghvgfvhjm"),
+			Description: stripe.String(fmt.Sprintf("BookingID: %v - Full payment to admin, no hold", bookingId)),
 			Metadata:    myMap,
 		}
 	}
