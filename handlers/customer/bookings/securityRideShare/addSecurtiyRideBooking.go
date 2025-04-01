@@ -2,7 +2,6 @@ package securityRideHandler
 
 import (
 	"context"
-	"fmt"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/bookings/securityRideShare"
 	"security_provider_backend/entity"
@@ -217,7 +216,9 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	bookingEntity.Payments.PaymentIntentId = paymentIntentId
+	if bookingEntity.Payments != nil {
+		bookingEntity.Payments.PaymentIntentId = paymentIntentId
+	}
 
 	_, err = bookingColl.InsertOne(ctx, bookingEntity)
 	if err != nil {
@@ -226,7 +227,6 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 			Message: "Failed to add route: " + err.Error(),
 		})
 	}
-	fmt.Println("inserted successfully", id)
 
 	websocket.SendWebsocketBookingData(id, true, false, false)
 
