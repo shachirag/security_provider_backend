@@ -197,11 +197,12 @@ func CompleteBooking(c *fiber.Ctx) error {
 		}
 		fmt.Println("197")
 
-		if mainGuardData.StripeDetails == nil || mainGuardData.StripeDetails.StripeCustomerId == "" {
+		if mainGuardData.StripeDetails == nil || mainGuardData.StripeDetails.ConnectedAccount == nil {
 			return errors.New("security guard does not have a valid Stripe account linked")
 		}
+
 		fmt.Println("197")
-		guardStripeAccountID := mainGuardData.StripeDetails.StripeCustomerId
+		guardStripeAccountID := mainGuardData.StripeDetails.ConnectedAccount.DefaultConnectedAccount
 		fmt.Println("1204")
 		totalAmount := int64(booking.Price.TotalAmount * 100)
 		guardAmount := totalAmount * 20 / 100
