@@ -174,9 +174,8 @@ func CompleteBooking(c *fiber.Ctx) error {
 			Message: err.Error(),
 		})
 	}
-	fmt.Println("176")
+
 	if booking.Type == "Security Ride Share" {
-		fmt.Println("178")
 		var mainGuardId primitive.ObjectID
 		if booking.GuardVechileInformation != nil {
 			for _, guard := range booking.GuardVechileInformation.Guards {
@@ -186,7 +185,7 @@ func CompleteBooking(c *fiber.Ctx) error {
 				}
 			}
 		}
-		fmt.Println("188")
+		
 		var mainGuardData entity.SecurityGuardEntity
 		err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": mainGuardId}).Decode(&mainGuardData)
 		if err != nil {
@@ -195,41 +194,37 @@ func CompleteBooking(c *fiber.Ctx) error {
 				Message: "Error by finding security Guard " + err.Error(),
 			})
 		}
-		fmt.Println("197")
 
 		if mainGuardData.StripeDetails == nil || mainGuardData.StripeDetails.ConnectedAccount == nil {
 			return errors.New("security guard does not have a valid Stripe account linked")
 		}
 
-		fmt.Println("197")
 		guardStripeAccountID := mainGuardData.StripeDetails.ConnectedAccount.DefaultConnectedAccount
-		fmt.Println("1204")
 		totalAmount := int64(booking.Price.TotalAmount * 100)
 		guardAmount := totalAmount * 20 / 100
-		fmt.Println(booking.Payments.PaymentIntentId)
 
 		var secretKey, hasSecretKey = os.LookupEnv("STRIPE_SECRET_KEY")
 		if !hasSecretKey {
 			return errors.New("set STRIPE_SECRET_KEY")
 		}
 		stripe.Key = secretKey
-		pi, err := paymentintent.Get(booking.Payments.PaymentIntentId, nil)
-		if err != nil {
-			return fmt.Errorf("Failed to retrieve PaymentIntent: %w", err)
-		}
+		// pi, err := paymentintent.Get(booking.Payments.PaymentIntentId, nil)
+		// if err != nil {
+		// 	return fmt.Errorf("Failed to retrieve PaymentIntent: %w", err)
+		// }
 
 		// If the payment has already been captured, skip capturing again
-		if pi.Status == stripe.PaymentIntentStatusSucceeded {
-			fmt.Println("Payment has already been captured. Skipping capture.")
-		} else {
-			// Capture the payment manually if not already captured
-			captureParams := &stripe.PaymentIntentCaptureParams{}
-			_, err := paymentintent.Capture(booking.Payments.PaymentIntentId, captureParams)
-			if err != nil {
-				return fmt.Errorf("Payment capture failed: %w", err)
-			}
-			fmt.Println("Payment captured successfully.")
+		// if pi.Status == stripe.PaymentIntentStatusSucceeded {
+		// 	fmt.Println("Payment has already been captured. Skipping capture.")
+		// } else {
+		// Capture the payment manually if not already captured
+		captureParams := &stripe.PaymentIntentCaptureParams{}
+		_, err := paymentintent.Capture(booking.Payments.PaymentIntentId, captureParams)
+		if err != nil {
+			return fmt.Errorf("Payment capture failed: %w", err)
 		}
+		// fmt.Println("Payment captured successfully.")
+		// }
 
 		transferParams := &stripe.TransferParams{
 			Amount:      stripe.Int64(guardAmount),
@@ -245,10 +240,8 @@ func CompleteBooking(c *fiber.Ctx) error {
 			if err == nil {
 				transferID = tranfer.ID
 				transferCreatedAt = time.Unix(tranfer.Created, 0).UTC()
-				fmt.Println(tranfer)
 				break
 			}
-			fmt.Println(tranfer)
 			log.Printf("Guard payout failed (attempt %d/%d): %v", i+1, maxRetries, err)
 		}
 
