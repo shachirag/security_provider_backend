@@ -380,6 +380,19 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		bookingEntities = append(bookingEntities, bookingEntity)
 	}
 
+	var bookings []any
+	for _, booking := range bookingEntities {
+		bookings = append(bookings, booking)
+	}
+
+	result, err := bookingColl.InsertMany(ctx, bookings)
+	if err != nil {
+		return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
+			Status:  false,
+			Message: "Failed to add bookings: " + err.Error(),
+		})
+	}
+
 	paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, "Onsite Protection", "", data.Price.TotalAmount, user, "booking")
 	if err != nil {
 		return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
@@ -388,20 +401,22 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	for i := range bookingEntities {
-		bookingEntities[i].Payments.PaymentIntentId = paymentIntentId
+	var insertedIDs []primitive.ObjectID
+	for _, id := range result.InsertedIDs {
+		if objID, ok := id.(primitive.ObjectID); ok {
+			insertedIDs = append(insertedIDs, objID)
+		}
 	}
 
-	var bookings []interface{}
-	for _, booking := range bookingEntities {
-		bookings = append(bookings, booking)
+	updateQuery := bson.M{
+		"$set": bson.M{"payments.paymentIntentId": paymentIntentId},
 	}
 
-	_, err = bookingColl.InsertMany(ctx, bookings)
+	_, err = bookingColl.UpdateMany(ctx, bson.M{"_id": bson.M{"$in": insertedIDs}}, updateQuery)
 	if err != nil {
 		return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
 			Status:  false,
-			Message: "Failed to add bookings: " + err.Error(),
+			Message: "Failed to update payment ID in bookings: " + err.Error(),
 		})
 	}
 

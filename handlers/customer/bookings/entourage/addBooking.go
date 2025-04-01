@@ -201,6 +201,14 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 		UpdatedAt:                            time.Now().UTC(),
 	}
 
+	_, err = bookingColl.InsertOne(ctx, bookingEntity)
+	if err != nil {
+		return c.Status(500).JSON(entourage.AddBookingResDto{
+			Status:  false,
+			Message: "Failed to add route: " + err.Error(),
+		})
+	}
+
 	paymentIntentId, err := stripedetailsHandler.CreatePaymentIntent(bookingId, "Entourage", "", data.Price.TotalAmount, user, "booking")
 	if err != nil {
 		return c.Status(500).JSON(entourage.AddBookingResDto{
@@ -209,13 +217,17 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	bookingEntity.Payments.PaymentIntentId = paymentIntentId
+	updateQuery := bson.M{
+		"$set": bson.M{
+			"payments.paymentIntentId": paymentIntentId,
+		},
+	}
 
-	_, err = bookingColl.InsertOne(ctx, bookingEntity)
+	_, err = database.GetCollection("booking").UpdateOne(ctx, bson.M{"_id": id}, updateQuery)
 	if err != nil {
 		return c.Status(500).JSON(entourage.AddBookingResDto{
 			Status:  false,
-			Message: "Failed to add route: " + err.Error(),
+			Message: "Failed to update payment intent in booking",
 		})
 	}
 
