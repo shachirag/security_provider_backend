@@ -83,6 +83,31 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 		})
 	}
 
+	if bookings[0].Type == "Security Ride Share" {
+		var mainGuardId primitive.ObjectID
+		if data.Guards != nil {
+			for _, guard := range *data.Guards {
+				if guard.Role == "leader" {
+					mainGuardId = guard.Id
+					break
+				}
+			}
+		}
+
+		var mainGuardData entity.SecurityGuardEntity
+		err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": mainGuardId}).Decode(&mainGuardData)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
+				Status:  false,
+				Message: "Error by finding security Guard " + err.Error(),
+			})
+		}
+
+		if mainGuardData.StripeDetails == nil || mainGuardData.StripeDetails.ConnectedAccount == nil || !mainGuardData.StripeDetails.ConnectedAccount.IsOnboard {
+			return errors.New("security guard does not have a valid Stripe account linked. Please onboard the guard before assigning the booking")
+		}
+	}
+
 	var maxGuards int64
 	if bookings[0].Type == "Onsite Protection" && bookings[0].OnSiteLocation != nil {
 		maxGuards = bookings[0].OnSiteLocation.NoOfGuards
