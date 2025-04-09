@@ -8,10 +8,10 @@ import (
 	"os"
 	"security_provider_backend/database"
 
-	"github.com/stripe/stripe-go/v76"
-	"github.com/stripe/stripe-go/v76/account"
-	"github.com/stripe/stripe-go/v76/accountlink"
-	"github.com/stripe/stripe-go/v76/bankaccount"
+	"github.com/stripe/stripe-go/v81"
+	"github.com/stripe/stripe-go/v81/account"
+	"github.com/stripe/stripe-go/v81/accountlink"
+	"github.com/stripe/stripe-go/v81/bankaccount"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
@@ -79,7 +79,7 @@ func AccountState(acc *stripe.Account) string {
 			if len(reqs.EventuallyDue) == 0 {
 				return "payout enabled"
 			}
-			return "enabled (future requirement)"
+			return "enabled"
 		}
 		return "restricted"
 	}

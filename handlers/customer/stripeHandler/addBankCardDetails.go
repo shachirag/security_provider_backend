@@ -2,7 +2,6 @@ package stripedetailsHandler
 
 import (
 	"errors"
-	"log"
 	"os"
 
 	"security_provider_backend/database"
@@ -10,8 +9,8 @@ import (
 	"security_provider_backend/entity"
 
 	"github.com/gofiber/fiber/v2"
-	"github.com/stripe/stripe-go/v76"
-	"github.com/stripe/stripe-go/v76/account"
+	"github.com/stripe/stripe-go/v81"
+	"github.com/stripe/stripe-go/v81/account"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
@@ -50,20 +49,15 @@ func GetGuardConnectedAccountDetails(c *fiber.Ctx) error {
 		return sendError(fiber.StatusInternalServerError, err.Error(), "failed to get guard details")
 	}
 
-	log.Println("50")
-
 	if guardEntity.StripeDetails != nil && guardEntity.StripeDetails.ConnectedAccount == nil {
-		log.Println("55")
 
 		accountId, err := CreateExpressAccount(guardEntity)
 		if err != nil {
 			return sendError(402, err.Error(), "There's an issue while creating landlord account!")
 		}
-		log.Println("58")
 
 		err = UpdateSecurityGuardAccountId(guardData.Id, *accountId)
 		if err != nil {
-			log.Println(err)
 			return sendError(402, err.Error(), "There's an issue while updating landlord account ID!")
 		}
 
@@ -71,7 +65,6 @@ func GetGuardConnectedAccountDetails(c *fiber.Ctx) error {
 		if err != nil {
 			return sendError(402, err.Error(), "There's an issue while generating onboarding URL!")
 		}
-		log.Println("69")
 
 		return c.Status(fiber.StatusOK).JSON(GetSecurityGuardConnectedAccountRes{
 			Status:         true,
@@ -83,7 +76,6 @@ func GetGuardConnectedAccountDetails(c *fiber.Ctx) error {
 			Url:            url,
 		})
 	}
-	log.Println("80")
 
 	accountDetails, err := ConnectedAccountsListById(
 		guardData.Id,
@@ -105,7 +97,6 @@ func GetGuardConnectedAccountDetails(c *fiber.Ctx) error {
 		}
 		res = *last4
 	}
-	log.Println("104")
 
 	reason := AccountState(accountDetails)
 
@@ -115,7 +106,6 @@ func GetGuardConnectedAccountDetails(c *fiber.Ctx) error {
 	if err != nil {
 		return sendError(fiber.StatusInternalServerError, err.Error(), "Failed to update landlord connected account status!")
 	}
-	log.Println("114")
 
 	if isOnboard && (reason == "payout enabled" || reason == "verification pending") {
 		return c.Status(fiber.StatusOK).JSON(GetSecurityGuardConnectedAccountRes{
@@ -140,10 +130,10 @@ func GetGuardConnectedAccountDetails(c *fiber.Ctx) error {
 			Status:         true,
 			DevMessage:     "Onboarding is incomplete. Please complete onboarding first!",
 			DisplayMessage: "Onboarding is incomplete. Please complete onboarding first!",
-			Response:       &res,
+			// Response:       &res,
 			IsAccountAdded: true,
 			PayoutEnabled:  true,
-			IsOnboard:      true,
+			IsOnboard:      false,
 			AccState:       reason,
 			Url:            url,
 		})
@@ -199,7 +189,6 @@ func CreateExpressAccount(guardDetails *entity.SecurityGuardEntity) (*string, er
 		id = guardDetails.Id
 	}
 
-	log.Println("108")
 	fullName := firstName + " " + lastName
 	params := &stripe.AccountParams{
 		Type:         stripe.String(string(stripe.AccountTypeExpress)),
@@ -248,13 +237,11 @@ func CreateExpressAccount(guardDetails *entity.SecurityGuardEntity) (*string, er
 			"userType": "guard",
 		},
 	}
-	log.Println("158")
 
 	result, err := account.New(params)
 	if err != nil {
 		return nil, err
 	}
-	log.Println("163")
 
 	return &result.ID, nil
 }

@@ -3,7 +3,6 @@ package securityGuardHandler
 import (
 	"context"
 	"fmt"
-	"math/rand"
 	"strings"
 	"time"
 
@@ -19,9 +18,9 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
-const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+// const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 
-// const charset = "11111111"
+const charset = "11111111"
 
 var ctx = context.Background()
 
@@ -160,13 +159,15 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 		})
 	}
 
-	password := make([]byte, 8)
+	// password := make([]byte, 8)
 
-	for i := range password {
-		password[i] = charset[rand.Intn(len(charset))]
-	}
+	// for i := range password {
+	// 	password[i] = charset[rand.Intn(len(charset))]
+	// }
 
-	hashPass, err := bcrypt.GenerateFromPassword(password, 12)
+	password := "Hi@12345"
+
+	hashPass, err := bcrypt.GenerateFromPassword([]byte(password), 12)
 	if err != nil {
 		return c.Status(500).JSON(securityGuard.AddSecurityGuardResDto{
 			Status:  false,
@@ -232,7 +233,7 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 	}
 
 	if securityGuardData.StripeDetails == nil {
-		securityGuardData.StripeDetails = &entity.StripeDetails{} 
+		securityGuardData.StripeDetails = &entity.StripeDetails{}
 	}
 
 	securityGuardData.StripeDetails.StripeCustomerId, err = utils.CreateGuardStripeUser(&securityGuardData)

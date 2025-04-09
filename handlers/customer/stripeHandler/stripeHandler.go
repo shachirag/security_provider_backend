@@ -10,12 +10,12 @@ import (
 
 	"github.com/stripe/stripe-go"
 
-	stripe76 "github.com/stripe/stripe-go/v76"
+	stripe76 "github.com/stripe/stripe-go/v81"
 
 	"github.com/stripe/stripe-go/customer"
 	"github.com/stripe/stripe-go/paymentmethod"
-	"github.com/stripe/stripe-go/v76/ephemeralkey"
-	"github.com/stripe/stripe-go/v76/setupintent"
+	"github.com/stripe/stripe-go/v81/ephemeralkey"
+	"github.com/stripe/stripe-go/v81/setupintent"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"

@@ -6,8 +6,8 @@ import (
 	"os"
 	"security_provider_backend/entity"
 
-	"github.com/stripe/stripe-go/v76"
-	"github.com/stripe/stripe-go/v76/paymentintent"
+	"github.com/stripe/stripe-go/v81"
+	"github.com/stripe/stripe-go/v81/paymentintent"
 )
 
 func CreatePaymentIntent(
