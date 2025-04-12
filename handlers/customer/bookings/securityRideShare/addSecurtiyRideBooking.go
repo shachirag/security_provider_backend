@@ -224,7 +224,16 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	guardAmount := data.Price.TotalAmount * 0.20
+	var securityRideShareComission entity.SecurityRideShareCommissionEntity
+	err = database.GetCollection("misc").FindOne(ctx, bson.M{"_id": "securityRideShareComission"}).Decode(&securityRideShareComission)
+	if err != nil {
+		return c.Status(500).JSON(securityRideShare.AddBookingResDto{
+			Status:  false,
+			Message: "Failed to find securityRideShare Comission: " + err.Error(),
+		})
+	}
+
+	guardAmount := data.Price.TotalAmount * (securityRideShareComission.GuardCommissionInPercentage / 100)
 	updateQuery := bson.M{
 		"$set": bson.M{
 			"payments.paymentIntentId": paymentIntentId,

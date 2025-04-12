@@ -5,6 +5,12 @@ type MiscEntity struct {
 	GuardInCustomer GuardInCustomer `json:"guardInCustomer" bson:"guardInCustomer"`
 }
 
+type SecurityRideShareCommissionEntity struct {
+	Id                          string  `json:"id" bson:"_id"`
+	AdminCommissionInPercentage float64 `json:"adminCommissionInPercentage" bson:"adminCommissionInPercentage"`
+	GuardCommissionInPercentage float64 `json:"guardCommissionInPercentage" bson:"guardCommissionInPercentage"`
+}
+
 type GuardInCustomer struct {
 	OnsiteProtection  OnsiteProtection  `json:"onsiteProtection" bson:"onsiteProtection"`
 	SecurityRideShare SecurityRideShare `json:"securityRideShare" bson:"securityRideShare"`

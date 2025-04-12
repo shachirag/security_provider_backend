@@ -185,7 +185,7 @@ func CompleteBooking(c *fiber.Ctx) error {
 				}
 			}
 		}
-		
+
 		var mainGuardData entity.SecurityGuardEntity
 		err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": mainGuardId}).Decode(&mainGuardData)
 		if err != nil {
@@ -196,13 +196,25 @@ func CompleteBooking(c *fiber.Ctx) error {
 		}
 
 		if mainGuardData.StripeDetails == nil || mainGuardData.StripeDetails.ConnectedAccount == nil {
-			return errors.New("security guard does not have a valid Stripe account linked")
+			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
+				Status:  false,
+				Message: "security guard does not have a valid Stripe account linked",
+			})
 		}
 
 		guardStripeAccountID := mainGuardData.StripeDetails.ConnectedAccount.DefaultConnectedAccount
 		totalAmount := int64(booking.Price.TotalAmount * 100)
-		guardAmount := totalAmount * 20 / 100
 
+		var securityRideShareComission entity.SecurityRideShareCommissionEntity
+		err = database.GetCollection("misc").FindOne(ctx, bson.M{"_id": "securityRideShareComission"}).Decode(&securityRideShareComission)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PickupDetailResDto{
+				Status:  false,
+				Message: "failed to get securityRideShareComission comission",
+			})
+		}
+
+		guardAmount := float64(totalAmount) * (securityRideShareComission.GuardCommissionInPercentage / 100)
 		var secretKey, hasSecretKey = os.LookupEnv("STRIPE_SECRET_KEY")
 		if !hasSecretKey {
 			return errors.New("set STRIPE_SECRET_KEY")
@@ -226,8 +238,9 @@ func CompleteBooking(c *fiber.Ctx) error {
 		// fmt.Println("Payment captured successfully.")
 		// }
 
+		stripeGuardAmount := stripe.Int64(int64(guardAmount))
 		transferParams := &stripe.TransferParams{
-			Amount:      stripe.Int64(guardAmount),
+			Amount:      stripeGuardAmount,
 			Currency:    stripe.String(string(stripe.CurrencyUSD)),
 			Destination: stripe.String(guardStripeAccountID),
 		}
