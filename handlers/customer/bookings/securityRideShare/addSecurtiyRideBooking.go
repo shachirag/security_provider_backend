@@ -224,9 +224,12 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 		})
 	}
 
+	guardAmount := data.Price.TotalAmount * 0.20
 	updateQuery := bson.M{
 		"$set": bson.M{
 			"payments.paymentIntentId": paymentIntentId,
+			"payments.totalAmount":     data.Price.TotalAmount,
+			"payments.guardAmount":     guardAmount,
 		},
 	}
 
