@@ -3,8 +3,8 @@ package guardBookings
 import "go.mongodb.org/mongo-driver/bson/primitive"
 
 type GetEarningsDetailResDto struct {
-	Status  bool                  `json:"status"`
-	Message string                `json:"message"`
+	Status  bool                `json:"status"`
+	Message string              `json:"message"`
 	Data    GetGuardEarningsDto `json:"data"`
 }
 
@@ -19,8 +19,9 @@ type BookingsCompletedByDateWise struct {
 }
 
 type Bookings struct {
-	Id        primitive.ObjectID `json:"id"`
-	BookingId string             `json:"bookingId"`
-	Type      string             `json:"type"`
-	Amount    float64            `json:"amount"`
+	Id                   primitive.ObjectID `json:"id"`
+	BookingId            string             `json:"bookingId"`
+	Type                 string             `json:"type"`
+	Amount               float64            `json:"amount"`
+	GuardComissionAmount *float64           `json:"guardComissionAmount,omitempty"`
 }
