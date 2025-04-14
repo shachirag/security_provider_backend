@@ -104,7 +104,10 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 		}
 
 		if mainGuardData.StripeDetails == nil || mainGuardData.StripeDetails.ConnectedAccount == nil || !mainGuardData.StripeDetails.ConnectedAccount.IsOnboard {
-			return errors.New("security guard does not have a valid Stripe account linked. Please onboard the guard before assigning the booking")
+			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ChangeAdminPasswordResDto{
+				Status:  false,
+				Message: "security guard does not have a valid Stripe account linked. Please onboard the guard before assigning the booking",
+			})
 		}
 	}
 
