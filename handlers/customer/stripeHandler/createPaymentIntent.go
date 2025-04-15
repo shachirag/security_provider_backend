@@ -66,7 +66,7 @@ func CreatePaymentIntent(
 	}
 
 	var piParams stripe.PaymentIntentParams
-	if bookingType == "Security Ride Share" {
+	if bookingType == "Security Ride Share" && intentType == "booking" {
 		piParams = stripe.PaymentIntentParams{
 			PaymentMethod: &defaultCard,
 			Amount:        stripe.Int64(int64(amount * 100)),
