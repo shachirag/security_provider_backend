@@ -48,13 +48,16 @@ type GetBookingDetailResDto struct {
 }
 
 type Entourage struct {
-	DressCode             DressCode           `json:"dressCode" bson:"dressCode"`
-	Package               *Package            `json:"package,omitempty" bson:"package,omitempty"`
-	NonPackage            *NonPackage         `json:"nonPackage,omitempty"  bson:"package,omitempty"`
-	IsMoreThanOneLocation bool                `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
-	PolyLines             []PolyLines         `json:"polyLines" bson:"polyLines"`
-	MoreLocations         []MoreLocations     `json:"moreLocations" bson:"moreLocations"`
-	BusinessInformation   BusinessInformation `json:"businessInformation" bson:"businessInformation"`
+	DressCode             DressCode            `json:"dressCode" bson:"dressCode"`
+	Package               *Package             `json:"package,omitempty" bson:"package,omitempty"`
+	NonPackage            *NonPackage          `json:"nonPackage,omitempty"  bson:"package,omitempty"`
+	IsMoreThanOneLocation bool                 `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
+	PolyLines             []PolyLines          `json:"polyLines" bson:"polyLines"`
+	MoreLocations         []MoreLocations      `json:"moreLocations" bson:"moreLocations"`
+	BookingNewType        string               `json:"bookingNewType" bson:"bookingNewType"`
+	IsGateCode            *string              `json:"isGateCode,omitempty" bson:"isGateCode,omitempty"`
+	BusinessInformation   *BusinessInformation `json:"businessInformation,omitempty" bson:"businessInformation,omitempty"`
+	CustomerInformation   *CustomerInformation `json:"customerInformation,omitempty" bson:"busincustomerInformationessInformation,omitempty"`
 }
 
 type NonPackage struct {
@@ -166,7 +169,10 @@ type OnSiteLocation struct {
 	NoOfSUVs                     *int64                    `json:"noOfSUVs,omitempty" bson:"noOfSUVs,omitempty"`
 	NoOfLuvs                     *int64                    `json:"noOfLUVs,omitempty" bson:"noOfLUVs,omitempty"`
 	VehicleType                  string                    `json:"vehicleType" bson:"vehicleType"`
-	BusinessInformation          BusinessInformation       `json:"businessInformation" bson:"businessInformation"`
+	BusinessInformation          *BusinessInformation      `json:"businessInformation,omitempty" bson:"businessInformation,omitempty"`
+	CustomerInformation          *CustomerInformation      `json:"customerInformation,omitempty" bson:"customerInformation,omitempty"`
+	BookingNewType               string                    `json:"bookingNewType" bson:"bookingNewType"`
+	IsGateCode                   *string                   `json:"isGateCode,omitempty" bson:"isGateCode,omitempty"`
 	GuardsRoleAndResponsiblities string                    `json:"guardsRoleAndResponsiblities" bson:"guardsRoleAndResponsiblities"`
 	NeededHours                  int64                     `json:"neededHours" bson:"neededHours"`
 	IsMulitpleDays               IsMulitpleDays            `json:"isMulitpleDays" bson:"isMulitpleDays"`
@@ -174,6 +180,15 @@ type OnSiteLocation struct {
 	Site                         SiteAddress               `json:"site" bson:"site"`
 	WillGuardLeaveProperty       WillGuardLeavePropertyRes `json:"willGuardLeaveProperty" bson:"willGuardLeaveProperty"`
 	Polylines                    []PolyLines               `json:"polyLines" bson:"polyLines"`
+}
+
+type CustomerInformation struct {
+	FirstName            string      `json:"firstName" bson:"firstName"`
+	LastName             string      `json:"lastName" bson:"lastName"`
+	Email                string      `json:"email" bson:"email"`
+	StreetAddress        string      `json:"streetAddress" bson:"streetAddress"`
+	PhoneNumber          PhoneNumber `json:"phoneNumber" bson:"phoneNumber"`
+	SecondaryPhoneNumber PhoneNumber `json:"secondaryPhoneNumber" bson:"secondaryPhoneNumber"`
 }
 
 type DressCode struct {

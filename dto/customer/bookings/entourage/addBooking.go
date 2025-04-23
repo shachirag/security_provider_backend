@@ -13,11 +13,23 @@ type AddBookingReqDto struct {
 }
 
 type Entourage struct {
-	DressCode             DressCode            `json:"dressCode" bson:"dressCode"`
-	IsMoreThanOneLocation bool                 `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
-	BusinesssInformation  BusinesssInformation `json:"businesssInformation" bson:"businesssInformation"`
-	PolyLine              []PolyLine           `json:"polyLine" bson:"polyLine"`
-	MoreLocations         []MoreLocations      `json:"moreLocations" bson:"moreLocations"`
+	DressCode             DressCode             `json:"dressCode" bson:"dressCode"`
+	IsMoreThanOneLocation bool                  `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
+	BookingNewType        string                `json:"bookingNewType" bson:"bookingNewType"`
+	IsGateCode            *string               `json:"isGateCode,omitempty" bson:"isGateCode,omitempty"`
+	BusinesssInformation  *BusinesssInformation `json:"businesssInformation,omitempty" bson:"businesssInformation,omitempty"`
+	CustomerInformation   *CustomerInformation  `json:"customerInformation,omitempty" bson:"customerInformation,omitempty"`
+	PolyLine              []PolyLine            `json:"polyLine" bson:"polyLine"`
+	MoreLocations         []MoreLocations       `json:"moreLocations" bson:"moreLocations"`
+}
+
+type CustomerInformation struct {
+	FirstName            string      `json:"firstName" bson:"firstName"`
+	LastName             string      `json:"lastName" bson:"lastName"`
+	Email                string      `json:"email" bson:"email"`
+	StreetAddress        string      `json:"streetAddress" bson:"streetAddress"`
+	PhoneNumber          PhoneNumber `json:"phoneNumber" bson:"phoneNumber"`
+	SecondaryPhoneNumber PhoneNumber `json:"secondaryPhoneNumber" bson:"secondaryPhoneNumber"`
 }
 
 type DressCode struct {

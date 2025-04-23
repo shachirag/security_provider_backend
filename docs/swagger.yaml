@@ -386,6 +386,21 @@ definitions:
       phoneNumber:
         $ref: '#/definitions/bookings.PhoneNumber'
     type: object
+  bookings.CustomerInformation:
+    properties:
+      email:
+        type: string
+      firstName:
+        type: string
+      lastName:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/bookings.PhoneNumber'
+      secondaryPhoneNumber:
+        $ref: '#/definitions/bookings.PhoneNumber'
+      streetAddress:
+        type: string
+    type: object
   bookings.CustomerRes:
     properties:
       chatRoomType:
@@ -426,10 +441,16 @@ definitions:
     type: object
   bookings.Entourage:
     properties:
+      bookingNewType:
+        type: string
       businessInformation:
         $ref: '#/definitions/bookings.BusinessInformation'
+      customerInformation:
+        $ref: '#/definitions/bookings.CustomerInformation'
       dressCode:
         $ref: '#/definitions/bookings.DressCode'
+      isGateCode:
+        type: string
       isMoreThanOneLocation:
         type: boolean
       moreLocations:
@@ -774,11 +795,17 @@ definitions:
     type: object
   bookings.OnSiteLocation:
     properties:
+      bookingNewType:
+        type: string
       businessInformation:
         $ref: '#/definitions/bookings.BusinessInformation'
+      customerInformation:
+        $ref: '#/definitions/bookings.CustomerInformation'
       dressCode:
         $ref: '#/definitions/bookings.DressCode'
       guardsRoleAndResponsiblities:
+        type: string
+      isGateCode:
         type: string
       isMulitpleDays:
         $ref: '#/definitions/bookings.IsMulitpleDays'
@@ -1499,6 +1526,21 @@ definitions:
       phoneNumber:
         $ref: '#/definitions/entourage.PhoneNumber'
     type: object
+  entourage.CustomerInformation:
+    properties:
+      email:
+        type: string
+      firstName:
+        type: string
+      lastName:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/entourage.PhoneNumber'
+      secondaryPhoneNumber:
+        $ref: '#/definitions/entourage.PhoneNumber'
+      streetAddress:
+        type: string
+    type: object
   entourage.DressCode:
     properties:
       image:
@@ -1508,10 +1550,16 @@ definitions:
     type: object
   entourage.Entourage:
     properties:
+      bookingNewType:
+        type: string
       businesssInformation:
         $ref: '#/definitions/entourage.BusinesssInformation'
+      customerInformation:
+        $ref: '#/definitions/entourage.CustomerInformation'
       dressCode:
         $ref: '#/definitions/entourage.DressCode'
+      isGateCode:
+        type: string
       isMoreThanOneLocation:
         type: boolean
       moreLocations:
@@ -1937,6 +1985,8 @@ definitions:
         type: number
       bookingId:
         type: string
+      guardComissionAmount:
+        type: number
       id:
         type: string
       type:
@@ -2906,6 +2956,21 @@ definitions:
       guardUnreadCounts:
         type: integer
     type: object
+  onsiteProtection.CustomerInformation:
+    properties:
+      email:
+        type: string
+      firstName:
+        type: string
+      lastName:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/onsiteProtection.PhoneNumber'
+      secondaryPhoneNumber:
+        $ref: '#/definitions/onsiteProtection.PhoneNumber'
+      streetAddress:
+        type: string
+    type: object
   onsiteProtection.DistancePrice:
     properties:
       distanceInKm:
@@ -3250,8 +3315,12 @@ definitions:
     type: object
   onsiteProtection.Location:
     properties:
+      bookingNewType:
+        type: string
       businessInformation:
         $ref: '#/definitions/onsiteProtection.BusinessInformation'
+      customerInformation:
+        $ref: '#/definitions/onsiteProtection.CustomerInformation'
       distanceInKm:
         type: number
       dressCode:
@@ -3259,6 +3328,8 @@ definitions:
       durationInMint:
         type: number
       guardsRoleAndResponsiblities:
+        type: string
+      isGateCode:
         type: string
       isMulitpleDays:
         $ref: '#/definitions/onsiteProtection.IsMulitpleDays'

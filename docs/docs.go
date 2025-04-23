@@ -4714,6 +4714,29 @@ const docTemplate = `{
                 }
             }
         },
+        "bookings.CustomerInformation": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/bookings.PhoneNumber"
+                },
+                "secondaryPhoneNumber": {
+                    "$ref": "#/definitions/bookings.PhoneNumber"
+                },
+                "streetAddress": {
+                    "type": "string"
+                }
+            }
+        },
         "bookings.CustomerRes": {
             "type": "object",
             "properties": {
@@ -4776,11 +4799,20 @@ const docTemplate = `{
         "bookings.Entourage": {
             "type": "object",
             "properties": {
+                "bookingNewType": {
+                    "type": "string"
+                },
                 "businessInformation": {
                     "$ref": "#/definitions/bookings.BusinessInformation"
                 },
+                "customerInformation": {
+                    "$ref": "#/definitions/bookings.CustomerInformation"
+                },
                 "dressCode": {
                     "$ref": "#/definitions/bookings.DressCode"
+                },
+                "isGateCode": {
+                    "type": "string"
                 },
                 "isMoreThanOneLocation": {
                     "type": "boolean"
@@ -5304,13 +5336,22 @@ const docTemplate = `{
         "bookings.OnSiteLocation": {
             "type": "object",
             "properties": {
+                "bookingNewType": {
+                    "type": "string"
+                },
                 "businessInformation": {
                     "$ref": "#/definitions/bookings.BusinessInformation"
+                },
+                "customerInformation": {
+                    "$ref": "#/definitions/bookings.CustomerInformation"
                 },
                 "dressCode": {
                     "$ref": "#/definitions/bookings.DressCode"
                 },
                 "guardsRoleAndResponsiblities": {
+                    "type": "string"
+                },
+                "isGateCode": {
                     "type": "string"
                 },
                 "isMulitpleDays": {
@@ -6425,6 +6466,29 @@ const docTemplate = `{
                 }
             }
         },
+        "entourage.CustomerInformation": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/entourage.PhoneNumber"
+                },
+                "secondaryPhoneNumber": {
+                    "$ref": "#/definitions/entourage.PhoneNumber"
+                },
+                "streetAddress": {
+                    "type": "string"
+                }
+            }
+        },
         "entourage.DressCode": {
             "type": "object",
             "properties": {
@@ -6439,11 +6503,20 @@ const docTemplate = `{
         "entourage.Entourage": {
             "type": "object",
             "properties": {
+                "bookingNewType": {
+                    "type": "string"
+                },
                 "businesssInformation": {
                     "$ref": "#/definitions/entourage.BusinesssInformation"
                 },
+                "customerInformation": {
+                    "$ref": "#/definitions/entourage.CustomerInformation"
+                },
                 "dressCode": {
                     "$ref": "#/definitions/entourage.DressCode"
+                },
+                "isGateCode": {
+                    "type": "string"
                 },
                 "isMoreThanOneLocation": {
                     "type": "boolean"
@@ -7104,6 +7177,9 @@ const docTemplate = `{
                 },
                 "bookingId": {
                     "type": "string"
+                },
+                "guardComissionAmount": {
+                    "type": "number"
                 },
                 "id": {
                     "type": "string"
@@ -8599,6 +8675,29 @@ const docTemplate = `{
                 }
             }
         },
+        "onsiteProtection.CustomerInformation": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/onsiteProtection.PhoneNumber"
+                },
+                "secondaryPhoneNumber": {
+                    "$ref": "#/definitions/onsiteProtection.PhoneNumber"
+                },
+                "streetAddress": {
+                    "type": "string"
+                }
+            }
+        },
         "onsiteProtection.DistancePrice": {
             "type": "object",
             "properties": {
@@ -9121,8 +9220,14 @@ const docTemplate = `{
         "onsiteProtection.Location": {
             "type": "object",
             "properties": {
+                "bookingNewType": {
+                    "type": "string"
+                },
                 "businessInformation": {
                     "$ref": "#/definitions/onsiteProtection.BusinessInformation"
+                },
+                "customerInformation": {
+                    "$ref": "#/definitions/onsiteProtection.CustomerInformation"
                 },
                 "distanceInKm": {
                     "type": "number"
@@ -9134,6 +9239,9 @@ const docTemplate = `{
                     "type": "number"
                 },
                 "guardsRoleAndResponsiblities": {
+                    "type": "string"
+                },
+                "isGateCode": {
                     "type": "string"
                 },
                 "isMulitpleDays": {

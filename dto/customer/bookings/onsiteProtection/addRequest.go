@@ -38,7 +38,10 @@ type Location struct {
 	NoOfVehicles                 *int64                 `json:"noOfVehicles,omitempty" bson:"noOfVehicles,omitempty"`
 	NoOfSUVs                     *int64                 `json:"noOfSUVs,omitempty" bson:"noOfSUVs,omitempty"`
 	NoOfLuvs                     *int64                 `json:"noOfLuvs,omitempty" bson:"noOfLuvs,omitempty"`
-	BusinessInformation          BusinessInformation    `json:"businessInformation" bson:"businessInformation"`
+	BusinessInformation          *BusinessInformation   `json:"businessInformation" bson:"businessInformation"`
+	CustomerInformation          *CustomerInformation   `json:"customerInformation" bson:"customerInformation"`
+	BookingNewType               string                 `json:"bookingNewType" bson:"bookingNewType"`
+	IsGateCode                   *string                `json:"isGateCode" bson:"isGateCode"`
 	GuardsRoleAndResponsiblities string                 `json:"guardsRoleAndResponsiblities" bson:"guardsRoleAndResponsiblities"`
 	NeededHours                  int64                  `json:"neededHours" bson:"neededHours"`
 	IsMulitpleDays               IsMulitpleDays         `json:"isMulitpleDays" bson:"isMulitpleDays"`
@@ -48,6 +51,15 @@ type Location struct {
 	PolyLine                     []PolyLine             `json:"polyLine"`
 	DistanceInKm                 float64                `json:"distanceInKm"`
 	DurationInMint               float64                `json:"durationInMint"`
+}
+
+type CustomerInformation struct {
+	FirstName            string      `json:"firstName" bson:"firstName"`
+	LastName             string      `json:"lastName" bson:"lastName"`
+	Email                string      `json:"email" bson:"email"`
+	StreetAddress        string      `json:"streetAddress" bson:"streetAddress"`
+	PhoneNumber          PhoneNumber `json:"phoneNumber" bson:"phoneNumber"`
+	SecondaryPhoneNumber PhoneNumber `json:"secondaryPhoneNumber" bson:"secondaryPhoneNumber"`
 }
 
 type DressCode struct {

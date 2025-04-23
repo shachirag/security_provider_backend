@@ -112,17 +112,6 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		var isMoreThanOneLocationEntourage bool
 		var entourageMoreLocations []bookings.MoreLocations
 
-		var businessNameEntourage string
-		var businessEmailEntourage string
-		var contactDialCodeEntourage string
-		var contactNumberEntourage string
-		var contactCountryCodeEntourage string
-		var contactEmailEntourage string
-		var contactFirstNameEntourage string
-		var contactLastNameEntourage string
-		var businessTypeEntourage string
-		// var dressCodeNameEntourage string
-		// var dressCodeImageEntourage string
 		var entouragePolylines []bookings.PolyLines
 
 		var securityRideShareDressCode string
@@ -149,16 +138,6 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		var noOfLuvs *int64
 		var noOfSuvs *int64
 		var vehiclesType string
-		var businessName string
-		var businessEmail string
-		var contactDialCode string
-		var contactNumber string
-		var contactCountryCode string
-		var contactEmail string
-		var contactFirstName string
-		var contactLastName string
-		// var businessPrice float64
-		var businessType string
 		var guardsRoleAndResponsiblities string
 		var willNeedPatrolServices bool
 		var neededHours int64
@@ -169,9 +148,60 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		// var arrivalTime time.Time
 		// var arrivalTimeForEachDay time.Time
 		// var endTimeForEachDay time.Time
+
+		var businessAddressEntourage *bookings.BusinessInformation
+		var customerAddressEntourage *bookings.CustomerInformation
+		var isGateCodeEntourage *string
+		var bookingNewTypeEntourage string
+
+		var businessAddressOnsite *bookings.BusinessInformation
+		var customerAddressOnsite *bookings.CustomerInformation
+		var isGateCodeOnsite *string
+		var bookingNewTypeOnsite string
 		switch booking.Type {
 		case "Onsite Protection":
 			if booking.OnSiteLocation != nil {
+				if booking.OnSiteLocation.BusinessInformation != nil {
+					businessAddressOnsite = &bookings.BusinessInformation{
+						Name:  booking.OnSiteLocation.BusinessInformation.Name,
+						Email: booking.OnSiteLocation.BusinessInformation.Email,
+						Business: bookings.BusinessBookingDto{
+							Type: booking.OnSiteLocation.BusinessInformation.Business.Name,
+							// Price:  booking.OnSiteLocation.BusinessInformation.Business.Price,
+						},
+						ContactInformation: bookings.ContactInformation{
+							FirstName: booking.OnSiteLocation.BusinessInformation.ContactInformation.FirstName,
+							LastName:  booking.OnSiteLocation.BusinessInformation.ContactInformation.LastName,
+							Email:     booking.OnSiteLocation.BusinessInformation.ContactInformation.Email,
+							PhoneNumber: bookings.PhoneNumber{
+								DialCode:    booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.DialCode,
+								Number:      booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.Number,
+								CountryCode: booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.CountryCode,
+							},
+						},
+					}
+				}
+
+				if booking.OnSiteLocation.CustomerInformation != nil {
+					customerAddressOnsite = &bookings.CustomerInformation{
+						FirstName:     booking.OnSiteLocation.CustomerInformation.FirstName,
+						LastName:      booking.OnSiteLocation.CustomerInformation.LastName,
+						Email:         booking.OnSiteLocation.CustomerInformation.Email,
+						StreetAddress: booking.OnSiteLocation.CustomerInformation.StreetAddress,
+						PhoneNumber: bookings.PhoneNumber{
+							DialCode:    booking.OnSiteLocation.CustomerInformation.PhoneNumber.DialCode,
+							Number:      booking.OnSiteLocation.CustomerInformation.PhoneNumber.Number,
+							CountryCode: booking.OnSiteLocation.CustomerInformation.PhoneNumber.CountryCode,
+						},
+						SecondaryPhoneNumber: bookings.PhoneNumber{
+							DialCode:    booking.OnSiteLocation.CustomerInformation.SecondaryPhoneNumber.DialCode,
+							Number:      booking.OnSiteLocation.CustomerInformation.SecondaryPhoneNumber.Number,
+							CountryCode: booking.OnSiteLocation.CustomerInformation.SecondaryPhoneNumber.CountryCode,
+						},
+					}
+				}
+				isGateCodeOnsite = booking.OnSiteLocation.IsGateCode
+				bookingNewTypeOnsite = booking.OnSiteLocation.BookingNewType
 				arrivalTime = booking.OnSiteLocation.IsMulitpleDays.ArrivalTime
 				arrivalTimeForEachDay = booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay
 				endTimeForEachDay = booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay
@@ -186,17 +216,6 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 				noOfLuvs = booking.OnSiteLocation.NoOfLuvs
 				noOfSuvs = booking.OnSiteLocation.NoOfSUVs
 				vehiclesType = booking.OnSiteLocation.VehiclesType
-
-				businessName = booking.OnSiteLocation.BusinessInformation.Name
-				businessEmail = booking.OnSiteLocation.BusinessInformation.Email
-				contactDialCode = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.DialCode
-				contactNumber = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.Number
-				contactCountryCode = booking.OnSiteLocation.BusinessInformation.ContactInformation.PhoneNumber.CountryCode
-				contactEmail = booking.OnSiteLocation.BusinessInformation.ContactInformation.Email
-				contactFirstName = booking.OnSiteLocation.BusinessInformation.ContactInformation.FirstName
-				contactLastName = booking.OnSiteLocation.BusinessInformation.ContactInformation.LastName
-				businessType = booking.OnSiteLocation.BusinessInformation.Business.Name
-				// businessPrice = booking.OnSiteLocation.BusinessInformation.Business.Price
 
 				guardsRoleAndResponsiblities = booking.OnSiteLocation.GuardsRoleAndResponsiblities
 				willNeedPatrolServices = booking.OnSiteLocation.WillNeedPatrolServices
@@ -241,17 +260,49 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 			}
 		case "Entourage":
 			if booking.Entourage != nil {
-				// dressCodeNameEntourage = booking.Entourage.DressCode.Name
-				// dressCodeImageEntourage = booking.Entourage.DressCode.Image
-				businessNameEntourage = booking.Entourage.BusinessInformation.Name
-				businessEmailEntourage = booking.Entourage.BusinessInformation.Email
-				contactDialCodeEntourage = booking.Entourage.BusinessInformation.ContactInformation.PhoneNumber.DialCode
-				contactNumberEntourage = booking.Entourage.BusinessInformation.ContactInformation.PhoneNumber.Number
-				contactCountryCodeEntourage = booking.Entourage.BusinessInformation.ContactInformation.PhoneNumber.CountryCode
-				contactEmailEntourage = booking.Entourage.BusinessInformation.ContactInformation.Email
-				contactFirstNameEntourage = booking.Entourage.BusinessInformation.ContactInformation.FirstName
-				contactLastNameEntourage = booking.Entourage.BusinessInformation.ContactInformation.LastName
-				businessTypeEntourage = booking.Entourage.BusinessInformation.Business.Name
+				if booking.Entourage.BusinessInformation != nil {
+					businessAddressEntourage = &bookings.BusinessInformation{
+						Name:  booking.Entourage.BusinessInformation.Name,
+						Email: booking.Entourage.BusinessInformation.Email,
+						Business: bookings.BusinessBookingDto{
+							Type: booking.Entourage.BusinessInformation.Business.Name,
+							// Price:  booking.OnSiteLocation.BusinessInformation.Business.Price,
+						},
+						ContactInformation: bookings.ContactInformation{
+							FirstName: booking.Entourage.BusinessInformation.ContactInformation.FirstName,
+							LastName:  booking.Entourage.BusinessInformation.ContactInformation.LastName,
+							Email:     booking.Entourage.BusinessInformation.ContactInformation.Email,
+							PhoneNumber: bookings.PhoneNumber{
+								DialCode:    booking.Entourage.BusinessInformation.ContactInformation.PhoneNumber.DialCode,
+								Number:      booking.Entourage.BusinessInformation.ContactInformation.PhoneNumber.Number,
+								CountryCode: booking.Entourage.BusinessInformation.ContactInformation.PhoneNumber.CountryCode,
+							},
+						},
+					}
+				}
+
+				if booking.Entourage.CustomerInformation != nil {
+					customerAddressEntourage = &bookings.CustomerInformation{
+						FirstName:     booking.Entourage.CustomerInformation.FirstName,
+						LastName:      booking.Entourage.CustomerInformation.LastName,
+						Email:         booking.Entourage.CustomerInformation.Email,
+						StreetAddress: booking.Entourage.CustomerInformation.StreetAddress,
+						PhoneNumber: bookings.PhoneNumber{
+							DialCode:    booking.Entourage.CustomerInformation.PhoneNumber.DialCode,
+							Number:      booking.Entourage.CustomerInformation.PhoneNumber.Number,
+							CountryCode: booking.Entourage.CustomerInformation.PhoneNumber.CountryCode,
+						},
+						SecondaryPhoneNumber: bookings.PhoneNumber{
+							DialCode:    booking.Entourage.CustomerInformation.SecondaryPhoneNumber.DialCode,
+							Number:      booking.Entourage.CustomerInformation.SecondaryPhoneNumber.Number,
+							CountryCode: booking.Entourage.CustomerInformation.SecondaryPhoneNumber.CountryCode,
+						},
+					}
+				}
+
+				isGateCodeEntourage = booking.Entourage.IsGateCode
+				bookingNewTypeEntourage = booking.Entourage.BookingNewType
+				
 				for _, polyLine := range booking.Entourage.PolyLines {
 					if polyLine.Status {
 						for _, line := range polyLine.PolyLine {
@@ -402,29 +453,15 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 					Name:  dressName,
 					Image: dressImage,
 				},
-				NoOfVehicles: noOfVehicles,
-				NoOfGuards:   noOfGuards,
-				NoOfSUVs:     noOfSuvs,
-				NoOfLuvs:     noOfLuvs,
-				VehicleType:  vehiclesType,
-				BusinessInformation: bookings.BusinessInformation{
-					Name:  businessName,
-					Email: businessEmail,
-					Business: bookings.BusinessBookingDto{
-						Type: businessType,
-						// Price: businessPrice,
-					},
-					ContactInformation: bookings.ContactInformation{
-						FirstName: contactFirstName,
-						LastName:  contactLastName,
-						Email:     contactEmail,
-						PhoneNumber: bookings.PhoneNumber{
-							DialCode:    contactDialCode,
-							Number:      contactNumber,
-							CountryCode: contactCountryCode,
-						},
-					},
-				},
+				NoOfVehicles:                 noOfVehicles,
+				NoOfGuards:                   noOfGuards,
+				NoOfSUVs:                     noOfSuvs,
+				NoOfLuvs:                     noOfLuvs,
+				VehicleType:                  vehiclesType,
+				IsGateCode:                   isGateCodeOnsite,
+				BookingNewType:               bookingNewTypeOnsite,
+				BusinessInformation:          businessAddressOnsite,
+				CustomerInformation:          customerAddressOnsite,
 				GuardsRoleAndResponsiblities: guardsRoleAndResponsiblities,
 				NeededHours:                  neededHours,
 				WillNeedPatrolServices:       willNeedPatrolServices,
@@ -458,23 +495,10 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 				PolyLines:             entouragePolylines,
 				IsMoreThanOneLocation: isMoreThanOneLocationEntourage,
 				MoreLocations:         entourageMoreLocations,
-				BusinessInformation: bookings.BusinessInformation{
-					Name:  businessNameEntourage,
-					Email: businessEmailEntourage,
-					Business: bookings.BusinessBookingDto{
-						Type: businessTypeEntourage,
-					},
-					ContactInformation: bookings.ContactInformation{
-						FirstName: contactFirstNameEntourage,
-						LastName:  contactLastNameEntourage,
-						Email:     contactEmailEntourage,
-						PhoneNumber: bookings.PhoneNumber{
-							DialCode:    contactDialCodeEntourage,
-							Number:      contactNumberEntourage,
-							CountryCode: contactCountryCodeEntourage,
-						},
-					},
-				},
+				BusinessInformation:   businessAddressEntourage,
+				CustomerInformation:   customerAddressEntourage,
+				IsGateCode:            isGateCodeEntourage,
+				BookingNewType:        bookingNewTypeEntourage,
 			},
 			GuardAdminChannelUnreadCounts: bookings.GuardAdminChannelUnreadCounts{
 				AdminUnreadCounts:         adminUnreadCountsInGuardAdminChannel,

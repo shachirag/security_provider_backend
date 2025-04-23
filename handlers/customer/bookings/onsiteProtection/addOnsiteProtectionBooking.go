@@ -185,6 +185,48 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 
 	otp := utils.Generate4DigitOtp()
 
+	var businessAddress *entity.BusinessInformation
+	if data.Location.BusinessInformation != nil {
+		businessAddress = &entity.BusinessInformation{
+			Name:  data.Location.BusinessInformation.Name,
+			Email: data.Location.BusinessInformation.Email,
+			Business: entity.BusinessBookingEntity{
+				Name: data.Location.BusinessInformation.Business.Name,
+				// Price: data.Location.BusinessInformation.Business.Price,
+			},
+			ContactInformation: entity.ContactInformation{
+				FirstName: data.Location.BusinessInformation.ContactInformation.FirstName,
+				LastName:  data.Location.BusinessInformation.ContactInformation.LastName,
+				Email:     data.Location.BusinessInformation.ContactInformation.Email,
+				PhoneNumber: entity.PhoneNumber{
+					DialCode:    data.Location.BusinessInformation.ContactInformation.PhoneNumber.DialCode,
+					Number:      data.Location.BusinessInformation.ContactInformation.PhoneNumber.Number,
+					CountryCode: data.Location.BusinessInformation.ContactInformation.PhoneNumber.CountryCode,
+				},
+			},
+		}
+	}
+
+	var customerAddress *entity.CustomerInformation
+	if data.Location.CustomerInformation != nil {
+		customerAddress = &entity.CustomerInformation{
+			FirstName:     data.Location.CustomerInformation.FirstName,
+			LastName:      data.Location.CustomerInformation.LastName,
+			Email:         data.Location.CustomerInformation.Email,
+			StreetAddress: data.Location.CustomerInformation.StreetAddress,
+			PhoneNumber: entity.PhoneNumber{
+				DialCode:    data.Location.CustomerInformation.PhoneNumber.DialCode,
+				Number:      data.Location.CustomerInformation.PhoneNumber.Number,
+				CountryCode: data.Location.CustomerInformation.PhoneNumber.CountryCode,
+			},
+			SecondaryPhoneNumber: entity.PhoneNumber{
+				DialCode:    data.Location.CustomerInformation.SecondaryPhoneNumber.DialCode,
+				Number:      data.Location.CustomerInformation.SecondaryPhoneNumber.Number,
+				CountryCode: data.Location.CustomerInformation.SecondaryPhoneNumber.CountryCode,
+			},
+		}
+	}
+
 	var bookingEntities []entity.BookingEntity
 	if data.Location.IsMulitpleDays.Status {
 		for day := fromDate; !day.After(toDate); day = day.Add(24 * time.Hour) {
@@ -222,29 +264,13 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 						Image: data.Location.DressCode.Image,
 						Name:  data.Location.DressCode.Name,
 					},
-					NoOfVehicles: data.Location.NoOfVehicles,
-					NoOfSUVs:     data.Location.NoOfSUVs,
-					NoOfLuvs:     data.Location.NoOfLuvs,
-					NoOfGuards:   data.Location.NoOfGuards,
-					VehiclesType: data.Location.VehicleType,
-					BusinessInformation: entity.BusinessInformation{
-						Name:  data.Location.BusinessInformation.Name,
-						Email: data.Location.BusinessInformation.Email,
-						Business: entity.BusinessBookingEntity{
-							Name: data.Location.BusinessInformation.Business.Name,
-							// Price: data.Location.BusinessInformation.Business.Price,
-						},
-						ContactInformation: entity.ContactInformation{
-							FirstName: data.Location.BusinessInformation.ContactInformation.FirstName,
-							LastName:  data.Location.BusinessInformation.ContactInformation.LastName,
-							Email:     data.Location.BusinessInformation.ContactInformation.Email,
-							PhoneNumber: entity.PhoneNumber{
-								DialCode:    data.Location.BusinessInformation.ContactInformation.PhoneNumber.DialCode,
-								Number:      data.Location.BusinessInformation.ContactInformation.PhoneNumber.Number,
-								CountryCode: data.Location.BusinessInformation.ContactInformation.PhoneNumber.CountryCode,
-							},
-						},
-					},
+					NoOfVehicles:                 data.Location.NoOfVehicles,
+					NoOfSUVs:                     data.Location.NoOfSUVs,
+					NoOfLuvs:                     data.Location.NoOfLuvs,
+					NoOfGuards:                   data.Location.NoOfGuards,
+					VehiclesType:                 data.Location.VehicleType,
+					BusinessInformation:          businessAddress,
+					CustomerInformation:          customerAddress,
 					GuardsRoleAndResponsiblities: data.Location.GuardsRoleAndResponsiblities,
 					NeededHours:                  data.Location.NeededHours,
 					WillNeedPatrolServices:       data.Location.WillNeedPatrolServices,
@@ -317,29 +343,15 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 					Image: data.Location.DressCode.Image,
 					Name:  data.Location.DressCode.Name,
 				},
-				NoOfVehicles: data.Location.NoOfVehicles,
-				NoOfSUVs:     data.Location.NoOfSUVs,
-				NoOfLuvs:     data.Location.NoOfLuvs,
-				NoOfGuards:   data.Location.NoOfGuards,
-				VehiclesType: data.Location.VehicleType,
-				BusinessInformation: entity.BusinessInformation{
-					Name:  data.Location.BusinessInformation.Name,
-					Email: data.Location.BusinessInformation.Email,
-					Business: entity.BusinessBookingEntity{
-						Name: data.Location.BusinessInformation.Business.Name,
-						// Price: data.Location.BusinessInformation.Business.Price,
-					},
-					ContactInformation: entity.ContactInformation{
-						FirstName: data.Location.BusinessInformation.ContactInformation.FirstName,
-						LastName:  data.Location.BusinessInformation.ContactInformation.LastName,
-						Email:     data.Location.BusinessInformation.ContactInformation.Email,
-						PhoneNumber: entity.PhoneNumber{
-							DialCode:    data.Location.BusinessInformation.ContactInformation.PhoneNumber.DialCode,
-							Number:      data.Location.BusinessInformation.ContactInformation.PhoneNumber.Number,
-							CountryCode: data.Location.BusinessInformation.ContactInformation.PhoneNumber.CountryCode,
-						},
-					},
-				},
+				NoOfVehicles:                 data.Location.NoOfVehicles,
+				NoOfSUVs:                     data.Location.NoOfSUVs,
+				NoOfLuvs:                     data.Location.NoOfLuvs,
+				NoOfGuards:                   data.Location.NoOfGuards,
+				VehiclesType:                 data.Location.VehicleType,
+				BusinessInformation:          businessAddress,
+				CustomerInformation:          customerAddress,
+				IsGateCode:                   data.Location.IsGateCode,
+				BookingNewType:               bookingEntity.OnSiteLocation.BookingNewType,
 				GuardsRoleAndResponsiblities: data.Location.GuardsRoleAndResponsiblities,
 				NeededHours:                  data.Location.NeededHours,
 				WillNeedPatrolServices:       data.Location.WillNeedPatrolServices,

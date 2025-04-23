@@ -131,6 +131,48 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 		}
 	}
 
+	var businessAddress *entity.BusinessInformationEntourage
+	if data.Entourage.BusinesssInformation != nil {
+		businessAddress = &entity.BusinessInformationEntourage{
+			Name:  data.Entourage.BusinesssInformation.Name,
+			Email: data.Entourage.BusinesssInformation.Email,
+			Business: entity.BusinessBookingEntity{
+				Name: data.Entourage.BusinesssInformation.Business.Name,
+				// Price: data.Location.BusinessInformation.Business.Price,
+			},
+			ContactInformation: entity.ContactInformation{
+				FirstName: data.Entourage.BusinesssInformation.ContactInformation.FirstName,
+				LastName:  data.Entourage.BusinesssInformation.ContactInformation.LastName,
+				Email:     data.Entourage.BusinesssInformation.ContactInformation.Email,
+				PhoneNumber: entity.PhoneNumber{
+					DialCode:    data.Entourage.BusinesssInformation.ContactInformation.PhoneNumber.DialCode,
+					Number:      data.Entourage.BusinesssInformation.ContactInformation.PhoneNumber.Number,
+					CountryCode: data.Entourage.BusinesssInformation.ContactInformation.PhoneNumber.CountryCode,
+				},
+			},
+		}
+	}
+
+	var customerAddress *entity.CustomerInformation
+	if data.Entourage.CustomerInformation != nil {
+		customerAddress = &entity.CustomerInformation{
+			FirstName:     data.Entourage.CustomerInformation.FirstName,
+			LastName:      data.Entourage.CustomerInformation.LastName,
+			Email:         data.Entourage.CustomerInformation.Email,
+			StreetAddress: data.Entourage.CustomerInformation.StreetAddress,
+			PhoneNumber: entity.PhoneNumber{
+				DialCode:    data.Entourage.CustomerInformation.PhoneNumber.DialCode,
+				Number:      data.Entourage.CustomerInformation.PhoneNumber.Number,
+				CountryCode: data.Entourage.CustomerInformation.PhoneNumber.CountryCode,
+			},
+			SecondaryPhoneNumber: entity.PhoneNumber{
+				DialCode:    data.Entourage.CustomerInformation.SecondaryPhoneNumber.DialCode,
+				Number:      data.Entourage.CustomerInformation.SecondaryPhoneNumber.Number,
+				CountryCode: data.Entourage.CustomerInformation.SecondaryPhoneNumber.CountryCode,
+			},
+		}
+	}
+
 	otp := utils.Generate4DigitOtp()
 
 	id := primitive.NewObjectID()
@@ -173,24 +215,11 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 					PolyLine: polylines,
 				},
 			},
-			BusinessInformation: entity.BusinessInformationEntourage{
-				Name:  data.Entourage.BusinesssInformation.Name,
-				Email: data.Entourage.BusinesssInformation.Email,
-				Business: entity.BusinessBookingEntity{
-					Name: data.Entourage.BusinesssInformation.Business.Name,
-				},
-				ContactInformation: entity.ContactInformation{
-					FirstName: data.Entourage.BusinesssInformation.ContactInformation.FirstName,
-					LastName:  data.Entourage.BusinesssInformation.ContactInformation.LastName,
-					Email:     data.Entourage.BusinesssInformation.ContactInformation.Email,
-					PhoneNumber: entity.PhoneNumber{
-						DialCode:    data.Entourage.BusinesssInformation.ContactInformation.PhoneNumber.DialCode,
-						Number:      data.Entourage.BusinesssInformation.ContactInformation.PhoneNumber.Number,
-						CountryCode: data.Entourage.BusinesssInformation.ContactInformation.PhoneNumber.CountryCode,
-					},
-				},
-			},
-			MoreLocations: moreLocations,
+			BusinessInformation: businessAddress,
+			CustomerInformation: customerAddress,
+			IsGateCode:          bookingEntity.Entourage.IsGateCode,
+			BookingNewType:      bookingEntity.Entourage.BookingNewType,
+			MoreLocations:       moreLocations,
 		},
 		PaymentStatus:                        "initiated",
 		Status:                               "pending",
