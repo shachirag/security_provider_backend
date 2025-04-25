@@ -2,6 +2,7 @@ package entourage
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"security_provider_backend/database"
@@ -174,7 +175,7 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 	}
 
 	otp := utils.Generate4DigitOtp()
-
+	fmt.Println("235")
 	id := primitive.NewObjectID()
 	bookingEntity = entity.BookingEntity{
 		Id:                 id,
@@ -218,8 +219,8 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 			},
 			BusinessInformation: businessAddress,
 			CustomerInformation: customerAddress,
-			IsGateCode:          bookingEntity.Entourage.IsGateCode,
-			BookingNewType:      bookingEntity.Entourage.BookingNewType,
+			IsGateCode:          data.Entourage.IsGateCode,
+			BookingNewType:      data.Entourage.BookingNewType,
 			MoreLocations:       moreLocations,
 		},
 		PaymentStatus:                        "initiated",
@@ -231,6 +232,7 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 		UpdatedAt:                            time.Now().UTC(),
 	}
 
+	fmt.Println("235")
 	_, err = bookingColl.InsertOne(ctx, bookingEntity)
 	if err != nil {
 		return c.Status(500).JSON(entourage.AddBookingResDto{

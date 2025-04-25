@@ -2,7 +2,6 @@ package onsiteProtection
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"time"
 
@@ -46,9 +45,6 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 			Message: err.Error(),
 		})
 	}
-
-	abc, _ := json.Marshal(data)
-	fmt.Println(string(abc))
 
 	customerID, err := primitive.ObjectIDFromHex(data.UserID)
 	if err != nil {
@@ -184,7 +180,6 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 	}
 
 	otp := utils.Generate4DigitOtp()
-
 	var businessAddress *entity.BusinessInformation
 	if data.Location.BusinessInformation != nil {
 		businessAddress = &entity.BusinessInformation{
@@ -205,6 +200,8 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 				},
 			},
 		}
+	} else {
+		data.Location.BusinessInformation = nil
 	}
 
 	var customerAddress *entity.CustomerInformation
@@ -225,6 +222,8 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 				CountryCode: data.Location.CustomerInformation.SecondaryPhoneNumber.CountryCode,
 			},
 		}
+	} else {
+		data.Location.CustomerInformation = nil
 	}
 
 	var bookingEntities []entity.BookingEntity
@@ -293,7 +292,8 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 						Status:         data.Location.WillGuardLeaveProperty.Status,
 						OtherLocations: &otherLocationAddress,
 					},
-					Notes: data.Location.Notes,
+					Notes:      data.Location.Notes,
+					IsGateCode: data.Location.IsGateCode,
 					Site: entity.Site{
 						Coordinates: []float64{data.Location.Site.SiteLng, data.Location.Site.SiteLat},
 						Type:        "Point",
@@ -353,7 +353,7 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 				BusinessInformation:          businessAddress,
 				CustomerInformation:          customerAddress,
 				IsGateCode:                   data.Location.IsGateCode,
-				BookingNewType:               bookingEntity.OnSiteLocation.BookingNewType,
+				BookingNewType:               data.Location.BookingNewType,
 				GuardsRoleAndResponsiblities: data.Location.GuardsRoleAndResponsiblities,
 				NeededHours:                  data.Location.NeededHours,
 				WillNeedPatrolServices:       data.Location.WillNeedPatrolServices,
