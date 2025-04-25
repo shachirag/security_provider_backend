@@ -186,7 +186,7 @@ type OnSiteLocation struct {
 	VehiclesType                 string                 `json:"vehiclesType" bson:"vehiclesType"`
 	BusinessInformation          *BusinessInformation   `json:"businessInformation,omitempty" bson:"businessInformation,omitempty"`
 	CustomerInformation          *CustomerInformation   `json:"customerInformation,omitempty" bson:"customerInformation,omitempty"`
-	GuardsRoleAndResponsiblities string                 `json:"guardsRoleAndResponsiblities" bson:"guardsRoleAndResponsiblities"`
+	GuardsRoleAndResponsiblities *string                `json:"guardsRoleAndResponsiblities,omitempty" bson:"guardsRoleAndResponsiblities,omitempty"`
 	NeededHours                  int64                  `json:"neededHours" bson:"neededHours"`
 	IsMulitpleDays               IsMulitpleDays         `json:"isMulitpleDays" bson:"isMulitpleDays"`
 	WillNeedPatrolServices       bool                   `json:"willNeedPatrolServices" bson:"willNeedPatrolServices"`

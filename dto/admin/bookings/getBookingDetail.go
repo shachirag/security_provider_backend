@@ -176,7 +176,7 @@ type OnSiteLocation struct {
 	BookingNewType               string                    `json:"bookingNewType" bson:"bookingNewType"`
 	IsGateCode                   *string                   `json:"isGateCode,omitempty" bson:"isGateCode,omitempty"`
 	Notes                        *string                   `json:"notes,omitempty" bson:"notes,omitempty"`
-	GuardsRoleAndResponsiblities string                    `json:"guardsRoleAndResponsiblities" bson:"guardsRoleAndResponsiblities"`
+	GuardsRoleAndResponsiblities *string                   `json:"guardsRoleAndResponsiblities,omitempty" bson:"guardsRoleAndResponsiblities,omitempty"`
 	NeededHours                  int64                     `json:"neededHours" bson:"neededHours"`
 	IsMulitpleDays               IsMulitpleDays            `json:"isMulitpleDays" bson:"isMulitpleDays"`
 	WillNeedPatrolServices       bool                      `json:"willNeedPatrolServices" bson:"willNeedPatrolServices"`

@@ -45,7 +45,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 	var noOfSuvs *int64
 	var noOfVehicles *int64
 	var vehiclesType string
-	var guardsRoleAndResponsiblities string
+	var guardsRoleAndResponsiblities *string
 	var willNeedPatrolServices bool
 	var neededHours int64
 	var isMulitpleDaysStatus bool

@@ -139,7 +139,7 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 		var noOfLuvs *int64
 		var noOfSuvs *int64
 		var vehiclesType string
-		var guardsRoleAndResponsiblities string
+		var guardsRoleAndResponsiblities *string
 		var willNeedPatrolServices bool
 		var neededHours int64
 		var arrivalTime *time.Time

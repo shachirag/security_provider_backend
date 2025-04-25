@@ -43,7 +43,7 @@ type Location struct {
 	BookingNewType               string                 `json:"bookingNewType" bson:"bookingNewType"`
 	IsGateCode                   *string                `json:"isGateCode" bson:"isGateCode"`
 	Notes                        *string                `json:"notes,omitempty" bson:"notes,omitempty"`
-	GuardsRoleAndResponsiblities string                 `json:"guardsRoleAndResponsiblities" bson:"guardsRoleAndResponsiblities"`
+	GuardsRoleAndResponsiblities *string                `json:"guardsRoleAndResponsiblities" bson:"guardsRoleAndResponsiblities"`
 	NeededHours                  int64                  `json:"neededHours" bson:"neededHours"`
 	IsMulitpleDays               IsMulitpleDays         `json:"isMulitpleDays" bson:"isMulitpleDays"`
 	WillNeedPatrolServices       bool                   `json:"willNeedPatrolServices" bson:"willNeedPatrolServices"`
