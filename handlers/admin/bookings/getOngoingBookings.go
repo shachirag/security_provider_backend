@@ -375,7 +375,7 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 			toDateEntourage = *booking.Entourage.IsMulitpleDays.ToDate
 		}
 
-		if booking.Entourage != nil && booking.Entourage.IsMulitpleDays != nil && booking.DateTime != nil {
+		if booking.Entourage != nil && booking.DateTime != nil {
 			dateTimeEntourage = *booking.DateTime
 		}
 

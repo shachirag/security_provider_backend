@@ -3,6 +3,7 @@ package securityGuardHandler
 import (
 	"context"
 	"fmt"
+	"math/rand"
 	"strings"
 	"time"
 
@@ -18,9 +19,9 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
-// const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 
-const charset = "11111111"
+// const charset = "11111111"
 
 var ctx = context.Background()
 
@@ -159,13 +160,13 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 		})
 	}
 
-	// password := make([]byte, 8)
+	password := make([]byte, 8)
 
-	// for i := range password {
-	// 	password[i] = charset[rand.Intn(len(charset))]
-	// }
+	for i := range password {
+		password[i] = charset[rand.Intn(len(charset))]
+	}
 
-	password := "Hi@12345"
+	// password := "Hi@12345"
 
 	hashPass, err := bcrypt.GenerateFromPassword([]byte(password), 12)
 	if err != nil {
@@ -175,13 +176,13 @@ func AddSecurityGuard(c *fiber.Ctx) error {
 		})
 	}
 
-	// _, err = utils.SendEmailToGuardForPassword(data.Email, data.FirstName+" "+data.LastName, string(password))
-	// if err != nil {
-	// 	return c.Status(500).JSON(securityGuard.AddSecurityGuardResDto{
-	// 		Status:  false,
-	// 		Message: "Internal server error, sending email: " + err.Error(),
-	// 	})
-	// }
+	_, err = utils.SendEmailToGuardForPassword(data.Email, data.FirstName+" "+data.LastName, string(password))
+	if err != nil {
+		return c.Status(500).JSON(securityGuard.AddSecurityGuardResDto{
+			Status:  false,
+			Message: "Internal server error, sending email: " + err.Error(),
+		})
+	}
 
 	guardId := primitive.NewObjectID()
 	securityGuardData = entity.SecurityGuardEntity{
