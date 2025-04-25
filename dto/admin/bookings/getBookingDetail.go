@@ -55,6 +55,7 @@ type Entourage struct {
 	PolyLines             []PolyLines          `json:"polyLines" bson:"polyLines"`
 	MoreLocations         []MoreLocations      `json:"moreLocations" bson:"moreLocations"`
 	BookingNewType        string               `json:"bookingNewType" bson:"bookingNewType"`
+	Notes                 *string              `json:"notes,omitempty" bson:"notes,omitempty"`
 	IsGateCode            *string              `json:"isGateCode,omitempty" bson:"isGateCode,omitempty"`
 	BusinessInformation   *BusinessInformation `json:"businessInformation,omitempty" bson:"businessInformation,omitempty"`
 	CustomerInformation   *CustomerInformation `json:"customerInformation,omitempty" bson:"busincustomerInformationessInformation,omitempty"`
@@ -173,6 +174,7 @@ type OnSiteLocation struct {
 	CustomerInformation          *CustomerInformation      `json:"customerInformation,omitempty" bson:"customerInformation,omitempty"`
 	BookingNewType               string                    `json:"bookingNewType" bson:"bookingNewType"`
 	IsGateCode                   *string                   `json:"isGateCode,omitempty" bson:"isGateCode,omitempty"`
+	Notes                        *string                   `json:"notes,omitempty" bson:"notes,omitempty"`
 	GuardsRoleAndResponsiblities string                    `json:"guardsRoleAndResponsiblities" bson:"guardsRoleAndResponsiblities"`
 	NeededHours                  int64                     `json:"neededHours" bson:"neededHours"`
 	IsMulitpleDays               IsMulitpleDays            `json:"isMulitpleDays" bson:"isMulitpleDays"`

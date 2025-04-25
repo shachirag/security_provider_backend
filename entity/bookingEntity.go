@@ -177,6 +177,7 @@ type GuardCurrentLocation struct {
 type OnSiteLocation struct {
 	BookingNewType               string                 `json:"bookingNewType" bson:"bookingNewType"`
 	IsGateCode                   *string                `json:"isGateCode,omitempty" bson:"isGateCode,omitempty"`
+	Notes                   	 *string                `json:"notes,omitempty" bson:"notes,omitempty"`
 	DressCode                    DressCode              `json:"dressCode" bson:"dressCode"`
 	NoOfVehicles                 *int64                 `json:"noOfVehicles,omitempty" bson:"noOfVehicles,omitempty"`
 	NoOfSUVs                     *int64                 `json:"noOfSUVs,omitempty" bson:"noOfSUVs,omitempty"`
@@ -211,6 +212,7 @@ type Entourage struct {
 	BusinessInformation   *BusinessInformationEntourage `json:"businessInformation,omitempty" bson:"businessInformation,omitempty"`
 	BookingNewType        string                        `json:"bookingNewType" bson:"bookingNewType"`
 	IsGateCode            *string                       `json:"isGateCode,omitempty" bson:"isGateCode,omitempty"`
+	Notes                 *string                       `json:"notes,omitempty" bson:"notes,omitempty"`
 	IsMoreThanOneLocation bool                          `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
 	PolyLines             []PolyLines                   `json:"polyLines" bson:"polyLines"`
 	MoreLocations         []MoreLocations               `json:"moreLocations" bson:"moreLocations"`

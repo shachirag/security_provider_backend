@@ -78,7 +78,8 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 	var customerAddressEntourage *bookings.CustomerInformation
 	var isGateCodeEntourage *string
 	var bookingNewTypeEntourage string
-
+	var notesOnsite *string
+	var notesEntourage *string
 	var businessAddressOnsite *bookings.BusinessInformation
 	var customerAddressOnsite *bookings.CustomerInformation
 	var isGateCodeOnsite *string
@@ -126,6 +127,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 				}
 			}
 			isGateCodeOnsite = booking.OnSiteLocation.IsGateCode
+			notesOnsite = booking.OnSiteLocation.Notes
 			bookingNewTypeOnsite = booking.OnSiteLocation.BookingNewType
 
 			arrivalTime = booking.OnSiteLocation.IsMulitpleDays.ArrivalTime
@@ -227,6 +229,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			}
 
 			isGateCodeEntourage = booking.Entourage.IsGateCode
+			notesEntourage = booking.Entourage.Notes
 			bookingNewTypeEntourage = booking.Entourage.BookingNewType
 
 			for _, polyLine := range booking.Entourage.PolyLines {
@@ -435,6 +438,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 				Name:  dressNameNonPackage,
 				Image: dressImageNonPackage,
 			},
+			Notes:                 notesEntourage,
 			NonPackage:            entourageNonPackage,
 			Package:               entouragePackage,
 			PolyLines:             entouragePolylines,
@@ -458,6 +462,7 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			BusinessInformation:          businessAddressOnsite,
 			CustomerInformation:          customerAddressOnsite,
 			IsGateCode:                   isGateCodeOnsite,
+			Notes:                        notesOnsite,
 			BookingNewType:               bookingNewTypeOnsite,
 			GuardsRoleAndResponsiblities: guardsRoleAndResponsiblities,
 			NeededHours:                  neededHours,

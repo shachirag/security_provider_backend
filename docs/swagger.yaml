@@ -459,6 +459,8 @@ definitions:
         type: array
       nonPackage:
         $ref: '#/definitions/bookings.NonPackage'
+      notes:
+        type: string
       package:
         $ref: '#/definitions/bookings.Package'
       polyLines:
@@ -819,6 +821,8 @@ definitions:
         type: integer
       noOfVehicles:
         type: integer
+      notes:
+        type: string
       polyLines:
         items:
           $ref: '#/definitions/bookings.PolyLines'
@@ -1566,6 +1570,8 @@ definitions:
         items:
           $ref: '#/definitions/entourage.MoreLocations'
         type: array
+      notes:
+        type: string
       polyLine:
         items:
           $ref: '#/definitions/entourage.PolyLine'
@@ -3343,6 +3349,8 @@ definitions:
         type: integer
       noOfVehicles:
         type: integer
+      notes:
+        type: string
       polyLine:
         items:
           $ref: '#/definitions/onsiteProtection.PolyLine'

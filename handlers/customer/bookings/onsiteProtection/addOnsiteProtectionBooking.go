@@ -293,6 +293,7 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 						Status:         data.Location.WillGuardLeaveProperty.Status,
 						OtherLocations: &otherLocationAddress,
 					},
+					Notes: data.Location.Notes,
 					Site: entity.Site{
 						Coordinates: []float64{data.Location.Site.SiteLng, data.Location.Site.SiteLat},
 						Type:        "Point",
@@ -343,6 +344,7 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 					Image: data.Location.DressCode.Image,
 					Name:  data.Location.DressCode.Name,
 				},
+				Notes:                        data.Location.Notes,
 				NoOfVehicles:                 data.Location.NoOfVehicles,
 				NoOfSUVs:                     data.Location.NoOfSUVs,
 				NoOfLuvs:                     data.Location.NoOfLuvs,

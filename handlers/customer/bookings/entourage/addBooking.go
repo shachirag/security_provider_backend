@@ -207,6 +207,7 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 				Name:  data.Entourage.DressCode.Name,
 				Image: data.Entourage.DressCode.Image,
 			},
+			Notes:                 data.Entourage.Notes,
 			IsMoreThanOneLocation: data.Entourage.IsMoreThanOneLocation,
 			PolyLines: []entity.PolyLines{
 				{

@@ -171,6 +171,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var dressName string
 	var dressImage string
 	var noOfGuards int64
+	var notesOnsite *string
 	var noOfVehicles *int64
 	var noOfLuvs *int64
 	var noOfSuvs *int64
@@ -202,6 +203,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var isGateCodeEntourage *string
 	var bookingNewTypeEntourage string
 
+	var notesEntourage *string
 	var businessAddressOnsite *bookings.BusinessInformation
 	var customerAddressOnsite *bookings.CustomerInformation
 	var isGateCodeOnsite *string
@@ -250,6 +252,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 			}
 
 			isGateCodeOnsite = booking.OnSiteLocation.IsGateCode
+			notesOnsite = booking.OnSiteLocation.Notes
 			bookingNewTypeOnsite = booking.OnSiteLocation.BookingNewType
 			arrivalTime = booking.OnSiteLocation.IsMulitpleDays.ArrivalTime
 			arrivalTimeForEachDay = booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay
@@ -348,6 +351,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 			}
 
 			isGateCodeEntourage = booking.Entourage.IsGateCode
+			notesEntourage = booking.Entourage.Notes
 			bookingNewTypeEntourage = booking.Entourage.BookingNewType
 
 			for _, polyLine := range booking.Entourage.PolyLines {
@@ -530,6 +534,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 				Name:  dressName,
 				Image: dressImage,
 			},
+			Notes:                        notesOnsite,
 			NoOfVehicles:                 noOfVehicles,
 			NoOfGuards:                   noOfGuards,
 			NoOfSUVs:                     noOfSuvs,
@@ -567,6 +572,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 				Name:  dressNameNonPackage,
 				Image: dressImageNonPackage,
 			},
+			Notes:                 notesEntourage,
 			Package:               entouragePackage,
 			NonPackage:            entourageNonPackage,
 			PolyLines:             entouragePolylines,

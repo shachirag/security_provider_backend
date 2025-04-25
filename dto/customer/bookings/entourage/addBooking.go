@@ -17,6 +17,7 @@ type Entourage struct {
 	IsMoreThanOneLocation bool                  `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
 	BookingNewType        string                `json:"bookingNewType" bson:"bookingNewType"`
 	IsGateCode            *string               `json:"isGateCode,omitempty" bson:"isGateCode,omitempty"`
+	Notes                 *string                `json:"notes,omitempty" bson:"notes,omitempty"`
 	BusinesssInformation  *BusinesssInformation `json:"businesssInformation,omitempty" bson:"businesssInformation,omitempty"`
 	CustomerInformation   *CustomerInformation  `json:"customerInformation,omitempty" bson:"customerInformation,omitempty"`
 	PolyLine              []PolyLine            `json:"polyLine" bson:"polyLine"`

@@ -4819,6 +4819,9 @@
                 "nonPackage": {
                     "$ref": "#/definitions/bookings.NonPackage"
                 },
+                "notes": {
+                    "type": "string"
+                },
                 "package": {
                     "$ref": "#/definitions/bookings.Package"
                 },
@@ -5364,6 +5367,9 @@
                 },
                 "noOfVehicles": {
                     "type": "integer"
+                },
+                "notes": {
+                    "type": "string"
                 },
                 "polyLines": {
                     "type": "array",
@@ -6519,6 +6525,9 @@
                     "items": {
                         "$ref": "#/definitions/entourage.MoreLocations"
                     }
+                },
+                "notes": {
+                    "type": "string"
                 },
                 "polyLine": {
                     "type": "array",
@@ -9254,6 +9263,9 @@
                 },
                 "noOfVehicles": {
                     "type": "integer"
+                },
+                "notes": {
+                    "type": "string"
                 },
                 "polyLine": {
                     "type": "array",

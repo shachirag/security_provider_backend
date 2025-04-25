@@ -4826,6 +4826,9 @@ const docTemplate = `{
                 "nonPackage": {
                     "$ref": "#/definitions/bookings.NonPackage"
                 },
+                "notes": {
+                    "type": "string"
+                },
                 "package": {
                     "$ref": "#/definitions/bookings.Package"
                 },
@@ -5371,6 +5374,9 @@ const docTemplate = `{
                 },
                 "noOfVehicles": {
                     "type": "integer"
+                },
+                "notes": {
+                    "type": "string"
                 },
                 "polyLines": {
                     "type": "array",
@@ -6526,6 +6532,9 @@ const docTemplate = `{
                     "items": {
                         "$ref": "#/definitions/entourage.MoreLocations"
                     }
+                },
+                "notes": {
+                    "type": "string"
                 },
                 "polyLine": {
                     "type": "array",
@@ -9261,6 +9270,9 @@ const docTemplate = `{
                 },
                 "noOfVehicles": {
                     "type": "integer"
+                },
+                "notes": {
+                    "type": "string"
                 },
                 "polyLine": {
                     "type": "array",
