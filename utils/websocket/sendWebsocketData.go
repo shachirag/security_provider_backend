@@ -7,7 +7,6 @@ import (
 	"security_provider_backend/database"
 	"security_provider_backend/entity"
 	"strings"
-	"time"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/apigatewaymanagementapi"
@@ -192,8 +191,8 @@ func sendConnectionIDToAPIGateway(connectionID string, data *[]byte) error {
 		Data:         *data,
 	}
 
-	istLocation, _ := time.LoadLocation("Asia/Kolkata")
-	currentTime := time.Now().In(istLocation).Format("2006-01-02 15:04:05")
+	// istLocation, _ := time.LoadLocation("Asia/Kolkata")
+	// currentTime := time.Now().In(istLocation).Format("2006-01-02 15:04:05")
 
 	_, err := database.GetApiClient().PostToConnection(ctx, input)
 	if err != nil {
@@ -202,10 +201,10 @@ func sendConnectionIDToAPIGateway(connectionID string, data *[]byte) error {
 			database.GetCollection("websocketConnection").DeleteOne(ctx, filter)
 		}
 
-		fmt.Printf("[%s IST], Error: connectionID: %s, data: %s, error: %v\n", currentTime, connectionID, string(*data), err)
+		// fmt.Printf("[%s IST], Error: connectionID: %s, data: %s, error: %v\n", currentTime, connectionID, string(*data), err)
 		return err
 	}
 
-	fmt.Printf("%s IST] Success: connectionID: %s, data: %s\n", currentTime, connectionID, string(*data))
+	// fmt.Printf("%s IST] Success: connectionID: %s, data: %s\n", currentTime, connectionID, string(*data))
 	return nil
 }

@@ -53,60 +53,81 @@ func GetPastBookings(c *fiber.Ctx) error {
 	customerIds := []primitive.ObjectID{}
 	var bookingData []guardBookings.GetPastBookingRes
 	for cursor.Next(ctx) {
-		var guard entity.BookingEntity
-		if err := cursor.Decode(&guard); err != nil {
+		var booking entity.BookingEntity
+		if err := cursor.Decode(&booking); err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.PastBookingResData{
 				Status:  false,
 				Message: "Failed to decode past bookings data: " + err.Error(),
 			})
 		}
 
-		customerIds = append(customerIds, guard.CustomerId)
+		customerIds = append(customerIds, booking.CustomerId)
 
 		var bookingDateTime, bookingFromDateTime, bookingToDateTime *time.Time
-		if guard.Type == "Onsite Protection" && guard.OnSiteLocation != nil {
-			if guard.OnSiteLocation.IsMulitpleDays.Status {
-				if guard.OnSiteLocation.IsMulitpleDays.FromDate != nil {
-					bookingFromDateTime = guard.OnSiteLocation.IsMulitpleDays.FromDate
+		if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
+			if booking.OnSiteLocation.IsMulitpleDays.Status {
+				if booking.OnSiteLocation.IsMulitpleDays.FromDate != nil {
+					bookingFromDateTime = booking.OnSiteLocation.IsMulitpleDays.FromDate
 				} else {
 					bookingFromDateTime = nil
 				}
-				if guard.OnSiteLocation.IsMulitpleDays.ToDate != nil {
-					bookingToDateTime = guard.OnSiteLocation.IsMulitpleDays.ToDate
+				if booking.OnSiteLocation.IsMulitpleDays.ToDate != nil {
+					bookingToDateTime = booking.OnSiteLocation.IsMulitpleDays.ToDate
 				} else {
 					bookingToDateTime = nil
 				}
 			} else {
-				if guard.DateTime != nil {
-					bookingDateTime = guard.DateTime
+				if booking.DateTime != nil {
+					bookingDateTime = booking.DateTime
+				} else {
+					bookingDateTime = nil
+				}
+			}
+		} else if booking.Type == "Entourage" && booking.Entourage != nil && booking.Entourage.IsMulitpleDays != nil {
+			if booking.Entourage.IsMulitpleDays.Status {
+				if booking.Entourage.IsMulitpleDays.FromDate != nil {
+					bookingFromDateTime = booking.Entourage.IsMulitpleDays.FromDate
+				} else {
+					bookingFromDateTime = nil
+				}
+				if booking.Entourage.IsMulitpleDays.ToDate != nil {
+					bookingToDateTime = booking.Entourage.IsMulitpleDays.ToDate
+				} else {
+					bookingToDateTime = nil
+				}
+			} else {
+				if booking.DateTime != nil {
+					bookingDateTime = booking.DateTime
 				} else {
 					bookingDateTime = nil
 				}
 			}
 		} else {
-			if guard.DateTime != nil {
-				bookingDateTime = guard.DateTime
+			if booking.DateTime != nil {
+				bookingDateTime = booking.DateTime
 			} else {
 				bookingDateTime = nil
 			}
 		}
 
 		var isMultileDays *bool
-		if guard.Type == "Onsite Protection" && guard.OnSiteLocation != nil {
-			isMultileDays = &guard.OnSiteLocation.IsMulitpleDays.Status
+		if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
+			isMultileDays = &booking.OnSiteLocation.IsMulitpleDays.Status
+		} else if booking.Type == "Entourage" && booking.Entourage != nil && booking.Entourage.IsMulitpleDays != nil {
+			isMultileDays = &booking.Entourage.IsMulitpleDays.Status
 		} else {
 			isMultileDays = nil
 		}
 
 		bookingData = append(bookingData, guardBookings.GetPastBookingRes{
-			Id:                  guard.Id,
-			Type:                guard.Type,
+			Id:                  booking.Id,
+			Type:                booking.Type,
 			BookingDateTime:     bookingDateTime,
 			IsMultipleDays:      isMultileDays,
 			BookingFromDateTime: bookingFromDateTime,
 			BookingToDateTime:   bookingToDateTime,
-			TotalAmount:         guard.Price.TotalAmount,
-			Status:              guard.Status,
+			TotalAmount:         booking.Price.TotalAmount,
+			Status:              booking.Status,
 		})
 	}
 

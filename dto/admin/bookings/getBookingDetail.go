@@ -57,6 +57,7 @@ type Entourage struct {
 	BookingNewType        string               `json:"bookingNewType" bson:"bookingNewType"`
 	Notes                 *string              `json:"notes,omitempty" bson:"notes,omitempty"`
 	IsGateCode            *string              `json:"isGateCode,omitempty" bson:"isGateCode,omitempty"`
+	IsMulitpleDays        *IsMulitpleDays      `json:"isMulitpleDays,omitempty" bson:"isMulitpleDays,omitempty"`
 	BusinessInformation   *BusinessInformation `json:"businessInformation,omitempty" bson:"businessInformation,omitempty"`
 	CustomerInformation   *CustomerInformation `json:"customerInformation,omitempty" bson:"busincustomerInformationessInformation,omitempty"`
 }

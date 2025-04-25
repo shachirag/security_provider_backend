@@ -150,6 +150,25 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 					bookingDateTime = nil
 				}
 			}
+		} else if booking.Type == "Entourage" && booking.Entourage != nil && booking.Entourage.IsMulitpleDays != nil {
+			if booking.Entourage.IsMulitpleDays.Status {
+				if booking.Entourage.IsMulitpleDays.FromDate != nil {
+					bookingFromDateTime = booking.Entourage.IsMulitpleDays.FromDate
+				} else {
+					bookingFromDateTime = nil
+				}
+				if booking.Entourage.IsMulitpleDays.ToDate != nil {
+					bookingToDateTime = booking.Entourage.IsMulitpleDays.ToDate
+				} else {
+					bookingToDateTime = nil
+				}
+			} else {
+				if booking.DateTime != nil {
+					bookingDateTime = booking.DateTime
+				} else {
+					bookingDateTime = nil
+				}
+			}
 		} else {
 			if booking.DateTime != nil {
 				bookingDateTime = booking.DateTime
@@ -161,6 +180,8 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 		var isMultileDays *bool
 		if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
 			isMultileDays = &booking.OnSiteLocation.IsMulitpleDays.Status
+		} else if booking.Type == "Entourage" && booking.Entourage != nil && booking.Entourage.IsMulitpleDays != nil {
+			isMultileDays = &booking.Entourage.IsMulitpleDays.Status
 		} else {
 			isMultileDays = nil
 		}

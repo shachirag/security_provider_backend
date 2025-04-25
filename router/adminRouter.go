@@ -46,7 +46,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 	dashboard.Get("/get-counts", dashboardHandler.CountAll)
 
 	securityGuard := admin.Group("/securityGuard")
-	// securityGuard.Use(jwt, middlewares.Data)
+	securityGuard.Use(jwt, middlewares.Data)
 	securityGuard.Post("/add-security-guard", securityGuardHandler.AddSecurityGuard)
 	securityGuard.Put("/update-security-guard/:id", securityGuardHandler.UpdateSecurityGuard)
 	securityGuard.Delete("/delete-security-guard/:id", securityGuardHandler.DeleteSecurityGuard)

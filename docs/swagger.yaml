@@ -1556,7 +1556,7 @@ definitions:
     properties:
       bookingNewType:
         type: string
-      businesssInformation:
+      businessInformation:
         $ref: '#/definitions/entourage.BusinesssInformation'
       customerInformation:
         $ref: '#/definitions/entourage.CustomerInformation'
@@ -1566,6 +1566,8 @@ definitions:
         type: string
       isMoreThanOneLocation:
         type: boolean
+      isMulitpleDays:
+        $ref: '#/definitions/entourage.IsMulitpleDays'
       moreLocations:
         items:
           $ref: '#/definitions/entourage.MoreLocations'
@@ -1639,6 +1641,23 @@ definitions:
       image:
         type: string
       name:
+        type: string
+    type: object
+  entourage.IsMulitpleDays:
+    properties:
+      arrivalTime:
+        type: string
+      arrivalTimeForEachDay:
+        type: string
+      dateTime:
+        type: string
+      endTimeForEachDay:
+        type: string
+      fromDate:
+        type: string
+      status:
+        type: boolean
+      toDate:
         type: string
     type: object
   entourage.MoreLocations:

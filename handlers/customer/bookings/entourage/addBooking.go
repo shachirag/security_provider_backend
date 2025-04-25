@@ -7,6 +7,7 @@ import (
 
 	"security_provider_backend/database"
 	"security_provider_backend/dto/customer/bookings/entourage"
+	"security_provider_backend/dto/customer/bookings/onsiteProtection"
 	"security_provider_backend/entity"
 	stripedetailsHandler "security_provider_backend/handlers/customer/stripeHandler"
 	"security_provider_backend/utils"
@@ -79,6 +80,74 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 			Status:  false,
 			Message: "Failed to parse dateTime date: " + err.Error(),
 		})
+	}
+
+	var fromDate time.Time
+	if data.Entourage.IsMulitpleDays != nil {
+		if data.Entourage.IsMulitpleDays.FromDate != nil {
+			fromDate, err = time.Parse(time.DateTime, *data.Entourage.IsMulitpleDays.FromDate)
+			if err != nil {
+				return c.Status(fiber.StatusInternalServerError).JSON(entourage.AddBookingResDto{
+					Status:  false,
+					Message: "Failed to parse FromDate date: " + err.Error(),
+				})
+			}
+		}
+	}
+
+	var toDate time.Time
+	if data.Entourage.IsMulitpleDays != nil {
+		if data.Entourage.IsMulitpleDays.ToDate != nil {
+			toDate, err = time.Parse(time.DateTime, *data.Entourage.IsMulitpleDays.ToDate)
+			if err != nil {
+				return c.Status(fiber.StatusInternalServerError).JSON(entourage.AddBookingResDto{
+					Status:  false,
+					Message: "Failed to parse toDate date: " + err.Error(),
+				})
+			}
+		}
+	}
+
+	var arrivalTime *time.Time
+	if data.Entourage.IsMulitpleDays != nil {
+		if data.Entourage.IsMulitpleDays.ArrivalTime != nil {
+			parsedArrivalTime, err := time.Parse(time.TimeOnly, *data.Entourage.IsMulitpleDays.ArrivalTime)
+			if err != nil {
+				return c.Status(400).JSON(entourage.AddBookingResDto{
+					Status:  false,
+					Message: fmt.Sprintf("Invalid arrivalTime format: %v", err),
+				})
+			}
+			arrivalTime = &parsedArrivalTime
+		}
+	}
+
+	var arrivalTimeForEachDay *time.Time
+	if data.Entourage.IsMulitpleDays != nil {
+		if data.Entourage.IsMulitpleDays.ArrivalTimeForEachDay != nil {
+			parsedArrivalTimeForEachDay, err := time.Parse(time.TimeOnly, *data.Entourage.IsMulitpleDays.ArrivalTimeForEachDay)
+			if err != nil {
+				return c.Status(400).JSON(entourage.AddBookingResDto{
+					Status:  false,
+					Message: fmt.Sprintf("Invalid arrivalTimeForEachDay format: %v", err),
+				})
+			}
+			arrivalTimeForEachDay = &parsedArrivalTimeForEachDay
+		}
+	}
+
+	var endTimeForEachDay *time.Time
+	if data.Entourage.IsMulitpleDays != nil {
+		if data.Entourage.IsMulitpleDays.EndTimeForEachDay != nil {
+			parsedEndTimeForEachDay, err := time.Parse(time.TimeOnly, *data.Entourage.IsMulitpleDays.EndTimeForEachDay)
+			if err != nil {
+				return c.Status(400).JSON(entourage.AddBookingResDto{
+					Status:  false,
+					Message: fmt.Sprintf("Invalid EndTimeForEachDay format: %v", err),
+				})
+			}
+			endTimeForEachDay = &parsedEndTimeForEachDay
+		}
 	}
 
 	var polylines []entity.PolyLine
@@ -175,69 +244,210 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 	}
 
 	otp := utils.Generate4DigitOtp()
-	fmt.Println("235")
-	id := primitive.NewObjectID()
-	bookingEntity = entity.BookingEntity{
-		Id:                 id,
-		GuardType:          data.GuardType,
-		Type:               "Entourage",
-		GuardOverTimePrice: data.GuardOverTimePrice,
-		BookingId:          bookingId,
-		Reason:             data.Purpose,
-		CustomerId:         customerID,
-		Otp:                otp,
-		DateTime:           &dateTime,
-		Price: entity.Price{
-			SubTotal:    data.Price.SubTotal,
-			MichTax:     data.Price.MichTax,
-			FedTax:      data.Price.FedTax,
-			TotalTaxes:  data.Price.TotalTaxes,
-			TotalAmount: data.Price.TotalAmount,
-			Entourage: &entity.EntouragePrice{
-				Package:    packageDetails,
-				NonPackage: nonPackageDetails,
-				CompanyVehicle: entity.CompanyVehicle{
-					NeedCompanyVehicle: needCompanyVehicle,
-					VehicleName:        vehicleNamePackage,
-					AddionalCharges:    additionalCharges,
+
+	var bookingEntities []entity.BookingEntity
+	if data.Entourage.IsMulitpleDays != nil {
+		if data.Entourage.IsMulitpleDays.Status {
+			for day := fromDate; !day.After(toDate); day = day.Add(24 * time.Hour) {
+				bookingIdWithSuffix := fmt.Sprintf("%s-%d", bookingId, int(day.Sub(fromDate).Hours()/24)+1)
+				bookingEntity = entity.BookingEntity{
+					Id:                 primitive.NewObjectID(),
+					GuardType:          data.GuardType,
+					Type:               "Entourage",
+					GuardOverTimePrice: data.GuardOverTimePrice,
+					BookingId:          bookingId,
+					BookingGroupId:     &bookingIdWithSuffix,
+					Reason:             data.Purpose,
+					CustomerId:         customerID,
+					Otp:                otp,
+					DateTime:           &dateTime,
+					Price: entity.Price{
+						SubTotal:    data.Price.SubTotal,
+						MichTax:     data.Price.MichTax,
+						FedTax:      data.Price.FedTax,
+						TotalTaxes:  data.Price.TotalTaxes,
+						TotalAmount: data.Price.TotalAmount,
+						Entourage: &entity.EntouragePrice{
+							Package:    packageDetails,
+							NonPackage: nonPackageDetails,
+							CompanyVehicle: entity.CompanyVehicle{
+								NeedCompanyVehicle: needCompanyVehicle,
+								VehicleName:        vehicleNamePackage,
+								AddionalCharges:    additionalCharges,
+							},
+						},
+					},
+					Entourage: &entity.Entourage{
+						DressCode: entity.DressCode{
+							Name:  data.Entourage.DressCode.Name,
+							Image: data.Entourage.DressCode.Image,
+						},
+						Notes:                 data.Entourage.Notes,
+						IsMoreThanOneLocation: data.Entourage.IsMoreThanOneLocation,
+						PolyLines: []entity.PolyLines{
+							{
+								Id:       primitive.NewObjectID(),
+								Status:   true,
+								PolyLine: polylines,
+							},
+						},
+						IsMulitpleDays: &entity.IsMulitpleDays{
+							Status:                data.Entourage.IsMulitpleDays.Status,
+							ArrivalTime:           arrivalTime,
+							ArrivalTimeForEachDay: arrivalTimeForEachDay,
+							EndTimeForEachDay:     endTimeForEachDay,
+							FromDate:              &fromDate,
+							ToDate:                &toDate,
+						},
+						BusinessInformation: businessAddress,
+						CustomerInformation: customerAddress,
+						IsGateCode:          data.Entourage.IsGateCode,
+						BookingNewType:      data.Entourage.BookingNewType,
+						MoreLocations:       moreLocations,
+					},
+					PaymentStatus:                        "initiated",
+					Status:                               "pending",
+					OngoingStatus:                        "pending",
+					GuardNearByNotificationSent:          false,
+					GuardNearDestinationNotificationSent: false,
+					CreatedAt:                            time.Now().UTC(),
+					UpdatedAt:                            time.Now().UTC(),
+				}
+				bookingEntities = append(bookingEntities, bookingEntity)
+			}
+		} else {
+			bookingEntity = entity.BookingEntity{
+				Id:                 primitive.NewObjectID(),
+				GuardType:          data.GuardType,
+				Type:               "Entourage",
+				GuardOverTimePrice: data.GuardOverTimePrice,
+				BookingId:          bookingId,
+				Reason:             data.Purpose,
+				CustomerId:         customerID,
+				Otp:                otp,
+				DateTime:           &dateTime,
+				Price: entity.Price{
+					SubTotal:    data.Price.SubTotal,
+					MichTax:     data.Price.MichTax,
+					FedTax:      data.Price.FedTax,
+					TotalTaxes:  data.Price.TotalTaxes,
+					TotalAmount: data.Price.TotalAmount,
+					Entourage: &entity.EntouragePrice{
+						Package:    packageDetails,
+						NonPackage: nonPackageDetails,
+						CompanyVehicle: entity.CompanyVehicle{
+							NeedCompanyVehicle: needCompanyVehicle,
+							VehicleName:        vehicleNamePackage,
+							AddionalCharges:    additionalCharges,
+						},
+					},
+				},
+				Entourage: &entity.Entourage{
+					DressCode: entity.DressCode{
+						Name:  data.Entourage.DressCode.Name,
+						Image: data.Entourage.DressCode.Image,
+					},
+					Notes:                 data.Entourage.Notes,
+					IsMoreThanOneLocation: data.Entourage.IsMoreThanOneLocation,
+					PolyLines: []entity.PolyLines{
+						{
+							Id:       primitive.NewObjectID(),
+							Status:   true,
+							PolyLine: polylines,
+						},
+					},
+					IsMulitpleDays: &entity.IsMulitpleDays{
+						Status:                data.Entourage.IsMulitpleDays.Status,
+						ArrivalTime:           arrivalTime,
+						ArrivalTimeForEachDay: arrivalTimeForEachDay,
+						EndTimeForEachDay:     endTimeForEachDay,
+						FromDate:              &fromDate,
+						ToDate:                &toDate,
+					},
+					BusinessInformation: businessAddress,
+					CustomerInformation: customerAddress,
+					IsGateCode:          data.Entourage.IsGateCode,
+					BookingNewType:      data.Entourage.BookingNewType,
+					MoreLocations:       moreLocations,
+				},
+				PaymentStatus:                        "initiated",
+				Status:                               "pending",
+				OngoingStatus:                        "pending",
+				GuardNearByNotificationSent:          false,
+				GuardNearDestinationNotificationSent: false,
+				CreatedAt:                            time.Now().UTC(),
+				UpdatedAt:                            time.Now().UTC(),
+			}
+			bookingEntities = append(bookingEntities, bookingEntity)
+		}
+	} else {
+		bookingEntity = entity.BookingEntity{
+			Id:                 primitive.NewObjectID(),
+			GuardType:          data.GuardType,
+			Type:               "Entourage",
+			GuardOverTimePrice: data.GuardOverTimePrice,
+			BookingId:          bookingId,
+			Reason:             data.Purpose,
+			CustomerId:         customerID,
+			Otp:                otp,
+			DateTime:           &dateTime,
+			Price: entity.Price{
+				SubTotal:    data.Price.SubTotal,
+				MichTax:     data.Price.MichTax,
+				FedTax:      data.Price.FedTax,
+				TotalTaxes:  data.Price.TotalTaxes,
+				TotalAmount: data.Price.TotalAmount,
+				Entourage: &entity.EntouragePrice{
+					Package:    packageDetails,
+					NonPackage: nonPackageDetails,
+					CompanyVehicle: entity.CompanyVehicle{
+						NeedCompanyVehicle: needCompanyVehicle,
+						VehicleName:        vehicleNamePackage,
+						AddionalCharges:    additionalCharges,
+					},
 				},
 			},
-		},
-		Entourage: &entity.Entourage{
-			DressCode: entity.DressCode{
-				Name:  data.Entourage.DressCode.Name,
-				Image: data.Entourage.DressCode.Image,
-			},
-			Notes:                 data.Entourage.Notes,
-			IsMoreThanOneLocation: data.Entourage.IsMoreThanOneLocation,
-			PolyLines: []entity.PolyLines{
-				{
-					Id:       primitive.NewObjectID(),
-					Status:   true,
-					PolyLine: polylines,
+			Entourage: &entity.Entourage{
+				DressCode: entity.DressCode{
+					Name:  data.Entourage.DressCode.Name,
+					Image: data.Entourage.DressCode.Image,
 				},
+				Notes:                 data.Entourage.Notes,
+				IsMoreThanOneLocation: data.Entourage.IsMoreThanOneLocation,
+				PolyLines: []entity.PolyLines{
+					{
+						Id:       primitive.NewObjectID(),
+						Status:   true,
+						PolyLine: polylines,
+					},
+				},
+				BusinessInformation: businessAddress,
+				CustomerInformation: customerAddress,
+				IsGateCode:          data.Entourage.IsGateCode,
+				BookingNewType:      data.Entourage.BookingNewType,
+				MoreLocations:       moreLocations,
 			},
-			BusinessInformation: businessAddress,
-			CustomerInformation: customerAddress,
-			IsGateCode:          data.Entourage.IsGateCode,
-			BookingNewType:      data.Entourage.BookingNewType,
-			MoreLocations:       moreLocations,
-		},
-		PaymentStatus:                        "initiated",
-		Status:                               "pending",
-		OngoingStatus:                        "pending",
-		GuardNearByNotificationSent:          false,
-		GuardNearDestinationNotificationSent: false,
-		CreatedAt:                            time.Now().UTC(),
-		UpdatedAt:                            time.Now().UTC(),
+			PaymentStatus:                        "initiated",
+			Status:                               "pending",
+			OngoingStatus:                        "pending",
+			GuardNearByNotificationSent:          false,
+			GuardNearDestinationNotificationSent: false,
+			CreatedAt:                            time.Now().UTC(),
+			UpdatedAt:                            time.Now().UTC(),
+		}
+		bookingEntities = append(bookingEntities, bookingEntity)
 	}
 
-	fmt.Println("235")
-	_, err = bookingColl.InsertOne(ctx, bookingEntity)
+	var bookings []any
+	for _, booking := range bookingEntities {
+		bookings = append(bookings, booking)
+	}
+
+	result, err := bookingColl.InsertMany(ctx, bookings)
 	if err != nil {
-		return c.Status(500).JSON(entourage.AddBookingResDto{
+		return c.Status(500).JSON(onsiteProtection.AddBookingResDto{
 			Status:  false,
-			Message: "Failed to add route: " + err.Error(),
+			Message: "Failed to add bookings: " + err.Error(),
 		})
 	}
 
@@ -249,13 +459,20 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 		})
 	}
 
+	var insertedIDs []primitive.ObjectID
+	for _, id := range result.InsertedIDs {
+		if objID, ok := id.(primitive.ObjectID); ok {
+			insertedIDs = append(insertedIDs, objID)
+		}
+	}
+
 	updateQuery := bson.M{
 		"$set": bson.M{
 			"payments.paymentIntentId": paymentIntentId,
 		},
 	}
 
-	_, err = database.GetCollection("booking").UpdateOne(ctx, bson.M{"_id": id}, updateQuery)
+	_, err = bookingColl.UpdateMany(ctx, bson.M{"_id": bson.M{"$in": insertedIDs}}, updateQuery)
 	if err != nil {
 		return c.Status(500).JSON(entourage.AddBookingResDto{
 			Status:  false,
@@ -263,7 +480,11 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 		})
 	}
 
-	websocket.SendWebsocketBookingData(id, true, false, false)
+	for i, booking := range bookingEntities {
+		if i == 0 {
+			websocket.SendWebsocketBookingData(booking.Id, true, false, false)
+		}
+	}
 
 	return c.Status(200).JSON(entourage.AddBookingResDto{
 		Status:  true,

@@ -180,6 +180,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var willNeedPatrolServices bool
 	var neededHours int64
 	var isMulitpleDaysStatus bool
+	var isMulitpleDaysStatusEntourage bool
 	var onsiteSiteAddress string
 	var onsiteSiteCoordinates []float64
 	var onsiteSiteWillGuardLeavePropertyStatus bool
@@ -192,6 +193,10 @@ func FetchBookingById(c *fiber.Ctx) error {
 	var arrivalTime *time.Time
 	var arrivalTimeForEachDay *time.Time
 	var endTimeForEachDay *time.Time
+
+	var arrivalTimeEntourage *time.Time
+	var arrivalTimeForEachDayEntourage *time.Time
+	var endTimeForEachDayEntourage *time.Time
 
 	// entourage
 	var isMoreThanOneLocationEntourage bool
@@ -257,6 +262,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 			arrivalTime = booking.OnSiteLocation.IsMulitpleDays.ArrivalTime
 			arrivalTimeForEachDay = booking.OnSiteLocation.IsMulitpleDays.ArrivalTimeForEachDay
 			endTimeForEachDay = booking.OnSiteLocation.IsMulitpleDays.EndTimeForEachDay
+			isMulitpleDaysStatus = booking.OnSiteLocation.IsMulitpleDays.Status
 			onsiteSiteAddress = booking.OnSiteLocation.Site.SiteAddress
 			onsiteSiteCoordinates = booking.OnSiteLocation.Site.Coordinates
 			onsiteSiteWillGuardLeavePropertyStatus = booking.OnSiteLocation.WillGuardLeaveProperty.Status
@@ -272,7 +278,7 @@ func FetchBookingById(c *fiber.Ctx) error {
 			guardsRoleAndResponsiblities = booking.OnSiteLocation.GuardsRoleAndResponsiblities
 			willNeedPatrolServices = booking.OnSiteLocation.WillNeedPatrolServices
 			neededHours = booking.OnSiteLocation.NeededHours
-			isMulitpleDaysStatus = booking.OnSiteLocation.IsMulitpleDays.Status
+
 			for _, polyLine := range booking.OnSiteLocation.PolyLines {
 				if polyLine.Status {
 					for _, line := range polyLine.PolyLine {
@@ -348,6 +354,13 @@ func FetchBookingById(c *fiber.Ctx) error {
 						CountryCode: booking.Entourage.CustomerInformation.SecondaryPhoneNumber.CountryCode,
 					},
 				}
+			}
+
+			if booking.Entourage.IsMulitpleDays != nil {
+				arrivalTimeEntourage = booking.Entourage.IsMulitpleDays.ArrivalTime
+				arrivalTimeForEachDayEntourage = booking.Entourage.IsMulitpleDays.ArrivalTimeForEachDay
+				endTimeForEachDayEntourage = booking.Entourage.IsMulitpleDays.EndTimeForEachDay
+				isMulitpleDaysStatusEntourage = booking.Entourage.IsMulitpleDays.Status
 			}
 
 			isGateCodeEntourage = booking.Entourage.IsGateCode
@@ -432,6 +445,22 @@ func FetchBookingById(c *fiber.Ctx) error {
 
 	if booking.OnSiteLocation != nil && booking.DateTime != nil {
 		dateTime = *booking.DateTime
+	}
+
+	var fromDateEntourage time.Time
+	var toDateEntourage time.Time
+	var dateTimeEntourage time.Time
+
+	if booking.Entourage != nil && booking.Entourage.IsMulitpleDays != nil && booking.Entourage.IsMulitpleDays.FromDate != nil {
+		fromDateEntourage = *booking.Entourage.IsMulitpleDays.FromDate
+	}
+
+	if booking.Entourage != nil && booking.Entourage.IsMulitpleDays != nil && booking.Entourage.IsMulitpleDays.ToDate != nil {
+		toDateEntourage = *booking.Entourage.IsMulitpleDays.ToDate
+	}
+
+	if booking.Entourage != nil && booking.Entourage.IsMulitpleDays != nil && booking.DateTime != nil {
+		dateTimeEntourage = *booking.DateTime
 	}
 
 	var leaderGuardCurrentLocation []bookings.GuardCurrentLocation
@@ -571,6 +600,15 @@ func FetchBookingById(c *fiber.Ctx) error {
 			DressCode: bookings.DressCode{
 				Name:  dressNameNonPackage,
 				Image: dressImageNonPackage,
+			},
+			IsMulitpleDays: &bookings.IsMulitpleDays{
+				ArrivalTime:           arrivalTimeEntourage,
+				ArrivalTimeForEachDay: arrivalTimeForEachDayEntourage,
+				EndTimeForEachDay:     endTimeForEachDayEntourage,
+				Status:                isMulitpleDaysStatusEntourage,
+				FromDate:              &fromDateEntourage,
+				ToDate:                &toDateEntourage,
+				DateTime:              &dateTimeEntourage,
 			},
 			Notes:                 notesEntourage,
 			Package:               entouragePackage,

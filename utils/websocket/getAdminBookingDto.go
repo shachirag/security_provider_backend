@@ -74,6 +74,11 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 	var onsitePolylines []bookings.PolyLines
 	var securityRidePolylines []bookings.PolyLines
 
+	var arrivalTimeEntourage *time.Time
+	var arrivalTimeForEachDayEntourage *time.Time
+	var endTimeForEachDayEntourage *time.Time
+	var isMulitpleDaysStatusEntourage bool
+
 	var businessAddressEntourage *bookings.BusinessInformation
 	var customerAddressEntourage *bookings.CustomerInformation
 	var isGateCodeEntourage *string
@@ -228,6 +233,13 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 				}
 			}
 
+			if booking.Entourage.IsMulitpleDays != nil {
+				arrivalTimeEntourage = booking.Entourage.IsMulitpleDays.ArrivalTime
+				arrivalTimeForEachDayEntourage = booking.Entourage.IsMulitpleDays.ArrivalTimeForEachDay
+				endTimeForEachDayEntourage = booking.Entourage.IsMulitpleDays.EndTimeForEachDay
+				isMulitpleDaysStatusEntourage = booking.Entourage.IsMulitpleDays.Status
+			}
+
 			isGateCodeEntourage = booking.Entourage.IsGateCode
 			notesEntourage = booking.Entourage.Notes
 			bookingNewTypeEntourage = booking.Entourage.BookingNewType
@@ -292,6 +304,22 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 
 	if booking.OnSiteLocation != nil && booking.DateTime != nil {
 		dateTime = *booking.DateTime
+	}
+
+	var fromDateEntourage time.Time
+	var toDateEntourage time.Time
+	var dateTimeEntourage time.Time
+
+	if booking.Entourage != nil && booking.Entourage.IsMulitpleDays != nil && booking.Entourage.IsMulitpleDays.FromDate != nil {
+		fromDateEntourage = *booking.Entourage.IsMulitpleDays.FromDate
+	}
+
+	if booking.Entourage != nil && booking.Entourage.IsMulitpleDays != nil && booking.Entourage.IsMulitpleDays.ToDate != nil {
+		toDateEntourage = *booking.Entourage.IsMulitpleDays.ToDate
+	}
+
+	if booking.Entourage != nil && booking.Entourage.IsMulitpleDays != nil && booking.DateTime != nil {
+		dateTimeEntourage = *booking.DateTime
 	}
 
 	var leaderGuardCurrentLocation []bookings.GuardCurrentLocation
@@ -437,6 +465,15 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 			DressCode: bookings.DressCode{
 				Name:  dressNameNonPackage,
 				Image: dressImageNonPackage,
+			},
+			IsMulitpleDays: &bookings.IsMulitpleDays{
+				ArrivalTime:           arrivalTimeEntourage,
+				ArrivalTimeForEachDay: arrivalTimeForEachDayEntourage,
+				EndTimeForEachDay:     endTimeForEachDayEntourage,
+				Status:                isMulitpleDaysStatusEntourage,
+				FromDate:              &fromDateEntourage,
+				ToDate:                &toDateEntourage,
+				DateTime:              &dateTimeEntourage,
 			},
 			Notes:                 notesEntourage,
 			NonPackage:            entourageNonPackage,

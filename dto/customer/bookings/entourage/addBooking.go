@@ -17,11 +17,22 @@ type Entourage struct {
 	IsMoreThanOneLocation bool                  `json:"isMoreThanOneLocation" bson:"isMoreThanOneLocation"`
 	BookingNewType        string                `json:"bookingNewType" bson:"bookingNewType"`
 	IsGateCode            *string               `json:"isGateCode,omitempty" bson:"isGateCode,omitempty"`
-	Notes                 *string                `json:"notes,omitempty" bson:"notes,omitempty"`
-	BusinesssInformation  *BusinesssInformation `json:"businesssInformation,omitempty" bson:"businesssInformation,omitempty"`
+	Notes                 *string               `json:"notes,omitempty" bson:"notes,omitempty"`
+	BusinesssInformation  *BusinesssInformation `json:"businessInformation,omitempty" bson:"businessInformation,omitempty"`
 	CustomerInformation   *CustomerInformation  `json:"customerInformation,omitempty" bson:"customerInformation,omitempty"`
 	PolyLine              []PolyLine            `json:"polyLine" bson:"polyLine"`
 	MoreLocations         []MoreLocations       `json:"moreLocations" bson:"moreLocations"`
+	IsMulitpleDays        *IsMulitpleDays       `json:"isMulitpleDays" bson:"isMulitpleDays"`
+}
+
+type IsMulitpleDays struct {
+	Status                bool    `json:"status" bson:"status"`
+	DateTime              *string `json:"dateTime"  bson:"dateTime"`
+	ArrivalTime           *string `json:"arrivalTime"  bson:"arrivalTime"`
+	ArrivalTimeForEachDay *string `json:"arrivalTimeForEachDay"  bson:"arrivalTimeForEachDay"`
+	EndTimeForEachDay     *string `json:"endTimeForEachDay"  bson:"endTimeForEachDay"`
+	FromDate              *string `json:"fromDate,omitempty" bson:"fromDate,omitempty"`
+	ToDate                *string `json:"toDate,omitempty" bson:"toDate,omitempty"`
 }
 
 type CustomerInformation struct {

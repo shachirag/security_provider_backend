@@ -63,7 +63,7 @@ func CustomerSetupsRoutes(app *fiber.App) {
 
 	// bookings
 	bookings := customer.Group("/bookings")
-	// bookings.Use(jwt, middlewares.Data)
+	bookings.Use(jwt, middlewares.Data)
 	bookings.Post("/add-securityRide-booking", securityRideHandler.AddSecurityRideBooking)
 	bookings.Post("/add-onsiteProtection-booking", onsiteProtectionHandler.AddOnsiteProtectionBooking)
 	bookings.Post("/add-entourage-booking", entourageHandler.AddEntourageBooking)

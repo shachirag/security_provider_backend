@@ -6512,7 +6512,7 @@ const docTemplate = `{
                 "bookingNewType": {
                     "type": "string"
                 },
-                "businesssInformation": {
+                "businessInformation": {
                     "$ref": "#/definitions/entourage.BusinesssInformation"
                 },
                 "customerInformation": {
@@ -6526,6 +6526,9 @@ const docTemplate = `{
                 },
                 "isMoreThanOneLocation": {
                     "type": "boolean"
+                },
+                "isMulitpleDays": {
+                    "$ref": "#/definitions/entourage.IsMulitpleDays"
                 },
                 "moreLocations": {
                     "type": "array",
@@ -6639,6 +6642,32 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "entourage.IsMulitpleDays": {
+            "type": "object",
+            "properties": {
+                "arrivalTime": {
+                    "type": "string"
+                },
+                "arrivalTimeForEachDay": {
+                    "type": "string"
+                },
+                "dateTime": {
+                    "type": "string"
+                },
+                "endTimeForEachDay": {
+                    "type": "string"
+                },
+                "fromDate": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                },
+                "toDate": {
                     "type": "string"
                 }
             }
