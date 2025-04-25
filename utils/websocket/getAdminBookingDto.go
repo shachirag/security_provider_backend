@@ -238,6 +238,8 @@ func GetAdminBookingDto(bookingId primitive.ObjectID, isAcceptRoute bool) *booki
 				arrivalTimeForEachDayEntourage = booking.Entourage.IsMulitpleDays.ArrivalTimeForEachDay
 				endTimeForEachDayEntourage = booking.Entourage.IsMulitpleDays.EndTimeForEachDay
 				isMulitpleDaysStatusEntourage = booking.Entourage.IsMulitpleDays.Status
+			} else {
+				booking.Entourage.IsMulitpleDays = nil
 			}
 
 			isGateCodeEntourage = booking.Entourage.IsGateCode
