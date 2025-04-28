@@ -138,7 +138,7 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 		"phoneNumber": bson.M{
 			// "dialCode":    data.DialCode,
 			// "countryCode": data.CountryCode,
-			"number":      data.Number,
+			"number": data.Number,
 		},
 		"qualifications": qualifications,
 		"image":          imageURL,
@@ -178,13 +178,13 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 				"guardVechileInformation.guards.$.firstName": data.FirstName,
 				"guardVechileInformation.guards.$.lastName":  data.LastName,
 				// "guardVechileInformation.guards.$.phoneNumber.dialCode":    data.DialCode,
-				"guardVechileInformation.guards.$.phoneNumber.number":      data.Number,
+				"guardVechileInformation.guards.$.phoneNumber.number": data.Number,
 				// "guardVechileInformation.guards.$.phoneNumber.countryCode": data.CountryCode,
 				"guardVechileInformation.guards.$.image": imageURL,
 			},
 		}
 
-		_, err = database.GetCollection("booking").UpdateOne(sessCtx, bookingGuardFilter, bookingGuardUpdate)
+		_, err = database.GetCollection("booking").UpdateMany(sessCtx, bookingGuardFilter, bookingGuardUpdate)
 		if err != nil && err != mongo.ErrNoDocuments {
 			return nil, errors.New("Failed to update booking data into MongoDB: " + err.Error())
 		}

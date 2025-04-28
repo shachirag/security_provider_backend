@@ -3,11 +3,11 @@ package guardAuthentication
 import (
 	"fmt"
 	"security_provider_backend/database"
-	guardAuthorization "security_provider_backend/dto/securityGuard/guardAuth"
-		getStreamChatHandler "security_provider_backend/utils/getStream"
 	middleware "security_provider_backend/dto/middleware"
+	guardAuthorization "security_provider_backend/dto/securityGuard/guardAuth"
 	"security_provider_backend/entity"
 	"security_provider_backend/utils"
+	getStreamChatHandler "security_provider_backend/utils/getStream"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -109,18 +109,57 @@ func UpdateGuard(c *fiber.Ctx) error {
 		},
 	}
 
-	updateRes, err := guardColl.UpdateOne(ctx, filter, update)
+	session, err := database.GetMongoClient().StartSession()
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(guardAuthorization.UpdateGuardResDto{
 			Status:  false,
-			Message: "Failed to update guard data in MongoDB: " + err.Error(),
+			Message: "Failed to start session",
 		})
 	}
+	defer session.EndSession(ctx)
 
-	if updateRes.MatchedCount == 0 {
-		return c.Status(fiber.StatusNotFound).JSON(guardAuthorization.UpdateGuardResDto{
+	callback := func(sessCtx mongo.SessionContext) (interface{}, error) {
+		updateRes, err := guardColl.UpdateOne(ctx, filter, update)
+		if err != nil {
+			return nil, err
+		}
+
+		if updateRes.MatchedCount == 0 {
+			return nil, err
+		}
+
+		bookingFilter := bson.M{
+			"guardVechileInformation.guards": bson.M{
+				"$elemMatch": bson.M{
+					"id": guardData.Id,
+				},
+			},
+		}
+
+		bookingUpdate := bson.M{
+			"$set": bson.M{
+				"guardVechileInformation.$.firstName":               data.FirstName,
+				"guardVechileInformation.$.lastName":                data.LastName,
+				"guardVechileInformation.$.image":                   imageURL,
+				"guardVechileInformation.$.phoneNumber.dialCode":    data.DialCode,
+				"guardVechileInformation.$.phoneNumber.number":      data.PhoneNumber,
+				"guardVechileInformation.$.phoneNumber.countryCode": data.CountryCode,
+			},
+		}
+
+		_, err = database.GetCollection("booking").UpdateMany(ctx, bookingFilter, bookingUpdate)
+		if err != nil {
+			return nil, err
+		}
+
+		return nil, nil
+	}
+
+	_, err = session.WithTransaction(ctx, callback)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(guardAuthorization.UpdateGuardResDto{
 			Status:  false,
-			Message: "Security Guard not found",
+			Message: "Failed to end session" + err.Error(),
 		})
 	}
 
@@ -131,7 +170,6 @@ func UpdateGuard(c *fiber.Ctx) error {
 			Message: "Failed to update Stream user profile: " + err.Error(),
 		})
 	}
-
 
 	return c.Status(fiber.StatusOK).JSON(guardAuthorization.UpdateGuardResDto{
 		Status:  true,
