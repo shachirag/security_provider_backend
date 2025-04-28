@@ -130,6 +130,15 @@ func FetchBookingById(c *fiber.Ctx) error {
 		})
 	}
 
+	var mainGuard entity.SecurityGuardEntity
+	err = database.GetCollection("securityGuard").FindOne(ctx, bson.M{"_id": mainGuard}).Decode(&mainGuard)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(onsiteProtection.BookingDetailResDto{
+			Status:  false,
+			Message: "Failed to fetch securityGuard from MongoDB: " + err.Error(),
+		})
+	}
+
 	var review entity.CustomerReviewEntity
 	reviewFilter := bson.M{
 		"customerId": booking.CustomerId,
@@ -241,6 +250,11 @@ func FetchBookingById(c *fiber.Ctx) error {
 			},
 		},
 		CancelReason: &cancelReason,
+		GuardMobileNumber: onsiteProtection.PhoneNumber{
+			DialCode:    mainGuard.PhoneNumber.DialCode,
+			Number:      mainGuard.PhoneNumber.Number,
+			CountryCode: mainGuard.PhoneNumber.CountryCode,
+		},
 		OnSiteLocation: &onsiteProtection.OnSiteLocation{
 			Site: onsiteProtection.SiteAddress{
 				SiteAddress: onsiteSiteAddress,

@@ -4817,6 +4817,9 @@ const docTemplate = `{
                 "isMoreThanOneLocation": {
                     "type": "boolean"
                 },
+                "isMulitpleDays": {
+                    "$ref": "#/definitions/bookings.IsMulitpleDays"
+                },
                 "moreLocations": {
                     "type": "array",
                     "items": {
@@ -8948,6 +8951,9 @@ const docTemplate = `{
                 },
                 "guardAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/onsiteProtection.GuardAdminChannelUnreadCounts"
+                },
+                "guardMobileNumber": {
+                    "$ref": "#/definitions/onsiteProtection.PhoneNumber"
                 },
                 "guardType": {
                     "type": "string"

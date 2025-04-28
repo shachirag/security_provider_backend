@@ -453,6 +453,8 @@ definitions:
         type: string
       isMoreThanOneLocation:
         type: boolean
+      isMulitpleDays:
+        $ref: '#/definitions/bookings.IsMulitpleDays'
       moreLocations:
         items:
           $ref: '#/definitions/bookings.MoreLocations'
@@ -3135,6 +3137,8 @@ definitions:
         $ref: '#/definitions/onsiteProtection.Entourage'
       guardAdminChannelUnreadCounts:
         $ref: '#/definitions/onsiteProtection.GuardAdminChannelUnreadCounts'
+      guardMobileNumber:
+        $ref: '#/definitions/onsiteProtection.PhoneNumber'
       guardType:
         type: string
       id:

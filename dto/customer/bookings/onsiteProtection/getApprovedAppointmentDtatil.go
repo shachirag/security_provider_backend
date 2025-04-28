@@ -27,6 +27,7 @@ type GetBookingDetailResDto struct {
 	Review                           *Review                          `json:"review" bson:"review"`
 	StreamChannelIds                 *StreamChannelIds                `json:"streamChannelIds,omitempty" bson:"streamChannelIds,omitempty"`
 	CustomerPhoneNumber              PhoneNumber                      `json:"customerPhoneNumber" bson:"customerPhoneNumber"`
+	GuardMobileNumber                PhoneNumber                      `json:"guardMobileNumber" bson:"	GuardMobileNumber"`
 	AdminDetails                     AdminDetails                     `json:"adminDetails" bson:"adminDetails"`
 	CustomerAdminChannelUnreadCounts CustomerAdminChannelUnreadCounts `json:"customerAdminChannelUnreadCounts" bson:"customerAdminChannelUnreadCounts"`
 	CustomerGuardChannelUnreadCounts CustomerGuardChannelUnreadCounts `json:"customerGuardChannelUnreadCounts" bson:"customerGuardChannelUnreadCounts"`
@@ -94,7 +95,7 @@ type Drop struct {
 
 type Entourage struct {
 	MoreLocations    []MoreLocations `json:"moreLocations" bson:"moreLocations"`
-	AllotedTimeInHrs float64           `json:"allotedHours" bson:"allotedHours"`
+	AllotedTimeInHrs float64         `json:"allotedHours" bson:"allotedHours"`
 }
 
 type MoreLocations struct {

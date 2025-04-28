@@ -4810,6 +4810,9 @@
                 "isMoreThanOneLocation": {
                     "type": "boolean"
                 },
+                "isMulitpleDays": {
+                    "$ref": "#/definitions/bookings.IsMulitpleDays"
+                },
                 "moreLocations": {
                     "type": "array",
                     "items": {
@@ -8941,6 +8944,9 @@
                 },
                 "guardAdminChannelUnreadCounts": {
                     "$ref": "#/definitions/onsiteProtection.GuardAdminChannelUnreadCounts"
+                },
+                "guardMobileNumber": {
+                    "$ref": "#/definitions/onsiteProtection.PhoneNumber"
                 },
                 "guardType": {
                     "type": "string"
