@@ -273,6 +273,7 @@ func AddOnsiteProtectionBooking(c *fiber.Ctx) error {
 					GuardsRoleAndResponsiblities: data.Location.GuardsRoleAndResponsiblities,
 					NeededHours:                  data.Location.NeededHours,
 					WillNeedPatrolServices:       data.Location.WillNeedPatrolServices,
+					BookingNewType:               data.Location.BookingNewType,
 					IsMulitpleDays: entity.IsMulitpleDays{
 						Status:                data.Location.IsMulitpleDays.Status,
 						ArrivalTime:           arrivalTime,
