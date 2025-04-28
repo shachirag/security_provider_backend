@@ -428,7 +428,19 @@ func FetchBookingById(c *fiber.Ctx) error {
 			isNeedMultipleGuard = true
 		}
 	} else if booking.Type == "Entourage" {
-		isNeedMultipleGuard = true
+		if booking.Price.Entourage != nil {
+			if booking.Price.Entourage.NonPackage != nil {
+				if booking.Price.Entourage.NonPackage.NoOfGuards > 1 {
+					isNeedMultipleGuard = true
+				} else {
+					isNeedMultipleGuard = false
+				}
+			} else if booking.Price.Entourage.Package != nil {
+				isNeedMultipleGuard = true
+			} else {
+				isNeedMultipleGuard = false
+			}
+		}
 	} else if booking.Type == "Security Ride Share" {
 		isNeedMultipleGuard = false
 	}
