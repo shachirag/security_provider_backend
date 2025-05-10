@@ -1,5 +1,7 @@
 package securityGuard
 
+import "go.mongodb.org/mongo-driver/bson/primitive"
+
 type AddSecurityGuardReqDto struct {
 	FirstName   string `json:"firstName" form:"firstName" bson:"firstName"`
 	LastName    string `json:"lastName" form:"lastName" bson:"lastName"`
@@ -14,8 +16,8 @@ type AddSecurityGuardReqDto struct {
 }
 
 type DeleteMultipleGuardsReqDto struct {
-	GuardIds     []string `json:"guardIds" bson:"guardIds"`
-	DeleteReason string   `json:"deleteReason" bson:"deleteReason"`
+	GuardIds     []primitive.ObjectID `json:"guardIds" bson:"guardIds"`
+	DeleteReason string               `json:"deleteReason" bson:"deleteReason"`
 }
 
 type DeleteMultipleGuardsResDto struct {

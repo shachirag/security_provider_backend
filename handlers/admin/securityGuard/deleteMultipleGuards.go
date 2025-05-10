@@ -41,9 +41,6 @@ func DeleteMultipleGuards(c *fiber.Ctx) error {
 		})
 	}
 
-	ctx := c.Context()
-
-	// Step 1: Check for guards with ongoing bookings
 	bookingColl := database.GetCollection("booking")
 	ongoingFilter := bson.M{
 		"status": "ongoing",
@@ -63,7 +60,6 @@ func DeleteMultipleGuards(c *fiber.Ctx) error {
 	}
 	defer cursor.Close(ctx)
 
-	// Collect guard IDs with ongoing bookings
 	var ongoingBookings []entity.BookingEntity
 	if err := cursor.All(ctx, &ongoingBookings); err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(securityGuard.DeleteMultipleGuardsResDto{
