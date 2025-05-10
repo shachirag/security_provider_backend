@@ -19,6 +19,16 @@ type BookingStatusReqDto struct {
 	Vehicles     *[]Vehicles `json:"vehicles" bson:"vehicles"`
 }
 
+type DeleteMultipleBookingsReqDto struct {
+	BookingIds   []string `json:"bookingIds" bson:"bookingIds"`
+	DeleteReason string   `json:"deleteReason" bson:"deleteReason"`
+}
+
+type DeleteMultipleBookingsResDto struct {
+	Status  bool   `json:"status" bson:"status"`
+	Message string `json:"message" bson:"message"`
+}
+
 type Guards struct {
 	Id   primitive.ObjectID `json:"id" bson:"id"`
 	Role string             `json:"role" bson:"role"`

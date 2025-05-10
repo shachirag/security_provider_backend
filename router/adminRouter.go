@@ -50,6 +50,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 	securityGuard.Post("/add-security-guard", securityGuardHandler.AddSecurityGuard)
 	securityGuard.Put("/update-security-guard/:id", securityGuardHandler.UpdateSecurityGuard)
 	securityGuard.Delete("/delete-security-guard/:id", securityGuardHandler.DeleteSecurityGuard)
+	securityGuard.Delete("/delete-multiple-guards", securityGuardHandler.DeleteMultipleGuards)
 	securityGuard.Get("/get-security-guards", securityGuardHandler.FetchSecurityGuardsWithPagination)
 	securityGuard.Get("/get-security-guard/:id", securityGuardHandler.GetSecurityGuardByID)
 	securityGuard.Get("/get-guard-completed-bookings", securityGuardHandler.FetchGuardCompletedBookings)
@@ -76,6 +77,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 	bookings.Get("/get-available-guardsVehicles", bookingsHandler.GetAvailableGuardsVehicles)
 	bookings.Get("/remove-main-guard", bookingsHandler.GetRemoveMainGuardGuardsVehicles)
 	bookings.Put("/change-booking-status", bookingsHandler.ChangeBookingStatus)
+	bookings.Delete("/delete-multiple-bookings", bookingsHandler.DeleteMultipleBookings)
 	bookings.Get("/get-guard-customer", bookingsHandler.GetGuardCustomerByBookingOd)
 	bookings.Post("/add-new-route", bookingsHandler.AddNewRoute)
 

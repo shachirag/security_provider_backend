@@ -70,6 +70,22 @@ definitions:
       status:
         type: boolean
     type: object
+  adminAuth.DeleteMultipleBookingsReqDto:
+    properties:
+      bookingIds:
+        items:
+          type: string
+        type: array
+      deleteReason:
+        type: string
+    type: object
+  adminAuth.DeleteMultipleBookingsResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   adminAuth.GetStreamInfo:
     properties:
       streamId:
@@ -3861,6 +3877,22 @@ definitions:
       name:
         type: string
     type: object
+  securityGuard.DeleteMultipleGuardsReqDto:
+    properties:
+      deleteReason:
+        type: string
+      guardIds:
+        items:
+          type: string
+        type: array
+    type: object
+  securityGuard.DeleteMultipleGuardsResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   securityGuard.DeleteSecurityGuardResDto:
     properties:
       message:
@@ -4420,6 +4452,33 @@ paths:
           schema:
             $ref: '#/definitions/adminAuth.StatusResDto'
       summary: change booking status
+      tags:
+      - admin bookings
+  /admin/bookings/delete-multiple-bookings:
+    delete:
+      consumes:
+      - application/json
+      description: change booking statusdelete multiple bookings
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: delete multiple bookings
+        in: body
+        name: admin
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.DeleteMultipleBookingsReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.DeleteMultipleBookingsResDto'
+      summary: delete multiple bookings
       tags:
       - admin bookings
   /admin/bookings/get-available-guardsVehicles:
@@ -5088,6 +5147,33 @@ paths:
           schema:
             $ref: '#/definitions/securityGuard.AddSecurityGuardResDto'
       summary: Add SecurityGuard
+      tags:
+      - admin securityGuard
+  /admin/securityGuard/delete-multiple-guards:
+    delete:
+      consumes:
+      - application/json
+      description: change booking statusdelete multiple bookings
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: delete multiple guards
+        in: body
+        name: admin
+        required: true
+        schema:
+          $ref: '#/definitions/securityGuard.DeleteMultipleGuardsReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/securityGuard.DeleteMultipleGuardsResDto'
+      summary: delete multiple guards
       tags:
       - admin securityGuard
   /admin/securityGuard/delete-security-guard/{id}:

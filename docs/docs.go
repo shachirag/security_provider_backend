@@ -147,6 +147,47 @@ const docTemplate = `{
                 }
             }
         },
+        "/admin/bookings/delete-multiple-bookings": {
+            "delete": {
+                "description": "change booking statusdelete multiple bookings",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin bookings"
+                ],
+                "summary": "delete multiple bookings",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "delete multiple bookings",
+                        "name": "admin",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.DeleteMultipleBookingsReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.DeleteMultipleBookingsResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/admin/bookings/get-available-guardsVehicles": {
             "get": {
                 "description": "Get Sales Agents",
@@ -1154,6 +1195,47 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/securityGuard.AddSecurityGuardResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/securityGuard/delete-multiple-guards": {
+            "delete": {
+                "description": "change booking statusdelete multiple bookings",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin securityGuard"
+                ],
+                "summary": "delete multiple guards",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "delete multiple guards",
+                        "name": "admin",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/securityGuard.DeleteMultipleGuardsReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/securityGuard.DeleteMultipleGuardsResDto"
                         }
                     }
                 }
@@ -4214,6 +4296,31 @@ const docTemplate = `{
             }
         },
         "adminAuth.ChangeAdminPasswordResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "adminAuth.DeleteMultipleBookingsReqDto": {
+            "type": "object",
+            "properties": {
+                "bookingIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "deleteReason": {
+                    "type": "string"
+                }
+            }
+        },
+        "adminAuth.DeleteMultipleBookingsResDto": {
             "type": "object",
             "properties": {
                 "message": {
@@ -10060,6 +10167,31 @@ const docTemplate = `{
                 },
                 "name": {
                     "type": "string"
+                }
+            }
+        },
+        "securityGuard.DeleteMultipleGuardsReqDto": {
+            "type": "object",
+            "properties": {
+                "deleteReason": {
+                    "type": "string"
+                },
+                "guardIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "securityGuard.DeleteMultipleGuardsResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },
