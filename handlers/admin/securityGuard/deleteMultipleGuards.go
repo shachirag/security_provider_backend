@@ -46,8 +46,12 @@ func DeleteMultipleGuards(c *fiber.Ctx) error {
 	// Step 1: Check for guards with ongoing bookings
 	bookingColl := database.GetCollection("booking")
 	ongoingFilter := bson.M{
-		"status":    "ongoing",
-		"guardId":   bson.M{"$in": data.GuardIds},
+		"status": "ongoing",
+		"guardVechileInformation.guards": bson.M{
+			"$elemMatch": bson.M{
+				"id": bson.M{"$in": data.GuardIds},
+			},
+		},
 		"isDeleted": false,
 	}
 	cursor, err := bookingColl.Find(ctx, ongoingFilter)
@@ -118,7 +122,6 @@ func DeleteMultipleGuards(c *fiber.Ctx) error {
 		})
 	}
 
-	// Step 3: Soft-delete allowed guards
 	if len(deletableGuardIds) > 0 {
 		updateFilter := bson.M{"_id": bson.M{"$in": deletableGuardIds}}
 		if _, err := guardColl.UpdateMany(ctx, updateFilter, bson.M{"$set": bson.M{"isDeleted": true}}); err != nil {
@@ -128,7 +131,6 @@ func DeleteMultipleGuards(c *fiber.Ctx) error {
 			})
 		}
 
-		// Send notifications to deleted guards
 		for _, guard := range guards {
 			if contains(deletableGuardIds, guard.Id) && guard.DeviceInfo.Token != "" && guard.DeviceInfo.Type != "" {
 				title := "Access Revoked"
@@ -159,7 +161,6 @@ func contains(ids []primitive.ObjectID, target primitive.ObjectID) bool {
 	return false
 }
 
-// utils/utils.go
 func JoinCommaSeparated(names []string) string {
 	return strings.Join(names, ", ")
 }
