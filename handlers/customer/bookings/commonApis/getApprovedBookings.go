@@ -38,6 +38,7 @@ func FetchApprovedBookingsWithPagination(c *fiber.Ctx) error {
 	filter := bson.M{
 		"status":     "approved",
 		"customerId": customerData.Id,
+		"isDeleted":  false,
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})

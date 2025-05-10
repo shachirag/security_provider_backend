@@ -86,11 +86,20 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 	filter := bson.M{}
 	switch channelName {
 	case "Guard-Admin Channel":
-		filter = bson.M{"streamChannelIds.guardAdminChannel.guardAdminChannelId": channelId}
+		filter = bson.M{
+			"streamChannelIds.guardAdminChannel.guardAdminChannelId": channelId,
+			"isDeleted": false,
+		}
 	case "Customer-Guard Channel":
-		filter = bson.M{"streamChannelIds.customerGuardChannel.customerGuardChannelId": channelId}
+		filter = bson.M{
+			"streamChannelIds.customerGuardChannel.customerGuardChannelId": channelId,
+			"isDeleted": false,
+		}
 	case "Customer-Admin Channel":
-		filter = bson.M{"streamChannelIds.customerAdminChannel.customerAdminChannelId": channelId}
+		filter = bson.M{
+			"streamChannelIds.customerAdminChannel.customerAdminChannelId": channelId,
+			"isDeleted": false,
+		}
 	default:
 		return fmt.Errorf("unknown channel name: %s", channelName)
 	}
@@ -132,7 +141,7 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 					update = bson.M{"$set": bson.M{"streamChannelIds.guardAdminChannel.adminUnreadCounts": member.User.ChannelUnreadCount, "updatedAt": time.Now().UTC()}}
 				}
 			}
-	fmt.Println("135")
+			fmt.Println("135")
 
 		case "Customer-Guard Channel":
 			switch member.User.Role {
@@ -175,7 +184,7 @@ func updateUserUnreadCounts(channelId string, channelName string, members []Memb
 				}
 			}
 
-			abc,_:=json.Marshal(update)
+			abc, _ := json.Marshal(update)
 			fmt.Println(string(abc))
 			fmt.Println("130")
 
@@ -205,6 +214,7 @@ func processMessageReadEvent(channelId string, user User) error {
 			{"streamChannelIds.guardAdminChannel.guardAdminChannelId": channelId},
 			{"streamChannelIds.customerGuardChannel.customerGuardChannelId": channelId},
 		},
+		"isDeleted": false,
 	}
 
 	var bookingData entity.BookingEntity

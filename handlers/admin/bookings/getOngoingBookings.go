@@ -31,7 +31,8 @@ func FetchOngoingBookingsWithPagination(c *fiber.Ctx) error {
 	bookingSubType := c.Query("bookingSubType")
 
 	filter := bson.M{
-		"status": "ongoing",
+		"status":    "ongoing",
+		"isDeleted": false,
 	}
 
 	if bookingType != "" {

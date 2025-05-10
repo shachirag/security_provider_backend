@@ -32,6 +32,7 @@ func GetAllActiveEmergencyToasts(c *fiber.Ctx) error {
 				"isAdminClickOk": false,
 			},
 		},
+		"isDeleted": false,
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})

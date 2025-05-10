@@ -277,6 +277,7 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 							},
 						},
 					},
+					IsDeleted: false,
 					Entourage: &entity.Entourage{
 						DressCode: entity.DressCode{
 							Name:  data.Entourage.DressCode.Name,
@@ -326,6 +327,7 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 				CustomerId:         customerID,
 				Otp:                otp,
 				DateTime:           &dateTime,
+				IsDeleted:          false,
 				Price: entity.Price{
 					SubTotal:    data.Price.SubTotal,
 					MichTax:     data.Price.MichTax,
@@ -407,6 +409,7 @@ func AddEntourageBooking(c *fiber.Ctx) error {
 					},
 				},
 			},
+			IsDeleted: false,
 			Entourage: &entity.Entourage{
 				DressCode: entity.DressCode{
 					Name:  data.Entourage.DressCode.Name,

@@ -77,6 +77,7 @@ func AddNewPolylines(c *fiber.Ctx) error {
 	updateFilter := bson.M{
 		"_id": data.BookingId,
 		"guardLocationToPickupLocationPolylines.guardId": guardData.Id,
+		"isDeleted": false,
 	}
 
 	result, err := database.GetCollection("booking").UpdateOne(ctx, updateFilter, update)

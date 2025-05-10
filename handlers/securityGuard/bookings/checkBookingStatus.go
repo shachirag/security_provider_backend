@@ -31,9 +31,10 @@ func CheckBookingStatus(c *fiber.Ctx) error {
 				"id": guardData.Id,
 			},
 		},
-		"status": "ongoing",
+		"status":    "ongoing",
+		"isDeleted": false,
 	}
-	
+
 	cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(guardBookings.BokkingStatusResDto{

@@ -42,6 +42,7 @@ func GetBookingsByDateWise(c *fiber.Ctx) error {
 				"id": guardData.Id,
 			},
 		},
+		"isDeleted": false,
 	}
 
 	if year != "" {

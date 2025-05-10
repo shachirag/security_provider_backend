@@ -30,6 +30,7 @@ func GenerateTimerOtp(c *fiber.Ctx) error {
 	filter := bson.M{
 		"customerId": customerData.Id,
 		"status":     "ongoing",
+		"isDeleted":  false,
 	}
 
 	var booking entity.BookingEntity

@@ -41,6 +41,7 @@ func FetchCustomerByBooking(c *fiber.Ctx) error {
 				"id": guardData.Id,
 			},
 		},
+		"isDeleted": false,
 	}
 
 	err := bookingColl.FindOne(ctx, filter).Decode(&booking)

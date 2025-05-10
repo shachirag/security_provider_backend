@@ -134,7 +134,10 @@ func PaymentIntentStatusWebhookNew(c *fiber.Ctx) error {
 }
 
 func updatePaymentStatusNew(status string, bookingId string) error {
-	var filter = bson.M{"bookingId": bookingId}
+	var filter = bson.M{
+		"bookingId": bookingId,
+		"isDeleted": false,
+	}
 
 	var update = bson.M{
 		"$set": bson.M{"paymentStatus": status},

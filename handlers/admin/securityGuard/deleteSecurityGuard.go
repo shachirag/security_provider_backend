@@ -52,7 +52,8 @@ func DeleteSecurityGuard(c *fiber.Ctx) error {
 				"id": objID,
 			},
 		},
-		"status": "approved",
+		"status":    "approved",
+		"isDeleted": false,
 	}
 
 	cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)

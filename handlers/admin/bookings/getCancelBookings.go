@@ -37,7 +37,8 @@ func FetchCancelledBookingsWithPagination(c *fiber.Ctx) error {
 	bookingColl := database.GetCollection("booking")
 
 	filter := bson.M{
-		"status": "rejected",
+		"status":    "rejected",
+		"isDeleted": false,
 	}
 
 	// if bookingType != "" {

@@ -124,7 +124,8 @@ func getVehicleCompletedBookingCount(vehicleIds []primitive.ObjectID) map[primit
 				"id": bson.M{"$in": vehicleIds},
 			},
 		},
-		"status": "completed",
+		"status":    "completed",
+		"isDeleted": false,
 	}
 	bookingCursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
 	if err != nil {

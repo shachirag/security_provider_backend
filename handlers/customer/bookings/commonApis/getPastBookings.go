@@ -37,6 +37,7 @@ func GetPastBookings(c *fiber.Ctx) error {
 			"$in": []string{"completed", "rejected"},
 		},
 		"customerId": customerData.Id,
+		"isDeleted":  false,
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})

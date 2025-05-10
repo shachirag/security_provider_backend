@@ -33,6 +33,7 @@ func GetEntourageBookings(c *fiber.Ctx) error {
 				"id": guardData.Id,
 			},
 		},
+		"isDeleted": false,
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})

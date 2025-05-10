@@ -49,6 +49,7 @@ func FetchGuardCompletedBookings(c *fiber.Ctx) error {
 				"id": guardObjId,
 			},
 		},
+		"isDeleted": false,
 	}
 
 	var fromDate, toDate time.Time
@@ -206,6 +207,7 @@ func getGuardAssignedBookingCount(guardId primitive.ObjectID) int64 {
 				"id": guardId,
 			},
 		},
+		"isDeleted": false,
 	}
 
 	count, err := bookingColl.CountDocuments(ctx, filter)

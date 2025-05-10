@@ -134,6 +134,7 @@ func UpdateGuard(c *fiber.Ctx) error {
 					"id": guardData.Id,
 				},
 			},
+			"isDeleted": false,
 		}
 
 		bookingUpdate := bson.M{

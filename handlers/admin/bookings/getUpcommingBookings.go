@@ -29,7 +29,8 @@ func FetchUpcomingBookingsWithPagination(c *fiber.Ctx) error {
 	// bookingSubType := c.Query("bookingSubType")
 
 	filter := bson.M{
-		"status": "approved",
+		"status":    "approved",
+		"isDeleted": false,
 	}
 
 	// if bookingType != "" {

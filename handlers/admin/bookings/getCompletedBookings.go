@@ -37,7 +37,8 @@ func FetchCompletedBookingsWithPagination(c *fiber.Ctx) error {
 	bookingColl := database.GetCollection("booking")
 
 	filter := bson.M{
-		"status": "completed",
+		"status":    "completed",
+		"isDeleted": false,
 	}
 
 	// if bookingType != "" {
@@ -129,14 +130,14 @@ func FetchCompletedBookingsWithPagination(c *fiber.Ctx) error {
 		var isMultileDays *bool
 		if booking.Type == "Onsite Protection" && booking.OnSiteLocation != nil {
 			isMultileDays = &booking.OnSiteLocation.IsMulitpleDays.Status
-		}  else if booking.Type == "Entourage" && booking.Entourage != nil {
+		} else if booking.Type == "Entourage" && booking.Entourage != nil {
 			if booking.Entourage.IsMulitpleDays != nil {
 				isMultileDays = &booking.Entourage.IsMulitpleDays.Status
 			} else {
 				b := false
 				isMultileDays = &b
 			}
-		}  else {
+		} else {
 			isMultileDays = nil
 		}
 

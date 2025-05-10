@@ -45,6 +45,7 @@ func EndEmergency(c *fiber.Ctx) error {
 				"isAlertActive": true,
 			},
 		},
+		"isDeleted": false,
 	}
 
 	result := bookingColl.FindOne(ctx, filter)

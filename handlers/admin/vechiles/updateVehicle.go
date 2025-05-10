@@ -184,6 +184,7 @@ func UpdateVehicle(c *fiber.Ctx) error {
 					"id": objVehicleID,
 				},
 			},
+			"isDeleted": false,
 		}
 
 		bookingVehicleUpdate := bson.M{

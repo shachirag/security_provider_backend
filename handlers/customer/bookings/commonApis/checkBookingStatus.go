@@ -25,6 +25,7 @@ func CheckBookingStatus(c *fiber.Ctx) error {
 	var bookingFilter = bson.M{
 		"customerId": customerData.Id,
 		"status":     "ongoing",
+		"isDeleted":  false,
 	}
 
 	cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
@@ -56,6 +57,7 @@ func CheckBookingStatus(c *fiber.Ctx) error {
 	paymentStatusAssistFilter := bson.M{
 		"customerId":           customerData.Id,
 		"assist.paymentStatus": "pending",
+		"isDeleted":            false,
 	}
 
 	cursor, err = database.GetCollection("booking").Find(ctx, paymentStatusAssistFilter)
@@ -87,6 +89,7 @@ func CheckBookingStatus(c *fiber.Ctx) error {
 	paymentStatusExtraFilter := bson.M{
 		"customerId": customerData.Id,
 		"bookingTimerMain.extraTimer.paymentStatus": "pending",
+		"isDeleted": false,
 	}
 
 	cursor, err = database.GetCollection("booking").Find(ctx, paymentStatusExtraFilter)

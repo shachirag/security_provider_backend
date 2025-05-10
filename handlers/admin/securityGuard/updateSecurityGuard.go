@@ -171,6 +171,7 @@ func UpdateSecurityGuard(c *fiber.Ctx) error {
 					"id": objUserID,
 				},
 			},
+			"isDeleted": false,
 		}
 
 		bookingGuardUpdate := bson.M{

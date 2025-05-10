@@ -53,7 +53,7 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 		})
 	}
 
-	filter := bson.M{"bookingId": bookingId}
+	filter := bson.M{"bookingId": bookingId, "isDeleted": false}
 
 	cursor, err := database.GetCollection("booking").Find(ctx, filter)
 	if err != nil {

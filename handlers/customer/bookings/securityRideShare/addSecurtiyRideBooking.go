@@ -198,6 +198,7 @@ func AddSecurityRideBooking(c *fiber.Ctx) error {
 			TotalTaxes:  data.Price.TotalTaxes,
 			TotalAmount: data.Price.TotalAmount,
 		},
+		IsDeleted:                            false,
 		GuardNearByNotificationSent:          false,
 		GuardNearDestinationNotificationSent: false,
 		Reason:                               data.Purpose,

@@ -100,6 +100,7 @@ func calculateTotalEarnings(securityGuardID primitive.ObjectID) (float64, error)
 				"id": securityGuardID,
 			},
 		},
+		"isDeleted": false,
 	}
 	cursor, err := database.GetCollection("booking").Find(ctx, filter)
 	if err != nil {

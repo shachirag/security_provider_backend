@@ -47,6 +47,7 @@ func AddNewRoute(c *fiber.Ctx) error {
 			{"streamChannelIds.guardAdminChannel.guardAdminChannelId": data.ChannelId},
 			{"streamChannelIds.customerGuardChannel.customerGuardChannelId": data.ChannelId},
 		},
+		"isDeleted": false,
 	}
 
 	var booking entity.BookingEntity

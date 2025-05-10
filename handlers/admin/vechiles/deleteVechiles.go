@@ -55,9 +55,9 @@ func DeleteVehicle(c *fiber.Ctx) error {
 				"id": objID,
 			},
 		},
-		"status": "approved",
+		"isDeleted": false,
+		"status":    "approved",
 	}
-
 
 	cursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
 	if err != nil {

@@ -35,6 +35,7 @@ func FetchGuardByBooking(c *fiber.Ctx) error {
 	filter := bson.M{
 		"status":     "ongoing",
 		"customerId": customerData.Id,
+		"isDeleted":  false,
 	}
 
 	err := bookingColl.FindOne(ctx, filter).Decode(&booking)

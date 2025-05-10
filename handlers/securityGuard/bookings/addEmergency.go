@@ -46,6 +46,7 @@ func AddEmergency(c *fiber.Ctx) error {
 				"id": guardData.Id,
 			},
 		},
+		"isDeleted": false,
 	}
 
 	var booking entity.BookingEntity

@@ -133,6 +133,7 @@ func getCompletedBookingCount(guardIds []primitive.ObjectID) map[primitive.Objec
 				"id": bson.M{"$in": guardIds},
 			},
 		},
+		"isDeleted": false,
 	}
 	bookingCursor, err := database.GetCollection("booking").Find(ctx, bookingFilter)
 	if err != nil {
@@ -164,4 +165,3 @@ func containsGuardId(guardIds []primitive.ObjectID, guardId primitive.ObjectID) 
 	}
 	return false
 }
-

@@ -48,6 +48,7 @@ func UpdateEmergencyStatus(c *fiber.Ctx) error {
 				"id": emergencyObjID,
 			},
 		},
+		"isDeleted": false,
 	}
 
 	result := bookingColl.FindOne(ctx, filter)

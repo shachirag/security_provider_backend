@@ -82,6 +82,7 @@ func GetPickUpPoint(c *fiber.Ctx) error {
 			{"assist.paymentStatus": "pending"},
 			{"bookingTimerMain.extraTimer.paymentStatus": "pending"},
 		},
+		"isDeleted": false,
 	}
 
 	counts, err := database.GetCollection("booking").CountDocuments(ctx, customerPaymentStatusFilter)
@@ -115,7 +116,8 @@ func GetPickUpPoint(c *fiber.Ctx) error {
 					"id": guardData.Id,
 				},
 			},
-			"status": "ongoing",
+			"status":    "ongoing",
+			"isDeleted": false,
 		}
 
 		guardBookingCounts, err := database.GetCollection("booking").CountDocuments(ctx, bookingFilter)
@@ -138,6 +140,7 @@ func GetPickUpPoint(c *fiber.Ctx) error {
 		var bookingFilter = bson.M{
 			"customerId": booking.CustomerId,
 			"status":     "ongoing",
+			"isDeleted":  false,
 		}
 
 		customerBookingCounts, err := database.GetCollection("booking").CountDocuments(ctx, bookingFilter)
