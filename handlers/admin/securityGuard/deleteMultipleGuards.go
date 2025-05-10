@@ -70,15 +70,15 @@ func DeleteMultipleGuards(c *fiber.Ctx) error {
 
 	ongoingGuardIds := map[primitive.ObjectID]bool{}
 
-	// for _, booking := range ongoingBookings {
-	// 	if booking.GuardVechileInformation != nil {
-	// 		for _, guard := range *booking.GuardVechileInformation {
-	// 			if guard.GuardId != primitive.NilObjectID {
-	// 				ongoingGuardIds[guard.GuardId] = true
-	// 			}
-	// 		}
-	// 	}
-	// }
+	for _, booking := range ongoingBookings {
+		if booking.GuardVechileInformation != nil {
+			for _, guard := range *&booking.GuardVechileInformation.Guards {
+				if guard.Id != primitive.NilObjectID {
+					ongoingGuardIds[guard.Id] = true
+				}
+			}
+		}
+	}
 
 	guardColl := database.GetCollection("securityGuard")
 	filter := bson.M{"_id": bson.M{"$in": data.GuardIds}}
