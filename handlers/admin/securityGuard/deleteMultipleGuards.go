@@ -72,7 +72,7 @@ func DeleteMultipleGuards(c *fiber.Ctx) error {
 
 	for _, booking := range ongoingBookings {
 		if booking.GuardVechileInformation != nil {
-			for _, guard := range *&booking.GuardVechileInformation.Guards {
+			for _, guard := range booking.GuardVechileInformation.Guards {
 				if guard.Id != primitive.NilObjectID {
 					ongoingGuardIds[guard.Id] = true
 				}
