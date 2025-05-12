@@ -5192,6 +5192,11 @@ paths:
         name: id
         required: true
         type: string
+      - description: delete reason
+        in: query
+        name: reason
+        required: true
+        type: string
       produces:
       - application/json
       responses:

@@ -1,9 +1,11 @@
 package securityGuardHandler
 
 import (
+	"fmt"
 	"security_provider_backend/database"
 	"security_provider_backend/dto/admin/securityGuard"
 	"security_provider_backend/entity"
+	"security_provider_backend/utils"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -18,6 +20,7 @@ import (
 //	@Param Authorization header	string true	"Authentication header"
 //
 // @Param id path string true "security guard ID"
+// @Param reason query string true "delete reason"
 // @Produce json
 // @Success 200 {object} securityGuard.DeleteSecurityGuardResDto
 // @Router /admin/securityGuard/delete-security-guard/{id} [delete]
@@ -35,6 +38,14 @@ func DeleteSecurityGuard(c *fiber.Ctx) error {
 		})
 	}
 
+	reason := c.Query("reason")
+	if reason == "" {
+		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.DeleteSecurityGuardResDto{
+			Status:  false,
+			Message: "You must provide a reason to proceed with deletion.",
+		})
+	}
+
 	objID, err := primitive.ObjectIDFromHex(securityGuardID)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.DeleteSecurityGuardResDto{
@@ -44,6 +55,15 @@ func DeleteSecurityGuard(c *fiber.Ctx) error {
 	}
 
 	filter := bson.M{"_id": objID}
+
+	var guardEntity entity.SecurityGuardEntity
+	err = database.GetCollection("securityGuard").FindOne(ctx, filter).Decode(&guardEntity)
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(securityGuard.DeleteSecurityGuardResDto{
+			Status:  false,
+			Message: "failed to get security guard",
+		})
+	}
 
 	var bookings []entity.BookingEntity
 	var bookingFilter = bson.M{
@@ -91,6 +111,16 @@ func DeleteSecurityGuard(c *fiber.Ctx) error {
 			Message: "Failed to fetch security guard data: " + err.Error(),
 		})
 	}
+
+	title := "Access Revoked"
+	body := fmt.Sprintf("You have been removed from the Security Provider platform. Reason: %v. You will no longer be able to use our services.", reason)
+
+	notifData := map[string]string{
+		"type":   "guard-removed",
+		"reason": reason,
+	}
+
+	utils.SendNotificationToUser(guardEntity.DeviceInfo.Token, guardEntity.DeviceInfo.Type, title, body, notifData, guardEntity.Id)
 
 	return c.Status(fiber.StatusOK).JSON(securityGuard.DeleteSecurityGuardResDto{
 		Status:  true,
