@@ -41,14 +41,14 @@ func GuardSetupsRoutes(app *fiber.App) {
 	guard.Get("/return", stripedetailsHandler.GuardReturn)
 
 	profile := guard.Group("/profile")
-	profile.Use(jwt, middlewares.Data)
+	profile.Use(jwt, middlewares.Data, middlewares.DeleteMiddlewareUserBlockMiddleware)
 	profile.Put("/change-password", guardAuthentication.ChangeGuardPassword)
 	profile.Get("/get-guard-data", guardAuthentication.FetchGuardById)
 	profile.Put("/update-guard-data", guardAuthentication.UpdateGuard)
 	profile.Get("/get-connected-accounts", stripedetailsHandler.GetGuardConnectedAccountDetails)
 
 	bookings := guard.Group("/bookings")
-	bookings.Use(jwt, middlewares.Data)
+	bookings.Use(jwt, middlewares.Data, middlewares.DeleteMiddlewareUserBlockMiddleware)
 	bookings.Get("/get-onsite-bookings", guardBookingHandler.GetOnsiteBookings)
 	bookings.Get("/get-entourage-bookings", guardBookingHandler.GetEntourageBookings)
 	bookings.Get("/get-securityRideShare-bookings", guardBookingHandler.GetSecurityRideShareBookings)

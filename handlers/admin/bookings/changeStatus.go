@@ -83,7 +83,7 @@ func ChangeBookingStatus(c *fiber.Ctx) error {
 		})
 	}
 
-	if bookings[0].Type == "Security Ride Share" {
+	if bookings[0].Type == "Security Ride Share" && status == "approved" {
 		var mainGuardId primitive.ObjectID
 		if data.Guards != nil {
 			for _, guard := range *data.Guards {
