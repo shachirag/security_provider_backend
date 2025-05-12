@@ -2,6 +2,7 @@ package middlewares
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"security_provider_backend/database"
 	"security_provider_backend/entity"
@@ -27,7 +28,7 @@ func DeleteMiddlewareUserBlockMiddleware(c *fiber.Ctx) error {
 	if isDeleted {
 		return c.Status(statusCode).JSON(ResponseDto{
 			Status:  false,
-			Message: "You are blocked by the administrator",
+			Message: "Your account has been deleted.",
 		})
 	}
 
@@ -35,26 +36,26 @@ func DeleteMiddlewareUserBlockMiddleware(c *fiber.Ctx) error {
 }
 
 func IsUserDeleted(c *fiber.Ctx) (bool, int, error) {
-	INVALID_TOKEN := "Invalid value in token, login again"
+	INVALID_TOKEN := "Your account has been deleted."
 
 	token, ok := c.Locals("guard").(*jwt.Token)
 	if !ok || token == nil {
-		return false, fiber.StatusUnauthorized, fmt.Errorf(INVALID_TOKEN)
+		return false, fiber.StatusUnauthorized, errors.New(INVALID_TOKEN)
 	}
 
 	claims, ok := token.Claims.(jwt.MapClaims)
 	if !ok {
-		return false, fiber.StatusUnauthorized, fmt.Errorf(INVALID_TOKEN)
+		return false, fiber.StatusUnauthorized, errors.New(INVALID_TOKEN)
 	}
 
 	uId, ok := claims["Id"].(string)
 	if !ok {
-		return false, fiber.StatusUnprocessableEntity, fmt.Errorf(INVALID_TOKEN)
+		return false, fiber.StatusUnprocessableEntity, errors.New(INVALID_TOKEN)
 	}
 
 	userId, err := primitive.ObjectIDFromHex(uId)
 	if err != nil {
-		return false, fiber.StatusUnprocessableEntity, fmt.Errorf(INVALID_TOKEN)
+		return false, fiber.StatusUnprocessableEntity, errors.New(INVALID_TOKEN)
 	}
 
 	var guard entity.SecurityGuardEntity
@@ -62,7 +63,7 @@ func IsUserDeleted(c *fiber.Ctx) (bool, int, error) {
 	err = database.GetCollection("securityGuard").FindOne(ctx, filter).Decode(&guard)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
-			return false, fiber.StatusNotFound, fmt.Errorf("no guard found")
+			return false, fiber.StatusNotFound, errors.New("no guard found")
 		}
 		return false, fiber.StatusInternalServerError, fmt.Errorf("error getting guard: %v", err)
 	}
