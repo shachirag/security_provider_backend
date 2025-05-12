@@ -1,5 +1,5 @@
 trigger:
-  - chiragPaymentSplitWork
+  - bulkDeleteWork
 pool:
   vmImage: ubuntu-latest
 
