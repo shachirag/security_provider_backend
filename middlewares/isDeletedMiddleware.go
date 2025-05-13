@@ -36,26 +36,26 @@ func DeleteMiddlewareUserBlockMiddleware(c *fiber.Ctx) error {
 }
 
 func IsUserDeleted(c *fiber.Ctx) (bool, int, error) {
-	INVALID_TOKEN := "Your account has been deleted."
+	// INVALID_TOKEN := "Your account has been deleted."
 
-	token, ok := c.Locals("guard").(*jwt.Token)
+	token, ok := c.Locals("user").(*jwt.Token)
 	if !ok || token == nil {
-		return false, fiber.StatusUnauthorized, errors.New(INVALID_TOKEN)
+		return false, fiber.StatusUnauthorized, errors.New("invalid token")
 	}
 
 	claims, ok := token.Claims.(jwt.MapClaims)
 	if !ok {
-		return false, fiber.StatusUnauthorized, errors.New(INVALID_TOKEN)
+		return false, fiber.StatusUnauthorized, errors.New("failed to get claims")
 	}
 
 	uId, ok := claims["Id"].(string)
 	if !ok {
-		return false, fiber.StatusUnprocessableEntity, errors.New(INVALID_TOKEN)
+		return false, fiber.StatusUnprocessableEntity, errors.New("failed to get id from token")
 	}
 
 	userId, err := primitive.ObjectIDFromHex(uId)
 	if err != nil {
-		return false, fiber.StatusUnprocessableEntity, errors.New(INVALID_TOKEN)
+		return false, fiber.StatusUnprocessableEntity, errors.New("failed to convert objectId")
 	}
 
 	var guard entity.SecurityGuardEntity
